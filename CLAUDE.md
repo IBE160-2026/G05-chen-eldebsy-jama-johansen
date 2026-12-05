@@ -7,7 +7,7 @@
 - BMAD-dokumentene (PRD, UX, arkitektur, epics) lages i .docs/planning-artifacts/.
   Sprintstatus: .docs/implementation-artifacts/sprint-status.yaml
 - Fiktive testsett med fasit: testdata/
-- architecture/technology.md er faglærers eksempel fra et annet prosjekt. Bare et forslag.
+- .docs/planning-artifacts/architecture/technology.md er faglærers eksempel fra et annet prosjekt. Bare et forslag.
 
 ## Sensorveiledning (dette gir karakter)
 Prosess og KI-styring 30 % (mange små commits, lagrede prompter, sesjonslogger fra alle) ·

@@ -45,6 +45,9 @@ playwright-report/
 !.env.*.example
 *.log
 
+# Lokale brukerdata (CV-er, SQLite-database); aldri i git
+data/
+
 # BMAD: keep shared framework, skills, plans and documentation
 _bmad/config.user.toml
 _bmad/custom/*.user.toml
