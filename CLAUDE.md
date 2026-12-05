@@ -35,6 +35,7 @@ Kodekvalitet 10 % · Ryddig repo 5 % (ingen hemmeligheter eller byggefiler) · T
    Push aldri med røde tester.
 2. Oppdater dokumentasjon som berøres: README.md, sprint-status.yaml og en ny rad i
    docs/ki-bruk-og-kvalitetssikring.md (dato, hvem, hva vi ba om, hva KI leverte, vår vurdering).
+   Små rettelser i samme steg får ikke egen rad. Før dem inn i raden for steget de hører til.
 3. Commit i små, forståelige commits: «<story-ID>: <hva>» (f.eks. «1-2: Legg til SQLite»),
    eller «Plan: …», «Dok: …», «Test: …», «Fiks: …», «Prosess: …». Sjekk at .env, data/, nøkler
    og ekte CV-er IKKE er med.
