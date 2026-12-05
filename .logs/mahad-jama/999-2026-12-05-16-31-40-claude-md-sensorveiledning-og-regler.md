@@ -90,3 +90,35 @@ SLUTT med 3 punkter: hva er gjort, og hva jeg må gjøre.
 - `.gitignore` har ikke med `data/`, selv om CLAUDE.md sier at data/ aldri skal i git.
 - Ny KI-fil ligger i `docs/`, mens resten av dokumentasjonen ligger i `.docs/`. Avklar om det er ønsket.
 - Gruppa må fylle inn «vår vurdering» i første rad og avsnitt 4 i `docs/ki-bruk-og-kvalitetssikring.md`.
+
+## 2026-12-05 kl. 16:56 — Mahad Jama
+
+### Oppgave
+Brukerens prompt, ordrett:
+
+````text
+Gjør disse endringene og følg Standard avslutning:
+1. Rett stien til technology.md i CLAUDE.md til .docs/planning-artifacts/architecture/technology.md.
+2. Legg data/ inn i .gitignore.
+3. KI-dokumentet blir liggende i docs/.
+4. Skriv dette ordrett som «vår vurdering» i første rad i docs/ki-bruk-og-kvalitetssikring.md: Sjekket kontrollsvaret: v1-avgrensningen stemmer med faglærers tilbakemelding (én kjerneflyt fra CV og annonse til gap-analyse og søknadsbrev i forslagsmodus). Claude fant tre avvik. Vi rettet stien til technology.md og la data/ i .gitignore. Henvisningene til decisions.md, testdata/ og sprint-status.yaml lar vi stå, fordi filene lages i senere steg. KI-dokumentet blir liggende i docs/.
+````
+
+### Plan
+- Rett stien i `CLAUDE.md`. Faglærers avsnitt endres ikke.
+- Legg `data/` i `.gitignore` under avsnittet om hemmeligheter, og kontroller med `git check-ignore`.
+- Sett inn vurderingen ordrett i første rad, og legg til en ny rad for dette steget (Standard avslutning punkt 2).
+- Commit, skriv sesjonslogg, kjør `git pull --no-rebase` og `git push`.
+
+### Resultat
+- `CLAUDE.md` linje 10 peker nå på `.docs/planning-artifacts/architecture/technology.md`.
+- `.gitignore` har fått `data/`. `git check-ignore -v data/x.pdf` bekrefter at mappa ignoreres.
+- `docs/ki-bruk-og-kvalitetssikring.md`: vurderingen står ordrett i første rad, og andre rad (dette steget) er lagt til.
+- KI-dokumentet blir liggende i `docs/`.
+- Commit `cef58ae` «Prosess: Rett sti til technology.md, ignorer data/ og legg inn vurdering».
+- Ingen tester, fordi det ikke finnes kode ennå. README og sprint-status.yaml berøres ikke.
+- I `issues.md` er punktene om technology-stien, `data/` og plasseringen av KI-dokumentet lukket.
+
+### Åpne punkter
+- `decisions.md`, `testdata/` og `sprint-status.yaml` lages i senere steg. Punktet står fortsatt i issues.md.
+- Gruppa fyller inn avsnitt 4 og «vår vurdering» i andre rad i `docs/ki-bruk-og-kvalitetssikring.md`.
