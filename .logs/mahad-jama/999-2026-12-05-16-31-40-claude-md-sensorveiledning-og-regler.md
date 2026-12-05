@@ -1,0 +1,92 @@
+# CLAUDE.md med sensorveiledning og regler
+
+## 2026-12-05 kl. 16:31 — Mahad Jama
+
+### Oppgave
+Brukerens prompt, ordrett:
+
+````text
+Du er context engineer for Team app. Oppdater CLAUDE.md i roten av repoet.
+
+1. Les CLAUDE.md som den er nå. Faglærers avsnitt «## Sesjonslogg» skal stå uendret.
+2. Legg OVER det avsnittet inn denne blokken ordrett (alt mellom START og SLUTT, uten de to
+   markørlinjene):
+----- START -----
+# Team app: AI CV- og søknadsassistent (IBE160, G05)
+
+## Kontekst (les bare det oppgaven trenger)
+- Brief: .docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/brief.md (gjelder foran addendum.md)
+- Faglærers tilbakemelding: samme mappe, tilbakemelding-product-brief.md
+- Gruppens beslutninger: .docs/planning-artifacts/decisions.md (stakk, database, Docker, KI-modell)
+- BMAD-dokumentene (PRD, UX, arkitektur, epics) lages i .docs/planning-artifacts/.
+  Sprintstatus: .docs/implementation-artifacts/sprint-status.yaml
+- Fiktive testsett med fasit: testdata/
+- architecture/technology.md er faglærers eksempel fra et annet prosjekt. Bare et forslag.
+
+## Sensorveiledning (dette gir karakter)
+Prosess og KI-styring 30 % (mange små commits, lagrede prompter, sesjonslogger fra alle) ·
+Funksjonalitet 20 % (appen måles mot brief og PRD, og avvik er kardinalfeil) · Design og UX 10 % ·
+Kodekvalitet 10 % · Ryddig repo 5 % (ingen hemmeligheter eller byggefiler) · Testing · README
+(sensor kjører appen med Docker).
+
+## Regler
+- Følg BMAD-rekkefølgen: brief → PRD → UX → arkitektur → epics/stories → sprintplan → kode.
+  Ingen appkode før sprintplanen er godkjent av gruppa.
+- Stakken står i decisions.md og arkitekturen. Ikke bytt den. Spør før nye pakker legges til.
+- Database: SQLite. Kjøring: `docker compose up --build` må alltid virke.
+- Appen må virke uten API-nøkkel (demomodus med mock-svar). Testene skal aldri trenge nøkkel eller nett.
+- v1 er kjerneflyten fra faglærers tilbakemelding: innlogging, CV som PDF/TXT, annonse som
+  innlimt tekst, gap-analyse med synlig begrunnelse (ATS-relevans er en del av den), søknadsbrev i
+  forslagsmodus, på norsk. Ikke med i v1: DOC/DOCX, annonse som lenke, tidligere søknader, full
+  omskriving, PDF-eksport, flere språk. Ikke legg dem til.
+- Personvern: aldri ekte CV-er, .env, data/ eller nøkler i git. Ikke logg CV-tekst.
+- Gjør bare oppgaven du får. Vis en kort plan før store endringer. Spør hvis noe er uklart.
+- Endres et krav: oppdater PRD først, så UX/arkitektur og stories, så koden.
+- Svar på norsk. Si kort hva du gjør og hva du trenger svar på.
+
+## Standard avslutning (gjør alltid når en oppgave er ferdig)
+1. Kjør testene (`npm test` når koden finnes). Er noe rødt: rett det, eller forklar hvorfor.
+   Push aldri med røde tester.
+2. Oppdater dokumentasjon som berøres: README.md, sprint-status.yaml og en ny rad i
+   docs/ki-bruk-og-kvalitetssikring.md (dato, hvem, hva vi ba om, hva KI leverte, vår vurdering).
+3. Commit i små, forståelige commits: «<story-ID>: <hva>» (f.eks. «1-2: Legg til SQLite»),
+   eller «Plan: …», «Dok: …», «Test: …», «Fiks: …», «Prosess: …». Sjekk at .env, data/, nøkler
+   og ekte CV-er IKKE er med.
+4. Skriv sesjonslogg med sesjonslogg-skillen. Brukerens prompt skal stå ordrett under «Oppgave».
+5. `git pull --no-rebase`. Kom det nye endringer, kjør testene igjen. Så `git push`.
+   Ved merge-konflikt: stopp, forklar konflikten og spør. Ikke løs den på egen hånd.
+6. Aldri: force push, rebase, reset --hard, sletting av grener, endring av gamle commits eller
+   falske datoer.
+7. Slutt med 3 korte punkter: hva er gjort, testresultat, og hva brukeren selv må gjøre (hvis noe).
+----- SLUTT -----
+3. Legg til én linje rett under faglærers avsnitt:
+   «Gruppens regel: Claude pusher selv som siste punkt i Standard avslutning.»
+4. Kontroll: les CLAUDE.md og svar meg med én setning om hva som er med i v1, og hva som IKKE er med.
+5. Lag docs/ki-bruk-og-kvalitetssikring.md med overskriftene «1. Slik bruker vi KI»,
+   «2. Logg over KI-bruk» (tabell: dato | hvem | hva vi ba om | hva KI leverte | vår vurdering),
+   «3. Kvalitetssikring» og «4. Gruppens egen gjennomgang». Fyll inn første rad for dette steget.
+6. Commit «Prosess: CLAUDE.md med sensorveiledning og regler». Skriv sesjonslogg med
+   sesjonslogg-skillen (denne prompten ordrett under Oppgave). Så git pull --no-rebase og git push.
+SLUTT med 3 punkter: hva er gjort, og hva jeg må gjøre.
+````
+
+### Plan
+- Les CLAUDE.md (CRLF, bare faglærers «## Sesjonslogg»).
+- Sett blokken ordrett inn over avsnittet, og legg gruppens push-regel på en egen linje under. Behold CRLF.
+- Sjekk med `git diff` at det bare er nye linjer.
+- Lag `docs/ki-bruk-og-kvalitetssikring.md` med de fire overskriftene og første rad i loggen.
+- Commit, skriv sesjonslogg, kjør `git pull --no-rebase` og `git push`.
+
+### Resultat
+- `CLAUDE.md`: blokken står over «## Sesjonslogg», og faglærers avsnitt er uendret (diffen har 0 slettede linjer). Linjen «Gruppens regel: Claude pusher selv …» står rett under avsnittet.
+- `docs/ki-bruk-og-kvalitetssikring.md` er laget med de fire overskriftene, og første rad i loggen er fylt inn. Feltet «vår vurdering» står åpent for gruppa.
+- Commit `0384616` «Prosess: CLAUDE.md med sensorveiledning og regler».
+- Kontroll av v1: med i v1 er innlogging, CV som PDF/TXT, annonse som innlimt tekst, gap-analyse med synlig begrunnelse (inkludert ATS-relevans) og søknadsbrev i forslagsmodus på norsk. Ikke med er DOC/DOCX, annonse som lenke, tidligere søknader, full omskriving, PDF-eksport og flere språk.
+- Ingen tester ennå, fordi det ikke finnes kode.
+
+### Åpne punkter
+- CLAUDE.md viser til filer og mapper som ikke finnes ennå: `.docs/planning-artifacts/decisions.md`, `testdata/` og `.docs/implementation-artifacts/sprint-status.yaml`.
+- CLAUDE.md sier `architecture/technology.md`, men fila ligger i `.docs/planning-artifacts/architecture/technology.md`. Teksten ble beholdt ordrett. Gruppa avgjør om stien skal rettes.
+- `.gitignore` har ikke med `data/`, selv om CLAUDE.md sier at data/ aldri skal i git.
+- Ny KI-fil ligger i `docs/`, mens resten av dokumentasjonen ligger i `.docs/`. Avklar om det er ønsket.
+- Gruppa må fylle inn «vår vurdering» i første rad og avsnitt 4 i `docs/ki-bruk-og-kvalitetssikring.md`.
