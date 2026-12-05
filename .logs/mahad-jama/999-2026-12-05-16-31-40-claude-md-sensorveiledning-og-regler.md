@@ -122,3 +122,28 @@ Gjør disse endringene og følg Standard avslutning:
 ### Åpne punkter
 - `decisions.md`, `testdata/` og `sprint-status.yaml` lages i senere steg. Punktet står fortsatt i issues.md.
 - Gruppa fyller inn avsnitt 4 og «vår vurdering» i andre rad i `docs/ki-bruk-og-kvalitetssikring.md`.
+
+## 2026-12-05 kl. 16:59 — Mahad Jama
+
+### Oppgave
+Brukerens prompt, ordrett:
+
+````text
+Slå sammen rad 2 med rad 1 i docs/ki-bruk-og-kvalitetssikring.md, siden rettelsene hører til steg 2. Behold vurderingen i rad 1. Små rettelser i samme steg skal fra nå av ikke få egen rad. Legg denne regelen i Standard avslutning i CLAUDE.md, og følg Standard avslutning.
+````
+
+### Plan
+- Flett innholdet fra rad 2 inn i kolonnene «Hva vi ba om» og «Hva KI leverte» i rad 1, slett rad 2 og la vurderingen i rad 1 stå urørt.
+- Legg regelen inn i punkt 2 i Standard avslutning i `CLAUDE.md`.
+- Commit, skriv sesjonslogg, kjør `git pull --no-rebase` og `git push`.
+
+### Resultat
+- `docs/ki-bruk-og-kvalitetssikring.md`: én rad for steget. Rettelsene av technology-stien og `data/` står nå i rad 1, og vurderingen der er uendret.
+- `CLAUDE.md`, Standard avslutning punkt 2: «Små rettelser i samme steg får ikke egen rad. Før dem inn i raden for steget de hører til.»
+- Ny rad i KI-loggen for denne økten ble ikke lagt til, fordi den nye regelen gjør dette til en liten rettelse i samme steg.
+- Commit `bd99e69`. Ingen tester, fordi det ikke finnes kode ennå.
+- Punktet om vurdering i rad 2 er lukket i issues.md, fordi rad 2 er fjernet.
+
+### Åpne punkter
+- `decisions.md`, `testdata/` og `sprint-status.yaml` lages i senere steg (står allerede i issues.md).
+- Gruppa fyller inn avsnitt 4 i `docs/ki-bruk-og-kvalitetssikring.md` (står allerede i issues.md).

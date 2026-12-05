@@ -5,4 +5,4 @@
 - [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): legg `data/` til i `.gitignore` (løst 2026-12-05)
 - [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): avklar om KI-dokumentet skal ligge i `docs/` eller `.docs/`: blir i `docs/` (løst 2026-12-05)
 - [ ] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): gruppa fyller inn avsnitt 4 («vår vurdering» i første rad ble fylt inn 2026-12-05) i `docs/ki-bruk-og-kvalitetssikring.md`
-- [ ] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): gruppa fyller inn «vår vurdering» i andre rad i `docs/ki-bruk-og-kvalitetssikring.md`
+- [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): gruppa fyller inn «vår vurdering» i andre rad i `docs/ki-bruk-og-kvalitetssikring.md`: rad 2 slått sammen med rad 1 (løst 2026-12-05)
