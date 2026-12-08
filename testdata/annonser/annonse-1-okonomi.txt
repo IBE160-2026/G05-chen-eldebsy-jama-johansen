@@ -1,0 +1,40 @@
+TESTANNONSE – omskrevet med egne ord, kontaktpersoner fjernet
+Kilde: https://www.finn.no/job/ad/482292988 (hentet 2026-12-08, sist endret 2026-12-08)
+
+SENIORRÅDGIVER STYRINGSINFORMASJON OG ANALYSE
+Arbeidsgiver: Sykehuspartner HF (offentlig sektor)
+Sted: Oslo, delvis hjemmekontor
+Stilling: Vikariat til 01.05.2028, heltid
+Søknadsfrist: 03.01.2027
+
+OM STILLINGEN
+Du skal utvikle styringsinformasjon, KPI-er og dashboard for ledelsen, slik
+at de har et godt beslutningsgrunnlag. Du kobler mål, indikatorer og
+datakilder, analyserer avvik og risiko og bygger datamodeller. Arbeidet
+skjer tett sammen med ledere og fagmiljøer, i en rolle som ligner en
+business analyst.
+
+KVALIFIKASJONER
+- Relevant utdanning, helst på masternivå
+- Erfaring med virksomhetsstyring, økonomistyring eller porteføljestyring
+- Kan gjøre ledernes behov om til styringsinformasjon som støtter beslutninger
+- Erfaring med målstyring, KPI-er og analyse av sammenhengen mellom mål, drivere og resultater
+- Kan gjøre komplekse analyser om til innsikt, anbefalinger og tydelige visualiseringer
+- Svært gode ferdigheter i Power BI og Excel, også utvikling av ledelsesdashboard
+- Erfaring med datamodellering, datakvalitet og sammenstilling av data fra flere kilder
+- Meget god muntlig og skriftlig fremstillingsevne på norsk
+
+DET ER EN FORDEL MED
+- Kjennskap til SQL Server, Python, dbt eller SSAS
+
+PERSONLIGE EGENSKAPER
+- Strukturert og selvstendig
+- Tar initiativ og driver arbeidet fremover
+- Setter seg raskt inn i komplekse problemstillinger
+- Samarbeider godt på tvers av fagområder og nivåer
+- Utfordrer konstruktivt og stiller gode spørsmål
+- Går fra analyse til konkrete anbefalinger
+
+ANNET
+Vitnemål legges ved via Vitnemålsportalen. Stillingen er underlagt
+sikkerhetsloven, og det kan bli gjort utvidet bakgrunnssjekk.

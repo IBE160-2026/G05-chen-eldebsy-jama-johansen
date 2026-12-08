@@ -13,6 +13,16 @@ Alt i denne mappa er fiktivt. Personene i CV-ene finnes ikke, og telefonnumre og
 
 PDF-versjonen er laget fra TXT-fila med macOS-verktøyet `cupsfilter`, slik at samme CV kan testes i begge formater.
 
-## Testsett (kommer)
+## Annonser
 
-Et testsett er én CV + én annonse + en fasit. Fasiten lister kravene i annonsen og om CV-en dekker hvert krav (dekket / delvis / mangler). Gruppa skriver fasiten selv, før appen kjøres på testsettet. Testsett 1–5 brukes i suksesskriteriene i briefen.
+Annonsene er ekte annonser fra finn.no, men de er skrevet om med egne ord. Navn, telefon og e-post til kontaktpersoner er fjernet. Kilde og dato står øverst i hver fil.
+
+| Fil | Stilling | Passer til |
+|---|---|---|
+| [annonser/annonse-1-okonomi.txt](annonser/annonse-1-okonomi.txt) | Seniorrådgiver styringsinformasjon og analyse | cv-2-okonomi |
+| [annonser/annonse-2-sykepleie.txt](annonser/annonse-2-sykepleie.txt) | Sykepleier i hjemmetjenesten | cv-1-sykepleie |
+| [annonser/annonse-3-it.txt](annonser/annonse-3-it.txt) | Cyber Security Engineer | cv-3-informatikk |
+
+## Testsett
+
+Et testsett er én CV + én annonse + en fasit. Fasiten lister kravene i annonsen og om CV-en dekker hvert krav (dekket / delvis / mangler). Gruppa skriver fasiten selv i `fasit/` med [fasit/MAL.md](fasit/MAL.md) som mal, før appen kjøres på testsettet. Testsett 1–5 brukes i suksesskriteriene i briefen.
