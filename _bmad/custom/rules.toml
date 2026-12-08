@@ -1,0 +1,17 @@
+# Felles regler for gruppa (committes).
+
+[[rules]]
+id = "norsk-agent"
+match = "bmad-agent-*"
+surface = "agent"
+
+[rules.agent]
+persistent_facts = ["Snakk med brukeren på norsk, og skriv alle dokumenter og tickets på norsk (bokmål)."]
+
+[[rules]]
+id = "norsk-workflow"
+match = "bmad-*"
+surface = "workflow"
+
+[rules.workflow]
+persistent_facts = ["Snakk med brukeren på norsk, og skriv alle dokumenter og tickets på norsk (bokmål)."]

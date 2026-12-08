@@ -1,0 +1,9 @@
+[core]
+project_name = "G05-chen-eldebsy-jama-johansen"
+output_folder = "{project-root}/.docs"
+
+[modules.core-tools]
+design_system = ""
+
+[modules.method]
+repo_topology = "monorepo"
