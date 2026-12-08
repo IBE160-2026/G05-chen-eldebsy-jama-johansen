@@ -1,5 +1,7 @@
 # Addendum: AI CV & Job Application Assistant
 
+> **Merk (2026-12-08):** «Decision Points — Full Reasoning» under er erstattet av [brief rev. 2](brief.md) (2026-12-08), etter faglærers tilbakemelding. Der addendum og brief er uenige, gjelder briefen. Den gamle teksten står igjen for å vise hvordan planen utviklet seg.
+
 Supporting material that informed `brief.md` but doesn't belong in the brief itself.
 
 ## Original Assignment Text (verbatim, Norwegian)
@@ -45,6 +47,8 @@ Sources: Jobscan ("Best AI Resume Builders 2026"), Rezi Blog, Teal ("Best AI Res
 CVs, job postings, and past applications constitute meaningful PII — names, addresses, employment history, sometimes national ID or photo. Standard considerations flagged for the team: encryption at rest, minimal retention with an explicit delete path, no training/reuse of user documents without consent, and — since this is a Norwegian student project — explicit awareness of GDPR obligations (purpose limitation, right to erasure).
 
 ## Decision Points — Full Reasoning
+
+> **Erstattet av brief rev. 2 (2026-12-08).** v1 bruker forslagsmodus uten full omskriving, ingen fileksport og bare norsk. Se Scope i [brief.md](brief.md).
 
 The brief's Scope section states each default tersely; the reasoning behind each:
 
