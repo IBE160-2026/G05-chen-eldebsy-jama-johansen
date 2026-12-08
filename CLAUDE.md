@@ -4,8 +4,12 @@
 - Brief: .docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/brief.md (gjelder foran addendum.md)
 - Faglærers tilbakemelding: samme mappe, tilbakemelding-product-brief.md
 - Gruppens beslutninger: .docs/planning-artifacts/decisions.md (stakk, database, Docker, KI-modell)
-- BMAD-dokumentene (PRD, UX, arkitektur, epics) lages i .docs/planning-artifacts/.
-  Sprintstatus: .docs/implementation-artifacts/sprint-status.yaml
+- BMAD v7 (`active_initiative = "planning-artifacts"` i _bmad/config.toml): hvert BMAD-dokument
+  (PRD, UX, arkitektur, epics) får sin egen undermappe under .docs/planning-artifacts/,
+  f.eks. .docs/planning-artifacts/prd-<navn>/prd-<navn>.md.
+- Sprintstatus: BMAD v7 sin ticket-struktur (epics/stories med tickets.toml under
+  .docs/planning-artifacts/), ikke sprint-status.yaml. Der faglærers guide eller denne fila sier
+  sprint-status.yaml, betyr det ticket-strukturen. Status: `uv run _bmad/method/scripts/tickets.py status`
 - Fiktive testsett med fasit: testdata/
 - .docs/planning-artifacts/architecture/technology.md er faglærers eksempel fra et annet prosjekt. Bare et forslag.
 
@@ -33,7 +37,7 @@ Kodekvalitet 10 % · Ryddig repo 5 % (ingen hemmeligheter eller byggefiler) · T
 ## Standard avslutning (gjør alltid når en oppgave er ferdig)
 1. Kjør testene (`npm test` når koden finnes). Er noe rødt: rett det, eller forklar hvorfor.
    Push aldri med røde tester.
-2. Oppdater dokumentasjon som berøres: README.md, sprint-status.yaml og en ny rad i
+2. Oppdater dokumentasjon som berøres: README.md, ticket-strukturen (status på story/epic) og en ny rad i
    docs/ki-bruk-og-kvalitetssikring.md (dato, hvem, hva vi ba om, hva KI leverte, vår vurdering).
    Små rettelser i samme steg får ikke egen rad. Før dem inn i raden for steget de hører til.
 3. Commit i små, forståelige commits: «<story-ID>: <hva>» (f.eks. «1-2: Legg til SQLite»),

@@ -1,6 +1,7 @@
 [core]
 project_name = "G05-chen-eldebsy-jama-johansen"
 output_folder = "{project-root}/.docs"
+active_initiative = "planning-artifacts"
 
 [modules.core-tools]
 design_system = ""
