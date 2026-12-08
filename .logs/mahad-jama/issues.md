@@ -7,4 +7,4 @@
 - [ ] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): gruppa fyller inn avsnitt 4 («vår vurdering» i første rad ble fylt inn 2026-12-05) i `docs/ki-bruk-og-kvalitetssikring.md`
 - [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): gruppa fyller inn «vår vurdering» i andre rad i `docs/ki-bruk-og-kvalitetssikring.md`: rad 2 slått sammen med rad 1 (løst 2026-12-05)
 - [ ] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): de andre i gruppa kan legge navnet sitt i egen `_bmad/custom/rules.user.toml`
-- [ ] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): sjekk at første BMad-dokument (PRD) havner i `.docs/planning-artifacts/`
+- [x] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): sjekk at første BMad-dokument (PRD) havner i `.docs/planning-artifacts/`: løst med `active_initiative` i `_bmad/config.toml` (løst 2026-12-08)
