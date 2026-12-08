@@ -1,0 +1,21 @@
+FIKTIV STILLINGSANNONSE – TESTDATA (firmaet finnes ikke)
+
+SOMMERUTVIKLER – WEB
+Nordlys Digital AS, Fjordvik
+Sommerjobb, 8 uker, heltid. Søknadsfrist: 1. mars.
+
+Nordlys Digital lager nettløsninger for små og mellomstore bedrifter. I
+sommer tar vi inn to studenter som skal jobbe i et utviklingsteam og
+bygge en ny kundeportal sammen med våre faste utviklere.
+
+Vi ser etter deg som:
+1. Studerer informatikk, IT eller tilsvarende på bachelornivå
+2. Har erfaring med JavaScript, HTML og CSS
+3. Kan SQL og har jobbet med relasjonsdatabaser
+4. Har brukt Git i samarbeid med andre
+5. Har erfaring med React eller et annet moderne frontend-rammeverk
+6. Har laget eller brukt REST-API-er
+7. Kjenner til automatisert testing (enhetstester)
+8. Er flink til å forklare tekniske ting til brukere og kunder
+
+Vi tilbyr en lønnet sommerjobb med egen mentor.

@@ -2,38 +2,38 @@ FIKTIV CV – TESTDATA (personen finnes ikke)
 
 INGRID SOLHEIM-VIK
 Sykepleierstudent, 3. år
-Telefon: 400 00 001
+Telefon: 400 00 002
 E-post: ingrid.solheim-vik@example.com
-Bosted: Molde
+Bosted: Fjordvik
 
 PROFIL
 Engasjert sykepleierstudent i siste studieår med praksis fra sykehus,
 sykehjem og hjemmesykepleie. Trives med pasientkontakt og tverrfaglig
-samarbeid, og er rolig i travle situasjoner. Søker sommerjobb eller
-fast stilling som sykepleier fra august.
+samarbeid, og er rolig i travle situasjoner. Søker sommerjobb som
+sykepleierstudent.
 
 UTDANNING
-2024–2027  Bachelor i sykepleie, Høgskolen i Molde (forventet ferdig juni 2027)
+2024–2027  Bachelor i sykepleie, Fjordvik høgskole (forventet ferdig juni 2027)
            Bacheloroppgave: «Ernæring hos eldre pasienter i hjemmesykepleien»
-2021–2024  Studiespesialisering, Molde videregående skole
+2021–2024  Studiespesialisering, Fjordvik videregående skole
 
 PRAKSIS (del av studiet)
-2026       Medisinsk sengepost, Ålesund sjukehus (8 uker)
+2026       Medisinsk sengepost, Fjordvik sjukehus (8 uker)
            – Stell, observasjon og dokumentasjon i elektronisk pasientjournal
            – Legemiddelhåndtering under veiledning
-2025       Kirurgisk sengepost, Molde sjukehus (8 uker)
+2025       Kirurgisk sengepost, Fjordvik sjukehus (8 uker)
            – Pre- og postoperativ oppfølging, sårstell
-2025       Hjemmesykepleien, Molde kommune (6 uker)
-2024       Sykehjem, Bergmo omsorgssenter (6 uker)
+2025       Hjemmesykepleien, Fjordvik kommune (6 uker)
+           – Dokumentasjon i Gerica, besøk hos eldre hjemmeboende
+2024       Sykehjem, Lyngheim omsorgssenter (6 uker)
 
 ARBEIDSERFARING
-2024–d.d.  Helsefagarbeider-vikar (deltid), Bergmo omsorgssenter
+2024–d.d.  Helsefagarbeider-vikar (deltid), Lyngheim omsorgssenter
            – Helgevakter og ferievikariat, stell og omsorg for beboere med demens
-2022–2024  Butikkmedarbeider (deltid), Coop Extra Molde
-           – Kundeservice, kasse og varepåfylling
+2022–2024  Butikkmedarbeider (deltid), Fjordvik Matsenter
 
 KURS OG SERTIFIKATER
-2026       Hjerte-lunge-redning (HLR) med hjertestarter, Norsk Førstehjelpsråd
+2026       Hjerte-lunge-redning (HLR) med hjertestarter
 2025       Kurs i legemiddelregning (bestått)
            Førerkort klasse B
 
@@ -42,10 +42,10 @@ Norsk – morsmål
 Engelsk – god muntlig og skriftlig
 
 DATAKUNNSKAP
-DIPS (elektronisk pasientjournal), Gerica, Microsoft Office
+Gerica, elektronisk pasientjournal, Microsoft Office
 
 FRIVILLIG ARBEID
-2023–d.d.  Røde Kors Molde, besøksvenn
+2023–d.d.  Besøksvenn for eldre, frivilligsentralen i Fjordvik
 
 REFERANSER
 Oppgis på forespørsel.

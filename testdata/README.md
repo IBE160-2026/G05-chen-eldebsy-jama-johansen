@@ -1,28 +1,38 @@
-# Testdata (fiktive)
+# Testdata: fem fiktive testsett
 
-Alt i denne mappa er fiktivt. Personene i CV-ene finnes ikke, og telefonnumre og e-postadresser er oppdiktet (`@example.com`). Ekte CV-er skal aldri legges her.
+**Alt i denne mappa er oppdiktet.** Personene, firmaene, skolene og stedet Fjordvik finnes ikke. Telefonnumrene (400 00 00x) og e-postadressene (`@example.com`) er falske, og det er ingen personnumre. Ekte CV-er skal aldri legges her.
 
-## CV-er
+## Settene
 
-| Fil | Person (fiktiv) | Fagfelt | Format |
-|---|---|---|---|
-| [cv/cv-1-sykepleie.txt](cv/cv-1-sykepleie.txt) | Ingrid Solheim-Vik | Helse (sykepleie) | TXT |
-| [cv/cv-1-sykepleie.pdf](cv/cv-1-sykepleie.pdf) | Ingrid Solheim-Vik | Helse (sykepleie) | PDF (samme innhold som TXT) |
-| [cv/cv-2-okonomi.txt](cv/cv-2-okonomi.txt) | Jonas Brekken Aas | Økonomi og administrasjon | TXT |
-| [cv/cv-3-informatikk.txt](cv/cv-3-informatikk.txt) | Sara Nguyen Lie | IT og digitalisering | TXT |
+Hvert sett ligger i `sett-N-<yrke>/` og har fire filer:
 
-PDF-versjonen er laget fra TXT-fila med macOS-verktøyet `cupsfilter`, slik at samme CV kan testes i begge formater.
+- `cv.txt`: en oppdiktet student-CV på norsk
+- `cv.pdf`: samme CV som PDF, for å teste PDF-opplasting
+- `annonse.txt`: en oppdiktet stillingsannonse med 8 nummererte krav
+- `fasit.md`: hvert krav med forventet status (dekket / delvis / mangler), linjen i `cv.txt` som begrunner det, og en kort begrunnelse
 
-## Annonser
+| Sett | Yrke | Søker (fiktiv) | Dekket | Delvis | Mangler |
+|---|---|---|---|---|---|
+| [1](sett-1-utvikler/fasit.md) | Utvikler (IT) | Sara Nguyen Lie, informatikkstudent | 5 | 1 | 2 |
+| [2](sett-2-sykepleier/fasit.md) | Sykepleier | Ingrid Solheim-Vik, sykepleierstudent | 5 | 1 | 2 |
+| [3](sett-3-butikkmedarbeider/fasit.md) | Butikkmedarbeider | Emil Tangen Rød, markedsføringsstudent | 4 | 2 | 2 |
+| [4](sett-4-regnskapsmedarbeider/fasit.md) | Regnskapsmedarbeider (økonomi) | Jonas Brekken Aas, økonomistudent | 4 | 2 | 2 |
+| [5](sett-5-tomrerlaerling/fasit.md) | Tømrerlærling (håndverk) | Henrik Myrvang Lunde, idrettsstudent | 2 | 2 | 4 |
 
-Annonsene er ekte annonser fra finn.no, men de er skrevet om med egne ord. Navn, telefon og e-post til kontaktpersoner er fjernet. Kilde og dato står øverst i hver fil.
+Hvert sett har minst ett krav av hver status. Sett 5 har flest «mangler», fordi søkeren bytter fagfelt.
 
-| Fil | Stilling | Passer til |
-|---|---|---|
-| [annonser/annonse-1-okonomi.txt](annonser/annonse-1-okonomi.txt) | Seniorrådgiver styringsinformasjon og analyse | cv-2-okonomi |
-| [annonser/annonse-2-sykepleie.txt](annonser/annonse-2-sykepleie.txt) | Sykepleier i hjemmetjenesten | cv-1-sykepleie |
-| [annonser/annonse-3-it.txt](annonser/annonse-3-it.txt) | Cyber Security Engineer | cv-3-informatikk |
+## Slik brukes settene
 
-## Testsett
+Suksesskriteriet i briefen er at appen for sett 1–5 finner minst 80 % av kravene i fasiten, og at minst 80 % av dem får riktig status. Fasitene er laget før appen finnes, så de måler KI-en og ikke omvendt. Er gruppa uenig i en status, rettes fasiten, og endringen forklares i commit-meldingen.
 
-Et testsett er én CV + én annonse + en fasit. Fasiten lister kravene i annonsen og om CV-en dekker hvert krav (dekket / delvis / mangler). Gruppa skriver fasiten selv i `fasit/` med [fasit/MAL.md](fasit/MAL.md) som mal, før appen kjøres på testsettet. Testsett 1–5 brukes i suksesskriteriene i briefen.
+## PDF-ene
+
+`cv.pdf` lages fra `cv.txt` med [lag-pdf.sh](lag-pdf.sh), som bruker macOS-verktøyet `cupsfilter` (ingen ekstra pakker):
+
+```bash
+sh testdata/lag-pdf.sh
+```
+
+Uten Mac: åpne `cv.txt` i Word eller LibreOffice og velg «Eksporter som PDF». Kjør skriptet på nytt hver gang en `cv.txt` endres, så PDF-en og linjenumrene i fasiten stemmer.
+
+Når teksten hentes ut av PDF-ene, kommer noen linjer i en annen rekkefølge enn i TXT-fila. Det er nyttig å teste mot.

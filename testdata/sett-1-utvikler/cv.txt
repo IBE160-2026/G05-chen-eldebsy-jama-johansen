@@ -2,37 +2,37 @@ FIKTIV CV – TESTDATA (personen finnes ikke)
 
 SARA NGUYEN LIE
 Informatikkstudent
-Telefon: 400 00 003
+Telefon: 400 00 001
 E-post: sara.nguyen.lie@example.com
-GitHub: github.com/eksempel-bruker (fiktiv)
-Bosted: Molde
+Bosted: Fjordvik
 
 SAMMENDRAG
 Informatikkstudent med interesse for webutvikling og databaser. Har
 laget flere studentprosjekter i Python og JavaScript, og har erfaring
-med teamarbeid gjennom prosjektemner. Søker internship eller
-sommerjobb som utvikler.
+med teamarbeid gjennom prosjektemner. Søker sommerjobb eller
+internship som utvikler.
 
 UTDANNING
-2024–2027  Bachelor i IT og digitalisering, Høgskolen i Molde
+2024–2027  Bachelor i IT og digitalisering, Fjordvik høgskole
            Relevante emner: Programmering i Python, Databaser (SQL),
            Webutvikling, Systemutvikling, Programmering med KI
-2021–2024  Studiespesialisering, Molde videregående skole
+2021–2024  Studiespesialisering, Fjordvik videregående skole
 
 PROSJEKTER
 2026       Bookingsystem for studentlag (gruppeprosjekt, 4 personer)
-           – Webapp med JavaScript og en SQLite-database
+           – Webapp med JavaScript, HTML og CSS og en SQLite-database
            – Hadde ansvar for databasedesign og innlogging
+           – Brukte Git og GitHub med pull requests i teamet
 2025       Værapp i Python
            – Henter data fra et åpent API og viser varsel i terminalen
 2025       Personlig nettside
            – HTML og CSS, publisert med GitHub Pages
 
 ARBEIDSERFARING
-2025–d.d.  IT-brukerstøtte (deltid), studentservice ved høgskolen (fiktiv stilling)
-           – Hjelper studenter med pålogging, skriver og Wi-Fi
+2025–d.d.  IT-brukerstøtte (deltid), studentservice ved Fjordvik høgskole
+           – Hjelper studenter med pålogging, skriver og trådløst nett
            – Registrerer saker i et saksbehandlingssystem
-2023–2024  Servitør (deltid), kafé i Molde sentrum
+2023–2024  Servitør (deltid), Kaikanten kafé
 
 TEKNISKE FERDIGHETER
 Språk: Python, JavaScript, SQL, HTML/CSS
