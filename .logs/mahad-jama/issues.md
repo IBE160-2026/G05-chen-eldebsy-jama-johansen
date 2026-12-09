@@ -10,3 +10,9 @@
 - [x] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): sjekk at første BMad-dokument (PRD) havner i `.docs/planning-artifacts/`: løst med `active_initiative` i `_bmad/config.toml` (løst 2026-12-08)
 - [ ] 2026-12-09 [tekniske-beslutninger](996-2026-12-09-19-20-15-tekniske-beslutninger.md): David Chen fyller inn dato i godkjent-tabellen (Mahad Jama godkjente 2026-12-09) i `.docs/planning-artifacts/decisions.md`
 - [ ] 2026-12-09 [tekniske-beslutninger](996-2026-12-09-19-20-15-tekniske-beslutninger.md): velg bibliotek for PDF-uttrekk og filopplasting i arkitekturen (gruppa sier ja før nye pakker)
+- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): David Chen godkjenner PRD-en, og så settes `status: final` (OQ-7)
+- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-1, hvordan appen kjenner igjen testsett også fra `cv.pdf` (arkitekturen, før E01)
+- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-2, hvilket testsett «Prøv med eksempel» fyller inn (UX)
+- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-4, før `@axe-core/playwright` inn i pakkelista i decisions.md (arkitekturen)
+- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-6, innholdet i eksempelsvaret i demomodus, og om mock-svarene har brevforslag for alle tre toner
+- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): E04, lag fiktive testfiler med prompt injection i CV og annonse
