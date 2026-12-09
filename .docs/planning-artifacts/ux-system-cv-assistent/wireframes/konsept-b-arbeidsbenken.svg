@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3160" height="3160" viewBox="0 0 3160 3160" role="img" aria-labelledby="t d" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif">
+<title id="t">Konsept B – Arbeidsbenken</title>
+<desc id="d">Sidemeny og to kolonner. Gap-analysen til venstre og brevpanelet til høyre, alltid synlig.</desc>
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="40" y="54" font-size="34" font-weight="800" fill="#1f1f1f" text-anchor="start">Konsept B — «Arbeidsbenken»</text>
+<text x="40" y="88" font-size="16" font-weight="400" fill="#5c5c5c" text-anchor="start">Fast sidemeny til venstre. Resultatet er to kolonner: en kompakt kravtabell som kan åpnes rad for rad, og et brevpanel som alltid står synlig til høyre.</text>
+<text x="40" y="136" font-size="18" font-weight="700" fill="#1f1f1f" text-anchor="start">1 · Innlogging og registrering (faner)</text>
+<rect x="40" y="150" width="740" height="860" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="41" y="151" width="738" height="34" rx="7" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<circle cx="56" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="72" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="88" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<rect x="110" y="158" width="380" height="20" rx="10" fill="#fff" stroke="#d0d0d0" stroke-width="1"/>
+<text x="122" y="172" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">localhost:3000/logg-inn</text>
+<rect x="41" y="185" width="738" height="32" rx="0" fill="#fff1c2" stroke="#c9a227" stroke-width="1"/>
+<text x="54" y="207" font-size="15" font-weight="700" fill="#5a4500" text-anchor="start">ⓘ</text>
+<text x="74" y="206" font-size="13" font-weight="600" fill="#3d2f00" text-anchor="start">Demomodus: appen viser lagrede eksempelsvar. Ingenting sendes til Anthropic.</text>
+<text x="410" y="287" font-size="24" font-weight="800" fill="#1f1f1f" text-anchor="middle">CV-assistenten</text>
+<text x="410" y="313" font-size="14" font-weight="400" fill="#5c5c5c" text-anchor="middle">Se hvordan CV-en din svarer på annonsen.</text>
+<rect x="210" y="343" width="400" height="470" rx="10" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="210" y="343" width="200" height="48" rx="0" fill="#fff" stroke="#999" stroke-width="1"/>
+<rect x="410" y="343" width="200" height="48" rx="0" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<line x1="220" y1="389" x2="400" y2="389" stroke="#1f1f1f" stroke-width="3"/>
+<text x="310" y="373" font-size="15" font-weight="700" fill="#1f1f1f" text-anchor="middle">Logg inn</text>
+<text x="510" y="373" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="middle">Opprett konto</text>
+<text x="240" y="431" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">E-post</text>
+<rect x="240" y="439" width="340" height="36" rx="4" fill="#fff" stroke="#7a7a7a" stroke-width="1"/>
+<text x="250" y="462" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">student@eksempel.no</text>
+<text x="240" y="497" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">Passord</text>
+<rect x="240" y="505" width="340" height="36" rx="4" fill="#fff" stroke="#7a7a7a" stroke-width="1"/>
+<text x="250" y="528" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">••••••••</text>
+<text x="240" y="559" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">Fanen «Opprett konto»: minst 8 tegn</text>
+<rect x="240" y="577" width="340" height="40" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="254" y="602" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">⚠ Feil e-post eller passord</text>
+<rect x="240" y="635" width="340" height="42" rx="6" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="410" y="661" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Logg inn</text>
+<text x="410" y="857" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Personvern</text>
+<circle cx="111" cy="908" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="111" y="913" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="130" y="913" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">Én side med to faner (role="tablist"). Samme felter, ulik knapp. Feilmelding i egen boks</text>
+<text x="130" y="929" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">over knappen.</text>
+<text x="820" y="136" font-size="18" font-weight="700" fill="#1f1f1f" text-anchor="start">2 · Ny analyse (to kolonner)</text>
+<rect x="820" y="150" width="740" height="1180" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="821" y="151" width="738" height="34" rx="7" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<circle cx="836" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="852" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="868" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<rect x="890" y="158" width="380" height="20" rx="10" fill="#fff" stroke="#d0d0d0" stroke-width="1"/>
+<text x="902" y="172" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">localhost:3000/ny-analyse</text>
+<rect x="821" y="185" width="738" height="32" rx="0" fill="#fff1c2" stroke="#c9a227" stroke-width="1"/>
+<text x="834" y="207" font-size="15" font-weight="700" fill="#5a4500" text-anchor="start">ⓘ</text>
+<text x="854" y="206" font-size="13" font-weight="600" fill="#3d2f00" text-anchor="start">Demomodus: appen viser lagrede eksempelsvar. Ingenting sendes til Anthropic.</text>
+<rect x="821" y="217" width="190" height="1113" rx="0" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<line x1="1011" y1="217" x2="1011" y2="1330" stroke="#ccc" stroke-width="1"/>
+<text x="840" y="253" font-size="16" font-weight="800" fill="#1f1f1f" text-anchor="start">CV-assistenten</text>
+<rect x="830" y="287" width="170" height="36" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="844" y="310" font-size="14" font-weight="700" fill="#1f1f1f" text-anchor="start">Ny analyse</text>
+<text x="844" y="354" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Analysehistorikk</text>
+<text x="844" y="398" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Personvern</text>
+<line x1="836" y1="1190" x2="996" y2="1190" stroke="#ccc" stroke-width="1"/>
+<text x="840" y="1218" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">student@eksempel.no</text>
+<text x="840" y="1248" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="start">Logg ut</text>
+<text x="840" y="1282" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Slett konto</text>
+<line x1="840" y1="1286" x2="912" y2="1286" stroke="#1f1f1f" stroke-width="1"/>
+<text x="1036" y="263" font-size="24" font-weight="700" fill="#1f1f1f" text-anchor="start">Ny analyse</text>
+<text x="1036" y="299" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">Prøv med eksempel:</text>
+<rect x="1172" y="281" width="230" height="30" rx="4" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="1184" y="301" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Velg testsett …                ▾</text>
+<circle cx="1526" cy="295" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="1526" y="300" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="1172" y="313" width="230" height="160" rx="4" fill="#fff" stroke="#555" stroke-width="1"/>
+<rect x="1173" y="314" width="228" height="30" rx="0" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<text x="1184" y="334" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">1 · Utvikler</text>
+<text x="1184" y="365" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">2 · Sykepleier</text>
+<text x="1184" y="396" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">3 · Butikkmedarbeider</text>
+<text x="1184" y="427" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">4 · Regnskapsmedarbeider</text>
+<text x="1184" y="458" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">5 · Tømrerlærling</text>
+<text x="1036" y="507" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">CV</text>
+<rect x="1036" y="519" width="242" height="300" rx="6" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="1050" y="551" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="start">📄 cv.pdf</text>
+<text x="1050" y="575" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">Tekst funnet: 1 412 tegn. Filen</text>
+<text x="1050" y="592" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">lagres ikke, bare teksten.</text>
+<rect x="1050" y="625" width="110" height="30" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="1105" y="645" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Bytt fil</text>
+<text x="1050" y="693" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">PDF eller TXT, maks 5 MB.</text>
+<text x="1294" y="507" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Stillingsannonse</text>
+<rect x="1294" y="519" width="242" height="300" rx="6" fill="#fff" stroke="#777" stroke-width="1"/>
+<text x="1306" y="547" font-size="12" font-weight="400" fill="#1f1f1f" text-anchor="start">SOMMERUTVIKLER – WEB</text>
+<text x="1306" y="567" font-size="12" font-weight="400" fill="#1f1f1f" text-anchor="start">Nordlys Digital AS</text>
+<text x="1306" y="587" font-size="12" font-weight="400" fill="#1f1f1f" text-anchor="start">Vi ser etter deg som:</text>
+<text x="1306" y="607" font-size="12" font-weight="400" fill="#1f1f1f" text-anchor="start">1. Studerer informatikk …</text>
+<text x="1306" y="627" font-size="12" font-weight="400" fill="#1f1f1f" text-anchor="start">2. Har erfaring med …</text>
+<text x="1536" y="839" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="end">1 284 / 10 000 tegn</text>
+<text x="1036" y="879" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Tone i brevforslagene</text>
+<rect x="1036" y="893" width="110" height="36" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1091" y="916" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Formell</text>
+<rect x="1146" y="893" width="110" height="36" rx="0" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1201" y="916" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Nøytral</text>
+<rect x="1256" y="893" width="110" height="36" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1311" y="916" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Personlig</text>
+<rect x="1036" y="953" width="500" height="46" rx="6" fill="#f1f1f1" stroke="#bbb" stroke-width="1"/>
+<text x="1048" y="973" font-size="12" font-weight="700" fill="#1f1f1f" text-anchor="start">🔒 Hvor teksten din går</text>
+<text x="1048" y="990" font-size="12" font-weight="400" fill="#333" text-anchor="start">I demomodus sendes ingenting ut. Svaret kommer fra lagrede eksempelsvar.</text>
+<rect x="1036" y="1015" width="180" height="44" rx="6" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="1126" y="1042" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Analyser</text>
+<circle cx="1047" cy="1102" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="1047" y="1107" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="1066" y="1107" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">Nedtrekksliste med alle fem testsettene, så sensor kan prøve hvert</text>
+<text x="1066" y="1123" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">fagfelt.</text>
+<circle cx="1047" cy="1142" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="1047" y="1147" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="1066" y="1147" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">På mobil legger kolonnene seg under hverandre.</text>
+<text x="1600" y="136" font-size="18" font-weight="700" fill="#1f1f1f" text-anchor="start">4 · Analysehistorikk</text>
+<rect x="1600" y="150" width="740" height="860" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="1601" y="151" width="738" height="34" rx="7" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<circle cx="1616" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="1632" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="1648" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<rect x="1670" y="158" width="380" height="20" rx="10" fill="#fff" stroke="#d0d0d0" stroke-width="1"/>
+<text x="1682" y="172" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">localhost:3000/historikk</text>
+<rect x="1601" y="185" width="738" height="32" rx="0" fill="#fff1c2" stroke="#c9a227" stroke-width="1"/>
+<text x="1614" y="207" font-size="15" font-weight="700" fill="#5a4500" text-anchor="start">ⓘ</text>
+<text x="1634" y="206" font-size="13" font-weight="600" fill="#3d2f00" text-anchor="start">Demomodus: appen viser lagrede eksempelsvar. Ingenting sendes til Anthropic.</text>
+<rect x="1601" y="217" width="190" height="793" rx="0" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<line x1="1791" y1="217" x2="1791" y2="1010" stroke="#ccc" stroke-width="1"/>
+<text x="1620" y="253" font-size="16" font-weight="800" fill="#1f1f1f" text-anchor="start">CV-assistenten</text>
+<text x="1624" y="310" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Ny analyse</text>
+<rect x="1610" y="331" width="170" height="36" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="1624" y="354" font-size="14" font-weight="700" fill="#1f1f1f" text-anchor="start">Analysehistorikk</text>
+<text x="1624" y="398" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Personvern</text>
+<line x1="1616" y1="870" x2="1776" y2="870" stroke="#ccc" stroke-width="1"/>
+<text x="1620" y="898" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">student@eksempel.no</text>
+<text x="1620" y="928" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="start">Logg ut</text>
+<text x="1620" y="962" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Slett konto</text>
+<line x1="1620" y1="966" x2="1692" y2="966" stroke="#1f1f1f" stroke-width="1"/>
+<text x="1816" y="263" font-size="24" font-weight="700" fill="#1f1f1f" text-anchor="start">Analysehistorikk</text>
+<rect x="2146" y="241" width="170" height="34" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2231" y="263" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Slett alle …</text>
+<rect x="1816" y="297" width="500" height="84" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1832" y="327" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Sommerutvikler – web</text>
+<text x="1832" y="349" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">09.12.2026</text>
+<rect x="1832" y="359" width="220" height="8" rx="4" fill="#fff" stroke="#888" stroke-width="1"/>
+<rect x="1832" y="359" width="151.8" height="8" rx="4" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1"/>
+<text x="2066" y="368" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="start">69 %</text>
+<rect x="2136" y="321" width="76" height="32" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2174" y="342" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Åpne</text>
+<rect x="2222" y="321" width="76" height="32" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2260" y="342" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Slett</text>
+<rect x="1816" y="393" width="500" height="84" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1832" y="423" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Sykepleier, sommervikar</text>
+<text x="1832" y="445" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">08.12.2026</text>
+<rect x="1832" y="455" width="220" height="8" rx="4" fill="#fff" stroke="#888" stroke-width="1"/>
+<rect x="1832" y="455" width="151.8" height="8" rx="4" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1"/>
+<text x="2066" y="464" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="start">69 %</text>
+<rect x="2136" y="417" width="76" height="32" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2174" y="438" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Åpne</text>
+<rect x="2222" y="417" width="76" height="32" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2260" y="438" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Slett</text>
+<rect x="1816" y="489" width="500" height="84" rx="8" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="1832" y="519" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Uten tittel</text>
+<text x="1832" y="541" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">02.12.2026</text>
+<rect x="1832" y="551" width="220" height="8" rx="4" fill="#fff" stroke="#888" stroke-width="1"/>
+<rect x="1832" y="551" width="138.6" height="8" rx="4" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1"/>
+<text x="2066" y="560" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="start">63 %</text>
+<rect x="2136" y="513" width="76" height="32" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2174" y="534" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Åpne</text>
+<rect x="2222" y="513" width="76" height="32" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2260" y="534" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Slett</text>
+<rect x="1816" y="579" width="500" height="96" rx="8" fill="#f1f1f1" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="1832" y="605" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">Slette «Uten tittel» for godt? CV-tekst, annonse og resultat blir</text>
+<text x="1832" y="623" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">borte.</text>
+<rect x="1832" y="629" width="100" height="32" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="1882" y="650" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="middle">Avbryt</text>
+<rect x="1942" y="629" width="130" height="32" rx="6" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2007" y="650" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Ja, slett</text>
+<circle cx="1827" cy="720" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="1827" y="725" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="1846" y="725" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">Bekreftelse rett under raden, ikke i en dialog. Fokus flyttes til</text>
+<text x="1846" y="741" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">«Avbryt».</text>
+<circle cx="1827" cy="770" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="1827" y="775" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="1846" y="775" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">«Slett konto» ligger nederst i sidemenyen på alle sider.</text>
+<text x="2380" y="136" font-size="18" font-weight="700" fill="#1f1f1f" text-anchor="start">5 · Personvern (spørsmål og svar)</text>
+<rect x="2380" y="150" width="740" height="1180" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="2381" y="151" width="738" height="34" rx="7" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<circle cx="2396" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="2412" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="2428" cy="167" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<rect x="2450" y="158" width="380" height="20" rx="10" fill="#fff" stroke="#d0d0d0" stroke-width="1"/>
+<text x="2462" y="172" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">localhost:3000/personvern</text>
+<rect x="2381" y="185" width="738" height="32" rx="0" fill="#fff1c2" stroke="#c9a227" stroke-width="1"/>
+<text x="2394" y="207" font-size="15" font-weight="700" fill="#5a4500" text-anchor="start">ⓘ</text>
+<text x="2414" y="206" font-size="13" font-weight="600" fill="#3d2f00" text-anchor="start">Demomodus: appen viser lagrede eksempelsvar. Ingenting sendes til Anthropic.</text>
+<rect x="2381" y="217" width="190" height="1113" rx="0" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<line x1="2571" y1="217" x2="2571" y2="1330" stroke="#ccc" stroke-width="1"/>
+<text x="2400" y="253" font-size="16" font-weight="800" fill="#1f1f1f" text-anchor="start">CV-assistenten</text>
+<text x="2404" y="310" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Ny analyse</text>
+<text x="2404" y="354" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Analysehistorikk</text>
+<rect x="2390" y="375" width="170" height="36" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="2404" y="398" font-size="14" font-weight="700" fill="#1f1f1f" text-anchor="start">Personvern</text>
+<line x1="2396" y1="1190" x2="2556" y2="1190" stroke="#ccc" stroke-width="1"/>
+<text x="2400" y="1218" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">student@eksempel.no</text>
+<text x="2400" y="1248" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="start">Logg ut</text>
+<text x="2400" y="1282" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Slett konto</text>
+<line x1="2400" y1="1286" x2="2472" y2="1286" stroke="#1f1f1f" stroke-width="1"/>
+<text x="2596" y="263" font-size="24" font-weight="700" fill="#1f1f1f" text-anchor="start">Personvern</text>
+<rect x="2596" y="293" width="500" height="52" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="2612" y="325" font-size="15" font-weight="600" fill="#1f1f1f" text-anchor="start">▸  Hva lagrer dere om meg?</text>
+<rect x="2596" y="355" width="500" height="52" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="2612" y="387" font-size="15" font-weight="600" fill="#1f1f1f" text-anchor="start">▸  Er dataene mine kryptert?</text>
+<rect x="2596" y="417" width="500" height="140" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="2612" y="449" font-size="15" font-weight="600" fill="#1f1f1f" text-anchor="start">▾  Hvem får se CV-en min?</text>
+<text x="2636" y="479" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Med Claude sendes CV og annonse til Anthropic for analyse. I</text>
+<text x="2636" y="498" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">demomodus sendes ingenting ut.</text>
+<rect x="2596" y="567" width="500" height="52" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="2612" y="599" font-size="15" font-weight="600" fill="#1f1f1f" text-anchor="start">▸  Hvor lenge ligger dataene?</text>
+<rect x="2596" y="629" width="500" height="52" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="2612" y="661" font-size="15" font-weight="600" fill="#1f1f1f" text-anchor="start">▸  Hvordan sletter jeg alt?</text>
+<rect x="2596" y="691" width="500" height="52" rx="6" fill="#fff" stroke="#999" stroke-width="1"/>
+<text x="2612" y="723" font-size="15" font-weight="600" fill="#1f1f1f" text-anchor="start">▸  Hva skjer hvis nøkkelen går tapt?</text>
+<circle cx="2607" cy="774" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="2607" y="779" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="2626" y="779" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">Svarene er skjult bak «åpne/lukk» (&lt;details&gt;). Kort side, men brukeren</text>
+<text x="2626" y="795" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">må klikke for å lese.</text>
+<text x="40" y="1386" font-size="18" font-weight="700" fill="#1f1f1f" text-anchor="start">3 · Resultat (desktop, 1280 px)</text>
+<rect x="40" y="1400" width="1100" height="1700" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="41" y="1401" width="1098" height="34" rx="7" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<circle cx="56" cy="1417" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="72" cy="1417" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<circle cx="88" cy="1417" r="5" fill="#d0d0d0" stroke="#d0d0d0" stroke-width="1"/>
+<rect x="110" y="1408" width="380" height="20" rx="10" fill="#fff" stroke="#d0d0d0" stroke-width="1"/>
+<text x="122" y="1422" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">localhost:3000/analyse/42</text>
+<rect x="41" y="1435" width="1098" height="32" rx="0" fill="#fff1c2" stroke="#c9a227" stroke-width="1"/>
+<text x="54" y="1457" font-size="15" font-weight="700" fill="#5a4500" text-anchor="start">ⓘ</text>
+<text x="74" y="1456" font-size="13" font-weight="600" fill="#3d2f00" text-anchor="start">Demomodus: appen viser lagrede eksempelsvar. Ingenting sendes til Anthropic.</text>
+<rect x="41" y="1467" width="190" height="1633" rx="0" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<line x1="231" y1="1467" x2="231" y2="3100" stroke="#ccc" stroke-width="1"/>
+<text x="60" y="1503" font-size="16" font-weight="800" fill="#1f1f1f" text-anchor="start">CV-assistenten</text>
+<text x="64" y="1560" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Ny analyse</text>
+<text x="64" y="1604" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Analysehistorikk</text>
+<text x="64" y="1648" font-size="14" font-weight="400" fill="#1f1f1f" text-anchor="start">Personvern</text>
+<line x1="56" y1="2960" x2="216" y2="2960" stroke="#ccc" stroke-width="1"/>
+<text x="60" y="2988" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">student@eksempel.no</text>
+<text x="60" y="3018" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="start">Logg ut</text>
+<text x="60" y="3052" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Slett konto</text>
+<line x1="60" y1="3056" x2="132" y2="3056" stroke="#1f1f1f" stroke-width="1"/>
+<text x="256" y="1511" font-size="24" font-weight="700" fill="#1f1f1f" text-anchor="start">Sommerutvikler – web</text>
+<text x="256" y="1535" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">09.12.2026 · Tone: nøytral</text>
+<rect x="256" y="1551" width="860" height="58" rx="6" fill="#f1f1f1" stroke="#bbb" stroke-width="1"/>
+<text x="274" y="1591" font-size="30" font-weight="800" fill="#1f1f1f" text-anchor="start">69 %</text>
+<text x="360" y="1585" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">match</text>
+<rect x="426" y="1565" width="187.5" height="14" rx="0" fill="#4a4a4a" stroke="#444" stroke-width="1"/>
+<rect x="613.5" y="1565" width="37.5" height="14" rx="0" fill="#a8a8a8" stroke="#444" stroke-width="1"/>
+<rect x="651" y="1565" width="75" height="14" rx="0" fill="#fff" stroke="#444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="426" y="1599" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓ 5 dekket   ◐ 1 delvis   ✕ 2 mangler</text>
+<text x="756" y="1585" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">Dekket = 1, delvis = 0,5.</text>
+<rect x="256" y="1633" width="520" height="36" rx="0" fill="#f1f1f1" stroke="#bbb" stroke-width="1"/>
+<text x="268" y="1656" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="start">Krav</text>
+<text x="556" y="1656" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="start">Status</text>
+<text x="676" y="1656" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="start">ATS</text>
+<rect x="256" y="1669" width="520" height="54" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="1697" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 1. Studerer informatikk, IT eller</text>
+<text x="268" y="1715" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">tilsvarende på bachelornivå</text>
+<rect x="552" y="1684" width="92" height="24" rx="12" fill="#e6e6e6" stroke="#444" stroke-width="1.2"/>
+<text x="564" y="1701" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓  Dekket</text>
+<text x="676" y="1701" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Høy</text>
+<rect x="256" y="1723" width="520" height="54" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="1751" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 2. Erfaring med JavaScript, HTML og</text>
+<text x="268" y="1769" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">CSS</text>
+<rect x="552" y="1738" width="92" height="24" rx="12" fill="#e6e6e6" stroke="#444" stroke-width="1.2"/>
+<text x="564" y="1755" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓  Dekket</text>
+<text x="676" y="1755" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Høy</text>
+<rect x="256" y="1777" width="520" height="54" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="1805" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 3. Kan SQL og har jobbet med</text>
+<text x="268" y="1823" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">relasjonsdatabaser</text>
+<rect x="552" y="1792" width="92" height="24" rx="12" fill="#e6e6e6" stroke="#444" stroke-width="1.2"/>
+<text x="564" y="1809" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓  Dekket</text>
+<text x="676" y="1809" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Høy</text>
+<rect x="256" y="1831" width="520" height="54" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="1859" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 4. Har brukt Git i samarbeid med</text>
+<text x="268" y="1877" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">andre</text>
+<rect x="552" y="1846" width="92" height="24" rx="12" fill="#e6e6e6" stroke="#444" stroke-width="1.2"/>
+<text x="564" y="1863" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓  Dekket</text>
+<text x="676" y="1863" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Middels</text>
+<rect x="256" y="1885" width="520" height="54" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="1913" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 5. Erfaring med React eller et annet</text>
+<text x="268" y="1931" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">moderne frontend-rammeverk</text>
+<rect x="552" y="1900" width="92" height="24" rx="12" fill="#fff" stroke="#444" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="564" y="1917" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✕  Mangler</text>
+<text x="676" y="1917" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Høy</text>
+<rect x="256" y="1939" width="520" height="46" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="1967" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="start">▾ 6. Har laget eller brukt REST-API-er</text>
+<rect x="552" y="1950" width="92" height="24" rx="12" fill="#fff" stroke="#444" stroke-width="1.2"/>
+<text x="564" y="1967" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">◐  Delvis</text>
+<text x="676" y="1967" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Middels</text>
+<rect x="256" y="1985" width="520" height="300" rx="0" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<line x1="272" y1="2001" x2="272" y2="2045" stroke="#444" stroke-width="3"/>
+<text x="282" y="2013" font-size="12" font-weight="600" fill="#5c5c5c" text-anchor="start">Sitat fra CV-en:</text>
+<text x="282" y="2031" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start" font-style="italic">«Henter data fra et åpent API og viser varsel i terminalen»</text>
+<text x="272" y="2057" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Begrunnelse: Har brukt et API, men CV-en viser ikke at hun har laget</text>
+<text x="272" y="2075" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">et.</text>
+<text x="272" y="2097" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">ATS-relevans: Middels – fagord i annonsen.</text>
+<rect x="272" y="2121" width="488" height="84" rx="4" fill="#fff" stroke="#bbb" stroke-width="1"/>
+<rect x="282" y="2129" width="30" height="20" rx="10" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="297" y="2143" font-size="11" font-weight="600" fill="#333" text-anchor="middle">KI</text>
+<text x="316" y="2143" font-size="11" font-weight="600" fill="#5c5c5c" text-anchor="start">formuleringsforslag</text>
+<text x="282" y="2167" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Formulering: «Har brukt et REST-API fra Python for å hente og</text>
+<text x="282" y="2185" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">vise værdata.»</text>
+<rect x="256" y="2285" width="520" height="54" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="2313" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 7. Kjenner til automatisert testing</text>
+<text x="268" y="2331" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">(enhetstester)</text>
+<rect x="552" y="2300" width="92" height="24" rx="12" fill="#fff" stroke="#444" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="564" y="2317" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✕  Mangler</text>
+<text x="676" y="2317" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Middels</text>
+<rect x="256" y="2339" width="520" height="54" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="268" y="2367" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 8. Flink til å forklare tekniske</text>
+<text x="268" y="2385" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">ting til brukere og kunder</text>
+<rect x="552" y="2354" width="92" height="24" rx="12" fill="#e6e6e6" stroke="#444" stroke-width="1.2"/>
+<text x="564" y="2371" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓  Dekket</text>
+<text x="676" y="2371" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Lav</text>
+<circle cx="267" cy="2424" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="267" y="2429" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="286" y="2429" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">Én rad er åpen om gangen (knapp med aria-expanded). Status vises med ikon,</text>
+<text x="286" y="2445" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">ord og kantlinje, ikke bare farge.</text>
+<rect x="800" y="1633" width="316" height="1000" rx="8" fill="#fff" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="816" y="1665" font-size="18" font-weight="700" fill="#1f1f1f" text-anchor="start">Søknadsbrev</text>
+<text x="816" y="1685" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">3 av 6 forslag valgt</text>
+<rect x="812" y="1701" width="292" height="88" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="824" y="1713" width="18" height="18" rx="3" fill="#2b2b2b" stroke="#555" stroke-width="1.5"/>
+<path d="M828 1722 l4.5 4.5 l7.5 -8.181818181818182" fill="none" stroke="#fff" stroke-width="2.2"/>
+<text x="854" y="1727" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Jeg studerer IT og digitalisering</text>
+<text x="854" y="1745" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">ved Fjordvik høgskole og er nå på</text>
+<text x="854" y="1763" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">andre året av bachelorgraden.</text>
+<text x="854" y="1783" font-size="11" font-weight="400" fill="#5c5c5c" text-anchor="start">Bygger på krav 1</text>
+<rect x="1068" y="1709" width="30" height="20" rx="10" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="1083" y="1723" font-size="11" font-weight="600" fill="#333" text-anchor="middle">KI</text>
+<rect x="812" y="1797" width="292" height="106" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="824" y="1809" width="18" height="18" rx="3" fill="#2b2b2b" stroke="#555" stroke-width="1.5"/>
+<path d="M828 1818 l4.5 4.5 l7.5 -8.181818181818182" fill="none" stroke="#fff" stroke-width="2.2"/>
+<text x="854" y="1823" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">I et gruppeprosjekt laget vi et</text>
+<text x="854" y="1841" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">bookingsystem i JavaScript, HTML</text>
+<text x="854" y="1859" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">og CSS, der jeg hadde ansvar for</text>
+<text x="854" y="1877" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">databasedesignet i SQLite.</text>
+<text x="854" y="1897" font-size="11" font-weight="400" fill="#5c5c5c" text-anchor="start">Bygger på krav 2, 3</text>
+<rect x="1068" y="1805" width="30" height="20" rx="10" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="1083" y="1819" font-size="11" font-weight="600" fill="#333" text-anchor="middle">KI</text>
+<rect x="812" y="1911" width="292" height="106" rx="6" fill="#fff" stroke="#aaa" stroke-width="1"/>
+<rect x="824" y="1923" width="18" height="18" rx="3" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="854" y="1937" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Vi samarbeidet gjennom Git og</text>
+<text x="854" y="1955" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">GitHub med pull requests, så jeg</text>
+<text x="854" y="1973" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">er vant til kodegjennomgang i</text>
+<text x="854" y="1991" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">team.</text>
+<text x="854" y="2011" font-size="11" font-weight="400" fill="#5c5c5c" text-anchor="start">Bygger på krav 4</text>
+<rect x="1068" y="1919" width="30" height="20" rx="10" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="1083" y="1933" font-size="11" font-weight="600" fill="#333" text-anchor="middle">KI</text>
+<rect x="812" y="2025" width="292" height="70" rx="6" fill="#fff" stroke="#aaa" stroke-width="1"/>
+<rect x="824" y="2037" width="18" height="18" rx="3" fill="#fff" stroke="#555" stroke-width="1.5"/>
+<text x="854" y="2051" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Jeg har brukt et åpent REST-API i</text>
+<text x="854" y="2069" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">en værapp jeg laget i Python.</text>
+<text x="854" y="2089" font-size="11" font-weight="400" fill="#5c5c5c" text-anchor="start">Bygger på krav 6</text>
+<rect x="1068" y="2033" width="30" height="20" rx="10" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="1083" y="2047" font-size="11" font-weight="600" fill="#333" text-anchor="middle">KI</text>
+<rect x="812" y="2103" width="292" height="88" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="1.6"/>
+<rect x="824" y="2115" width="18" height="18" rx="3" fill="#2b2b2b" stroke="#555" stroke-width="1.5"/>
+<path d="M828 2124 l4.5 4.5 l7.5 -8.181818181818182" fill="none" stroke="#fff" stroke-width="2.2"/>
+<text x="854" y="2129" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Som IT-brukerstøtte forklarer jeg</text>
+<text x="854" y="2147" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">tekniske problemer for studenter</text>
+<text x="854" y="2165" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">hver uke.</text>
+<text x="854" y="2185" font-size="11" font-weight="400" fill="#5c5c5c" text-anchor="start">Bygger på krav 8</text>
+<rect x="1068" y="2111" width="30" height="20" rx="10" fill="#fff" stroke="#666" stroke-width="1"/>
+<text x="1083" y="2125" font-size="11" font-weight="600" fill="#333" text-anchor="middle">KI</text>
+<text x="812" y="2219" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Utkast</text>
+<text x="812" y="2239" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">Bare teksten i forslagene du har huket av.</text>
+<text x="812" y="2255" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start">Appen skriver ikke noe nytt.</text>
+<rect x="812" y="2275" width="292" height="200" rx="6" fill="#f1f1f1" stroke="#999" stroke-width="1"/>
+<text x="826" y="2297" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Jeg studerer IT og digitalisering ved</text>
+<text x="826" y="2315" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">Fjordvik høgskole og er nå på andre</text>
+<text x="826" y="2333" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">året av bachelorgraden. I et</text>
+<text x="826" y="2351" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">gruppeprosjekt laget vi et</text>
+<text x="826" y="2369" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">bookingsystem i JavaScript, HTML og</text>
+<text x="826" y="2387" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">CSS, der jeg hadde ansvar for</text>
+<text x="826" y="2405" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">databasedesignet i SQLite. Som</text>
+<text x="826" y="2423" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">IT-brukerstøtte forklarer jeg</text>
+<text x="826" y="2441" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">tekniske problemer for studenter hver</text>
+<text x="826" y="2459" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">uke.</text>
+<rect x="812" y="2487" width="150" height="36" rx="6" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="887" y="2510" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">⧉ Kopier utkast</text>
+<text x="976" y="2510" font-size="12" font-weight="400" fill="#5c5c5c" text-anchor="start" font-style="italic">Kopiert! (vises etter klikk)</text>
+<circle cx="823" cy="2546" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="823" y="2551" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="842" y="2551" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">Panelet står fast ved rulling (sticky)</text>
+<text x="842" y="2567" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">på desktop. Utkastet oppdateres med en</text>
+<text x="842" y="2583" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">gang.</text>
+<text x="1180" y="1386" font-size="18" font-weight="700" fill="#1f1f1f" text-anchor="start">3b · Resultat (mobil, 360 px)</text>
+<rect x="1180" y="1400" width="360" height="1700" rx="22" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="1181" y="1401" width="358" height="28" rx="20" fill="#f1f1f1" stroke="#f1f1f1" stroke-width="1"/>
+<text x="1360" y="1419" font-size="11" font-weight="400" fill="#5c5c5c" text-anchor="middle">localhost:3000/analyse/42</text>
+<rect x="1181" y="1429" width="358" height="68" rx="0" fill="#fff1c2" stroke="#c9a227" stroke-width="1"/>
+<text x="1194" y="1451" font-size="15" font-weight="700" fill="#5a4500" text-anchor="start">ⓘ</text>
+<text x="1214" y="1450" font-size="13" font-weight="600" fill="#3d2f00" text-anchor="start">Demomodus: appen viser lagrede</text>
+<text x="1214" y="1468" font-size="13" font-weight="400" fill="#3d2f00" text-anchor="start">eksempelsvar. Ingenting sendes til</text>
+<text x="1214" y="1486" font-size="13" font-weight="400" fill="#3d2f00" text-anchor="start">Anthropic.</text>
+<text x="1196" y="1527" font-size="20" font-weight="400" fill="#1f1f1f" text-anchor="start">☰</text>
+<text x="1228" y="1527" font-size="15" font-weight="800" fill="#1f1f1f" text-anchor="start">CV-assistenten</text>
+<line x1="1180" y1="1543" x2="1540" y2="1543" stroke="#ccc" stroke-width="1"/>
+<text x="1196" y="1579" font-size="19" font-weight="700" fill="#1f1f1f" text-anchor="start">Sommerutvikler – web</text>
+<text x="1196" y="1621" font-size="30" font-weight="800" fill="#1f1f1f" text-anchor="start">69 %</text>
+<rect x="1290" y="1603" width="143.75" height="14" rx="0" fill="#4a4a4a" stroke="#444" stroke-width="1"/>
+<rect x="1433.75" y="1603" width="28.75" height="14" rx="0" fill="#a8a8a8" stroke="#444" stroke-width="1"/>
+<rect x="1462.5" y="1603" width="57.5" height="14" rx="0" fill="#fff" stroke="#444" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1290" y="1637" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓ 5 dekket   ◐ 1 delvis   ✕ 2 mangler</text>
+<rect x="1196" y="1667" width="328" height="56" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="1206" y="1693" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 4. Har brukt Git i</text>
+<text x="1206" y="1711" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">samarbeid med andre</text>
+<rect x="1424" y="1683" width="92" height="24" rx="12" fill="#e6e6e6" stroke="#444" stroke-width="1.2"/>
+<text x="1436" y="1700" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✓  Dekket</text>
+<rect x="1196" y="1723" width="328" height="74" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="1206" y="1749" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 5. Erfaring med React</text>
+<text x="1206" y="1767" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">eller et annet moderne</text>
+<text x="1206" y="1785" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">frontend-rammeverk</text>
+<rect x="1424" y="1748" width="92" height="24" rx="12" fill="#fff" stroke="#444" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1436" y="1765" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✕  Mangler</text>
+<rect x="1196" y="1797" width="328" height="56" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="1206" y="1823" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 6. Har laget eller brukt</text>
+<text x="1206" y="1841" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">REST-API-er</text>
+<rect x="1424" y="1813" width="92" height="24" rx="12" fill="#fff" stroke="#444" stroke-width="1.2"/>
+<text x="1436" y="1830" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">◐  Delvis</text>
+<rect x="1196" y="1853" width="328" height="74" rx="0" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<text x="1206" y="1879" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">▸ 7. Kjenner til</text>
+<text x="1206" y="1897" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">automatisert testing</text>
+<text x="1206" y="1915" font-size="13" font-weight="400" fill="#1f1f1f" text-anchor="start">(enhetstester)</text>
+<rect x="1424" y="1878" width="92" height="24" rx="12" fill="#fff" stroke="#444" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="1436" y="1895" font-size="13" font-weight="600" fill="#1f1f1f" text-anchor="start">✕  Mangler</text>
+<rect x="1181" y="3020" width="358" height="79" rx="20" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1"/>
+<text x="1204" y="3060" font-size="14" font-weight="700" fill="#fff" text-anchor="start">Søknadsbrev · 3 valgt</text>
+<rect x="1420" y="3038" width="100" height="34" rx="6" fill="#fff" stroke="#fff" stroke-width="1"/>
+<text x="1470" y="3060" font-size="13" font-weight="700" fill="#1f1f1f" text-anchor="middle">Åpne ▴</text>
+<circle cx="1207" cy="1958" r="11" fill="#1a5fb4" stroke="#1a5fb4" stroke-width="1"/>
+<text x="1207" y="1963" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text x="1226" y="1963" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">På mobil blir brevpanelet en fast bunnlinje</text>
+<text x="1226" y="1979" font-size="12" font-weight="400" fill="#1a5fb4" text-anchor="start" font-style="italic">som åpnes som et ark nedenfra.</text>
+<rect x="1580" y="1386" width="1540" height="1700" rx="10" fill="#fff" stroke="#1a5fb4" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text x="1608" y="1430" font-size="22" font-weight="800" fill="#1a5fb4" text-anchor="start">Notater til konseptet</text>
+<text x="1608" y="1470" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">Idé</text>
+<text x="1608" y="1494" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">En arbeidsflate. Kravene er kompakte rader, og brevet bygges i et panel som alltid er synlig. Brukeren ser hele analysen på én skjerm.</text>
+<text x="1608" y="1532" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">Styrker</text>
+<text x="1608" y="1556" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">Rask oversikt over alle 8 krav. Avhuking og utkast står side om side, så det er lett å se hva som kommer med. Passer sensor, som vil se mye på kort tid.</text>
+<text x="1608" y="1594" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">Svakheter</text>
+<text x="1608" y="1618" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">Mest kode: sidemeny, sticky panel, åpne/lukke-rader og et ark nedenfra på mobil. Sitat og forslag er skjult til brukeren åpner raden. Tett på 1280 px, trangt på 360 px.</text>
+<text x="1608" y="1656" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">Prøv med eksempel</text>
+<text x="1608" y="1680" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">Nedtrekksliste med alle fem testsettene.</text>
+<text x="1608" y="1718" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">Slett konto</text>
+<text x="1608" y="1742" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">Lenke nederst i sidemenyen, under «Logg ut».</text>
+<text x="1608" y="1780" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">KI-merking</text>
+<text x="1608" y="1804" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">En liten «KI»-merkelapp på hvert forslag og hvert brevforslag.</text>
+<text x="1608" y="1842" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">Venting / feil / tidsavbrudd</text>
+<text x="1608" y="1866" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">Hele høyre del blir et ventepanel med spinner og «Analyserer … dette kan ta opptil 30 sekunder». Feil og tidsavbrudd vises i et banner øverst i skjemaet, med «Prøv igjen».</text>
+<text x="1608" y="1904" font-size="16" font-weight="700" fill="#1a5fb4" text-anchor="start">Eksempelsvar (annen tekst)</text>
+<text x="1608" y="1928" font-size="15" font-weight="400" fill="#1f1f1f" text-anchor="start">Merket står i score-stripen: «Eksempelsvar – gjelder ikke CV-en du lastet opp.»</text>
+</svg>

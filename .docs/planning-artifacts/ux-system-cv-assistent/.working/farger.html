@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fargeforslag – CV-assistenten</title>
+<style>
+  /* Skisse for valg av farger. Tre paletter på samme utsnitt av resultatsiden (konsept A). */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; background: #e9e9e9; color: #1d232a; }
+  header.top { padding: 24px 32px 8px; }
+  header.top h1 { margin: 0 0 4px; font-size: 26px; }
+  header.top p { margin: 0; color: #444; max-width: 900px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; padding: 24px 32px 40px; }
+  .pal { background: var(--bg); color: var(--ink); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .pal h2 { margin: 0; padding: 16px 20px 2px; font-size: 20px; }
+  .pal .mood { padding: 0 20px 12px; font-size: 14px; color: var(--muted); }
+  .banner { background: #fff1c2; color: #3d2f00; border-block: 1px solid #c9a227; padding: 8px 20px; font-size: 14px; font-weight: 600; }
+  .nav { display: flex; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--surface0); }
+  .nav b { font-size: 16px; }
+  .nav a { color: var(--link); margin-left: 14px; font-size: 14px; }
+  .body { padding: 16px 20px 20px; }
+  .jump { color: var(--link); font-size: 14px; }
+  .score { display: flex; gap: 16px; align-items: center; background: var(--surface0); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 10px 0 14px; }
+  .score .n { font-size: 40px; font-weight: 800; white-space: nowrap; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filters button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--primary); background: var(--surface0); color: var(--primary); }
+  .filters button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+  .card { background: var(--surface0); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+  .card .row { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .pill { white-space: nowrap; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; border: 1.5px solid currentColor; }
+  .ok { color: var(--ok); background: var(--ok-bg); }
+  .part { color: var(--part); background: var(--part-bg); }
+  .miss { color: var(--miss); background: var(--miss-bg); border-style: dashed; }
+  .meta { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+  .quote { border-left: 3px solid var(--ink); padding-left: 10px; font-style: italic; font-size: 14px; }
+  .ki { background: var(--ki-bg); border-left: 4px solid var(--ki); padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 0 4px 4px 0; }
+  .ki small { display: block; font-weight: 700; font-size: 12px; color: var(--ki); margin-bottom: 2px; }
+  .actions { display: flex; gap: 10px; margin-top: 14px; }
+  .btn { font: inherit; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 6px; border: 2px solid var(--primary); }
+  .btn.p { background: var(--primary); color: var(--on-primary); }
+  .btn.s { background: var(--surface0); color: var(--primary); }
+  .btn.focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+  table.c { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 16px; }
+  table.c td { padding: 3px 4px; border-top: 1px solid var(--line); }
+  table.c td:last-child { text-align: right; font-weight: 700; }
+  .fail { color: #b00020; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Fargeforslag til konsept A</h1>
+  <p>Samme utsnitt av resultatsiden i tre paletter. Status vises alltid med ikon og ord, så fargen er bare en ekstra hjelp. Banneret for demomodus er likt i alle tre. Kontrasten er regnet ut nederst i hvert kort (AA krever 4,5 for tekst og 3 for kanter og ikoner).</p>
+</header>
+<main class="grid" id="grid"></main>
+<script>
+const PALS = [
+  { id: 'P1', name: 'P1 · Blekk og papir', mood: 'Rolig og nøktern. Hvit bakgrunn, mørk marineblå som eneste aksent.',
+    v: { bg:'#ffffff', surface0:'#ffffff', ink:'#1d232a', muted:'#555d66', line:'#c4c9cf', primary:'#1f4e79', 'on-primary':'#ffffff', link:'#1f4e79', focus:'#1f4e79',
+         ok:'#1b6e3a', 'ok-bg':'#e7f4ec', part:'#8a4b00', 'part-bg':'#fff3df', miss:'#a4262c', 'miss-bg':'#fdeeee', ki:'#4a3aa8', 'ki-bg':'#f1effb' } },
+  { id: 'P2', name: 'P2 · Fjord', mood: 'Kjølig og frisk. Lys grå-blå bakgrunn, dyp blågrønn aksent.',
+    v: { bg:'#f3f6f7', surface0:'#ffffff', ink:'#172326', muted:'#4f5f63', line:'#bfcccf', primary:'#0b5d63', 'on-primary':'#ffffff', link:'#0b5d63', focus:'#0b5d63',
+         ok:'#1d6b35', 'ok-bg':'#e6f3ea', part:'#865000', 'part-bg':'#fff2dc', miss:'#a3262b', 'miss-bg':'#fcecec', ki:'#5b3a9e', 'ki-bg':'#f2eefa' } },
+  { id: 'P3', name: 'P3 · Lyng', mood: 'Varm og personlig. Papirhvit bakgrunn, dyp lillablå aksent.',
+    v: { bg:'#fbf8f4', surface0:'#ffffff', ink:'#2a2420', muted:'#5e554e', line:'#d3c8bd', primary:'#47338a', 'on-primary':'#ffffff', link:'#47338a', focus:'#47338a',
+         ok:'#1f6a3c', 'ok-bg':'#e8f3ec', part:'#87480a', 'part-bg':'#fdf0de', miss:'#a1282e', 'miss-bg':'#fcecec', ki:'#0f5e6b', 'ki-bg':'#e8f4f5' } },
+];
+function lum(h){ const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4)); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; }
+function cr(a,b){ const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m); return (x+0.05)/(y+0.05); }
+const grid = document.getElementById('grid');
+for (const p of PALS) {
+  const s = Object.entries(p.v).map(([k,v])=>`--${k}:${v}`).join(';');
+  const checks = [
+    ['Tekst på bakgrunn', p.v.ink, p.v.bg, 4.5], ['Dempet tekst på kort', p.v.muted, p.v.surface0, 4.5],
+    ['Knappetekst på primær', p.v['on-primary'], p.v.primary, 4.5], ['Lenke på kort', p.v.link, p.v.surface0, 4.5],
+    ['Dekket', p.v.ok, p.v['ok-bg'], 4.5], ['Delvis', p.v.part, p.v['part-bg'], 4.5], ['Mangler', p.v.miss, p.v['miss-bg'], 4.5],
+    ['KI-merke', p.v.ki, p.v['ki-bg'], 4.5], ['Fokusring mot bakgrunn', p.v.focus, p.v.bg, 3], ['Banner', '#3d2f00', '#fff1c2', 4.5],
+  ];
+  const rows = checks.map(([n,a,b,min])=>{ const r=cr(a,b); return `<tr><td>${n}</td><td class="${r<min?'fail':''}">${r.toFixed(1).replace('.',',')} : 1</td></tr>`; }).join('');
+  grid.insertAdjacentHTML('beforeend', `
+  <section class="pal" style="${s}" aria-label="${p.name}">
+    <h2>${p.name}</h2><div class="mood">${p.mood}</div>
+    <div class="banner">ⓘ Demomodus: appen viser lagrede eksempelsvar. Ingenting sendes til Anthropic.</div>
+    <div class="nav"><b>CV-assistenten</b><span><a href="#">Ny analyse</a><a href="#">Analysehistorikk</a><a href="#">Personvern</a></span></div>
+    <div class="body">
+      <a class="jump" href="#">Hopp til brevutkast ↓</a>
+      <div class="score"><span class="n">69 %</span><span>✓ 5 dekket · ◐ 1 delvis · ✕ 2 mangler</span></div>
+      <div class="filters"><button aria-pressed="true">Alle (8)</button><button aria-pressed="false">✕ Mangler (2)</button><button aria-pressed="false">◐ Delvis (1)</button><button aria-pressed="false">✓ Dekket (5)</button></div>
+      <div class="card"><div class="row"><h3>1. Studerer informatikk, IT eller tilsvarende</h3><span class="pill ok">✓ Dekket</span></div>
+        <div class="meta">ATS-relevans: høy – står som krav i annonsen</div>
+        <div class="quote">«Bachelor i IT og digitalisering, Fjordvik høgskole»</div></div>
+      <div class="card"><div class="row"><h3>6. Har laget eller brukt REST-API-er</h3><span class="pill part">◐ Delvis</span></div>
+        <div class="meta">ATS-relevans: middels – fagord i annonsen</div>
+        <div class="quote">«Henter data fra et åpent API og viser varsel i terminalen»</div>
+        <div class="ki"><small>Forslag fra KI</small>«Har brukt et REST-API fra Python for å hente og vise værdata.»</div></div>
+      <div class="card"><div class="row"><h3>5. Erfaring med React eller lignende</h3><span class="pill miss">✕ Mangler</span></div>
+        <div class="meta">Ingen dekning i CV-en</div>
+        <div class="ki"><small>Forslag fra KI</small>Neste steg: lag et lite prosjekt i React.</div></div>
+      <div class="actions"><button class="btn p">⧉ Kopier utkast</button><button class="btn s focus">Ny analyse (fokus)</button></div>
+      <table class="c"><tbody>${rows}</tbody></table>
+    </div>
+  </section>`);
+}
+</script>
+</body>
+</html>

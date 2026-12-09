@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: kjerneflyten – CV-assistenten</title>
+<style>
+/* Klikkbar mockup av konsept A med palett P1 og systemskrift.
+   Styres av DESIGN.md (tokens, komponenter) og EXPERIENCE.md (tilstander, tekster, tilgjengelighet).
+   DESIGN.md og EXPERIENCE.md gjelder hvis mockupen er i strid med dem.
+   Container queries (@container) brukes bare for å kunne vise 360 px i samme vindu; appen bruker @media. */
+:root {
+  --color-bg:#FFFFFF; --color-surface:#FFFFFF; --color-surface-subtle:#F4F5F6; --color-ink:#1D232A; --color-ink-muted:#555D66;
+  --color-border-decor:#C4C9CF; --color-border-field:#6B737C; --color-primary:#1F4E79; --color-primary-hover:#173B5C; --color-on-primary:#FFFFFF;
+  --color-focus:#1F4E79; --color-ok:#1B6E3A; --color-ok-bg:#E7F4EC; --color-part:#8A4B00; --color-part-bg:#FFF3DF; --color-miss:#A4262C; --color-miss-bg:#FDEEEE;
+  --color-danger:#A4262C; --color-danger-bg:#FDEEEE; --color-ai:#4A3AA8; --color-ai-bg:#F1EFFB; --color-demo-bg:#FFF1C2; --color-demo-ink:#3D2F00; --color-demo-line:#C9A227;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: #d9dcdf; color: var(--color-ink); }
+/* --- Verktøylinje for mockupen (ikke en del av appen) --- */
+.tools { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 10px 16px; background: #2b2f33; color: #fff; font-size: 14px; }
+.tools b { margin-right: 4px; }
+.tools label { display: inline-flex; gap: 6px; align-items: center; }
+.tools select, .tools button { font: inherit; font-size: 14px; padding: 4px 8px; border-radius: 4px; border: 1px solid #888; }
+.tools .hint { opacity: .8; }
+.stage { padding: 24px 16px 60px; display: flex; justify-content: center; }
+.device { background: var(--color-bg); width: 1280px; max-width: 100%; min-height: 900px; container-type: inline-size; box-shadow: 0 2px 10px rgba(0,0,0,.2); border-radius: 6px; overflow: hidden; }
+.device.mobile { width: 360px; border-radius: 22px; }
+/* --- Appen --- */
+.app { font-size: 1rem; line-height: 1.5; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; position: absolute; background: #fff; padding: 8px 12px; z-index: 10; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.banner { background: var(--color-demo-bg); color: var(--color-demo-ink); border-bottom: 1px solid var(--color-demo-line); padding: 8px 16px; font-weight: 600; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 32px; min-height: 56px; border-bottom: 1px solid var(--color-border-decor); }
+.nav .brand { font-weight: 800; font-size: 1.125rem; color: var(--color-ink); text-decoration: none; }
+.nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.nav a { color: var(--color-link, var(--color-primary)); }
+.nav a[aria-current="page"] { font-weight: 700; color: var(--color-ink); }
+.menu-btn { display: none; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 32px 48px; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 8px 0 4px; }
+h2 { font-size: 1.375rem; line-height: 1.3; margin: 32px 0 8px; }
+h3 { font-size: 1.125rem; line-height: 1.35; margin: 0; font-weight: 600; }
+.meta { font-size: .875rem; color: var(--color-ink-muted); margin: 0; }
+a { color: var(--color-primary); }
+.btn { font: inherit; font-weight: 600; min-height: 44px; padding: 10px 24px; border-radius: 6px; border: 2px solid var(--color-primary); cursor: pointer; }
+.btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
+.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-secondary { background: var(--color-surface); color: var(--color-primary); }
+.btn-danger { background: var(--color-danger); border-color: var(--color-danger); color: #fff; }
+.btn[aria-disabled="true"], .btn:disabled { opacity: .55; cursor: not-allowed; }
+.field { margin: 16px 0; }
+.field label, .legend { display: block; font-weight: 600; margin-bottom: 4px; }
+.field .help { font-size: .875rem; color: var(--color-ink-muted); margin: 0 0 6px; }
+input[type=email], input[type=password], textarea { font: inherit; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--color-border-field); border-radius: 4px; background: #fff; color: var(--color-ink); }
+textarea { min-height: 200px; resize: vertical; }
+[aria-invalid="true"] { border: 2px solid var(--color-danger) !important; }
+.err { color: var(--color-danger); font-weight: 600; margin: 6px 0 0; }
+.counter { text-align: right; font-size: .875rem; color: var(--color-ink-muted); margin: 4px 0 0; }
+.box { background: var(--color-surface-subtle); border: 1px solid var(--color-border-decor); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.box-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.alert { background: var(--color-danger-bg); border-left: 5px solid var(--color-danger); border-radius: 6px; padding: 12px 16px; margin: 16px 0; }
+.alert strong { display: block; }
+.note { background: var(--color-surface-subtle); border-left: 5px solid var(--color-ink-muted); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+.step-h { font-size: 1.125rem; font-weight: 700; margin: 28px 0 4px; }
+fieldset { border: 0; padding: 0; margin: 28px 0 0; }
+fieldset legend { font-size: 1.125rem; font-weight: 700; padding: 0; margin-bottom: 8px; }
+.radios { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+.radios label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+input[type=radio], input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--color-primary); }
+.spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; vertical-align: -3px; margin-right: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-right-color: currentColor; opacity: .6; } }
+.filebox { border: 2px dashed var(--color-border-field); border-radius: 6px; padding: 16px; }
+/* Resultat */
+.score { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; border: 1px solid var(--color-border-decor); border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+.score .n { font-size: 2.75rem; font-weight: 800; line-height: 1; white-space: nowrap; }
+.bar { display: flex; height: 14px; width: 100%; max-width: 380px; border: 1px solid var(--color-ink); }
+.bar span:nth-child(1) { background: var(--color-ok); } .bar span:nth-child(2) { background: var(--color-part); } .bar span:nth-child(3) { background: repeating-linear-gradient(45deg,#fff 0 4px,var(--color-miss-bg) 4px 8px); }
+.counts { font-weight: 600; margin: 8px 0 2px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+.chip { font: inherit; font-size: .875rem; font-weight: 700; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--color-primary); background: #fff; color: var(--color-primary); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--color-primary); color: #fff; }
+.card { border: 1px solid var(--color-border-decor); border-radius: 8px; padding: 16px; margin: 0 0 12px; }
+.card-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.pill { white-space: nowrap; font-size: .875rem; font-weight: 700; border-radius: 999px; padding: 2px 12px; border: 2px solid currentColor; }
+.ok { color: var(--color-ok); background: var(--color-ok-bg); } .part { color: var(--color-part); background: var(--color-part-bg); } .miss { color: var(--color-miss); background: var(--color-miss-bg); border-style: dashed; }
+.wish { color: var(--color-ink-muted); background: #fff; border-width: 1px; }
+blockquote { margin: 10px 0 6px; padding-left: 12px; border-left: 3px solid var(--color-ink); font-style: italic; }
+blockquote .lead { display: block; font-style: normal; font-size: .875rem; color: var(--color-ink-muted); }
+.ai { background: var(--color-ai-bg); border-left: 4px solid var(--color-ai); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-top: 10px; }
+.ai .ai-label { display: block; font-size: .875rem; font-weight: 700; color: var(--color-ai); }
+.sugg { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--color-border-field); border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+.sugg:has(input:checked) { border: 2px solid var(--color-primary); }
+.sugg input { margin-top: 3px; flex: none; }
+.draft { background: var(--color-surface-subtle); border: 1px solid var(--color-border-field); border-radius: 6px; padding: 14px 16px; white-space: pre-wrap; min-height: 60px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Historikk */
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--color-border-decor); vertical-align: middle; }
+th { background: var(--color-surface-subtle); font-size: .875rem; }
+.dinedata { border: 2px solid var(--color-ink); border-radius: 8px; padding: 16px 20px; margin-top: 32px; }
+.dinedata h2 { margin-top: 0; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+/* Dialog */
+dialog { border: 1px solid var(--color-ink); border-radius: 8px; max-width: 480px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+dialog::backdrop { background: rgba(29,35,42,.5); }
+dialog h2 { margin-top: 0; }
+.auth { max-width: 400px; margin: 24px auto; }
+/* Mobil (under 600 px) */
+@container (max-width: 599px) {
+  .nav { padding: 0 16px; flex-wrap: wrap; }
+  .menu-btn { display: inline-block; min-height: 44px; font: inherit; font-weight: 600; background: #fff; border: 1px solid var(--color-border-field); border-radius: 6px; padding: 6px 12px; }
+  .nav ul { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 8px; }
+  .nav ul.open { display: flex; }
+  .nav ul a { display: block; padding: 10px 0; }
+  main { padding: 16px 16px 40px; }
+  h1 { font-size: 1.5rem; }
+  .card-head { flex-direction: column-reverse; }
+  .pills { justify-content: flex-start; }
+  .btn-wide-m { width: 100%; }
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { position: absolute; left: -9999px; }
+  tr { border: 1px solid var(--color-border-decor); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+  td { border: 0; padding: 4px 0; }
+  td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
+}
+</style>
+</head>
+<body>
+<div class="tools" role="region" aria-label="Verktøy for mockupen">
+  <b>Mockup</b>
+  <label>Skjerm <select id="t-screen">
+    <option value="login">Logg inn</option><option value="register">Opprett konto</option><option value="new" selected>Ny analyse</option>
+    <option value="result">Resultat</option><option value="history">Analysehistorikk</option><option value="privacy">Personvern</option>
+  </select></label>
+  <label>Tilstand <select id="t-state"></select></label>
+  <label>Modus <select id="t-mode"><option value="demo">Demomodus</option><option value="claude">Claude-modus</option></select></label>
+  <label>Bredde <select id="t-width"><option value="1280">Desktop 1280 px</option><option value="360">Mobil 360 px</option></select></label>
+  <span class="hint">Alt i appen er klikkbart. Prøv tastaturet.</span>
+</div>
+<div class="stage"><div class="device" id="device"><div class="app" id="app"></div></div></div>
+
+<script>
+const KRAV = [
+  { n:1, t:'Studerer informatikk, IT eller tilsvarende på bachelornivå', s:'dekket', ats:'Høy', atsT:'står som krav i annonsen', q:'Bachelor i IT og digitalisering, Fjordvik høgskole', b:'Bachelorgraden i IT oppfyller kravet direkte.' },
+  { n:2, t:'Har erfaring med JavaScript, HTML og CSS', s:'dekket', ats:'Høy', atsT:'fagord og krav i annonsen', q:'Webapp med JavaScript, HTML og CSS og en SQLite-database', b:'Bookingsystemet viser alle tre.' },
+  { n:3, t:'Kan SQL og har jobbet med relasjonsdatabaser', s:'dekket', ats:'Høy', atsT:'fagord og krav i annonsen', q:'Hadde ansvar for databasedesign og innlogging', b:'Emnet Databaser (SQL) og databasedesign i SQLite.' },
+  { n:4, t:'Har brukt Git i samarbeid med andre', s:'dekket', ats:'Middels', atsT:'fagord i annonsen', q:'Brukte Git og GitHub med pull requests i teamet', b:'Git og pull requests i et team på fire.' },
+  { n:5, t:'Har erfaring med React eller et annet moderne frontend-rammeverk', s:'mangler', ats:'Høy', atsT:'fagord og krav i annonsen', ai:'Neste steg: lag et lite prosjekt i React, for eksempel en ny versjon av den personlige nettsiden. Du kan også nevne at du har laget webapper i ren JavaScript.' },
+  { n:6, t:'Har laget eller brukt REST-API-er', s:'delvis', ats:'Middels', atsT:'fagord i annonsen', q:'Henter data fra et åpent API og viser varsel i terminalen', b:'Har brukt et API, men CV-en viser ikke at hun har laget et.', ai:'Formulering: «Har brukt et REST-API fra Python for å hente og vise værdata.»' },
+  { n:7, t:'Kjenner til automatisert testing (enhetstester)', s:'mangler', ats:'Middels', atsT:'fagord i annonsen', ai:'Neste steg: skriv noen enhetstester til værappen og nevn det i CV-en.' },
+  { n:8, t:'Er flink til å forklare tekniske ting til brukere og kunder', s:'dekket', ats:'Lav', atsT:'personlig egenskap', q:'Hjelper studenter med pålogging, skriver og trådløst nett', b:'IT-brukerstøtte er å forklare teknikk til brukere.' },
+];
+const BREV = [
+  { k:'1', t:'Jeg studerer IT og digitalisering ved Fjordvik høgskole og er på andre året av bachelorgraden.' },
+  { k:'2, 3', t:'I et gruppeprosjekt laget vi et bookingsystem i JavaScript, HTML og CSS, der jeg hadde ansvar for databasedesignet i SQLite.' },
+  { k:'3', t:'Gjennom emnet Databaser har jeg lært SQL, og jeg har brukt både SQLite og MySQL.' },
+  { k:'4', t:'Vi samarbeidet gjennom Git og GitHub med pull requests, så jeg er vant til å få koden min gjennomgått av andre.' },
+  { k:'6', t:'Jeg har brukt et åpent REST-API i en værapp jeg laget i Python.' },
+  { k:'8', t:'Som IT-brukerstøtte forklarer jeg tekniske problemer for studenter hver uke.' },
+];
+const HIST = [['09.12.2026','Sommerutvikler – web','69 %'],['08.12.2026','Sykepleier, sommervikar','69 %'],['02.12.2026','Uten tittel','63 %']];
+const STATES = {
+  login: [['normal','Vanlig'],['error','Feil e-post eller passord'],['expired','Utløpt sesjon (M15)'],['deleted','Etter slettet konto (M18)']],
+  register: [['normal','Vanlig'],['pw','For kort passord (M10)'],['exists','E-post finnes (FR-6)']],
+  new: [['normal','Tomt skjema'],['filled','Fylt inn (eksempel)'],['missing','Mangler CV og annonse (M12)'],['badfile','Feil filformat (FR-13)'],['short','For kort annonse (M3)'],['loading','Analyserer (FR-30)'],['aierr','KI-feil (M6)'],['timeout','Tidsavbrudd (M7)']],
+  result: [['normal','Vanlig'],['example','Eksempelsvar (M11)'],['long','Lang CV (M5)'],['unverified','Sitat ikke bekreftet (FR-25)'],['notfound','Fant ikke analysen']],
+  history: [['normal','Tre analyser'],['empty','Tom (M14)']],
+  privacy: [['in','Innlogget'],['out','Ikke innlogget']],
+};
+const S = { screen:'new', state:'normal', mode:'demo', width:'1280' };
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function shell(active, body, { loggedIn = true } = {}) {
+  const links = loggedIn ? [['new','Ny analyse'],['history','Analysehistorikk'],['privacy','Personvern'],['login','Logg ut']] : [['login','Logg inn'],['privacy','Personvern']];
+  return `<a class="skip" href="#main">Hopp til hovedinnhold</a>
+  <header>
+    ${S.mode === 'demo' ? '<p class="banner" style="margin:0"><span aria-hidden="true">ⓘ </span>Demomodus: appen viser lagrede eksempelsvar. Ingenting sendes til Anthropic.</p>' : ''}
+    <nav class="nav" aria-label="Hovedmeny">
+      <a class="brand" href="#" data-go="${loggedIn ? 'new' : 'login'}">CV-assistenten</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">☰ Meny</button>
+      <ul id="menu">${links.map(([k,t]) => `<li><a href="#" data-go="${k}" ${k===active?'aria-current="page"':''}>${t}</a></li>`).join('')}</ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">${body}</main>
+  <div class="sr" role="status" id="live"></div>`;
+}
+
+function aiNotice() {
+  return `<div class="box"><strong>Hvor teksten din går</strong><p style="margin:4px 0 0">${S.mode==='demo' ? 'I demomodus sendes ingenting ut. Svaret kommer fra lagrede eksempelsvar.' : 'CV-en og annonsen sendes til Anthropic (Claude) for analyse.'}</p></div>`;
+}
+
+const R = {
+  login() {
+    const st = S.state;
+    const top = st==='expired' ? '<div class="note" role="status">Du ble logget ut fordi du ikke har vært aktiv på 8 timer. Logg inn igjen.</div>'
+              : st==='deleted' ? '<div class="note" role="status">Kontoen din og alle analysene dine er slettet.</div>' : '';
+    return shell('login', `<div class="auth"><h1>Logg inn</h1><p class="meta">Se hvordan CV-en din svarer på en stillingsannonse, og hvorfor.</p>${top}
+      <form novalidate>
+      <div class="field"><label for="em">E-post</label><input id="em" type="email" autocomplete="email" value="${st==='error'?'student@eksempel.no':''}"></div>
+      <div class="field"><label for="pw">Passord</label><input id="pw" type="password" autocomplete="current-password" ${st==='error'?'aria-describedby="lerr"':''}></div>
+      ${st==='error' ? '<div class="alert" role="alert" id="lerr">Feil e-post eller passord</div>' : ''}
+      <button class="btn btn-primary btn-wide-m" type="button" data-go="new">Logg inn</button></form>
+      <p style="margin-top:24px"><a href="#" data-go="register">Ny bruker? Opprett konto</a></p></div>`, { loggedIn:false });
+  },
+  register() {
+    const st = S.state;
+    return shell('login', `<div class="auth"><h1>Opprett konto</h1><p class="meta">Du trenger bare e-post og passord. Vi sender ingen e-post.</p>
+      <form novalidate>
+      <div class="field"><label for="em">E-post</label><input id="em" type="email" autocomplete="email" value="${st!=='normal'?'student@eksempel.no':''}"></div>
+      <div class="field"><label for="pw">Passord</label><p class="help" id="pwh">Minst 8 tegn</p><input id="pw" type="password" autocomplete="new-password" aria-describedby="pwh${st==='pw'?' pwe':''}" ${st==='pw'?'aria-invalid="true"':''}>
+      ${st==='pw' ? '<p class="err" id="pwe"><span aria-hidden="true">⚠ </span>Passordet må ha minst 8 tegn.</p>' : ''}</div>
+      ${st==='exists' ? '<div class="alert" role="alert">Kunne ikke opprette konto. Har du allerede en konto, prøv å logge inn.</div>' : ''}
+      <button class="btn btn-primary btn-wide-m" type="button" data-go="new">Opprett konto</button></form>
+      <p style="margin-top:24px"><a href="#" data-go="login">Har du konto? Logg inn</a></p></div>`, { loggedIn:false });
+  },
+  new() {
+    const st = S.state, filled = st !== 'normal' && st !== 'missing', loading = st === 'loading';
+    const ad = filled ? (st==='short' ? 'test' : 'SOMMERUTVIKLER – WEB\nNordlys Digital AS, Fjordvik\nSommerjobb, 8 uker, heltid. Søknadsfrist: 1. mars.\n\nVi ser etter deg som:\n1. Studerer informatikk, IT eller tilsvarende på bachelornivå\n2. Har erfaring med JavaScript, HTML og CSS\n…') : '';
+    const alert = st==='aierr' ? '<div class="alert" role="alert" tabindex="-1"><strong>Analysen kunne ikke gjøres nå.</strong>CV-en og annonsen står fortsatt i skjemaet. Prøv igjen om litt.<div class="actions"><button class="btn btn-secondary" type="button" data-analyse>Prøv igjen</button></div></div>'
+      : st==='timeout' ? '<div class="alert" role="alert" tabindex="-1"><strong>Analysen tok for lang tid.</strong>CV-en og annonsen står fortsatt i skjemaet. Prøv igjen.<div class="actions"><button class="btn btn-secondary" type="button" data-analyse>Prøv igjen</button></div></div>' : '';
+    const cv = (filled && st!=='badfile')
+      ? `<div class="filebox"><strong>Eksempel-CV: Sara Nguyen Lie (testsett 1)</strong><p class="meta">Tekst funnet: 1 398 tegn. Bare teksten lagres, ikke filen.</p><button class="btn btn-secondary" type="button" style="margin-top:8px" ${loading?'disabled':''} data-state="normal">Bruk egen fil</button></div>`
+      : `<div class="filebox"><label for="cv" class="legend">Velg CV-fil</label><p class="help meta" id="cvh">PDF eller TXT, maks 5 MB</p><input id="cv" type="file" accept=".pdf,.txt" aria-describedby="cvh${st==='badfile'||st==='missing'?' cve':''}" ${st==='badfile'||st==='missing'?'aria-invalid="true"':''}>
+         ${st==='badfile' ? '<p class="err" id="cve"><span aria-hidden="true">⚠ </span>Bare PDF og TXT støttes i denne versjonen.</p>' : st==='missing' ? '<p class="err" id="cve"><span aria-hidden="true">⚠ </span>Velg en CV-fil.</p>' : ''}</div>`;
+    return shell('new', `<h1>Ny analyse</h1>
+      <div class="box box-row"><span>Vil du se hvordan det virker først?</span><button class="btn btn-secondary" type="button" data-state="filled" ${loading?'disabled':''}>Prøv med eksempel</button></div>
+      ${alert}
+      <form novalidate>
+      <h2 class="step-h">1 &nbsp;CV-en din</h2>${cv}
+      <h2 class="step-h"><label for="ad">2 &nbsp;Stillingsannonsen</label></h2><p class="help meta" id="adh">Lim inn hele annonseteksten, minst 100 og maks 10 000 tegn.</p>
+      <textarea id="ad" aria-describedby="adh adc${st==='short'||st==='missing'?' ade':''}" ${st==='short'||st==='missing'?'aria-invalid="true"':''} ${loading?'readonly':''}>${esc(ad)}</textarea>
+      <p class="counter" id="adc">${ad.length.toLocaleString('nb-NO')} / 10 000 tegn</p>
+      ${st==='short' ? '<p class="err" id="ade"><span aria-hidden="true">⚠ </span>Annonsen er for kort. Lim inn minst 100 tegn.</p>' : st==='missing' ? '<p class="err" id="ade"><span aria-hidden="true">⚠ </span>Lim inn annonsen.</p>' : ''}
+      <fieldset ${loading?'disabled':''}><legend>3 &nbsp;Tone i brevforslagene</legend><div class="radios">
+        <label><input type="radio" name="tone"> Formell</label><label><input type="radio" name="tone" checked> Nøytral</label><label><input type="radio" name="tone"> Personlig</label></div></fieldset>
+      ${aiNotice()}
+      <button class="btn btn-primary btn-wide-m" type="button" data-analyse ${loading?'disabled aria-busy="true"':''}>${loading?'<span class="spinner" aria-hidden="true"></span>Analyserer …':'Analyser'}</button>
+      <p role="status" style="margin-top:10px">${loading?'Analyserer … dette kan ta opptil 30 sekunder':''}</p>
+      </form>`);
+  },
+  result() {
+    const st = S.state;
+    if (st==='notfound') return shell('', `<h1>Fant ikke analysen</h1><p><a href="#" data-go="history">Til analysehistorikken</a></p>`);
+    const krav = KRAV.map(k => (st==='unverified' && k.n===2) ? { ...k, s:'delvis', q:null, unver:true } : k);
+    const c = s => krav.filter(k=>k.s===s).length;
+    const score = Math.round((c('dekket') + c('delvis')*0.5) / krav.length * 100 + 1e-9);
+    const pillC = { dekket:['ok','✓','Dekket'], delvis:['part','◐','Delvis'], mangler:['miss','✕','Mangler'] };
+    const cards = krav.map(k => { const p = pillC[k.s]; return `<article class="card" data-s="${k.s}"><div class="card-head"><h3>${k.n}. ${esc(k.t)}</h3>
+      <div class="pills"><span class="pill ${p[0]}"><span aria-hidden="true">${p[1]} </span>${p[2]}</span></div></div>
+      <p class="meta">ATS-relevans: ${k.ats.toLowerCase()} – ${k.atsT}</p>
+      ${k.q ? `<blockquote><span class="lead">Sitat fra CV-en:</span>«${esc(k.q)}»</blockquote><p style="margin:4px 0 0">${esc(k.b)}</p>`
+        : k.unver ? `<p class="meta"><span aria-hidden="true">ⓘ </span>Sitatet kunne ikke bekreftes i CV-en</p><p style="margin:4px 0 0">${esc(k.b)}</p>`
+        : '<p style="margin:8px 0 0"><strong>Ingen dekning i CV-en</strong></p>'}
+      ${k.ai ? `<div class="ai"><span class="ai-label">Forslag fra KI</span>${esc(k.ai)}</div>` : ''}</article>`; }).join('');
+    const pre = st==='example' ? '<div class="note" role="note"><strong>Dette er et eksempelsvar. Det gjelder ikke CV-en du lastet opp.</strong></div>'
+      : st==='long' ? '<div class="note" role="note">CV-en er lengre enn 15 000 tegn. Analysen gjelder bare de første 15 000 tegnene.</div>' : '';
+    return shell('', `<h1>Sommerutvikler – web</h1><p class="meta">Analysert 09.12.2026 · Tone: nøytral</p>
+      <p><a href="#brev" data-jump>Hopp til brevutkast ↓</a></p>${pre}
+      <section class="score" aria-label="Match-score"><div><div class="n">${score} %</div><p class="meta">match-score</p></div>
+        <div style="flex:1;min-width:220px"><div class="bar" aria-hidden="true"><span style="flex:${c('dekket')}"></span><span style="flex:${c('delvis')}"></span><span style="flex:${c('mangler')}"></span></div>
+        <p class="counts"><span aria-hidden="true">✓ </span>${c('dekket')} dekket · <span aria-hidden="true">◐ </span>${c('delvis')} delvis · <span aria-hidden="true">✕ </span>${c('mangler')} mangler</p>
+        <p class="meta">Regnet ut av appen: dekket teller 1, delvis 0,5.</p></div></section>
+      <h2>Krav i annonsen (${krav.length})</h2>
+      <div class="filters" role="group" aria-label="Vis krav med status">
+        <button class="chip" aria-pressed="true" data-f="alle">Alle (${krav.length})</button>
+        <button class="chip" aria-pressed="false" data-f="mangler"><span aria-hidden="true">✕ </span>Mangler (${c('mangler')})</button>
+        <button class="chip" aria-pressed="false" data-f="delvis"><span aria-hidden="true">◐ </span>Delvis (${c('delvis')})</button>
+        <button class="chip" aria-pressed="false" data-f="dekket"><span aria-hidden="true">✓ </span>Dekket (${c('dekket')})</button></div>
+      <div id="cards">${cards}</div><p id="nohit" hidden></p>
+      <h2 id="brev" tabindex="-1">Forslag til søknadsbrevet (${BREV.length})</h2>
+      <div class="ai"><span class="ai-label">Forslag fra KI</span>Huk av det du vil bruke. Utkastet består bare av teksten du velger. Appen skriver ikke noe nytt.</div>
+      <div style="margin-top:12px">${BREV.map((b,i)=>`<label class="sugg"><input type="checkbox" data-b="${i}"><span>${esc(b.t)}<br><span class="meta">Bygger på krav ${b.k}</span></span></label>`).join('')}</div>
+      <h2>Utkast</h2><p class="meta">Bare teksten i forslagene du har huket av.</p>
+      <div class="draft" id="draft" aria-live="off">Huk av minst ett forslag for å lage et utkast.</div>
+      <div class="actions"><button class="btn btn-primary btn-wide-m" id="copy" aria-disabled="true">Kopier utkast</button></div>`);
+  },
+  history() {
+    const empty = S.state==='empty';
+    return shell('history', `<h1>Analysehistorikk</h1><p class="meta">Bare du ser analysene dine. Nyeste først.</p>
+      ${empty ? '<p style="margin-top:24px">Du har ingen analyser ennå. <a href="#" data-go="new">Start en ny analyse</a></p>' :
+      `<table><caption class="sr">Dine analyser</caption><thead><tr><th scope="col">Dato</th><th scope="col">Stilling</th><th scope="col">Match</th><th scope="col"><span class="sr">Handling</span></th></tr></thead>
+      <tbody>${HIST.map(h=>`<tr><td data-l="Dato">${h[0]}</td><td><a href="#" data-go="result">${h[1]}</a></td><td data-l="Match"><strong>${h[2]}</strong></td>
+      <td><button class="btn btn-secondary" data-dlg="one" data-title="${h[1]}">Slett<span class="sr"> ${h[1]}</span></button></td></tr>`).join('')}</tbody></table>
+      <div class="actions" style="margin-top:20px"><button class="btn btn-secondary" data-dlg="all">Slett alle analyser</button></div>`}`);
+  },
+  privacy() {
+    const inn = S.state !== 'out';
+    const P = [['Hva vi lagrer','E-postadressen din, passordet som en hash (ikke i klartekst), og for hver analyse: teksten fra CV-en, annonsen og resultatet. Selve CV-filen lagres ikke.'],
+      ['Kryptert lagring','CV-tekst og resultater krypteres (AES-256-GCM) før de lagres.'],
+      ['Hvem som ser teksten','Med Claude sendes CV-en og annonsen til Anthropic for analyse. I demomodus sendes ingenting ut.'],
+      ['Hvor lenge','Dataene ligger til du sletter dem selv. Det finnes ingen automatisk sletting i denne versjonen.'],
+      ['Slik sletter du','Slett én analyse eller alle i analysehistorikken. Under «Dine data» nedenfor kan du også slette hele kontoen.'],
+      ['Hvis nøkkelen går tapt','Mister appen krypteringsnøkkelen, kan dataene ikke leses igjen.']];
+    return shell('privacy', `<h1>Personvern</h1>${P.map(([h,t])=>`<h2>${h}</h2><p>${t}</p>`).join('')}
+      ${inn ? `<section class="dinedata" aria-labelledby="dd"><h2 id="dd">Dine data</h2><p class="meta">Sletting er endelig og kan ikke angres.</p>
+      <div class="actions"><button class="btn btn-secondary" data-dlg="all">Slett alle analyser</button><button class="btn btn-secondary" data-dlg="account">Slett konto</button></div></section>` : ''}`, { loggedIn: inn });
+  },
+};
+
+const DLG = {
+  one: t => ({ h:`Slette analysen «${t}»?`, p:'CV-teksten, annonsen og resultatet slettes for godt. Det kan ikke angres.', b:'Slett for godt', done:'Analysen er slettet.' }),
+  all: () => ({ h:'Slette alle analysene dine?', p:'Alle 3 analyser med CV-tekst, annonser og resultater slettes for godt. Kontoen din blir værende.', b:'Slett alle for godt', done:'Alle analysene dine er slettet.' }),
+  account: () => ({ h:'Slette kontoen din?', p:'Kontoen og alle analysene dine slettes for godt, og du blir logget ut. Det kan ikke angres.', b:'Slett konto for godt', done:null }),
+};
+
+function openDialog(kind, title, trigger) {
+  const d = DLG[kind](title);
+  const el = document.createElement('dialog');
+  el.setAttribute('aria-labelledby','dh'); el.setAttribute('aria-describedby','dp');
+  el.innerHTML = `<h2 id="dh">${esc(d.h)}</h2><p id="dp">${esc(d.p)}</p><div class="actions"><button class="btn btn-secondary" value="cancel">Avbryt</button><button class="btn btn-danger" value="ok">${d.b}</button></div>`;
+  document.body.appendChild(el);
+  el.showModal(); el.querySelector('[value=cancel]').focus();
+  el.addEventListener('click', e => {
+    const v = e.target.value; if (!v) return;
+    el.close(v);
+  });
+  el.addEventListener('close', () => {
+    const ok = el.returnValue === 'ok'; el.remove();
+    if (!ok) { trigger && trigger.focus(); return; }
+    if (kind === 'account') { set({ screen:'login', state:'deleted' }); return; }
+    if (kind === 'all') { set({ screen:'history', state:'empty' }); say(d.done); return; }
+    trigger.closest('tr').remove(); say(d.done); $('h1').focus?.();
+  });
+}
+
+function say(t) { const l = $('#live'); if (l) { l.textContent = ''; setTimeout(() => l.textContent = t, 50); } }
+
+function render() {
+  const sel = $('#t-state');
+  sel.innerHTML = STATES[S.screen].map(([v,t]) => `<option value="${v}" ${v===S.state?'selected':''}>${t}</option>`).join('');
+  $('#t-screen').value = S.screen; $('#t-mode').value = S.mode; $('#t-width').value = S.width;
+  $('#device').classList.toggle('mobile', S.width === '360');
+  app.innerHTML = R[S.screen]();
+  document.title = ({login:'Logg inn',register:'Opprett konto',new:'Ny analyse',result:'Resultat',history:'Analysehistorikk',privacy:'Personvern'})[S.screen] + ' – CV-assistenten (mockup)';
+  wire();
+}
+function set(o) { Object.assign(S, o); if (o.screen && !o.state) S.state = STATES[S.screen][0][0]; render(); }
+
+function wire() {
+  app.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); set({ screen: a.dataset.go }); $('#main')?.focus(); }));
+  app.querySelectorAll('[data-state]').forEach(b => b.addEventListener('click', () => set({ state: b.dataset.state })));
+  app.querySelectorAll('[data-analyse]').forEach(b => b.addEventListener('click', () => {
+    if (S.state === 'normal' || S.state === 'missing') { set({ state:'missing' }); $('#cv')?.focus(); return; }
+    if (S.state === 'badfile') { $('#cv')?.focus(); return; }
+    if (S.state === 'short') { $('#ad').focus(); return; }
+    set({ state:'loading' }); setTimeout(() => set({ screen:'result', state:'normal' }), 1500);
+  }));
+  const mb = app.querySelector('.menu-btn');
+  if (mb) mb.addEventListener('click', () => { const o = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', o); $('#menu').classList.toggle('open', o); });
+  app.addEventListener('keydown', e => { if (e.key === 'Escape' && mb?.getAttribute('aria-expanded') === 'true') { mb.click(); mb.focus(); } });
+  app.querySelectorAll('[data-dlg]').forEach(b => b.addEventListener('click', () => openDialog(b.dataset.dlg, b.dataset.title, b)));
+  const jump = app.querySelector('[data-jump]');
+  if (jump) jump.addEventListener('click', e => { e.preventDefault(); const h = $('#brev'); h.scrollIntoView(); h.focus(); });
+  app.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+    app.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    let n = 0; app.querySelectorAll('#cards .card').forEach(c => { const show = b.dataset.f === 'alle' || c.dataset.s === b.dataset.f; c.hidden = !show; n += show; });
+    const nh = $('#nohit'); nh.hidden = n > 0; nh.textContent = n ? '' : `Ingen krav har status ${b.dataset.f}.`;
+    say(`Viser ${n} av ${KRAV.length} krav`);
+  }));
+  const boxes = app.querySelectorAll('[data-b]');
+  boxes.forEach(cb => cb.addEventListener('change', () => {
+    const txt = [...boxes].filter(x => x.checked).map(x => BREV[x.dataset.b].t).join(' ');
+    $('#draft').textContent = txt || 'Huk av minst ett forslag for å lage et utkast.';
+    $('#copy').setAttribute('aria-disabled', txt ? 'false' : 'true');
+  }));
+  const copy = $('#copy');
+  if (copy) copy.addEventListener('click', async () => {
+    if (copy.getAttribute('aria-disabled') === 'true') { say('Huk av minst ett forslag for å lage et utkast.'); return; }
+    try { await navigator.clipboard.writeText($('#draft').textContent); copy.textContent = 'Kopiert!'; say('Kopiert!'); setTimeout(() => copy.textContent = 'Kopier utkast', 3000); }
+    catch { say('Kunne ikke kopiere. Merk teksten og trykk Ctrl+C.'); const r = document.createRange(); r.selectNodeContents($('#draft')); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  });
+}
+
+$('#t-screen').addEventListener('change', e => set({ screen: e.target.value }));
+$('#t-state').addEventListener('change', e => set({ state: e.target.value }));
+$('#t-mode').addEventListener('change', e => set({ mode: e.target.value }));
+$('#t-width').addEventListener('change', e => set({ width: e.target.value }));
+// Startvalg kan gis i adressen, f.eks. kjerneflyt.html?screen=result&state=example&width=360
+for (const [k, v] of new URLSearchParams(location.search)) if (k in S) S[k] = v;
+render();
+</script>
+</body>
+</html>
