@@ -198,5 +198,5 @@ Alt annet (database, kryptering, passord, tester) er innebygd i Node 22.
 
 | Navn | Dato |
 |---|---|
-| Mahad Jama | |
+| Mahad Jama | 2026-12-09 |
 | David Chen | |
