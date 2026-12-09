@@ -46,3 +46,27 @@ Ordrett prompt:
 ### Åpne punkter
 - Hvert gruppemedlem fyller inn navn og dato i godkjent-tabellen i `decisions.md`.
 - Bibliotek for PDF-uttrekk og filopplasting velges i arkitekturen. Gruppa må si ja før nye pakker legges til.
+
+## 2026-12-09 kl. 19:22 — Mahad Jama
+
+### Oppgave
+Ordrett prompt:
+
+> Rettelse i decisions.md:
+> 1. Godkjent-tabellen skal ha to linjer, Mahad Jama og David Chen, tomme til vi har sagt ja. Fjern de andre navnene.
+> 2. Der det står «fire personer» eller lignende, skriv «alle i gruppa» i stedet.
+> Dette er en liten rettelse i samme steg, så den skal ikke ha egen rad i KI-loggen. Følg Standard avslutning.
+
+### Plan
+- Finn og rett godkjent-tabellen og alle formuleringer med «fire».
+- Før rettelsen inn i den eksisterende KI-loggraden for 2026-12-09, uten egen rad.
+
+### Resultat
+- `decisions.md`: godkjent-tabellen har nå bare Mahad Jama og David Chen, begge tomme. «ingen av de fire» og «alle fire» er byttet med «alle i gruppa» (avsnitt 1 og 2).
+- `docs/ki-bruk-og-kvalitetssikring.md`: rettelsen er nevnt i raden for 2026-12-09.
+- Commit `fbf5c18`. Ingen kode, så det var ingen tester å kjøre.
+- Linja «**Gruppe:** G05 (…)» øverst i decisions.md har fortsatt alle fire navnene. Den sier ikke «fire personer», så den er ikke endret.
+- Det åpne punktet om godkjenning i issues.md gjelder nå Mahad Jama og David Chen.
+
+### Åpne punkter
+- Mahad Jama og David Chen fyller inn dato i godkjent-tabellen (allerede i issues.md, presisert).
