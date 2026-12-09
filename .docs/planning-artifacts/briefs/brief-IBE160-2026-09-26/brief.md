@@ -1,8 +1,8 @@
 ---
 title: "Product Brief: AI CV & Job Application Assistant"
-status: rev. 2
+status: rev. 3
 created: 2026-09-26
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Product Brief: AI CV & Job Application Assistant
@@ -10,6 +10,7 @@ updated: 2026-12-08
 **Fag:** IBE160 Programmering med KI — Høgskolen i Molde, høsten 2026
 **Gruppe:** G05 — David Chen, Hatem M Eldebsy, Mahad H Jama, Emelie Klingstrøm Johansen
 **Status:** rev. 2 (2026-12-08), oppdatert etter faglærers tilbakemelding av 2026-10-06 ([tilbakemelding-product-brief.md](tilbakemelding-product-brief.md)). Rev. 2 gjelder foran «Decision Points» i [addendum.md](addendum.md).
+**Rev. 3 (2026-12-09):** kort merknad om at [PRD v1](../../prd-cv-assistent/prd-cv-assistent.md) avgjør de fire åpne spørsmålene under «Open Questions». Resten av briefen er uendret.
 
 ## Executive Summary
 
@@ -59,7 +60,7 @@ Et verktøy som tar studentens CV og en spesifikk stillingsannonse, og gir en ga
 Gap-analyse og søknadsbrev tilpasset annonsen er ikke det det eksisterende markedet har standardisert — ATS-nøkkelordscoring er nå hygienefaktor (JobScan, Rezi, Teal, Kickresume og andre gjør det alle). Der dette prosjektet kan differensiere, innenfor et prosjektomfang for et fag:
 
 - **Transparens som en funksjon, ikke en begrensning.** Fordi oppgavens reelle mål inkluderer å lære bort hvordan KI-rekrutteringsscreening fungerer, er det å vise *resonneringen* bak hvert krav og forslag (ikke bare den omskrevne teksten) både det pedagogiske poenget og en reell differensiator mot kommersielle verktøy som gjemmer sin scoringslogikk. Dette er kjernen i v1.
-- **"Hva du bør gjøre med gapet," ikke bare "her er gapet."** Eksisterende verktøy flagger manglende kvalifikasjoner; få kobler det med et konkret neste steg (en ferdighet å nevne, et prosjekt/en erfaring å synliggjøre som studenten allerede har). `[ASSUMPTION: om dette er med i v1 eller et senere trinn er ikke avgjort av gruppa — se Open Questions]`
+- **"Hva du bør gjøre med gapet," ikke bare "her er gapet."** Eksisterende verktøy flagger manglende kvalifikasjoner; få kobler det med et konkret neste steg (en ferdighet å nevne, et prosjekt/en erfaring å synliggjøre som studenten allerede har). Avgjort i rev. 3: med i v1 (se Open Questions).
 - **Bygget for studentens egen dokumenthistorikk (senere trinn).** Å ta inn tidligere søknader lar verktøyet lære studentens egen stemme i stedet for å generere generisk KI-klingende tekst. Dette er ikke med i v1.
 
 ## Who This Serves
@@ -114,6 +115,15 @@ Hvis dette verktøyet fungerer som tiltenkt for faget, er det naturlige neste st
 Ved Høgskolen i Molde spesifikt er et verktøy som er ærlig om hva KI-screening faktisk gjør — i stedet for å love et magisk nøkkelordtrick — også et lite, konkret motsvar til kynismen studenter ofte har til "AI i rekruttering": det kunne plausibelt leve videre etter dette faget som noe skolens karriereveiledning peker studenter til, hvis gruppen ønsket å ta det så langt.
 
 ## Open Questions
+
+> **Avgjort i rev. 3 (2026-12-09)** av [PRD v1](../../prd-cv-assistent/prd-cv-assistent.md):
+>
+> - **Neste steg for gap:** med i v1. Krav som mangler, får et neste steg, og krav som er delvis dekket, får et formuleringsforslag.
+> - **Kryptering i ro:** med i v1. CV-tekst og resultater krypteres (se også [decisions.md](../../decisions.md)).
+> - **Tone/stil:** med i v1 som ett enkelt valg for søknadsbrevet (formell, nøytral eller personlig, med nøytral som standard).
+> - **Nøkkelord som input:** senere trinn.
+>
+> Spørsmålene under står igjen slik de var i rev. 2.
 
 - **«Hva du bør gjøre med gapet» i v1?** Skal gap-analysen foreslå et konkret neste steg for krav som mangler, eller er det et senere trinn?
 - **Kryptering i ro:** oppgaveteksten anbefaler kryptert lagring. Skal v1 kryptere lagrede CV-er, eller holder det med innlogging, sletting og at bare brukeren selv ser sine data?
