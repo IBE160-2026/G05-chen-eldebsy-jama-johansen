@@ -28,7 +28,7 @@ Felles krav som alle valgene må oppfylle (fra brief rev. 2 og faglærers tilbak
 Express serverer fra samme server. Ingen frontend-rammeverk og ikke noe byggesteg.
 
 **Hvorfor:** Ett språk og én verktøykjede for hele appen. Node trengs uansett for BMAD og Claude Code, så
-ingen av de fire må installere noe nytt. Alt kjører i én container på én port, så vi slipper CORS og proxy.
+alle i gruppa har det fra før og trenger ikke installere noe nytt. Alt kjører i én container på én port, så vi slipper CORS og proxy.
 
 | Fordeler | Ulemper |
 |---|---|
@@ -44,7 +44,7 @@ minst to containere. Det er laget for en stor nettbutikk, ikke for én kjernefly
 
 **Valg:** SQLite gjennom modulen `node:sqlite` som følger med Node 22. Databasen er én fil under `data/`.
 
-**Hvorfor:** Ingen databaseserver, ingen konto og ingen nettilgang. Den virker likt hos alle fire og hos sensor.
+**Hvorfor:** Ingen databaseserver, ingen konto og ingen nettilgang. Den virker likt hos alle i gruppa og hos sensor.
 Datamodellen er liten (bruker, CV, annonse, analyse, brevforslag), og brukerne påvirker ikke hverandre.
 SQLite er altså mer enn nok.
 
@@ -198,7 +198,5 @@ Alt annet (database, kryptering, passord, tester) er innebygd i Node 22.
 
 | Navn | Dato |
 |---|---|
+| Mahad Jama | |
 | David Chen | |
-| Hatem M Eldebsy | |
-| Mahad H Jama | |
-| Emelie Klingstrøm Johansen | |
