@@ -1,6 +1,6 @@
 # Åpne punkter
 
-- [ ] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): lag `decisions.md`, `testdata/` og `sprint-status.yaml` som CLAUDE.md viser til
+- [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): lag `decisions.md`, `testdata/` og `sprint-status.yaml` som CLAUDE.md viser til: `testdata/` 2026-12-08, `decisions.md` 2026-12-09. `sprint-status.yaml` er erstattet av BMAD-ticket-strukturen, som lages etter epics (løst 2026-12-09)
 - [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): stien `architecture/technology.md` i CLAUDE.md skal egentlig være `.docs/planning-artifacts/architecture/technology.md` (løst 2026-12-05)
 - [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): legg `data/` til i `.gitignore` (løst 2026-12-05)
 - [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): avklar om KI-dokumentet skal ligge i `docs/` eller `.docs/`: blir i `docs/` (løst 2026-12-05)
@@ -8,3 +8,5 @@
 - [x] 2026-12-05 [claude-md-sensorveiledning-og-regler](999-2026-12-05-16-31-40-claude-md-sensorveiledning-og-regler.md): gruppa fyller inn «vår vurdering» i andre rad i `docs/ki-bruk-og-kvalitetssikring.md`: rad 2 slått sammen med rad 1 (løst 2026-12-05)
 - [ ] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): de andre i gruppa kan legge navnet sitt i egen `_bmad/custom/rules.user.toml`
 - [x] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): sjekk at første BMad-dokument (PRD) havner i `.docs/planning-artifacts/`: løst med `active_initiative` i `_bmad/config.toml` (løst 2026-12-08)
+- [ ] 2026-12-09 [tekniske-beslutninger](996-2026-12-09-19-20-15-tekniske-beslutninger.md): hvert gruppemedlem fyller inn navn og dato i godkjent-tabellen i `.docs/planning-artifacts/decisions.md`
+- [ ] 2026-12-09 [tekniske-beslutninger](996-2026-12-09-19-20-15-tekniske-beslutninger.md): velg bibliotek for PDF-uttrekk og filopplasting i arkitekturen (gruppa sier ja før nye pakker)
