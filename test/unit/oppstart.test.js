@@ -85,9 +85,15 @@ test('NFR-16: oppstarten lager DATA_DIR og app.db med tabellene, også når mapp
   const fil = join(dataDir, 'app.db');
   assert.ok(existsSync(fil), 'DATA_DIR/app.db finnes ikke');
   const { DatabaseSync } = await import('node:sqlite');
+  // Lukkes med en gang, ikke i t.after: hookene kjører i registreringsrekkefølge, så mappa ville blitt
+  // slettet mens fila var åpen, og det gir EPERM på Windows.
   const db = new DatabaseSync(fil, { readOnly: true });
-  t.after(() => db.close());
-  const tabeller = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
+  let tabeller;
+  try {
+    tabeller = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
+  } finally {
+    db.close();
+  }
   for (const navn of ['brukere', 'sesjoner', 'analyser']) assert.ok(tabeller.includes(navn), `${navn} mangler`);
 });
 
@@ -118,7 +124,13 @@ test('NFR-6, AD-7: oppstarten rydder sesjoner som har vært uten aktivitet i mer
   };
   const { utdata, dataDir } = await kjorServer(t, lagGammelSesjon, { stoppNar: /kjører på/ });
   assert.match(utdata, /CV-assistenten kjører på/);
+  // Lukkes før mappa slettes (se NFR-16-testen over).
   const db = openDb(join(dataDir, 'app.db'));
-  t.after(() => db.close());
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sesjoner').get().n, 0);
+  let antall;
+  try {
+    antall = db.prepare('SELECT COUNT(*) AS n FROM sesjoner').get().n;
+  } finally {
+    db.close();
+  }
+  assert.equal(antall, 0);
 });
