@@ -58,6 +58,7 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 - CV-en lastes opp som PDF eller TXT, maks 5 MB. Filtypen avgjøres av innholdet, og filen holdes i minnet og lagres aldri (`lib/cv-text.js`). Bare teksten lagres, kryptert.
 - Annonsen limes inn og må ha 100–10 000 tegn. En CV med mer enn 15 000 tegn kuttes, og resultatet sier fra (M5).
 - Avvises noe, står annonsen og tonen igjen, og ingen KI-kall blir gjort (`lib/routes/analyser.js`).
+- «Prøv med eksempel» fyller inn CV-en og annonsen fra testsett 1, så du kan prøve appen uten egne filer. Tonen for brevforslagene er formell, nøytral eller personlig, og nøytral er valgt fra før.
 
 ## Kryptering og nøkkel
 
