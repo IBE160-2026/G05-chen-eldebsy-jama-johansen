@@ -91,6 +91,16 @@ test('sikkerhetshodene er satt (arkitekturen, Security and privacy)', async (t) 
   assert.equal(res.headers.get('x-powered-by'), null);
 });
 
+test('CSP hindrer at sidene rammes inn i andre sider (clickjacking, code review E01 R5)', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  const csp = (await fetch(`${app.url}/logg-inn`)).headers.get('content-security-policy');
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.match(csp, /base-uri 'none'/);
+  assert.match(csp, /form-action 'self'/);
+});
+
 test('CSS serveres, men HTML-filene med plassholder gjør ikke det', async (t) => {
   const app = await startApp();
   t.after(() => app.close());
