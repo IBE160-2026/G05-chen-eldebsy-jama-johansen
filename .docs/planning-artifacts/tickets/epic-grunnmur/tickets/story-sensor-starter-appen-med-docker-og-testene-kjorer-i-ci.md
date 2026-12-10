@@ -10,7 +10,7 @@ context:
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/decisions.md
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
