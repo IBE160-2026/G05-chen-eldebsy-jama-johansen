@@ -129,3 +129,45 @@ test('FR-12: «Ny analyse» har CV-feltet for PDF og TXT, maks 5 MB', async (t) 
   assert.ok(html.includes('PDF eller TXT, maks 5 MB'));
   assert.ok(html.includes('<script type="module" src="/js/ny-analyse.js"></script>'));
 });
+
+// Story 2-3: «Dine data» og menyen på personvernsiden, og M18 på «Logg inn» (FR-11, UX-4).
+test('FR-11: personvernsiden uten innlogging har menyen for utlogget bruker og ingen «Dine data»', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  const html = await (await fetch(`${app.url}/personvern`)).text();
+  assert.ok(html.includes('<a href="/logg-inn">Logg inn</a>'));
+  assert.ok(!html.includes('id="logg-ut"'));
+  assert.ok(!html.includes('Dine data'));
+  assert.ok(!html.includes('Slett konto'));
+  assert.ok(!/<!--(MENY|DINEDATA)-->/.test(html), 'en plassholder står igjen');
+});
+
+test('FR-11: innlogget har personvernsiden «Logg ut» i menyen og «Slett konto» under «Dine data»', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  const cookie = await app.registrer();
+
+  const html = await (await hent(app, '/personvern', cookie)).text();
+  assert.ok(!html.includes('<a href="/logg-inn">Logg inn</a>'));
+  assert.ok(html.includes('<a href="/ny-analyse">Ny analyse</a>'));
+  assert.ok(html.includes('<a href="/historikk">Analysehistorikk</a>'));
+  assert.ok(html.includes('<a href="/personvern" aria-current="page">Personvern</a>'));
+  assert.ok(html.includes('id="logg-ut"'));
+  assert.match(html, /<section class="dinedata" aria-labelledby="dine-data">\s*<h2 id="dine-data">Dine data<\/h2>/);
+  assert.match(html, /<button type="button" class="btn btn-secondary" id="slett-konto">Slett konto<\/button>/);
+  assert.ok(html.includes('<script type="module" src="/js/personvern.js"></script>'));
+  assert.ok(!/<!--(MENY|DINEDATA)-->/.test(html), 'en plassholder står igjen');
+});
+
+test('FR-11: /logg-inn?slettet=1 viser M18 i en statusregion, /logg-inn gjør det ikke', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  const etter = await (await fetch(`${app.url}/logg-inn?slettet=1`)).text();
+  assert.ok(etter.includes('<div class="note" role="status">Kontoen din og alle analysene dine er slettet.</div>'));
+  assert.ok(!etter.includes('<!--STATUS-->'));
+
+  const vanlig = await (await fetch(`${app.url}/logg-inn`)).text();
+  assert.ok(!vanlig.includes('Kontoen din og alle analysene dine er slettet.'));
+});
