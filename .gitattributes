@@ -1,0 +1,2 @@
+# PDF-er er binære. Git skal ikke endre linjeskift i dem (test/fixtures/bilde.pdf er ren ASCII).
+*.pdf binary
