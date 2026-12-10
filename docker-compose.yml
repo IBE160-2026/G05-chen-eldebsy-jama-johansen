@@ -8,6 +8,11 @@ services:
     env_file:
       - path: .env
         required: false
+    # Disse vinner over .env, så en kopi av .env.example ikke kan gjøre appen utilgjengelig (AD-13).
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATA_DIR: /app/data
     volumes:
       - cv-data:/app/data
     restart: unless-stopped

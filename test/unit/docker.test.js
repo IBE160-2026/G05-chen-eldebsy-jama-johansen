@@ -47,3 +47,21 @@ test('.dockerignore holder hemmeligheter, data, tester og dokumentasjon utenfor 
   // testdata/ trengs av demomodus og «Prøv med eksempel» (arkitekturen, Dockerfile).
   assert.ok(!ignorert.has('testdata'), 'testdata må være med i bildet');
 });
+
+test('docker-compose.yml: HOST, PORT og DATA_DIR settes i environment, så en .env ikke kan overstyre dem (code review E01 R1)', () => {
+  // env_file sender også tomme linjer som HOST= videre, og de vinner over ENV i Dockerfile.
+  // Verdiene under environment: vinner over env_file.
+  const dc = les('docker-compose.yml');
+  const blokk = /^\s+environment:\s*\n((?:\s{6,}.+\n?)+)/m.exec(dc);
+  assert.ok(blokk, 'docker-compose.yml mangler environment:');
+  assert.match(blokk[1], /HOST:\s*"?0\.0\.0\.0"?/);
+  assert.match(blokk[1], /PORT:\s*"3000"/);
+  assert.match(blokk[1], /DATA_DIR:\s*\/app\/data/);
+});
+
+test('.env.example: valgfrie variabler står kommentert ut, så en kopi ikke sender tomme verdier (code review E01 R1)', () => {
+  const aktive = linjer(les('.env.example'));
+  for (const navn of ['PORT', 'HOST', 'DATA_DIR']) {
+    assert.ok(!aktive.some((l) => l.startsWith(`${navn}=`)), `${navn}= må være kommentert ut`);
+  }
+});
