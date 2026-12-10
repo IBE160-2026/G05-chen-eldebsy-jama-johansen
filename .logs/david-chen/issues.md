@@ -13,7 +13,16 @@
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-C: godkjenningstabell for arkitekturen (løst 2026-12-10, tabell i arkitekturen)
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-4: legge @axe-core/playwright i pakkelista i decisions.md (Mahad) (løst 2026-12-10, pakkelista i decisions.md)
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — David må godkjenne PRD, UX og arkitektur (løst 2026-12-10)
-- [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — E01: installere pakkene med eksakt versjon og kjøre npm audit
+- [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — E01: installere pakkene med eksakt versjon og kjøre npm audit (løst 2026-12-10)
 - [ ] 2026-12-10 [epics-og-stories](992-2026-12-10-10-29-47-epics-og-stories.md) — gruppa må godkjenne de 18 storyene (refined: false til da)
-- [ ] 2026-12-10 [epics-og-stories](992-2026-12-10-10-29-47-epics-og-stories.md) — OQ-6: brevforslag for alle tre tonene eller bare nøytral i mock-svarene (blokkerer 1-3)
+- [x] 2026-12-10 [epics-og-stories](992-2026-12-10-10-29-47-epics-og-stories.md) — OQ-6: brevforslag for alle tre tonene eller bare nøytral i mock-svarene (blokkerer 1-3) (løst 2026-12-10)
 - [ ] 2026-12-10 [epics-og-stories](992-2026-12-10-10-29-47-epics-og-stories.md) — 3-1, 4-1 og 4-2 er nær grensen for én økt; del ved behov
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Må avgjøres (gruppa): tegnavtrykket godtar omstokkede tegn (AD-5); anbefalt å skrive README presist (code review E01 A1)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Må avgjøres (gruppa): mock-svarene skriver «Hun/Han» ut fra navnet; anbefalt å bruke navnet eller «CV-en», også i prompten i 4-2 (E01 A2)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Må avgjøres (gruppa): CI bygger aldri Docker-imaget; anbefalt en jobb som venter på healthy (E01 A3)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Må avgjøres (gruppa): ENCRYPTION_KEY ulik eksisterende nøkkelfil gjør hele historikken 500; anbefalt stopp ved oppstart nå, tåle uleselige rader i 6-1 (E02 A1)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Utsatt til 4-2: Claude-modus har aiClient null, og testen «ingen kall ut» må bruke en ekte klient (E01 U1)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Utsatt til 4-1: FR-3/FR-4 og M11 synes ikke i appen ennå, og ingen test bygger createApp med mock-klienten (E01 U2, U3)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Utsatt: ingen SIGTERM-håndtering, så docker compose down venter 10 s (E01 U4)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Utsatt: konfigurasjonen valideres ikke, f.eks. PORT=abc gir NaN (E01 U5)
+- [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Utsatt til 4-1/6-1: lesSikkert må bli async når handlerne blir async (E02 U1)

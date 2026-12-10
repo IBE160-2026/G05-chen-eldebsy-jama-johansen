@@ -103,9 +103,9 @@
       { "nr": 1, "tekst": "Jeg studerer IT og digitalisering ved Fjordvik høgskole, og jeg gleder meg til å bruke det jeg har lært i et ekte utviklingsteam.", "kravNr": [1] },
       { "nr": 2, "tekst": "Prosjektet jeg er mest fornøyd med, er bookingsystemet for studentlag som vi laget i JavaScript, HTML og CSS.", "kravNr": [2] },
       { "nr": 3, "tekst": "Jeg tok ansvar for databasedesignet i det prosjektet, og databaser er noe av det jeg synes er mest interessant.", "kravNr": [3] },
-      { "nr": 4, "tekst": "Vi var fire på teamet, og jeg lærte mye av å samarbeide gjennom Git og pull requests på GitHub.", "kravNr": [4] },
-      { "nr": 5, "tekst": "Jeg ble nysgjerrig på API-er da jeg laget en værapp i Python som henter data fra et åpent API.", "kravNr": [6] },
-      { "nr": 6, "tekst": "I jobben i IT-brukerstøtten hjelper jeg studenter med pålogging, skriver og trådløst nett, og jeg liker å gjøre tekniske ting enkle å forstå.", "kravNr": [8] }
+      { "nr": 4, "tekst": "Vi var fire på teamet, og vi samarbeidet gjennom Git og pull requests på GitHub.", "kravNr": [4] },
+      { "nr": 5, "tekst": "Jeg har også laget en værapp i Python som henter data fra et åpent API og viser varsel.", "kravNr": [6] },
+      { "nr": 6, "tekst": "Ved siden av studiet jobber jeg i IT-brukerstøtten, der jeg hjelper studenter med pålogging, skriver og trådløst nett.", "kravNr": [8] }
     ]
   }
 }

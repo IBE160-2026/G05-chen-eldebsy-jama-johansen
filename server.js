@@ -46,7 +46,13 @@ if (nokkel) {
   const app = createApp({ config, db, aiClient, log, nokkel });
   app.locals.sessions.startRydding();
 
-  app.listen(config.port, config.host, () => {
+  // Express 5 gir feilen til callbacken, for eksempel når porten er opptatt. Da stopper oppstarten
+  // med én linje, slik som ved en ugyldig nøkkel (AD-6).
+  app.listen(config.port, config.host, (err) => {
+    if (err) {
+      log.stopp(`Appen kan ikke lytte på ${config.host}:${config.port} (${err.code ?? 'ukjent feil'}). Er porten opptatt? Velg en annen PORT.`);
+      process.exit(1);
+    }
     log.start({ modus: config.modus, host: config.host, port: config.port });
   });
 }

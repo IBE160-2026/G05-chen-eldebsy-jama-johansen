@@ -78,3 +78,47 @@ test('NFR-2: uten ENCRYPTION_KEY starter appen og lager data/encryption.key med 
   // Windows har ikke Unix-tilganger. CI og Docker kjører Linux, der sjekken gjelder.
   if (process.platform !== 'win32') assert.equal(statSync(fil).mode & 0o777, 0o600);
 });
+
+test('NFR-16: oppstarten lager DATA_DIR og app.db med tabellene, også når mappa ikke finnes (code review E01 R3)', async (t) => {
+  const { utdata, dataDir } = await kjorServer(t, () => ({}), { stoppNar: /kjører på/ });
+  assert.match(utdata, /CV-assistenten kjører på/);
+  const fil = join(dataDir, 'app.db');
+  assert.ok(existsSync(fil), 'DATA_DIR/app.db finnes ikke');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(fil, { readOnly: true });
+  t.after(() => db.close());
+  const tabeller = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
+  for (const navn of ['brukere', 'sesjoner', 'analyser']) assert.ok(tabeller.includes(navn), `${navn} mangler`);
+});
+
+test('en opptatt port gir exit-kode 1 og ingen «kjører på»-linje (code review E01 R7)', async (t) => {
+  const { createServer } = await import('node:net');
+  const opptatt = createServer();
+  await new Promise((ok) => opptatt.listen(0, '127.0.0.1', ok));
+  t.after(() => opptatt.close());
+  const port = String(opptatt.address().port);
+
+  const { kode, utdata } = await kjorServer(t, () => ({ PORT: port, HOST: '127.0.0.1' }));
+  assert.equal(kode, 1);
+  assert.doesNotMatch(utdata, /kjører på/);
+  assert.match(utdata, new RegExp(port));
+  assert.doesNotMatch(utdata, /\bat .+:\d+:\d+/);
+});
+
+test('NFR-6, AD-7: oppstarten rydder sesjoner som har vært uten aktivitet i mer enn 8 timer (code review E02 R2)', async (t) => {
+  const { openDb } = await import('../../lib/db.js');
+  const lagGammelSesjon = (dataDir) => {
+    mkdirSync(dataDir, { recursive: true });
+    const db = openDb(join(dataDir, 'app.db'));
+    db.prepare("INSERT INTO brukere (id, epost, passord_hash) VALUES (99, 'gammel@eksempel.no', 'scrypt$x')").run();
+    const niTimerSiden = new Date(Date.now() - 9 * 60 * 60 * 1000).toISOString();
+    db.prepare('INSERT INTO sesjoner (token_hash, bruker_id, opprettet, sist_aktiv) VALUES (?, 99, ?, ?)').run('gammel', niTimerSiden, niTimerSiden);
+    db.close();
+    return {};
+  };
+  const { utdata, dataDir } = await kjorServer(t, lagGammelSesjon, { stoppNar: /kjører på/ });
+  assert.match(utdata, /CV-assistenten kjører på/);
+  const db = openDb(join(dataDir, 'app.db'));
+  t.after(() => db.close());
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sesjoner').get().n, 0);
+});

@@ -1,7 +1,7 @@
 ---
 title: "Testbrukeren og eksempelanalysen finnes etter oppstart, kryptert"
 ticket: 2
-status: in-review
+status: done
 assignee: "Mahad H Jama"
 ---
 

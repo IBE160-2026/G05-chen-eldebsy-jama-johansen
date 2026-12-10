@@ -1,7 +1,7 @@
 ---
 title: "Appen starter lokalt i demomodus med database og sider"
 ticket: 1
-status: in-review
+status: done
 assignee: "Mahad H Jama"
 ---
 

@@ -240,6 +240,18 @@ test('NFR-6: sist_aktiv 8 t + 1 min tilbake gir 302 til /logg-inn?utlopt=1, og s
   assert.ok(!(await (await fetch(`${app.url}/logg-inn`)).text()).includes(MELDINGER.M15));
 });
 
+test('NFR-6: / med utløpt sesjon sender også til /logg-inn?utlopt=1, så M15 vises (code review E02 R4)', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  const cookie = await app.registrer('rot-gammel@eksempel.no');
+  app.db.prepare('UPDATE sesjoner SET sist_aktiv = ?').run(new Date(Date.now() - (8 * 60 + 1) * MIN).toISOString());
+
+  const res = await fetch(`${app.url}/`, { headers: { Cookie: cookie }, redirect: 'manual' });
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), '/logg-inn?utlopt=1');
+});
+
 test('NFR-6: utløpt sesjon mot API-et gir 401', async (t) => {
   const app = await startApp();
   t.after(() => app.close());
@@ -287,4 +299,29 @@ test('NFR-3: e-post og passord havner ikke i loggen', async (t) => {
   const logg = app.logLines.join('\n');
   assert.ok(!logg.includes('logg.sjekk'));
   assert.ok(!logg.includes('hemmelig'));
+});
+
+test('FR-8: 10 samtidige feil forsøk slipper ikke forbi sperren (code review E02 R1)', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  await app.registrer('samtidig@eksempel.no', 'passord123');
+  const svar = await Promise.all(
+    Array.from({ length: 10 }, (_, i) => app.post('/api/logg-inn', { epost: 'samtidig@eksempel.no', passord: `feil-${i}-passord` })),
+  );
+  const statuser = svar.map((r) => r.status);
+  assert.equal(statuser.filter((s) => s === 401).length, 5, `statuser: ${statuser}`);
+  assert.equal(statuser.filter((s) => s === 429).length, 5, `statuser: ${statuser}`);
+});
+
+test('FR-8: riktig passord etter 4 feil nullstiller telleren (code review E02 R1)', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  await app.registrer('fire@eksempel.no', 'passord123');
+  for (let i = 0; i < 4; i++) await app.post('/api/logg-inn', { epost: 'fire@eksempel.no', passord: 'feil-passord' });
+  assert.equal((await app.post('/api/logg-inn', { epost: 'fire@eksempel.no', passord: 'passord123' })).status, 200);
+  for (let i = 0; i < 4; i++) {
+    assert.equal((await app.post('/api/logg-inn', { epost: 'fire@eksempel.no', passord: 'feil-passord' })).status, 401);
+  }
 });

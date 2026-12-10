@@ -104,3 +104,14 @@ test('FR-10: analyse-rutene gir 401 uten innlogging', async (t) => {
     assert.equal((await res.json()).feil.kode, 'ikke_innlogget');
   }
 });
+
+test('en ødelagt prosentkoding i stien gir 400, ikke 500 serverfeil (code review E01 R6)', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  await app.seed();
+
+  const cookie = await app.loggInn(TESTBRUKER.epost, TESTBRUKER.passord);
+  const res = await app.get('/api/analyser/%E0', { cookie });
+  assert.equal(res.status, 400);
+  assert.equal((await res.json()).feil.kode, 'ugyldig_foresporsel');
+});

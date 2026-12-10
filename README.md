@@ -48,7 +48,7 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 
 - Passord lagres bare som scrypt-hash med tilfeldig salt (`lib/users.js`).
 - Sesjonen ligger i cookien `sid` (`HttpOnly`, `SameSite=Lax`). Databasen har bare en SHA-256-hash av tokenet. Sesjonen utløper etter 8 timer uten aktivitet (`lib/sessions.js`).
-- Etter 5 feilede innlogginger med samme e-post på 15 minutter må du vente 15 minutter. Telleren ligger i minnet og nullstilles når appen startes på nytt.
+- Etter 5 feilede innlogginger med samme e-post på 15 minutter er innloggingen sperret til det er gått 15 minutter siden den første av dem. Telleren ligger i minnet og nullstilles når appen startes på nytt.
 - Under «Personvern» → «Dine data» kan du slette kontoen for godt. Brukeren, sesjonene og alle analysene slettes med `ON DELETE CASCADE`, og databasen har `PRAGMA secure_delete = ON` (`lib/db.js`). Etterpå er du logget ut. Testbrukeren kan også slettes, og den kommer tilbake neste gang appen starter.
 - «Personvern» er åpen for alle og sier hva som lagres, at det lagres kryptert, hva som sendes til Anthropic, hvor lenge dataene ligger, hvordan du sletter dem og hva som skjer hvis nøkkelen går tapt. «Ny analyse» sier i demomodus at ingenting sendes ut, og i Claude-modus at CV-en og annonsen sendes til Anthropic (`lib/pages.js`). Sidene henter ingen skrifter, skript eller bilder fra andre domener.
 - Sidene «Ny analyse», «Resultat» og «Analysehistorikk» krever innlogging, og det gjør også alle `/api`-ruter unntatt `meta`, `registrer` og `logg-inn`.

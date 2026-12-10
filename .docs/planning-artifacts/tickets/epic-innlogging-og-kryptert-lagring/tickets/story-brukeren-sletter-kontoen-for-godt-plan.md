@@ -1,7 +1,7 @@
 ---
 title: "Brukeren sletter kontoen for godt"
 ticket: 3
-status: in-review
+status: done
 assignee: "Mahad H Jama"
 ---
 
