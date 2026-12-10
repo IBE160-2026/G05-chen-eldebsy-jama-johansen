@@ -72,6 +72,7 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 - Ved hvert krav som er delvis dekket, står et formuleringsforslag, og ved hvert krav som mangler, et neste steg. Begge står i en lilla boks merket «Forslag fra KI». Forslagene skal ikke påstå erfaring som ikke står i CV-en.
 - Under kravene står «Forslag til søknadsbrevet»: ett brevforslag per krav som er dekket eller delvis, i tonen du valgte, og hvert med «Bygger på krav …». Lenken «Hopp til brevutkast ↓» øverst på resultatsiden går rett dit.
 - Et brevforslag som bare bygger på krav som mangler, fjernes av koden (`ryddBrevforslag()` i `lib/analyze.js`). Det skjer etter sitatsjekken, så et krav som settes ned til «mangler», tar med seg forslaget sitt.
+- Huk av forslagene du vil bruke. Utkastet under består bare av teksten i dem, i samme rekkefølge som i lista, og «Kopier utkast» legger det på utklippstavlen. Avhukingen lagres ikke, så den er borte neste gang du åpner analysen. Appen skriver ikke hele søknadsbrevet for deg.
 
 ## Analyse med Claude
 

@@ -1,7 +1,7 @@
 ---
 title: "Brukeren setter sammen og kopierer et brevutkast"
 ticket: 2
-status: in-progress
+status: in-review
 assignee: "David Chen"
 ---
 
@@ -28,6 +28,7 @@ Ingen nye pakker.
 - **Rekkefølge:** rekkefølgen i lista, ikke rekkefølgen brukeren huket av i
 - **Knappen uten avkrysning** er `aria-disabled`, ikke `disabled`, så den fortsatt kan få fokus. Et trykk da sier «Huk av minst ett forslag for å lage et utkast.» i statusregionen
 - **Utkastet kan ikke redigeres** (EXPERIENCE.md). Se åpne spørsmål
+- **M13b** vises i en `role="alert"` under knappen. M13a står på knappen i 3 sekunder og i en skjult statusregion
 
 ## Åpne spørsmål til gruppa (fra guidens steg 17, ikke bygget)
 
@@ -39,4 +40,17 @@ Samme spørsmål som i planen for 5-1. De som gjelder utkastet:
 
 ## Akseptkriteriene
 
-Fylles ut etter at testene er kjørt.
+Testene ble skrevet først og sett røde: `utkast.test.js` fant ikke `public/js/felles/utkast.js`, og alle 5 Playwright-testene feilet. Én test feilet også etter koden: Playwright venter på at en knapp med `aria-disabled="true"` blir aktiv før den klikker. Appen var riktig, så testen klikker nå med `force` og sjekker i tillegg at knappen kan få fokus.
+
+| Krav | Sjekket med | Resultat |
+|---|---|---|
+| FR-34 Utkast i rekkefølge | `utkast.test.js`, `utkast.spec.js` | Forslag 3 og 1 huket av gir forslag 1 + forslag 3, både i `lagUtkast()` og i nettleseren |
+| FR-34 Ingen ny tekst | `utkast.test.js` | Utkastet minus teksten i de valgte forslagene er tomt. Ingen linjeskift og ingen doble mellomrom |
+| FR-34 Ikke lagret | `utkast.spec.js` | Etter ny åpning er ingen bokser huket av, utkastet viser teksten for ingen valgt, og `localStorage` og `sessionStorage` er tomme. Serveren får ingen forespørsel om avhuking |
+| FR-34 Ingen valgt | `utkast.spec.js` | «Huk av minst ett forslag for å lage et utkast.» og `aria-disabled="true"`. Et trykk kopierer ingenting og sier teksten i statusregionen |
+| FR-35 Kopier | `utkast.spec.js` | Utklippstavlen har forslag 1 og 3. Knappen og statusregionen viser «Kopiert!» (M13a), og knappen går tilbake til «Kopier utkast» |
+| FR-35 Feil | `utkast.spec.js` | En utklippstavle som avviser, gir M13b, og utkastteksten er markert |
+| FR-42 Tastatur | `utkast.spec.js` | Mellomrom huker av en boks, og utkastet oppdateres |
+| Verify i storyen | `utkast.spec.js` og skjermbilde på 360 px | Forslag 1 og 3 i sett 1, «Kopier utkast», og teksten i utklippstavlen er forslag 1 og 3 i rekkefølge |
+
+`npm test`: 359 av 359 grønne. Playwright: 51 av 51 grønne (i sky-økten med den forhåndsinstallerte Chromium via en lokal innpakning av `playwright.config.js`, som ikke ligger i repoet). En axe-sjekk (WCAG 2.1 AA) av resultatsiden med to forslag huket av fant ingen brudd på 1100 px eller 360 px, og siden ruller ikke vannrett på 360 px. Storyen gjelder ikke Docker.
