@@ -29,6 +29,8 @@
         <button class="btn btn-secondary" type="button" id="prov-eksempel">Prøv med eksempel</button>
       </div>
       <form id="analyse-skjema" novalidate>
+        <!-- Feilboks øverst i skjemaet: KI-feil, tidsavbrudd og nettverksfeil (EXPERIENCE.md, «KI-feil», 4-2). -->
+        <div id="skjemafeil" role="alert"></div>
         <h2 class="step-h">1 &nbsp;CV-en din</h2>
         <div class="filebox" id="egen-fil">
           <label for="cv" class="legend">Velg CV-fil</label>
@@ -58,8 +60,9 @@
           <strong>Hvor teksten din går</strong>
           <p><!--ANTHROPIC-TEKST--></p>
         </div>
-        <div id="skjemafeil" role="alert"></div>
-        <button class="btn btn-primary btn-wide-m" type="submit">Analyser</button>
+        <button class="btn btn-primary btn-wide-m" type="submit"><span class="spinner" aria-hidden="true" hidden></span><span id="analyser-tekst">Analyser</span></button>
+        <!-- Ventetekst mens analysen pågår (FR-30). Tom ellers. -->
+        <p class="venter" id="venter" role="status"></p>
       </form>
     </main>
     <footer>

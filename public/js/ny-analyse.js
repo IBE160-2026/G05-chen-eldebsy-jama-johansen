@@ -3,6 +3,8 @@
 // Nettleseren sjekker først, med de samme tekstene og grensene som serveren (lib/messages.js,
 // lib/validate.js). Serveren sjekker alt på nytt, og filtypen avgjøres av innholdet der (AD-11).
 // Skjemaet sendes med fetch, så annonsen og tonen står igjen ved feil (FR-19).
+// Story 4-2: mens analysen pågår, vises spinner og ventetekst, og feltene er låst (FR-30). Feiler KI-kallet,
+// vises M6, M7 eller M8 øverst i skjemaet med «Prøv igjen», og alt brukeren fylte inn, står igjen (FR-29).
 import { MELDINGER } from './messages.js';
 import { nullstillFeil, visFeltfeil, visFeilboks } from './felles/skjema.js';
 
@@ -21,6 +23,12 @@ const knapp = form.querySelector('button[type="submit"]');
 const egenFil = document.getElementById('egen-fil');
 const eksempelCv = document.getElementById('eksempel-cv');
 const eksempelFelt = eksempelCv.querySelector('input[name="eksempel"]');
+const spinner = knapp.querySelector('.spinner');
+const knappetekst = document.getElementById('analyser-tekst');
+const venter = document.getElementById('venter');
+
+// Feilkodene fra KI-kallet (arkitekturen, API). De får feilboksen med «Prøv igjen».
+const KI_FEIL = new Set(['ki_feil', 'ki_tidsavbrudd', 'ki_ugyldig_svar']);
 
 /** Er eksempelet valgt, sendes eksempel=sett-1 og ingen fil. Det deaktiverte feltet sendes ikke. */
 const brukerEksempel = () => !eksempelFelt.disabled;
@@ -100,6 +108,43 @@ cv.addEventListener('change', () => {
 annonse.addEventListener('input', oppdaterTeller);
 oppdaterTeller();
 
+/**
+ * Låser skjemaet mens analysen pågår (FR-30). Annonsen blir readonly, så den kan leses. Knapper, filfelt
+ * og radioknapper blir deaktivert. Bare elementene som var aktive, merkes og åpnes igjen etterpå,
+ * så for eksempel filfeltet blir værende deaktivert når eksempel-CV-en er valgt.
+ */
+function lasSkjema(last) {
+  form.setAttribute('aria-busy', String(last));
+  annonse.readOnly = last;
+  spinner.hidden = !last;
+  knappetekst.textContent = last ? MELDINGER.analyserer : 'Analyser';
+  venter.textContent = last ? MELDINGER.venting : '';
+  const elementer = document.querySelectorAll('main button, #analyse-skjema input');
+  for (const el of elementer) {
+    if (last && !el.disabled) {
+      el.disabled = true;
+      el.dataset.last = '';
+    } else if (!last && 'last' in el.dataset) {
+      el.disabled = false;
+      delete el.dataset.last;
+    }
+  }
+}
+
+/** Feilboksen øverst i skjemaet med meldingen og «Prøv igjen», som sender skjemaet på nytt (FR-29). */
+function visKiFeil(melding) {
+  const tekst = document.createElement('p');
+  tekst.textContent = melding;
+  const provIgjen = document.createElement('button');
+  provIgjen.type = 'button';
+  provIgjen.className = 'btn btn-secondary';
+  provIgjen.textContent = MELDINGER.provIgjen;
+  provIgjen.addEventListener('click', () => form.requestSubmit());
+  feilboks.replaceChildren(tekst, provIgjen);
+  feilboks.classList.add('alert');
+  provIgjen.focus();
+}
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   nullstillFeil(form, feilboks);
@@ -111,21 +156,25 @@ form.addEventListener('submit', async (event) => {
   if (annonseFeil) feil.push([annonse, annonseFeil]);
   if (feil.length > 0) return visFeil(feil);
 
-  knapp.disabled = true;
+  // Skjemadataene hentes før feltene låses, fordi deaktiverte felt ikke sendes.
+  const data = new FormData(form);
+  lasSkjema(true);
   let svar;
   try {
-    const res = await fetch('/api/analyser', { method: 'POST', body: new FormData(form) });
+    const res = await fetch('/api/analyser', { method: 'POST', body: data });
     svar = { status: res.status, body: await res.json().catch(() => ({})) };
   } catch {
     svar = { status: 0, body: {} };
   }
-  knapp.disabled = false;
 
   if (svar.status === 201 && svar.body.id) {
+    // Skjemaet står låst til neste side er lastet.
     window.location.assign(`/analyse/${encodeURIComponent(svar.body.id)}`);
     return;
   }
-  const { felt, melding } = svar.body.feil ?? {};
+  lasSkjema(false);
+  const { kode, felt, melding } = svar.body.feil ?? {};
+  if (KI_FEIL.has(kode)) return visKiFeil(melding);
   const element = felt && document.getElementById(felt);
   if (!element) return visFeilboks(feilboks, melding ?? NETTVERKSFEIL);
   // Nettleseren beholder ikke en avvist fil, så CV-feltet må velges på nytt (UX).

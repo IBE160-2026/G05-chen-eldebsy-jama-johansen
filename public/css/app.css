@@ -634,3 +634,48 @@ dialog h2 {
     justify-content: flex-start;
   }
 }
+
+/* Ventetilstand på «Ny analyse» (story 4-2, FR-30, EXPERIENCE.md «Laster»). Spinneren er den eneste animasjonen,
+   og med prefers-reduced-motion står den stille, så teksten bærer meldingen. */
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: var(--space-2);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: snurr 0.8s linear infinite;
+}
+
+.spinner[hidden] {
+  display: none;
+}
+
+@keyframes snurr {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+/* Statusregionen står alltid i DOM-en og vises bare med tekst. Den skjules ikke med display: none,
+   fordi skjermlesere da kan la være å lese opp teksten når den kommer. */
+.venter {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+}
+
+/* Feilboksen med «Prøv igjen» (FR-29). */
+#skjemafeil.alert p {
+  margin: 0 0 var(--space-3);
+}
+
+/* Låste felt mens analysen pågår: annonsen er readonly og skal se låst ut. */
+textarea[readonly] {
+  background: var(--color-surface-subtle);
+}

@@ -33,8 +33,9 @@ export default defineConfig({
         ANTHROPIC_API_KEY: '',
       },
     },
-    // Claude-modus med en falsk nøkkel, bare for å se teksten om Anthropic (FR-40, story 6-2).
-    // Testene laster bare sider her, så ingen KI-kall gjøres og ingenting går ut på nettet (NFR-17).
+    // Claude-modus med en falsk nøkkel: teksten om Anthropic (FR-40, story 6-2) og ventetilstanden og
+    // KI-feil (FR-29, FR-30, story 4-2). KI_KLIENT=stub gir en treg stub i stedet for Claude, så ingenting
+    // går ut på nettet (NFR-17). Stubben godtas bare med NODE_ENV=test (lib/config.js).
     {
       command: 'node server.js',
       url: `http://127.0.0.1:${CLAUDE_PORT}/api/meta`,
@@ -44,6 +45,8 @@ export default defineConfig({
         HOST: '127.0.0.1',
         DATA_DIR: claudeDataDir,
         ANTHROPIC_API_KEY: 'sk-ant-falsk-nokkel-for-test',
+        NODE_ENV: 'test',
+        KI_KLIENT: 'stub',
       },
     },
   ],
