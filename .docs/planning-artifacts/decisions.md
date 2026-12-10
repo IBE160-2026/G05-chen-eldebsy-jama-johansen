@@ -188,9 +188,12 @@ Bare dette er planlagt. Nye pakker legges til først etter at gruppa har sagt ja
 
 - `express`: webserver.
 - `@anthropic-ai/sdk`: KI-kall.
-- Et bibliotek for å hente tekst ut av PDF (velges i arkitekturen, ett bibliotek, jf. faglærers tilbakemelding).
-- Et bibliotek for filopplasting (f.eks. `multer`, velges i arkitekturen).
+- `pdfjs-dist` 6.5.438: tekst ut av PDF (valgt i arkitekturen AD-11, ja fra gruppa 2026-12-10).
+- `multer` 2.5.0: filopplasting (valgt i arkitekturen AD-11, ja fra gruppa 2026-12-10). Ikke 2.0.x, som har kjente sårbarheter.
 - `@playwright/test` (bare for utvikling).
+- `@axe-core/playwright` (bare for utvikling): WCAG-sjekk i Playwright (NFR-21, ja fra gruppa 2026-12-10).
+
+Versjonene låses eksakt i `package.json`, og `npm audit` kjøres etter installasjonen.
 
 Alt annet (database, kryptering, passord, tester) er innebygd i Node 22.
 
@@ -200,3 +203,9 @@ Alt annet (database, kryptering, passord, tester) er innebygd i Node 22.
 |---|---|
 | Mahad Jama | 2026-12-09 |
 | David Chen | 2026-12-10 |
+
+## Endringer
+
+| Dato | Endring | Avgjort av |
+|---|---|---|
+| 2026-12-10 | Pakkelista: `pdfjs-dist`, `multer` 2.5.0 og `@axe-core/playwright` lagt til (OQ-3 og OQ-4 i PRD-en, OQ-B i arkitekturen) | Mahad Jama og David Chen |
