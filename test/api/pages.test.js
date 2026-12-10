@@ -138,7 +138,8 @@ test('FR-11: personvernsiden uten innlogging har menyen for utlogget bruker og i
   const html = await (await fetch(`${app.url}/personvern`)).text();
   assert.ok(html.includes('<a href="/logg-inn">Logg inn</a>'));
   assert.ok(!html.includes('id="logg-ut"'));
-  assert.ok(!html.includes('Dine data'));
+  // Avsnittet «Slik sletter du» nevner «Dine data» (6-2), men selve boksen skal ikke finnes.
+  assert.ok(!html.includes('id="dine-data"'));
   assert.ok(!html.includes('Slett konto'));
   assert.ok(!/<!--(MENY|DINEDATA)-->/.test(html), 'en plassholder står igjen');
 });
@@ -170,4 +171,74 @@ test('FR-11: /logg-inn?slettet=1 viser M18 i en statusregion, /logg-inn gjør de
 
   const vanlig = await (await fetch(`${app.url}/logg-inn`)).text();
   assert.ok(!vanlig.includes('Kontoen din og alle analysene dine er slettet.'));
+});
+
+// Story 6-2: teksten om Anthropic ved skjemaet (FR-40, NFR-8, UX-9) og personvernsiden (FR-41).
+const TEKST_DEMO = 'I demomodus sendes ingenting ut. Svaret kommer fra lagrede eksempelsvar.';
+const TEKST_CLAUDE = 'CV-en og annonsen sendes til Anthropic (Claude) for analyse.';
+
+test('FR-40: «Ny analyse» i demomodus sier at ingenting sendes ut', async (t) => {
+  const app = await startApp({ env: {} });
+  t.after(() => app.close());
+  const cookie = await app.registrer();
+
+  const html = await (await hent(app, '/ny-analyse', cookie)).text();
+  assert.match(html, /<strong>Hvor teksten din går<\/strong>/);
+  assert.ok(html.includes(TEKST_DEMO));
+  assert.ok(!html.includes(TEKST_CLAUDE));
+  assert.ok(!html.includes('<!--ANTHROPIC-TEKST-->'), 'plassholderen står igjen');
+  // Infoboksen står inne i skjemaet, etter CV-delen (EXPERIENCE.md, Skjema på «Ny analyse»).
+  assert.ok(html.indexOf('id="cv"') < html.indexOf('Hvor teksten din går'));
+  assert.ok(html.indexOf('Hvor teksten din går') < html.indexOf('</form>'));
+});
+
+test('FR-40: «Ny analyse» i Claude-modus sier at CV og annonse sendes til Anthropic', async (t) => {
+  const app = await startApp({ env: { ANTHROPIC_API_KEY: 'sk-ant-falsk-nokkel' } });
+  t.after(() => app.close());
+  const cookie = await app.registrer();
+
+  const html = await (await hent(app, '/ny-analyse', cookie)).text();
+  assert.ok(html.includes(TEKST_CLAUDE));
+  assert.ok(!html.includes(TEKST_DEMO));
+  assert.ok(!html.includes('<!--ANTHROPIC-TEKST-->'), 'plassholderen står igjen');
+});
+
+const PERSONVERN_AVSNITT = [
+  'Hva vi lagrer',
+  'Kryptert lagring',
+  'Hvem som ser teksten',
+  'Hvor lenge',
+  'Slik sletter du',
+  'Hvis nøkkelen går tapt',
+];
+
+test('FR-41: personvernsiden har de seks avsnittene med h2, i riktig rekkefølge', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  const html = await (await fetch(`${app.url}/personvern`)).text();
+  let forrige = -1;
+  for (const overskrift of PERSONVERN_AVSNITT) {
+    const plass = html.search(new RegExp(`<h2[^>]*>${overskrift}</h2>`));
+    assert.ok(plass > forrige, `«${overskrift}» mangler eller står feil`);
+    forrige = plass;
+  }
+  // Det FR-41 krever at siden sier.
+  assert.ok(html.includes('Selve CV-filen lagres ikke.'));
+  assert.ok(html.includes('CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.'));
+  assert.ok(html.includes('Med Claude sendes CV-en og annonsen til Anthropic for analyse.'));
+  assert.ok(html.includes('Dataene ligger til du sletter dem selv.'));
+  assert.ok(html.includes('kan du også slette hele kontoen'));
+  assert.ok(html.includes('Mister appen krypteringsnøkkelen, kan dataene ikke leses igjen.'));
+});
+
+test('FR-41: på personvernsiden står «Dine data» etter de seks avsnittene når brukeren er innlogget', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  const cookie = await app.registrer();
+
+  const html = await (await hent(app, '/personvern', cookie)).text();
+  const sisteAvsnitt = html.indexOf('Hvis nøkkelen går tapt');
+  assert.ok(sisteAvsnitt > -1, 'avsnittet om nøkkelen mangler');
+  assert.ok(sisteAvsnitt < html.indexOf('id="dine-data"'));
 });
