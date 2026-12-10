@@ -1,0 +1,95 @@
+{
+  "stillingstittel": "Butikkmedarbeider – deltid",
+  "krav": [
+    {
+      "nr": 1,
+      "krav": "Erfaring med kundeservice",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Tok imot bestillinger og ga kundeservice i travle perioder",
+      "begrunnelse": "Han ga kundeservice på kafé i to år.",
+      "ats": { "niva": "høy", "forklaring": "«Kundeservice» står ordrett i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 2,
+      "krav": "Har brukt kassesystem og tatt imot betaling",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Brukte kassesystem og tok imot kort- og Vipps-betaling",
+      "begrunnelse": "Han brukte kassesystem og tok imot kort- og Vipps-betaling på kafeen.",
+      "ats": { "niva": "høy", "forklaring": "«Kassesystem» og «betaling» står i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 3,
+      "krav": "Interessert i sport og friluftsliv",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "aktiv i idrett og friluftsliv på fritiden",
+      "begrunnelse": "Han er aktiv i idrett og friluftsliv, er håndballtrener og liker fjellturer, ski og telttur.",
+      "ats": { "niva": "lav", "forklaring": "Interesser søkes sjelden på, men «friluftsliv» står i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 4,
+      "krav": "Kan jobbe kvelder og lørdager",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Kan jobbe kvelder og lørdager ved siden av studiet.",
+      "begrunnelse": "Det står direkte under Tilgjengelighet.",
+      "ats": { "niva": "middels", "forklaring": "Ordene «kvelder» og «lørdager» står ordrett, som i annonsen." },
+      "forslag": null
+    },
+    {
+      "nr": 5,
+      "krav": "Erfaring fra butikk eller varehandel",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Kafémedarbeider (deltid), Kaikanten kafé",
+      "begrunnelse": "Kafé og engroslager ligner, men han har ikke jobbet i butikk.",
+      "ats": { "niva": "middels", "forklaring": "«Butikk» står bare i «ordre til butikker», ikke som arbeidssted." },
+      "forslag": "Få fram at du har solgt til kunder på kafeen, med kassesystem og kundeservice i travle perioder. Ikke skriv at du har jobbet i butikk."
+    },
+    {
+      "nr": 6,
+      "krav": "Erfaring med varemottak og vareplassering i butikk",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Plukket og pakket ordre til butikker",
+      "begrunnelse": "Han har plukket og pakket ordre på lager, men ikke tatt imot varer eller plassert dem i butikk.",
+      "ats": { "niva": "middels", "forklaring": "«Varemottak» står ikke i CV-en. «Lagermedarbeider» er nærliggende." },
+      "forslag": "Beskriv lagerjobben konkret: plukking og pakking av ordre til butikker. Ikke skriv at du har hatt varemottak eller vareplassering."
+    },
+    {
+      "nr": 7,
+      "krav": "Kjenner til netthandel og klikk-og-hent-ordre",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Netthandel er ikke nevnt. Ordrene på lageret gikk til butikker, ikke til kunder på nett.",
+      "ats": { "niva": "lav", "forklaring": "«Netthandel» og «klikk-og-hent» finnes ikke i CV-en." },
+      "forslag": "Sett deg inn i hvordan klikk-og-hent fungerer i en nettbutikk, og si i søknaden at du vil lære det."
+    },
+    {
+      "nr": 8,
+      "krav": "Har truckførerbevis (T1)",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Truckførerbevis er ikke nevnt.",
+      "ats": { "niva": "høy", "forklaring": "Sertifikater som «truckførerbevis» og «T1» brukes ofte som filter, og de mangler." },
+      "forslag": "Truckførerbevis T1 kan tas som kurs. Ta det hvis du vil styrke søknaden, og skriv det i CV-en først når du har det."
+    }
+  ],
+  "brevforslag": {
+    "noytral": [
+      { "nr": 1, "tekst": "Som kafémedarbeider på Kaikanten kafé ga jeg kundeservice i travle perioder.", "kravNr": [1] },
+      { "nr": 2, "tekst": "Jeg har brukt kassesystem og tatt imot kort- og Vipps-betaling.", "kravNr": [2] },
+      { "nr": 3, "tekst": "Jeg er aktiv i idrett og friluftsliv, trener et håndballag og liker fjellturer og ski.", "kravNr": [3] },
+      { "nr": 4, "tekst": "Jeg kan jobbe kvelder og lørdager ved siden av studiet.", "kravNr": [4] },
+      { "nr": 5, "tekst": "På kafeen tok jeg imot bestillinger fra kunder, og i helgene åpnet og stengte jeg alene.", "kravNr": [5] },
+      { "nr": 6, "tekst": "Sommeren 2025 jobbet jeg på lager hos Fjordvik Engros, der jeg plukket og pakket ordre til butikker.", "kravNr": [6] }
+    ]
+  }
+}

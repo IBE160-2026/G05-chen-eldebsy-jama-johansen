@@ -1,0 +1,95 @@
+{
+  "stillingstittel": "Regnskapsmedarbeider – deltid for student",
+  "krav": [
+    {
+      "nr": 1,
+      "krav": "Påbegynt bachelor i økonomi og administrasjon eller regnskap",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Bachelor i økonomi og administrasjon, Fjordvik høgskole",
+      "begrunnelse": "Han går bachelor i økonomi og administrasjon med fordypning i regnskap og revisjon.",
+      "ats": { "niva": "høy", "forklaring": "Studiets navn står ordrett, som i annonsen." },
+      "forslag": null
+    },
+    {
+      "nr": 2,
+      "krav": "Gode ferdigheter i Excel",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Excel (pivottabeller, HVIS/FINN.RAD, enkle makroer)",
+      "begrunnelse": "Han kan pivottabeller, HVIS/FINN.RAD og makroer, og har ført lagsregnskapet i Excel.",
+      "ats": { "niva": "høy", "forklaring": "«Excel» står flere steder i CV-en, med konkrete funksjoner." },
+      "forslag": null
+    },
+    {
+      "nr": 3,
+      "krav": "Erfaring med bilagsføring eller regnskapsføring",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Førte regnskap for laget (ca. 300 medlemmer) i Excel",
+      "begrunnelse": "Han har ført regnskap for et idrettslag, men frivillig og i Excel, ikke profesjonelt.",
+      "ats": { "niva": "middels", "forklaring": "«Regnskap» står i CV-en, men ikke «bilagsføring»." },
+      "forslag": "Beskriv hva du gjorde som kasserer, for eksempel hvordan du førte inntekter og utgifter. Skriv at det var frivillig arbeid i et idrettslag."
+    },
+    {
+      "nr": 4,
+      "krav": "Erfaring med regnskapssystem som Tripletex eller Visma",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Han har ikke brukt noe regnskapssystem. Lagersystemet i sommerjobben er noe annet.",
+      "ats": { "niva": "høy", "forklaring": "Systemnavn som «Tripletex» og «Visma» er typiske søkeord, og de mangler." },
+      "forslag": "Prøv et regnskapssystem som Tripletex eller Visma, for eksempel gjennom et kurs, og skriv det i CV-en når du har brukt det."
+    },
+    {
+      "nr": 5,
+      "krav": "Kunnskap om merverdiavgift (mva)",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Skatterett, Statistikk",
+      "begrunnelse": "Han har hatt emnet Skatterett, men mva er ikke nevnt direkte.",
+      "ats": { "niva": "middels", "forklaring": "«Mva» og «merverdiavgift» står ikke i CV-en." },
+      "forslag": "Hvis mva var en del av emnet Skatterett, kan du skrive det ved emnet. Ikke skriv at du har ført mva i praksis."
+    },
+    {
+      "nr": 6,
+      "krav": "Erfaring med å lage budsjett",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Utarbeidet budsjett og la fram årsregnskap på årsmøtet",
+      "begrunnelse": "Han laget budsjett for idrettslaget.",
+      "ats": { "niva": "middels", "forklaring": "«Budsjett» står ordrett i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 7,
+      "krav": "Erfaring med kundekontakt på telefon og e-post",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Besvarer kundehenvendelser på telefon og chat",
+      "begrunnelse": "Han besvarer kundehenvendelser på telefon og chat i banken.",
+      "ats": { "niva": "middels", "forklaring": "«Telefon» og «kundehenvendelser» står i CV-en. «E-post» står bare i kontaktinformasjonen." },
+      "forslag": null
+    },
+    {
+      "nr": 8,
+      "krav": "Erfaring med lønnskjøring",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Lønn er ikke nevnt i CV-en.",
+      "ats": { "niva": "middels", "forklaring": "«Lønnskjøring» finnes ikke i CV-en." },
+      "forslag": "Ta et kort kurs i lønnskjøring, eller si i søknaden at du vil lære det."
+    }
+  ],
+  "brevforslag": {
+    "noytral": [
+      { "nr": 1, "tekst": "Jeg studerer økonomi og administrasjon ved Fjordvik høgskole, med fordypning i regnskap og revisjon.", "kravNr": [1] },
+      { "nr": 2, "tekst": "Jeg bruker Excel mye, blant annet pivottabeller, HVIS og FINN.RAD og enkle makroer.", "kravNr": [2] },
+      { "nr": 3, "tekst": "Som kasserer i Fjordvik studentidrettslag fører jeg regnskapet for laget i Excel.", "kravNr": [3] },
+      { "nr": 4, "tekst": "Jeg har hatt emnet Skatterett i studiet.", "kravNr": [5] },
+      { "nr": 5, "tekst": "Jeg har utarbeidet budsjett for idrettslaget og lagt fram årsregnskapet på årsmøtet.", "kravNr": [6] },
+      { "nr": 6, "tekst": "I Fjordvik Sparebank svarer jeg på kundehenvendelser på telefon og chat.", "kravNr": [7] }
+    ]
+  }
+}

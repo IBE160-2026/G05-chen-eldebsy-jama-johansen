@@ -1,0 +1,93 @@
+{
+  "stillingstittel": "Tømrerlærling",
+  "krav": [
+    {
+      "nr": 1,
+      "krav": "Fullført Vg2 byggteknikk",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Han har studiespesialisering, ikke byggteknikk.",
+      "ats": { "niva": "høy", "forklaring": "Utdanningen brukes ofte som filter, og «byggteknikk» finnes ikke i CV-en." },
+      "forslag": "Sjekk med fylkeskommunen om du kan ta fagbrev som praksiskandidat, eller ta Vg2 byggteknikk. Skriv det i CV-en når det er i gang."
+    },
+    {
+      "nr": 2,
+      "krav": "Erfaring med bruk av elektroverktøy",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Kappet materialer og skrudde med drill under veiledning",
+      "begrunnelse": "Han har kappet materialer og brukt drill under veiledning på en privat terrasse. Det er lite og uformelt.",
+      "ats": { "niva": "middels", "forklaring": "«Drill» står i CV-en, men ikke «elektroverktøy»." },
+      "forslag": "Beskriv terrassebygget konkret: hvilke verktøy du brukte og hva du gjorde. Skriv at det var under veiledning."
+    },
+    {
+      "nr": 3,
+      "krav": "Førerkort klasse B",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Førerkort klasse B",
+      "begrunnelse": "Det står direkte i CV-en.",
+      "ats": { "niva": "middels", "forklaring": "«Førerkort klasse B» står ordrett, som i annonsen." },
+      "forslag": null
+    },
+    {
+      "nr": 4,
+      "krav": "Gjennomført HMS-kurs eller stillaskurs",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Ingen kurs er nevnt i CV-en.",
+      "ats": { "niva": "høy", "forklaring": "«HMS» og «stillaskurs» er vanlige filtre i byggfag, og de mangler." },
+      "forslag": "Ta et HMS-kurs eller stillaskurs før oppstart, og skriv det i CV-en når det er bestått."
+    },
+    {
+      "nr": 5,
+      "krav": "God fysisk form",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "god fysisk form og vant til å møte presis på trening og jobb",
+      "begrunnelse": "Han skriver at han er i god fysisk form, studerer idrett og driver med langrenn, løping og fotball.",
+      "ats": { "niva": "lav", "forklaring": "Fysisk form søkes sjelden på, men ordene står ordrett i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 6,
+      "krav": "Erfaring fra byggeplass",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Terrassebygging på hytta er ikke en byggeplass.",
+      "ats": { "niva": "middels", "forklaring": "«Byggeplass» finnes ikke i CV-en." },
+      "forslag": "Spør om du kan hospitere eller ha en sommerjobb på en byggeplass, og skriv det i CV-en etterpå."
+    },
+    {
+      "nr": 7,
+      "krav": "Kan lese og forstå arbeidstegninger",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Tegninger er ikke nevnt i CV-en.",
+      "ats": { "niva": "lav", "forklaring": "«Arbeidstegninger» finnes ikke i CV-en." },
+      "forslag": "Lær å lese enkle arbeidstegninger, for eksempel gjennom et kurs, og nevn det når du kan det."
+    },
+    {
+      "nr": 8,
+      "krav": "Erfaring med praktisk og fysisk arbeid",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Klipping av plen, beskjæring og rydding av parker",
+      "begrunnelse": "Han har hatt sommerjobb som parkarbeider. Det er fysisk arbeid, men ikke i byggfaget.",
+      "ats": { "niva": "middels", "forklaring": "Arbeidet er beskrevet, men ordene «praktisk» og «fysisk arbeid» står ikke." },
+      "forslag": "Skriv at parkarbeidet var fysisk utearbeid med maskiner som gressklipper og trimmer. Ikke skriv at det var byggarbeid."
+    }
+  ],
+  "brevforslag": {
+    "noytral": [
+      { "nr": 1, "tekst": "Jeg har hjulpet til med å bygge en terrasse, der jeg kappet materialer og skrudde med drill under veiledning.", "kravNr": [2] },
+      { "nr": 2, "tekst": "Jeg har førerkort klasse B.", "kravNr": [3] },
+      { "nr": 3, "tekst": "Jeg er i god fysisk form og vant til å møte presis på trening og jobb.", "kravNr": [5] },
+      { "nr": 4, "tekst": "Som parkarbeider i Fjordvik kommune klippet jeg plen, beskar og ryddet parker.", "kravNr": [8] }
+    ]
+  }
+}

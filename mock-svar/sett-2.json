@@ -1,0 +1,95 @@
+{
+  "stillingstittel": "Sommervikar – sykepleierstudent i hjemmesykepleien",
+  "krav": [
+    {
+      "nr": 1,
+      "krav": "Sykepleierstudent som har fullført minst 2. studieår",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Sykepleierstudent, 3. år",
+      "begrunnelse": "Hun går 3. år på bachelor i sykepleie (2024–2027), så hun har fullført 2. studieår.",
+      "ats": { "niva": "høy", "forklaring": "«Sykepleierstudent» står ordrett i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 2,
+      "krav": "Erfaring med dokumentasjon i Gerica",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Dokumentasjon i Gerica, besøk hos eldre hjemmeboende",
+      "begrunnelse": "Hun dokumenterte i Gerica i praksis i hjemmesykepleien, og Gerica står også under datakunnskap.",
+      "ats": { "niva": "høy", "forklaring": "Systemnavnet «Gerica» står i CV-en og er et typisk søkeord." },
+      "forslag": null
+    },
+    {
+      "nr": 3,
+      "krav": "Praksis eller arbeidserfaring fra hjemmesykepleie",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Hjemmesykepleien, Fjordvik kommune (6 uker)",
+      "begrunnelse": "Hun har hatt 6 uker praksis i hjemmesykepleien.",
+      "ats": { "niva": "høy", "forklaring": "«Hjemmesykepleien» står ordrett i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 4,
+      "krav": "Gyldig kurs i hjerte-lunge-redning (HLR)",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Hjerte-lunge-redning (HLR) med hjertestarter",
+      "begrunnelse": "Hun tok HLR med hjertestarter i 2026.",
+      "ats": { "niva": "middels", "forklaring": "«HLR» står i CV-en. Kurs blir ofte sjekket av en person og ikke av et filter." },
+      "forslag": null
+    },
+    {
+      "nr": 5,
+      "krav": "Førerkort klasse B og erfaring med å kjøre i vinterføre",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Førerkort klasse B",
+      "begrunnelse": "Hun har førerkort klasse B. Vinterkjøring står ikke, men regnes som dekket for en som har førerkort i Norge.",
+      "ats": { "niva": "middels", "forklaring": "«Førerkort klasse B» står ordrett. «Vinterføre» står ikke i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 6,
+      "krav": "Erfaring med selvstendig legemiddelhåndtering",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Legemiddelhåndtering under veiledning",
+      "begrunnelse": "Hun har håndtert legemidler bare under veiledning og har bestått legemiddelregning. Det er ikke selvstendig håndtering.",
+      "ats": { "niva": "middels", "forklaring": "«Legemiddelhåndtering» står i CV-en, men ikke «selvstendig»." },
+      "forslag": "Skriv at du har håndtert legemidler under veiledning i praksis og har bestått kurs i legemiddelregning. Ikke skriv at du har gjort det selvstendig."
+    },
+    {
+      "nr": 7,
+      "krav": "Kurs eller erfaring med velferdsteknologi",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Velferdsteknologi er ikke nevnt i CV-en.",
+      "ats": { "niva": "middels", "forklaring": "«Velferdsteknologi» og «digitalt tilsyn» finnes ikke i CV-en." },
+      "forslag": "Spør høgskolen eller praksisstedet om et kurs i velferdsteknologi, for eksempel digitalt tilsyn, og skriv det i CV-en når du har tatt det."
+    },
+    {
+      "nr": 8,
+      "krav": "Erfaring med palliativ omsorg",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Palliasjon er ikke nevnt. Demensomsorg er noe annet.",
+      "ats": { "niva": "middels", "forklaring": "«Palliativ» finnes ikke i CV-en." },
+      "forslag": "Se etter kurs eller praksis i palliativ omsorg, og skriv det i CV-en når du har gjennomført det."
+    }
+  ],
+  "brevforslag": {
+    "noytral": [
+      { "nr": 1, "tekst": "Jeg er sykepleierstudent på tredje år ved Fjordvik høgskole og blir ferdig i juni 2027.", "kravNr": [1] },
+      { "nr": 2, "tekst": "I praksis i hjemmesykepleien dokumenterte jeg i Gerica.", "kravNr": [2] },
+      { "nr": 3, "tekst": "Jeg har hatt seks uker praksis i hjemmesykepleien i Fjordvik kommune, med besøk hos eldre hjemmeboende.", "kravNr": [3] },
+      { "nr": 4, "tekst": "Jeg tok kurs i hjerte-lunge-redning med hjertestarter i 2026.", "kravNr": [4] },
+      { "nr": 5, "tekst": "Jeg har førerkort klasse B.", "kravNr": [5] },
+      { "nr": 6, "tekst": "Jeg har håndtert legemidler under veiledning i praksis og har bestått kurs i legemiddelregning.", "kravNr": [6] }
+    ]
+  }
+}

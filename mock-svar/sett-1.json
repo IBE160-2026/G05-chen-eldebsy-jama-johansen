@@ -1,0 +1,111 @@
+{
+  "stillingstittel": "Sommerutvikler – web",
+  "krav": [
+    {
+      "nr": 1,
+      "krav": "Studerer informatikk, IT eller tilsvarende på bachelornivå",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Bachelor i IT og digitalisering, Fjordvik høgskole",
+      "begrunnelse": "Hun tar bachelor i IT og digitalisering (2024–2027), som er IT på bachelornivå.",
+      "ats": { "niva": "høy", "forklaring": "Utdanning brukes ofte som filter. «Bachelor» og «IT» står ordrett i CV-en." },
+      "forslag": null
+    },
+    {
+      "nr": 2,
+      "krav": "Erfaring med JavaScript, HTML og CSS",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Webapp med JavaScript, HTML og CSS og en SQLite-database",
+      "begrunnelse": "Bookingsystemet er laget i JavaScript, HTML og CSS, og den personlige nettsiden i HTML og CSS.",
+      "ats": { "niva": "høy", "forklaring": "Alle tre ordene fra annonsen står i CV-en, både under prosjekter og ferdigheter." },
+      "forslag": null
+    },
+    {
+      "nr": 3,
+      "krav": "Kan SQL og har jobbet med relasjonsdatabaser",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Hadde ansvar for databasedesign og innlogging",
+      "begrunnelse": "Hun har hatt emnet Databaser (SQL), hadde ansvar for databasedesignet i bookingsystemet og har brukt SQLite og MySQL.",
+      "ats": { "niva": "høy", "forklaring": "«SQL» står i CV-en. «Relasjonsdatabase» står ikke, men SQLite og MySQL er kjente navn." },
+      "forslag": null
+    },
+    {
+      "nr": 4,
+      "krav": "Har brukt Git i samarbeid med andre",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Brukte Git og GitHub med pull requests i teamet",
+      "begrunnelse": "I gruppeprosjektet med fire personer brukte de Git og GitHub med pull requests.",
+      "ats": { "niva": "middels", "forklaring": "«Git» står i CV-en. Samarbeid kommer fram av prosjektbeskrivelsen, ikke av et nøkkelord." },
+      "forslag": null
+    },
+    {
+      "nr": 5,
+      "krav": "Erfaring med React eller et annet moderne frontend-rammeverk",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "CV-en nevner bare ren JavaScript, HTML og CSS. Ingen rammeverk er nevnt.",
+      "ats": { "niva": "høy", "forklaring": "«React» er et typisk nøkkelord i søk på utviklerstillinger, og det mangler i CV-en." },
+      "forslag": "Lag et lite prosjekt i React, for eksempel en enkel versjon av bookingsystemet, og legg det på GitHub. Skriv det i CV-en når det er ferdig."
+    },
+    {
+      "nr": 6,
+      "krav": "Har laget eller brukt REST-API-er",
+      "onskelig": false,
+      "status": "delvis",
+      "sitat": "Henter data fra et åpent API og viser varsel i terminalen",
+      "begrunnelse": "Værappen bruker et åpent API, men CV-en viser ikke at hun har laget et API selv.",
+      "ats": { "niva": "middels", "forklaring": "«API» står i CV-en, men ikke «REST»." },
+      "forslag": "Skriv hvilket API værappen henter data fra, og at appen leser svaret og viser varsel. Ikke skriv at du har laget et API."
+    },
+    {
+      "nr": 7,
+      "krav": "Kjenner til automatisert testing (enhetstester)",
+      "onskelig": false,
+      "status": "mangler",
+      "sitat": null,
+      "begrunnelse": "Testing er ikke nevnt i CV-en.",
+      "ats": { "niva": "middels", "forklaring": "«Testing» og «enhetstester» finnes ikke i CV-en." },
+      "forslag": "Skriv noen enhetstester for et av prosjektene dine, for eksempel værappen, og nevn det i CV-en etterpå."
+    },
+    {
+      "nr": 8,
+      "krav": "Flink til å forklare tekniske ting til brukere og kunder",
+      "onskelig": false,
+      "status": "dekket",
+      "sitat": "Hjelper studenter med pålogging, skriver og trådløst nett",
+      "begrunnelse": "I IT-brukerstøtten hjelper hun studenter med tekniske problemer, altså forklarer hun teknikk til brukere.",
+      "ats": { "niva": "lav", "forklaring": "Personlige egenskaper søkes sjelden på i ATS. «Brukerstøtte» er likevel et nyttig ord." },
+      "forslag": null
+    }
+  ],
+  "brevforslag": {
+    "formell": [
+      { "nr": 1, "tekst": "Jeg er student ved bachelorstudiet i IT og digitalisering ved Fjordvik høgskole, med forventet ferdigstillelse i 2027.", "kravNr": [1] },
+      { "nr": 2, "tekst": "Gjennom et gruppeprosjekt har jeg utviklet et bookingsystem for studentlag i JavaScript, HTML og CSS.", "kravNr": [2] },
+      { "nr": 3, "tekst": "I prosjektet hadde jeg ansvaret for databasedesignet, og jeg har erfaring med SQLite og grunnleggende MySQL.", "kravNr": [3] },
+      { "nr": 4, "tekst": "Prosjektet ble gjennomført i et team på fire, der vi benyttet Git og GitHub med pull requests.", "kravNr": [4] },
+      { "nr": 5, "tekst": "Jeg har utviklet en værapplikasjon i Python som henter data fra et åpent API.", "kravNr": [6] },
+      { "nr": 6, "tekst": "Jeg arbeider deltid i IT-brukerstøtten ved studentservice, der jeg bistår studenter med pålogging, skrivere og trådløst nett.", "kravNr": [8] }
+    ],
+    "noytral": [
+      { "nr": 1, "tekst": "Jeg studerer bachelor i IT og digitalisering ved Fjordvik høgskole og er ferdig i 2027.", "kravNr": [1] },
+      { "nr": 2, "tekst": "I et gruppeprosjekt laget vi et bookingsystem for studentlag med JavaScript, HTML og CSS.", "kravNr": [2] },
+      { "nr": 3, "tekst": "I samme prosjekt hadde jeg ansvar for databasedesignet, og jeg har brukt SQLite og MySQL.", "kravNr": [3] },
+      { "nr": 4, "tekst": "Vi var fire i teamet og brukte Git og GitHub med pull requests.", "kravNr": [4] },
+      { "nr": 5, "tekst": "Jeg har laget en værapp i Python som henter data fra et åpent API.", "kravNr": [6] },
+      { "nr": 6, "tekst": "Ved siden av studiet jobber jeg i IT-brukerstøtte og hjelper studenter med pålogging, skriver og trådløst nett.", "kravNr": [8] }
+    ],
+    "personlig": [
+      { "nr": 1, "tekst": "Jeg studerer IT og digitalisering ved Fjordvik høgskole, og jeg gleder meg til å bruke det jeg har lært i et ekte utviklingsteam.", "kravNr": [1] },
+      { "nr": 2, "tekst": "Prosjektet jeg er mest fornøyd med, er bookingsystemet for studentlag som vi laget i JavaScript, HTML og CSS.", "kravNr": [2] },
+      { "nr": 3, "tekst": "Jeg tok ansvar for databasedesignet i det prosjektet, og databaser er noe av det jeg synes er mest interessant.", "kravNr": [3] },
+      { "nr": 4, "tekst": "Vi var fire på teamet, og jeg lærte mye av å samarbeide gjennom Git og pull requests på GitHub.", "kravNr": [4] },
+      { "nr": 5, "tekst": "Jeg ble nysgjerrig på API-er da jeg laget en værapp i Python som henter data fra et åpent API.", "kravNr": [6] },
+      { "nr": 6, "tekst": "I jobben i IT-brukerstøtten hjelper jeg studenter med pålogging, skriver og trådløst nett, og jeg liker å gjøre tekniske ting enkle å forstå.", "kravNr": [8] }
+    ]
+  }
+}
