@@ -13,7 +13,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
   - testdata/README.md
 after: ["1.3"]
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
