@@ -53,6 +53,12 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 - «Personvern» er åpen for alle og sier hva som lagres, at det lagres kryptert, hva som sendes til Anthropic, hvor lenge dataene ligger, hvordan du sletter dem og hva som skjer hvis nøkkelen går tapt. «Ny analyse» sier i demomodus at ingenting sendes ut, og i Claude-modus at CV-en og annonsen sendes til Anthropic (`lib/pages.js`). Sidene henter ingen skrifter, skript eller bilder fra andre domener.
 - Sidene «Ny analyse», «Resultat» og «Analysehistorikk» krever innlogging, og det gjør også alle `/api`-ruter unntatt `meta`, `registrer` og `logg-inn`.
 
+## Ny analyse
+
+- CV-en lastes opp som PDF eller TXT, maks 5 MB. Filtypen avgjøres av innholdet, og filen holdes i minnet og lagres aldri (`lib/cv-text.js`). Bare teksten lagres, kryptert.
+- Annonsen limes inn og må ha 100–10 000 tegn. En CV med mer enn 15 000 tegn kuttes, og resultatet sier fra (M5).
+- Avvises noe, står annonsen og tonen igjen, og ingen KI-kall blir gjort (`lib/routes/analyser.js`).
+
 ## Kryptering og nøkkel
 
 Stillingstittel, CV-tekst, annonse og resultat lagres kryptert med AES-256-GCM, hvert felt for seg (`lib/crypto.js`). Et felt som flyttes til en annen analyse, kan ikke dekrypteres.
