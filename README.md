@@ -26,6 +26,15 @@ docker compose up --build
 - `docker compose down -v` sletter volumet og nullstiller appen.
 - `docker compose ps` viser `healthy` når appen svarer. Helsesjekken spør `/api/meta` hvert 30. sekund.
 
+## Demomodus og testsettene
+
+I demomodus kaller appen aldri Claude. Den gir et lagret svar fra `mock-svar/`:
+
+- Er CV og annonse fra samme testsett i `testdata/` (sett 1–5), får du svaret for settet. Det har samme krav og statuser som `fasit.md`.
+- Er teksten noe annet, får du ett fast eksempelsvar, merket med at det ikke gjelder CV-en din.
+
+Gjenkjenningen er streng. Mellomrom, linjeskift og rekkefølgen på linjene betyr ikke noe, så `cv.pdf` kjennes også igjen. Men ett endret tegn, for eksempel et annet navn eller årstall, gir eksempelsvaret (`lib/testset.js`). Bare sett 1 har brevforslag i alle tre tonene. De andre settene og eksempelsvaret gir nøytral tone.
+
 ## Kjøre appen uten Docker
 
 Krever Node.js 22 (se `.nvmrc`). Også her starter appen i demomodus uten `.env`.
