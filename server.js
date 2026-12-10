@@ -1,5 +1,5 @@
 // Oppstart: konfig → database → KI-klient → lytt på HOST:PORT (AD-1).
-// Seeding av testbrukeren (FR-5) kommer i story 2-2.
+// Utløpte sesjoner ryddes ved oppstart og så hver time (AD-7). Seeding av testbrukeren (FR-5) kommer i story 2-2.
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -25,6 +25,7 @@ const aiClient = config.modus === 'demo'
   : null;
 
 const app = createApp({ config, db, aiClient, log });
+app.locals.sessions.startRydding();
 
 app.listen(config.port, config.host, () => {
   log.start({ modus: config.modus, host: config.host, port: config.port });
