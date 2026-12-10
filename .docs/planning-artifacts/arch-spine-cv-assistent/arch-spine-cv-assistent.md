@@ -3,7 +3,7 @@ title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
 version: 1.1.0
-status: draft
+status: final
 created: "2026-12-10"
 updated: "2026-12-10"
 view: offer
@@ -49,7 +49,7 @@ sources:
 
 **Grunnlag:** [PRD v1](../prd-cv-assistent/prd-cv-assistent.md) (FR-1 til FR-42, NFR-1 til NFR-22, E01 til E07), [UX-spesifikasjonen](../ux-system-cv-assistent/ux-system-cv-assistent.md) med [EXPERIENCE.md](../ux-system-cv-assistent/EXPERIENCE.md) og [UX-beslutningene](../ux-system-cv-assistent/decisions.md), og [tekniske beslutninger](../decisions.md). Stakken i decisions.md er bestemt og endres ikke her. [technology.md](../architecture/technology.md) er faglærers eksempel fra et annet prosjekt, og decisions.md sier hva vi tok med derfra.
 
-PRD-en og UX-dokumentene har `status: draft` i dag (David har ikke godkjent dem ennå). Arkitekturen bygger på dem slik de står 2026-12-10.
+PRD-en (1.6) og UX-dokumentene ble godkjent av Mahad og David 2026-12-10 og har `status: final`.
 
 **Tall arkitekturen må holde (OKR-er):**
 
@@ -664,7 +664,7 @@ Alle 42 FR-er i PRD-en har et sted i arkitekturen.
 | D6 | **To nye pakker:** `multer` og `pdfjs-dist` var åpne i decisions.md | decisions.md og arkitektur | **Løst 2026-12-10 (OQ-B):** gruppa sa ja. `multer` 2.5.0 i stedet for 2.0.x, fordi 2.0.x er sårbar. Står i pakkelista i decisions.md |
 | D7 | **Statuskode ved registrering:** FR-6 vil ikke avsløre at e-posten finnes, men en egen statuskode (409) ville gjort det | PRD og API | Alle avvisninger ved registrering gir 400. Den kjente begrensningen i UX-8 gjelder fortsatt |
 | D8 | **Tillegg som ikke står i PRD-en:** Origin-sjekk (AD-7), `secure_delete` (AD-15), HTTP-sikkerhetshoder og tilfeldige analyse-id-er (AD-8) | PRD og arkitektur | Små tillegg uten nye pakker. De gjør NFR-4, NFR-6 og NFR-7 sikrere. Ingen PRD-endring trengs |
-| D9 | **Godkjenning:** PRD, UX-spesifikasjonen og UX-beslutningene har `status: draft` og mangler Davids godkjenning (OQ-7, UQ-4) | Prosess | Arkitekturen bygger på utkastene. Endres de, oppdateres arkitekturen |
+| D9 | **Godkjenning:** PRD, UX-spesifikasjonen og UX-beslutningene har `status: draft` og mangler Davids godkjenning (OQ-7, UQ-4) | Prosess | **Løst 2026-12-10:** David har godkjent PRD, UX og arkitektur. Alle har `status: final` |
 | D10 | **Filen i skjemaet:** FR-19 sier at «valgene i skjemaet» står igjen, men nettleseren kan ikke beholde en valgt fil etter innsending | PRD og UX | UX løser det: annonsen og tonen står igjen, og CV-filen må velges på nytt. Arkitekturen følger UX |
 
 ## Explicitly deferred decisions
@@ -700,6 +700,6 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | Navn | Dato |
 |---|---|
 | Mahad Jama | 2026-12-10 |
-| David Chen | |
+| David Chen | 2026-12-10 |
 
-Status står som `draft` til David har godkjent. Da settes den til `final`.
+Godkjent av begge 2026-12-10. Status er `final`.
