@@ -3,6 +3,7 @@ id: 1
 type: story
 title: "Brukeren laster opp CV som PDF eller TXT"
 parent: epic-cv-og-annonse
+assignee: "David Chen"
 covers: ["FR-12", "FR-13", "FR-14", "FR-15", "FR-16"]
 okrs: []
 invariants: ["NFR-3", "NFR-17"]
@@ -47,7 +48,8 @@ Skjemaet «Ny analyse» tar imot CV-filen, henter teksten fra PDF eller TXT i mi
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
 | FR-12 | `cv.txt` og `cv.pdf` i sett 1–5 | Alle linjene i `cv.txt` finnes i teksten | node:test |
-| FR-12 | `cv.pdf` fra sett 2 + annonse fra sett 2 | Mock-svaret for sett 2 | node:test |
+| FR-12 | `cv.pdf` fra hvert av sett 1–5 | Samme tegnavtrykk som `cv.txt` i samme sett (AD-5) | node:test |
+| FR-12 | `cv.pdf` + annonse fra hvert av sett 1–5 | Mock-svaret for samme sett | node:test |
 | FR-13 | `.docx` og `.png`, også med endelsen `.pdf` | FR-13-teksten | node:test |
 | FR-14 | 0 byte | M1 | node:test |
 | FR-15 | 5 MB + 1 byte | 413 og M2 | node:test |

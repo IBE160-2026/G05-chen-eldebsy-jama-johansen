@@ -40,5 +40,4 @@ context = [".docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assis
 after = [1]
 hitl = false
 risk = "medium"
-unknown = "Skal mock-svarene ha brevforslag for alle tre tonene, eller bare for nøytral (PRD OQ-6)?"
 refine = true

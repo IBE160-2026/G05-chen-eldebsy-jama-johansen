@@ -3,6 +3,7 @@ id: 3
 type: story
 title: "Prøv med eksempel og valg av tone"
 parent: epic-cv-og-annonse
+assignee: "David Chen"
 covers: ["FR-21", "FR-22"]
 okrs: []
 invariants: ["NFR-14"]

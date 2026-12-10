@@ -3,6 +3,7 @@ id: 2
 type: story
 title: "Gap-analyse med Claude, med feilhåndtering og vern mot prompt injection"
 parent: epic-gap-analyse
+assignee: "David Chen"
 covers: ["FR-28", "FR-29", "FR-30"]
 okrs: ["OKR-3"]
 invariants: ["NFR-3", "NFR-10", "NFR-13", "NFR-14", "NFR-18", "NFR-20"]

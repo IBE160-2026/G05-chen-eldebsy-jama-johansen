@@ -3,6 +3,7 @@ id: 2
 type: story
 title: "Testbrukeren og eksempelanalysen finnes etter oppstart, kryptert"
 parent: epic-innlogging-og-kryptert-lagring
+assignee: "Mahad H Jama"
 covers: ["FR-5"]
 okrs: []
 invariants: ["NFR-1", "NFR-2", "NFR-3"]

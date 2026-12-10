@@ -3,6 +3,7 @@ id: 2
 type: story
 title: "Annonsen valideres, og avvist input står igjen uten KI-kall"
 parent: epic-cv-og-annonse
+assignee: "David Chen"
 covers: ["FR-17", "FR-18", "FR-19", "FR-20"]
 okrs: []
 invariants: ["NFR-3"]

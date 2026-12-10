@@ -73,4 +73,5 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 
 - Decision: 2026-12-10 — FR-5 (testbruker og eksempelanalyse) er flyttet til E02, fordi den trenger scrypt og kryptering derfra.
 - Decision: 2026-12-10 — Kontrollen av at `cv.pdf` gir samme avtrykk (FR-3) ligger i story 3.1, der PDF-uttrekket lages.
+- Decision: 2026-12-10 — OQ-6, tonene: bare sett 1 har brevforslag i alle tre tonene. Sett 2–5 og eksempelsvaret har bare nøytral og viser «Tone: nøytral» (PRD 1.8, story 1-3).
 - Decision: 2026-12-10 — Story 1-1 er delt i «app og database» (1-1) og «Docker og CI» (1-2) etter valideringen, fordi den var for stor for én økt.

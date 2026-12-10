@@ -3,6 +3,7 @@ id: 3
 type: story
 title: "Evalueringen viser at analysen treffer fasiten"
 parent: epic-gap-analyse
+assignee: "David Chen"
 covers: ["FR-31"]
 okrs: ["OKR-1", "OKR-2", "OKR-3", "OKR-4"]
 invariants: ["NFR-10", "NFR-11", "NFR-12", "NFR-20"]

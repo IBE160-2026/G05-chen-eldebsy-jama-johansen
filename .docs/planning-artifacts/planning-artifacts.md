@@ -14,6 +14,7 @@ companions:
   - .docs/planning-artifacts/ux-system-cv-assistent/decisions.md
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/fr-til-stories.md
+  - .docs/planning-artifacts/sprintplan/sprintplan.md
 risk: medium
 ---
 

@@ -3,6 +3,7 @@ id: 1
 type: story
 title: "Forslag per krav og brevforslag i valgt tone"
 parent: epic-soknadsbrev-og-forslag
+assignee: "Mahad H Jama"
 covers: ["FR-32", "FR-33"]
 okrs: ["OKR-3", "OKR-4"]
 invariants: ["NFR-11", "NFR-14"]
@@ -30,6 +31,7 @@ Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og br
 - **FR-32 — Delvis:** Ved hvert delvis krav skal appen vise et formuleringsforslag ved kravet.
 - **FR-32 — Mangler:** Ved hvert krav som mangler, skal appen vise et neste steg ved kravet.
 - **FR-33 — Brevforslag:** Appen skal vise ett brevforslag per dekket eller delvis krav, i tonen som ble valgt.
+- **FR-33 — Demomodus (OQ-6):** I demomodus har bare sett 1 alle tre tonene. For sett 2–5 og eksempelsvaret skal resultatet vise nøytrale brevforslag og «Tone: nøytral», uansett valgt tone.
 - **FR-33 — Kravnumre:** Hvert brevforslag skal vise hvilke krav det bygger på.
 - **FR-33 — Rydding:** HVIS et brevforslag bare bygger på krav som mangler, SÅ skal `analyze()` fjerne det.
 - **NFR-11 — Ingen oppdiktet:** Prompten skal forby forslag som påstår erfaring som ikke står i CV-en.

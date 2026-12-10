@@ -2,7 +2,7 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.7.0
+version: 1.8.0
 status: final
 created: "2026-12-09"
 updated: "2026-12-10"
@@ -306,9 +306,11 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
   - For hvert av sett 1–5 har svaret samme krav og statuser som fasiten.
   - Det gjelder både når CV-en lastes opp som `cv.txt` og som `cv.pdf`.
   - Gjenkjenningen er streng: en CV som bare ligner et testsett (annet navn, én linje fjernet eller lagt til, ett tegn endret), får eksempelsvaret og aldri et lagret fasit-svar.
+  - Mock-svaret for sett 1 har brevforslag i alle tre tonene. Sett 2–5 har bare nøytral: da viser resultatet nøytrale brevforslag og «Tone: nøytral», uansett hvilken tone brukeren valgte (OQ-6).
 - **FR-4 — Eksempelsvar for annen tekst:** *(Må)* Når CV eller annonse ikke er fra et testsett, skal appen i demomodus vise ett fast eksempelsvar, merket med at det ikke gjelder den opplastede CV-en.
   - Gitt en CV som ikke er fra testdata, så vises eksempelsvaret med merket synlig over gap-analysen.
   - Eksempelsvaret går ikke gjennom sitatsjekken i FR-25 (unntaket i NFR-12), så ingen sitater fjernes og ingen statuser nedjusteres.
+  - Eksempelsvaret har bare brevforslag i nøytral tone, og resultatet viser «Tone: nøytral», uansett hvilken tone brukeren valgte (OQ-6).
 ### E02 Innlogging og kryptert lagring
 
 - **FR-5 — Testbruker og eksempelanalyse:** *(Må)* Når appen starter og testbrukeren eller eksempelanalysen av sett 1 mangler, skal appen legge dem inn.
@@ -387,6 +389,7 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
   - Sett 1 gir 6 brevforslag (5 dekket + 1 delvis).
   - Hvert brevforslag viser hvilke krav det bygger på.
   - Ingen brevforslag påstår noe som ikke står i CV-en (NFR-11). For sett 3 nevner ingen forslag truckførerbevis.
+  - I demomodus følger tonen mock-svaret: bare sett 1 har alle tre tonene. Sett 2–5 og eksempelsvaret gir nøytral tone (FR-3, FR-4, OQ-6).
 - **FR-34 — Utkast av valgte forslag:** *(Må)* Når brukeren huker av brevforslag, skal appen sette de valgte forslagene sammen til ett utkast uten å legge til ny tekst.
   - Utkastet består bare av teksten i de avhukede forslagene, i den rekkefølgen de står.
   - Avhukingen lagres ikke. Når analysen åpnes på nytt, er ingen forslag huket av.
@@ -514,7 +517,7 @@ Lagret for denne epicen:
 | **OQ-3 — Biblioteker** | Bibliotek for tekst fra PDF og for filopplasting (ett av hver) | Arkitekturen | Avgjort 2026-12-10: `pdfjs-dist` og `multer` (AD-11) |
 | **OQ-4 — Ny pakke** | `@axe-core/playwright` føres inn i pakkelista i [decisions.md](../decisions.md) | Mahad, i arkitekturen | Gjort 2026-12-10 |
 | **OQ-5 — Briefen** | PRD-en avgjør fire åpne spørsmål i briefen: neste steg for gap (v1), kryptering i ro (v1), tone (v1) og nøkkelord (senere trinn). Briefen får en kort rev. 3-merknad som viser til PRD-en | Mahad | Gjort 2026-12-09 |
-| **OQ-6 — Eksempelsvaret** | Hva det faste eksempelsvaret i demomodus inneholder, og om mock-svarene har brevforslag for hver tone eller bare for nøytral | E01 | 12. desember |
+| **OQ-6 — Eksempelsvaret** | Hva det faste eksempelsvaret i demomodus inneholder, og om mock-svarene har brevforslag for hver tone eller bare for nøytral | E01 | Tonene avgjort 2026-12-10: bare sett 1 har alle tre tonene. Sett 2–5 og eksempelsvaret har bare nøytral og viser «Tone: nøytral» (FR-3, FR-4). Resten av innholdet i eksempelsvaret: E01, 12. desember |
 | **OQ-7 — Godkjenning** | PRD-en godkjennes av gruppa på samme måte som decisions.md (Mahad og David) | Gruppa | Gjort 2026-12-10: Mahad og David |
 
 **Risikoer**
@@ -555,7 +558,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 | FR-1 | Demomodus uten nøkkel | E01 | Må | node:test: start uten `.env`, sjekk modus og at ingen kall går ut | Ja |  |
 | FR-2 | Demobanner | E01 | Må | Playwright: banner på alle sider i demomodus, ikke i Claude-modus | Ja |  |
 | FR-3 | Mock-svar for testsett | E01 | Må | node:test: sett 1–5 som TXT og PDF gir fasitens krav og statuser | Ja | Avhenger av OQ-1 |
-| FR-4 | Eksempelsvar for annen tekst | E01 | Må | node:test og Playwright: annen CV gir merket eksempelsvar | Ja | Innholdet avgjøres i OQ-6 |
+| FR-4 | Eksempelsvar for annen tekst | E01 | Må | node:test og Playwright: annen CV gir merket eksempelsvar med «Tone: nøytral» | Ja | Tonene er avgjort i OQ-6. Resten av innholdet avgjøres i E01 |
 | FR-5 | Testbruker og eksempelanalyse | E02 | Må (eksempelanalysen Bør) | node:test: tom database og slettet eksempelanalyse blir lagt inn igjen ved oppstart | Ja |  |
 | FR-6 | Registrering | E02 | Må | node:test (API): 7 tegn, ugyldig e-post og e-post i bruk blir avvist med riktig melding | Ja |  |
 | FR-7 | Innlogget etter registrering | E02 | Må | Playwright: registrering ender på «Ny analyse» | Ja |  |
@@ -599,6 +602,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 
 | Dato | Versjon | Endring | Hvem |
 |---|---|---|---|
+| 2026-12-10 | 1.8.0 | OQ-6, tonene: mock-svaret for sett 1 har brevforslag i alle tre tonene. Sett 2–5 og eksempelsvaret har bare nøytral, og resultatet viser «Tone: nøytral». Nye akseptkriterier i FR-3, FR-4 og FR-33 | Meldt av Mahad Jama i sprintplanen, skrevet inn av Claude |
 | 2026-12-10 | 1.7.0 | FR-5 (testbruker og eksempelanalyse) er flyttet fra E01 til E02, fordi den trenger scrypt og kryptering fra E02. Kravet er uendret | Foreslått av Claude i epics og stories. Godkjennes av gruppa sammen med storyene |
 | 2026-12-10 | 1.6.0 | NFR-12 og FR-4: eksempelsvaret i demomodus er unntatt fra sitatsjekken og alltid merket (M11). FR-3: gjenkjenningen av testsett skal være streng. OQ-1, OQ-3 og OQ-4 er avgjort i arkitekturen | Avgjort av Mahad Jama og David Chen, skrevet inn av Claude |
 

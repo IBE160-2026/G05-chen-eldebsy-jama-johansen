@@ -3,6 +3,7 @@ id: 2
 type: story
 title: "Appen er åpen om Anthropic og personvern"
 parent: epic-analysehistorikk-og-personvern
+assignee: "Mahad H Jama"
 covers: ["FR-40", "FR-41"]
 okrs: []
 invariants: ["NFR-8", "NFR-9"]

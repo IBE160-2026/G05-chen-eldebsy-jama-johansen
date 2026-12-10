@@ -3,6 +3,7 @@ id: 2
 type: story
 title: "Brukeren setter sammen og kopierer et brevutkast"
 parent: epic-soknadsbrev-og-forslag
+assignee: "Mahad H Jama"
 covers: ["FR-34", "FR-35"]
 okrs: []
 invariants: ["NFR-11"]

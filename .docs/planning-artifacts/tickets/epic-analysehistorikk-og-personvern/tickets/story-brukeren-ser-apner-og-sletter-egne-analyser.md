@@ -3,6 +3,7 @@ id: 1
 type: story
 title: "Brukeren ser, åpner og sletter egne analyser"
 parent: epic-analysehistorikk-og-personvern
+assignee: "Mahad H Jama"
 covers: ["FR-36", "FR-37", "FR-38", "FR-39"]
 okrs: []
 invariants: ["NFR-4", "NFR-7"]

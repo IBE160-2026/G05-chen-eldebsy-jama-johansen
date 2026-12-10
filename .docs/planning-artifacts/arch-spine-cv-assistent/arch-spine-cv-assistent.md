@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.1.1
+version: 1.1.2
 status: final
 created: "2026-12-10"
 updated: "2026-12-10"
@@ -671,7 +671,7 @@ Alle 42 FR-er i PRD-en har et sted i arkitekturen.
 
 | Beslutning | Eier | Når den tas |
 |---|---|---|
-| Innhold i `mock-svar/eksempel.json`, og om mock-svarene har brevforslag for hver tone (OQ-6) | E01 | Før E01 er ferdig |
+| Innhold i `mock-svar/eksempel.json` (OQ-6). Tonene er avgjort i PRD 1.8: bare `sett-1.json` har alle tre, de andre har bare nøytral | E01 | Før E01 er ferdig |
 | Endelig ordlyd i systemprompten og JSON-skjemaet | E04 | Under E04, målt mot sett 1–4 |
 | Effort (`low` eller `medium`) og om Sonnet 5.5 trengs | E04 | Etter første evaluering (OKR-1 til OKR-4) |
 | Hvordan evalueringsskriptet parer KI-ens krav med fasitens krav | E04 | Under E04 |
@@ -694,6 +694,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 |---|---|---|
 | 2026-12-10 | 1.0.0 | Første utkast |
 | 2026-12-10 | 1.1.0 | Svar fra gruppa på OQ-A til OQ-C. AD-5 er strengere: tegnavtrykk i stedet for Jaccard ≥ 0,9. AD-13: appen lytter på `0.0.0.0` i containeren, og porten er prøvd. AD-11: `multer` 2.5.0 og `npm audit`. Unntak for eksempelsvaret i AD-3 |
+| 2026-12-10 | 1.1.2 | Utsatte beslutninger: tone-delen av OQ-6 er avgjort i PRD 1.8 |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 
 ## Godkjent av

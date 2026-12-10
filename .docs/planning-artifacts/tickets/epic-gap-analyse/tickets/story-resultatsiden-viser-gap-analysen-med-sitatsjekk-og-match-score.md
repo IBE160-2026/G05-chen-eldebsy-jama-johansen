@@ -3,6 +3,7 @@ id: 1
 type: story
 title: "Resultatsiden viser gap-analysen med sitatsjekk og match-score"
 parent: epic-gap-analyse
+assignee: "David Chen"
 covers: ["FR-23", "FR-24", "FR-25", "FR-26", "FR-27"]
 okrs: ["OKR-2"]
 invariants: ["NFR-7", "NFR-12", "NFR-14"]

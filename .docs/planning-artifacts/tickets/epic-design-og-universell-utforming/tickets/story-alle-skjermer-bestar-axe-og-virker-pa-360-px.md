@@ -3,6 +3,7 @@ id: 1
 type: story
 title: "Alle skjermer består axe og virker på 360 px"
 parent: epic-design-og-universell-utforming
+assignee: "David Chen"
 covers: ["NFR-21", "NFR-22"]
 okrs: []
 invariants: ["NFR-21", "NFR-22"]

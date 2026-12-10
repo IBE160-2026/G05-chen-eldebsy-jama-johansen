@@ -3,6 +3,7 @@ id: 3
 type: story
 title: "Brukeren sletter kontoen for godt"
 parent: epic-innlogging-og-kryptert-lagring
+assignee: "Mahad H Jama"
 covers: ["FR-11"]
 okrs: []
 invariants: ["NFR-4"]

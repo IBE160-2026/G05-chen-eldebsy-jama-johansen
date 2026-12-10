@@ -3,6 +3,7 @@ id: 2
 type: story
 title: "Hele kjerneflyten med bare tastatur, sjekket manuelt"
 parent: epic-design-og-universell-utforming
+assignee: "David Chen"
 covers: ["FR-42"]
 okrs: []
 invariants: ["NFR-21"]
