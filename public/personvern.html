@@ -21,7 +21,30 @@
     </header>
     <main id="hovedinnhold" tabindex="-1">
       <h1>Personvern</h1>
-      <!-- Avsnittene om personvern kommer i story 6-2. -->
+      <section aria-labelledby="hva-vi-lagrer">
+        <h2 id="hva-vi-lagrer">Hva vi lagrer</h2>
+        <p>E-postadressen din, passordet som en hash (ikke i klartekst), og for hver analyse: teksten fra CV-en, annonsen og resultatet. Selve CV-filen lagres ikke.</p>
+      </section>
+      <section aria-labelledby="kryptert-lagring">
+        <h2 id="kryptert-lagring">Kryptert lagring</h2>
+        <p>CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.</p>
+      </section>
+      <section aria-labelledby="hvem-ser">
+        <h2 id="hvem-ser">Hvem som ser teksten</h2>
+        <p>Med Claude sendes CV-en og annonsen til Anthropic for analyse. I demomodus sendes ingenting ut.</p>
+      </section>
+      <section aria-labelledby="hvor-lenge">
+        <h2 id="hvor-lenge">Hvor lenge</h2>
+        <p>Dataene ligger til du sletter dem selv. Det finnes ingen automatisk sletting i denne versjonen.</p>
+      </section>
+      <section aria-labelledby="slik-sletter-du">
+        <h2 id="slik-sletter-du">Slik sletter du</h2>
+        <p>Slett én analyse eller alle i analysehistorikken. Under «Dine data» nedenfor kan du også slette hele kontoen.</p>
+      </section>
+      <section aria-labelledby="nokkelen">
+        <h2 id="nokkelen">Hvis nøkkelen går tapt</h2>
+        <p>Mister appen krypteringsnøkkelen, kan dataene ikke leses igjen.</p>
+      </section>
       <!--DINEDATA-->
     </main>
     <footer>
