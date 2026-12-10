@@ -32,3 +32,6 @@
 - [ ] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): 4-1 må hoppe over sitatsjekken for eksempelsvaret (NFR-12)
 - [ ] 2026-12-10 [story-2-1-registrering-og-innlogging](988-2026-12-10-13-27-55-story-2-1-registrering-og-innlogging.md): 2-1 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-2-1-registrering-og-innlogging](988-2026-12-10-13-27-55-story-2-1-registrering-og-innlogging.md): `personvern.html` viser bare menyen for utlogget bruker, også når brukeren er logget inn (2-3 eller 6-2)
+- [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 2-2 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 må regne ut `match_score` (69 %) for eksempelanalysen i `lib/seed.js`. Til nå er den `null`
+- [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 og 6-1 utvider svaret fra `GET /api/analyser/:id` (`antall`, `sitatIkkeBekreftet`) og legger sletting til i `lib/analyses.js`
