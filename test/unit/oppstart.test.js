@@ -78,3 +78,15 @@ test('NFR-2: uten ENCRYPTION_KEY starter appen og lager data/encryption.key med 
   // Windows har ikke Unix-tilganger. CI og Docker kjører Linux, der sjekken gjelder.
   if (process.platform !== 'win32') assert.equal(statSync(fil).mode & 0o777, 0o600);
 });
+
+test('NFR-16: oppstarten lager DATA_DIR og app.db med tabellene, også når mappa ikke finnes (code review E01 R3)', async (t) => {
+  const { utdata, dataDir } = await kjorServer(t, () => ({}), { stoppNar: /kjører på/ });
+  assert.match(utdata, /CV-assistenten kjører på/);
+  const fil = join(dataDir, 'app.db');
+  assert.ok(existsSync(fil), 'DATA_DIR/app.db finnes ikke');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(fil, { readOnly: true });
+  t.after(() => db.close());
+  const tabeller = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
+  for (const navn of ['brukere', 'sesjoner', 'analyser']) assert.ok(tabeller.includes(navn), `${navn} mangler`);
+});
