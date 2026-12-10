@@ -108,6 +108,23 @@ test('AD-7: startRydding rydder med en gang og lager en tidtaker som ikke holder
   }
 });
 
+test('AD-7, NFR-6: ryddingen går igjen hver time og fjerner sesjoner som utløper etter oppstart (code review E02 R3)', (t) => {
+  t.mock.timers.enable({ apis: ['setInterval', 'Date'], now: Date.parse('2026-12-12T10:00:00Z') });
+  const db = nyDb();
+  t.after(() => db.close());
+  const sessions = createSessions(db);
+  sessions.startRydding();
+
+  sessions.opprett(1);
+  settSistAktiv(db, 9 * 60 * MIN);
+  const antall = () => db.prepare('SELECT COUNT(*) AS n FROM sesjoner').get().n;
+
+  t.mock.timers.tick(60 * MIN - 1);
+  assert.equal(antall(), 1, 'ryddet før det var gått en time');
+  t.mock.timers.tick(1);
+  assert.equal(antall(), 0, 'ikke ryddet etter en time');
+});
+
 test('FR-8: 5 feil på samme e-post sperrer, også med andre store bokstaver og mellomrom', () => {
   const limiter = createLoginLimiter();
   for (let i = 0; i < 4; i++) limiter.registrerFeil('ola@eksempel.no');
