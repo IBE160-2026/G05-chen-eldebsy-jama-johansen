@@ -1,0 +1,15 @@
+# Start: docker compose up --build  →  http://127.0.0.1:3000
+# Nullstill (sletter databasen): docker compose down -v
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - cv-data:/app/data
+    restart: unless-stopped
+volumes:
+  cv-data:

@@ -1,0 +1,19 @@
+# Holdes utenfor Docker-bildet (NFR-2). testdata/ er med, fordi demomodus trenger den.
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+.git/
+.docs/
+.logs/
+test/
+
+# Ikke appkode
+_bmad/
+_bmad-output/
+.claude/
+.github/
+docs/
+test-results/
+playwright-report/
