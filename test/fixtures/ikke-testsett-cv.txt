@@ -1,0 +1,37 @@
+FIKTIV CV – TESTDATA (personen finnes ikke)
+
+MARIUS HOLTE BERG
+Informatikkstudent
+Telefon: 400 00 009
+E-post: marius.holte.berg@example.com
+Bosted: Fjordvik
+
+SAMMENDRAG
+Informatikkstudent med interesse for webutvikling og databaser. Har
+laget flere studentprosjekter i JavaScript, og har erfaring med
+teamarbeid gjennom prosjektemner. Søker sommerjobb som utvikler.
+
+UTDANNING
+2024–2027  Bachelor i informatikk, Fjordvik høgskole
+           Relevante emner: Programmering, Databaser (SQL), Webutvikling
+2021–2024  Studiespesialisering, Fjordvik videregående skole
+
+PROSJEKTER
+2026       Påmeldingssystem for idrettslag (gruppeprosjekt, 3 personer)
+           – Webapp med JavaScript, HTML og CSS og en SQLite-database
+           – Brukte Git og GitHub i teamet
+
+ARBEIDSERFARING
+2024–d.d.  Butikkmedarbeider (deltid), Fjordvik Elektro
+           – Gir kunder råd om datautstyr og mobiltelefoner
+
+TEKNISKE FERDIGHETER
+Språk: JavaScript, SQL, HTML/CSS
+Verktøy: Git og GitHub, VS Code
+
+SPRÅK
+Norsk – morsmål
+Engelsk – flytende
+
+REFERANSER
+Oppgis på forespørsel.
