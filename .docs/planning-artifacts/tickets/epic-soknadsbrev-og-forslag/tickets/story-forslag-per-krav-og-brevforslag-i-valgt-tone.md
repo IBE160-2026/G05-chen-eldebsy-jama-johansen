@@ -34,6 +34,7 @@ Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og br
 - **FR-33 — Kravnumre:** Hvert brevforslag skal vise hvilke krav det bygger på.
 - **FR-33 — Rydding:** HVIS et brevforslag bare bygger på krav som mangler, SÅ skal `analyze()` fjerne det.
 - **UX — Hopp:** Resultatsiden skal ha lenken «Hopp til brevutkast».
+- **FR-33 — To testsett:** Brevforslagene skal testes med minst to testsett, sett 1 og sett 3.
 
 ## Invariants & Boundaries
 
@@ -47,6 +48,7 @@ Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og br
 | FR-33 | Sett 1 i demomodus | 6 brevforslag med kravnumre | node:test, Playwright |
 | FR-33 | Stub med brevforslag på bare krav som mangler | Forslaget er fjernet | node:test |
 | FR-32 | Sett 1 | Forslag ved delvis, neste steg ved de 2 som mangler, ingen ved dekket | node:test |
+| FR-33 | Sett 3 i demomodus | Nøytrale brevforslag med kravnumre, bare på dekkede eller delvise krav, og ingen nevner truckførerbevis (NFR-11) | node:test |
 
 Verify: Kjør sett 1 i demomodus og se 6 brevforslag med kravnumre, og et neste steg ved hvert krav som mangler.
 
@@ -61,3 +63,4 @@ Verify: Kjør sett 1 i demomodus og se 6 brevforslag med kravnumre, og et neste 
 ## Notes
 
 - Decision: 2026-12-10 — Trenger 4-1 (resultatsiden og etterbehandlingen i `analyze()`), ikke 4-2. Forslagene bygges mot mock-svarene. NFR-11-regelen i prompten er flyttet til 4-2, som eier prompten. NFR-11 binder fortsatt denne storyen (parallell sprintplan).
+- Decision: 2026-12-10 — Krav fra faglærers guide, steg 17: brevet testes med minst to testsett (sett 1 og sett 3).

@@ -30,6 +30,7 @@ Dockerfile, `docker-compose.yml` med volum og port på 127.0.0.1, Playwright-opp
 - **NFR-16 — Volum:** `docker-compose.yml` skal lagre `/app/data` i det navngitte volumet `cv-data`.
 - **NFR-2 — Utenfor bildet:** `.dockerignore` skal utelate `.env`, `data/`, `node_modules`, `.git`, `.docs`, `.logs` og `test/`.
 - **NFR-17 — CI:** GitHub Actions skal kjøre `npm test` og `npm run test:e2e` med Node 22 uten nøkkel på hver push.
+- **NFR-15 — Healthcheck:** `docker-compose.yml` skal ha en healthcheck mot `/api/meta` med `node`, fordi imaget ikke har curl.
 - **NFR-17 — Playwright:** `playwright.config.js` skal starte `node server.js` med midlertidig `DATA_DIR` og uten nøkkel.
 
 ## Invariants & Boundaries
@@ -45,6 +46,7 @@ Dockerfile, `docker-compose.yml` med volum og port på 127.0.0.1, Playwright-opp
 | NFR-16 | `docker compose down` og `up` igjen | Data finnes fortsatt | Manuelt |
 | NFR-17 | Push til GitHub | CI er grønn uten hemmeligheter | GitHub Actions |
 | NFR-17 | `npm run test:e2e` | Banner-testen fra 1-1 er grønn i Playwright | Playwright |
+| NFR-15 | `docker compose up --build`, så `docker inspect` | Helsestatus `healthy` | Manuelt, og tekstsjekk i `test/unit/docker.test.js` |
 
 Verify: Kjør `docker compose up --build` i en ny klon uten `.env`, åpne http://localhost:3000 og se demobanneret, og se grønn CI på GitHub.
 
@@ -53,3 +55,7 @@ Verify: Kjør `docker compose up --build` i en ny klon uten `.env`, åpne http:/
 - parent — .docs/planning-artifacts/tickets/epic-grunnmur/epic-grunnmur.md, section Requirements
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md (AD-13; Structural seed and operations; Testing, CI)
 - decisions — .docs/planning-artifacts/decisions.md (punkt 3 og 5)
+
+## Notes
+
+- Decision: 2026-12-10 — Krav fra faglærers guide, steg 13: healthcheck lagt til etter at storyen var ferdig, i commiten «Fiks: Healthcheck i docker-compose mot /api/meta». Prøvd med `docker inspect`: `healthy`.

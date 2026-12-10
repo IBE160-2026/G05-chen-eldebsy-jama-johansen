@@ -29,6 +29,7 @@ Playwright går gjennom kjerneflyten med bare tastatur, og et gruppemedlem sjekk
 - **FR-42 — Fokus:** Alle interaktive elementer skal ha synlig fokus og logisk rekkefølge.
 - **FR-42 — Dialoger:** NÅR en dialog åpnes, skal fokus gå inn i den, og Escape skal lukke den.
 - **NFR-21 — Manuelt:** Et gruppemedlem skal sjekke kjerneflyten med VoiceOver og Lighthouse og dokumentere funnene.
+- **UX — Sammenligning:** Et gruppemedlem skal sammenligne skjermbildene fra 7-1 med mockupen og wireframen og skrive avvikene og hva som ble rettet i `docs/skjermbilder/README.md`.
 
 ## Invariants & Boundaries
 
@@ -41,6 +42,7 @@ Playwright går gjennom kjerneflyten med bare tastatur, og et gruppemedlem sjekk
 | --- | --- | --- | --- |
 | FR-42 | Kjerneflyten med bare `Tab`, `Enter`, `Space` og `Escape` | Kopiert utkast | Playwright |
 | NFR-21 | VoiceOver og Lighthouse | Funn og rettinger i `docs/tilgjengelighet.md` | Manuelt |
+| UX | Skjermbildene i `docs/skjermbilder/` mot `kjerneflyt.html` og wireframen | Avvik og rettinger i `docs/skjermbilder/README.md` | Manuelt |
 
 Verify: Kjør tastaturtesten i Playwright, og les `docs/tilgjengelighet.md` med resultatet av den manuelle sjekken.
 
@@ -53,3 +55,4 @@ Verify: Kjør tastaturtesten i Playwright, og les `docs/tilgjengelighet.md` med 
 ## Notes
 
 - Decision: 2026-12-10 — `hitl = true`, fordi skjermleser og Lighthouse sjekkes manuelt.
+- Decision: 2026-12-10 — Krav fra faglærers guide, steg 19: skjermbildene sammenlignes med mockup og wireframe her, fordi det er en manuell sjekk.

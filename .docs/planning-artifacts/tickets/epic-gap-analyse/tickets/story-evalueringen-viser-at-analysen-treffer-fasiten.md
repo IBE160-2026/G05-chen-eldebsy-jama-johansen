@@ -40,6 +40,7 @@ risk: high
 - Binding invariants: `NFR-10`, `NFR-11`, `NFR-12`, `NFR-20`
 - Must not change: Prompten justeres bare mot sett 1–4 (PRD, R2).
 - Must not change: Nøkkelen ligger bare i `.env` og har beløpsgrense hos Anthropic.
+- Must not change: `scripts/evaluer.js` importerer `analyze()`, prompten og klienten fra `lib/`. Ingen kopi av KI-kode i `scripts/` (AD-10).
 
 ## Verification
 
@@ -50,6 +51,7 @@ risk: high
 | OKR-3 | Samme kjøringer | < 30 s | `npm run evaluer` |
 | OKR-4 | Samme kjøringer | < 1 kr | `npm run evaluer` |
 | NFR-11 | Sett 3 | Ingen forslag nevner truckførerbevis | Lesing av rapporten |
+| AD-10 | `scripts/evaluer.js` | Importerer fra `lib/`, har ingen egen prompttekst og ingen import av `@anthropic-ai/sdk` | node:test |
 
 Verify: Kjør `npm run evaluer` med nøkkel og se at `docs/evaluering.md` viser minst Godkjent på OKR-1 til OKR-4.
 
@@ -63,3 +65,4 @@ Verify: Kjør `npm run evaluer` med nøkkel og se at `docs/evaluering.md` viser 
 
 - Decision: 2026-12-10 — `hitl = true`, fordi et gruppemedlem må kjøre skriptet med egen nøkkel og betale for kallene.
 - Decision: 2026-12-10 — Trenger 4-1 direkte, fordi OKR-2 måles etter sitatsjekken. Før gikk den via 4-2 (parallell sprintplan).
+- Decision: 2026-12-10 — Krav fra faglærers guide, steg 17: felles KI-kode ligger i `lib/` og kopieres ikke (arkitektur 1.2, AD-10).

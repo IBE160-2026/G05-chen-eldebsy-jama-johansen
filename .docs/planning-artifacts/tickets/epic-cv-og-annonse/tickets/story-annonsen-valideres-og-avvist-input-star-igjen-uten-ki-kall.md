@@ -35,6 +35,7 @@ Ruten `POST /api/analyser` krever innlogging, kjører filkontrollene fra 3-1 og 
 - **Rute — Innlogging:** `POST /api/analyser` skal kreve sesjon og Origin (FR-10).
 - **FR-15 — 413:** HVIS filen er større enn 5 MB, SÅ skal ruten svare 413 med M2.
 - **Rute — Lagret:** NÅR input er gyldig, skal ruten kalle `analyze()`, lagre analysen kryptert og svare `201 { id }`, og nettleseren gå til `/analyse/:id`.
+- **AD-11 — Filnavn med æøå:** Et filnavn med æøå (for eksempel `CV Åse Ødegård.pdf`) skal virke. Ruten gjør navnet om fra latin1 til UTF-8 før det brukes (krav fra faglærers guide, steg 15).
 
 ## Invariants & Boundaries
 
@@ -52,6 +53,7 @@ Ruten `POST /api/analyser` krever innlogging, kjører filkontrollene fra 3-1 og 
 | FR-15 | 5 MB + 1 byte til ruten | 413 og M2 | node:test |
 | FR-10 | `POST /api/analyser` uten cookie | 401 | node:test |
 | Rute | Gyldig CV og annonse fra sett 1 | 201, og analysen finnes for brukeren | node:test |
+| AD-11 | `cv.pdf` fra sett 1 sendt som `CV Åse Ødegård.pdf` | 201, og analysen er den samme som med det vanlige navnet | node:test |
 
 Verify: Lim inn 99 tegn og se M3 med annonsen fortsatt i feltet, og se i testen at `analyze()` ikke ble kalt.
 

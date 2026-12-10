@@ -23,7 +23,7 @@ risk: medium
 
 **Brukerhistorie:** Som student vil jeg lage en konto og logge inn og ut, så bare jeg ser analysene mine.
 
-Sidene «Logg inn» og «Opprett konto», scrypt-hash, sesjoner i SQLite og innloggingssjekk på beskyttede sider og ruter.
+Sidene «Logg inn» og «Opprett konto», scrypt-hash, sesjoner i SQLite, sperre etter 5 feilede innlogginger, rydding av utløpte sesjoner og innloggingssjekk på beskyttede sider og ruter.
 
 ## Requirements
 
@@ -40,6 +40,9 @@ Sidene «Logg inn» og «Opprett konto», scrypt-hash, sesjoner i SQLite og innl
 - **NFR-5 — Hash:** Appen skal lagre passord bare som scrypt-hash med 16 byte tilfeldig salt.
 - **NFR-6 — Utløp:** HVIS sesjonen har vært uten aktivitet i 8 timer, SÅ skal appen sende til `/logg-inn` med M15.
 - **AD-7 — Origin:** HVIS en POST eller DELETE kommer fra en annen origin, SÅ skal appen svare 403.
+- **FR-8 — Sperre:** HVIS en e-post har hatt 5 feilede innlogginger i løpet av 15 minutter, SÅ skal `POST /api/logg-inn` svare `429 for_mange_forsok` med «For mange feilede innlogginger. Vent 15 minutter og prøv igjen.», også med riktig passord og også for ukjent e-post (PRD 1.10, AD-7).
+- **NFR-5 — Sammenligning:** Appen skal sammenligne passordhashen med `crypto.timingSafeEqual` (AD-7).
+- **NFR-6 — Rydding:** Appen skal slette utløpte sesjoner automatisk ved oppstart og deretter hver time (AD-7).
 
 ## Invariants & Boundaries
 
@@ -59,6 +62,13 @@ Sidene «Logg inn» og «Opprett konto», scrypt-hash, sesjoner i SQLite og innl
 | FR-10 | `GET /api/analyser` uten cookie | 401 uten data | node:test |
 | NFR-5 | Rad i `brukere` | Starter med `scrypt$`, inneholder ikke passordet | node:test |
 | NFR-6 | `sist_aktiv` 8 t + 1 min tilbake | 302 til `/logg-inn?utlopt=1`, M15 | node:test |
+| FR-8 | 5 feil passord, så riktig passord | 429 og sperremeldingen | node:test |
+| FR-8 | 5 feil med en ukjent e-post | Samme 429 og melding | node:test |
+| FR-8 | 15 min etter første feil (falske tidtakere) | Riktig passord gir 200 | node:test |
+| FR-8 | Sperret innlogging i nettleseren | Meldingen i feilboksen, passordfeltet er tomt | Playwright |
+| NFR-5 | `lib/users.js` | Hashene sammenlignes med `timingSafeEqual` | Gjennomlesing i code review |
+| NFR-6 | `Set-Cookie` etter innlogging | `HttpOnly`, `SameSite=Lax` og `Path=/` | node:test |
+| NFR-6 | Sesjon med `sist_aktiv` 9 t tilbake, så ryddejobben | Raden er borte | node:test |
 
 Verify: Registrer en ny bruker, se «Ny analyse», logg ut, trykk «tilbake» og se «Logg inn».
 
@@ -70,3 +80,7 @@ Verify: Registrer en ny bruker, se «Ny analyse», logg ut, trykk «tilbake» og
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#meldingstekster
 - design — .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
 - design — .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
+
+## Notes
+
+- Decision: 2026-12-10 — Krav fra faglærers guide, steg 14 og 18: innloggingssperre (PRD 1.10, FR-8), `timingSafeEqual`, test av cookie-flaggene og automatisk rydding av utløpte sesjoner (arkitektur 1.2, AD-7).

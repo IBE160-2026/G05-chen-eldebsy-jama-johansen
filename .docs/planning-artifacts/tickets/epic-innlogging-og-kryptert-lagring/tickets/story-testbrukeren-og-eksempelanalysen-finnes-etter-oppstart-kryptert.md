@@ -33,6 +33,8 @@ Feltkryptering med AES-256-GCM og seeding av testbrukeren med eksempelanalysen a
 - **NFR-1 — Kryptert:** Appen skal lagre `stillingstittel`, `cv_tekst`, `annonse_tekst` og `resultat` kryptert med AES-256-GCM.
 - **NFR-1 — Flyttet felt:** HVIS et kryptert felt flyttes til en annen rad, SÅ skal dekrypteringen feile.
 - **NFR-2 — Nøkkel:** HVIS `ENCRYPTION_KEY` mangler, SÅ skal appen lage `data/encryption.key` med tilgang 0600 ved første oppstart.
+- **NFR-2 — Ugyldig nøkkel:** HVIS `ENCRYPTION_KEY` eller `data/encryption.key` ikke er 32 byte i base64, SÅ skal appen stoppe med én norsk linje i loggen om hva som er feil og hvordan nøkkelen lages, og exit-kode 1. Ingen stack trace, og nøkkelen skrives aldri til loggen (AD-6).
+- **NFR-1 — Kan ikke dekryptere:** HVIS et lagret felt ikke kan dekrypteres, SÅ skal ruten svare `500 kan_ikke_lese_data` uten innhold, og appen skal fortsette å kjøre (AD-6).
 
 ## Invariants & Boundaries
 
@@ -48,6 +50,8 @@ Feltkryptering med AES-256-GCM og seeding av testbrukeren med eksempelanalysen a
 | NFR-1 | Søk i `app.db` etter en linje fra `cv.txt` | Ingen treff | node:test |
 | NFR-1 | Kryptert felt kopiert til annen analyse-id | Feil ved dekryptering | node:test |
 | NFR-2 | Start uten `ENCRYPTION_KEY` | `data/encryption.key` finnes med 0600 | node:test |
+| NFR-2 | `ENCRYPTION_KEY=abc`, og en nøkkel på 16 byte | Exit-kode 1, norsk melding, ingen stack trace og ikke nøkkelen i loggen | node:test (barneprosess) |
+| NFR-1 | Data kryptert med én gyldig nøkkel, appen startet med en annen | `GET /api/analyser/:id` gir 500 `kan_ikke_lese_data`, og `/api/meta` svarer fortsatt | node:test |
 
 Verify: Start appen med tom `DATA_DIR`, logg inn med testbrukeren fra README og hent eksempelanalysen via `GET /api/analyser`.
 
@@ -60,3 +64,4 @@ Verify: Start appen med tom `DATA_DIR`, logg inn med testbrukeren fra README og 
 ## Notes
 
 - Decision: 2026-12-10 — Trenger 1-2 fordi Playwright settes opp der. Alle stories etter 2-2 får dermed Playwright (parallell sprintplan).
+- Decision: 2026-12-10 — Krav fra faglærers guide, steg 14: feil krypteringsnøkkel gir en tydelig feil, ikke krasj (arkitektur 1.2, AD-6).

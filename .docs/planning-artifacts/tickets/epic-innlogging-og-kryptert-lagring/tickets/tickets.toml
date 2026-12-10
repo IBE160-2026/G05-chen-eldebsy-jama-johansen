@@ -4,7 +4,7 @@
 id = 1
 type = "story"
 title = "Ny bruker registrerer seg, logger inn og ut"
-description = "Sidene «Logg inn» og «Opprett konto», scrypt-hash, sesjoner i SQLite og innloggingssjekk på beskyttede sider og ruter."
+description = "Sidene «Logg inn» og «Opprett konto», scrypt-hash, sesjoner i SQLite, sperre etter 5 feilede innlogginger, rydding av utløpte sesjoner og innloggingssjekk på beskyttede sider og ruter."
 verify = "Registrer en ny bruker, se «Ny analyse», logg ut, trykk «tilbake» og se «Logg inn»."
 covers = ["FR-6", "FR-7", "FR-8", "FR-9", "FR-10"]
 invariants = ["NFR-5", "NFR-6", "NFR-14"]
