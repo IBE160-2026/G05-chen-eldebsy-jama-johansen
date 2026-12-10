@@ -48,6 +48,14 @@ test('.dockerignore holder hemmeligheter, data, tester og dokumentasjon utenfor 
   assert.ok(!ignorert.has('testdata'), 'testdata må være med i bildet');
 });
 
+test('.dockerignore holder ikke ute det appen trenger for å starte (code review E01 R4)', () => {
+  // Uten mock-svar/ krasjer demomodus ved oppstart i containeren.
+  const ignorert = linjer(les('.dockerignore')).map((l) => l.replace(/^\//, '').replace(/\/$/, ''));
+  for (const sti of ['mock-svar', 'lib', 'public', 'server.js', 'package.json', 'package-lock.json']) {
+    assert.ok(!ignorert.some((m) => m === sti || m === `${sti}/**` || m === '*' || m === '**'), `${sti} må være med i bildet`);
+  }
+});
+
 test('docker-compose.yml: HOST, PORT og DATA_DIR settes i environment, så en .env ikke kan overstyre dem (code review E01 R1)', () => {
   // env_file sender også tomme linjer som HOST= videre, og de vinner over ENV i Dockerfile.
   // Verdiene under environment: vinner over env_file.
