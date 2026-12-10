@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.1.2
+version: 1.2.0
 status: final
 created: "2026-12-10"
 updated: "2026-12-10"
@@ -221,6 +221,8 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
   - Lagret format: `v1` · IV · tag (16 byte) · chiffertekst, som BLOB.
   - Tilleggsdata (AAD) er `analyse-id + feltnavn`.
   - Nøkkelen er 32 byte fra `ENCRYPTION_KEY` (base64). Uten den lages `data/encryption.key` med tilgang 0600 ved første oppstart (NFR-2).
+  - En ugyldig nøkkel (ikke base64, eller ikke 32 byte, i `ENCRYPTION_KEY` eller i `data/encryption.key`) stopper oppstarten med én norsk linje i loggen som sier hva som er feil og hvordan nøkkelen lages, og exit-kode 1. Ingen stack trace, og nøkkelen skrives aldri til loggen.
+  - Kan et lagret felt ikke dekrypteres (nøkkelen er byttet eller feltet er flyttet), skal appen ikke krasje: ruten svarer `500 kan_ikke_lese_data` uten innhold, og loggen får analyse-id og feltnavn, ikke innholdet.
 - **Why:** NFR-1. `node:crypto` er innebygd (decisions.md punkt 6).
 
 ### AD-7 — Sesjoner med tilfeldig token og hash i databasen
@@ -231,6 +233,9 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
   - Databasen lagrer bare SHA-256 av tokenet.
   - Sesjonen utløper etter 8 timer uten aktivitet. `sist_aktiv` oppdateres høyst én gang i minuttet.
   - Utlogging og sletting av konto fjerner raden.
+  - Utløpte sesjoner slettes automatisk: `lib/sessions.js` sletter alle rader med `sist_aktiv` eldre enn 8 timer ved oppstart og deretter hver time (`setInterval` med `unref()`, så testene og prosessen ikke henger).
+  - Passordet sammenlignes med `crypto.timingSafeEqual` (se Security and privacy).
+  - Sperre mot gjetting (FR-8): `lib/sessions.js` teller feilede innlogginger per e-post (små bokstaver, uten mellomrom) i et `Map` i minnet. Ved 5 feil innen 15 minutter svarer `POST /api/logg-inn` `429 for_mange_forsok` med FR-8-teksten, uten å sjekke passordet, til 15 minutter etter første feil i vinduet. Ukjente e-poster telles likt. Vellykket innlogging nullstiller telleren. Telleren nullstilles ved omstart, og det godtas i v1, fordi appen kjører som én prosess (AD-1). Gamle oppføringer ryddes sammen med sesjonene.
   - Alle forespørsler som endrer noe (POST og DELETE), må ha `Origin` lik appens egen.
 - **Why:** NFR-6 og decisions.md punkt 6. `Secure` settes ikke, fordi appen kjører på http://127.0.0.1 lokalt.
 
@@ -254,6 +259,8 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 - **Binds:** E04, E05
 - **Prevents:** prompter skjult i koden, umålte endringer i prompten og prompt injection.
 - **Rule:** systemprompten ligger i `prompts/gap-analyse.md` med `versjon:` i frontmatter. Versjonen økes ved hver endring og lagres på analysen. CV og annonse sendes bare inne i taggene (se [AI and probabilistic boundaries](#ai-and-probabilistic-boundaries)).
+  - `docs/ki-prompt.md` har én rad per versjon: hva som ble endret, hvorfor, og hva prompten skal hindre (oppdiktet erfaring, prompt injection, engelsk svar, sitater som ikke står i CV-en). Raden skrives i samme commit som endringen i prompten.
+  - All KI-kode ligger i `lib/ai/` og `lib/analyze.js`. `scripts/evaluer.js` og testene importerer derfra og har ingen egne kopier av prompt, skjema eller klient.
 - **Why:** NFR-10, NFR-18, og sensor skal se hvordan vi styrer KI-en (faglærers tilbakemelding).
 
 ### AD-11 — PDF med pdfjs-dist, opplasting i minnet med multer (avgjør OQ-3)
@@ -263,6 +270,8 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
   - `multer` med `memoryStorage`, `fileSize` 5 MB og `files: 1`.
   - Filtypen avgjøres av innholdet: PDF begynner med `%PDF-`, og TXT må være gyldig UTF-8 (BOM fjernes). Endelsen og MIME-typen avgjør ikke.
   - Tekst hentes fra PDF med `pdfjs-dist` (legacy-bygget for Node, `isEvalSupported: false`).
+  - En skadet PDF (begynner med `%PDF-`, men `pdfjs-dist` kaster feil) gir samme svar som en PDF uten tekst: `pdf_uten_tekst` med FR-16-teksten. Feilen fanges i `lib/cv-text.js` og logges uten filinnhold.
+  - Filnavnet brukes ikke til noe annet enn visning, og navn med æøå skal virke. multer leser navnet som latin1, så det gjøres om til UTF-8 før det brukes.
   - Filen lagres aldri. Bare teksten går videre (FR-12).
   - Versjonene låses eksakt i `package.json` (`multer` 2.5.0, `pdfjs-dist` 6.5.438). `npm audit` kjøres etter installasjonen og skal gi 0 funn.
 - **Why:** `pdfjs-dist` er Mozillas eget bibliotek og vedlikeholdes aktivt. `pdf-parse` og `unpdf` er innpakninger rundt det samme.
@@ -369,6 +378,9 @@ test/                      unit/, api/, e2e/ (Playwright), fixtures/ (bilde-PDF,
 testdata/                  fem fiktive testsett (finnes)
 scripts/evaluer.js         evalueringsskriptet (FR-31), ikke en del av npm test
 docs/evaluering.md         resultatet av evalueringen
+docs/ki-prompt.md          promptens versjoner: hva, hvorfor og hva den skal hindre (AD-10)
+docs/tilgjengelighet.md    manuell sjekk med tastatur, skjermleser og Lighthouse (E07)
+docs/skjermbilder/         alle sider og tilstander i 1280 og 360 px (E07)
 data/                      app.db og encryption.key – i .gitignore, Docker-volum
 Dockerfile  docker-compose.yml  .dockerignore  .env.example  .nvmrc
 package.json  package-lock.json  playwright.config.js  .github/workflows/test.yml
@@ -489,7 +501,7 @@ Alle JSON-ruter ligger under `/api`. Feil bruker feilformatet i [Consistency con
 |---|---|---|---|---|
 | `GET /api/meta` | — | — | `200 { modus: "demo"\|"claude", innlogget: bool }` | — |
 | `POST /api/registrer` | Origin | `{ epost, passord }` | `201`, setter cookie | `400 epost_ugyldig` (M9), `400 passord_for_kort` (M10), `400 konto_ikke_opprettet` (FR-6-teksten). Alle er 400, så statuskoden ikke avslører om e-posten finnes |
-| `POST /api/logg-inn` | Origin | `{ epost, passord }` | `200`, setter cookie | `401 feil_innlogging` («Feil e-post eller passord») |
+| `POST /api/logg-inn` | Origin | `{ epost, passord }` | `200`, setter cookie | `401 feil_innlogging` («Feil e-post eller passord»), `429 for_mange_forsok` (FR-8-sperren, AD-7) |
 | `POST /api/logg-ut` | Sesjon, Origin | — | `204`, sletter cookie | — |
 | `DELETE /api/konto` | Sesjon, Origin | — | `204`, sletter cookie (FR-11) | — |
 | `GET /api/eksempel` | Sesjon | — | `200 { annonse, cvNavn: "Sara Nguyen Lie (testsett 1)" }` (FR-21, UX-5) | — |
@@ -538,7 +550,9 @@ Fordi bare input som er gyldig sendes videre, kalles `analyze()` aldri før `lib
 | Tema | Løsning | Krav |
 |---|---|---|
 | Passord | `crypto.scrypt` med N = 2^15, r = 8, p = 1, 16 byte salt og 64 byte nøkkel. Sammenligning med `timingSafeEqual`. Ukjent e-post kjører en hash av et dummy-passord, så svartiden ikke avslører om e-posten finnes | NFR-5, FR-8 |
-| Sesjon | AD-7: tilfeldig token, hash i databasen, `HttpOnly` og `SameSite=Lax`, 8 t uten aktivitet, Origin-sjekk på POST og DELETE | NFR-6, FR-9 |
+| Sesjon | AD-7: tilfeldig token, hash i databasen, `HttpOnly` og `SameSite=Lax`, 8 t uten aktivitet, utløpte rader slettes automatisk, Origin-sjekk på POST og DELETE | NFR-6, FR-9 |
+| Gjetting av passord | AD-7: 5 feil på 15 minutter per e-post gir `429` og FR-8-sperremeldingen, også for ukjente e-poster | FR-8 |
+| Krypteringsnøkkel | AD-6: ugyldig nøkkel stopper oppstarten med en tydelig norsk melding, ikke en stack trace. Felt som ikke kan dekrypteres, gir `500` uten krasj | NFR-1, NFR-2 |
 | Tilgang | Middleware `krevInnlogging` på alle beskyttede ruter. `bruker_id` i hver SQL-spørring. 404 for andres analyser (AD-8) | FR-10, NFR-7 |
 | Kryptering | AD-6: AES-256-GCM per felt med AAD. Nøkkel fra `.env` eller `data/encryption.key` | NFR-1, NFR-2 |
 | Sletting | AD-15: `secure_delete` og `ON DELETE CASCADE` | NFR-4, FR-11, FR-38, FR-39 |
@@ -561,7 +575,7 @@ Fordi bare input som er gyldig sendes videre, kalles `analyze()` aldri før `lib
 | CV som ikke er et testsett | `test/fixtures/ikke-testsett-cv.txt` (oppdiktet, ligner sett 1) gir eksempelsvaret med `eksempelsvar: true` og aldri et fasit-svar | FR-3, FR-4 |
 | Mock mot fasit | Hver `mock-svar/sett-N.json` har samme krav og statuser som tabellen i `testdata/sett-N-*/fasit.md` | FR-3 |
 | KI-modulen | Stub som svarer feil to ganger (to kall og `ki_ugyldig_svar`), stub som kaster feil eller er for treg (falske tidtakere i `node:test`), og at ingen mock vises ved feil | FR-28, FR-29, NFR-13 |
-| CV-tekst | `cv.txt` og `cv.pdf` i sett 1–5 gir alle ordene. En bilde-PDF (`test/fixtures/bilde.pdf`) gir `pdf_uten_tekst` | FR-12, FR-16 |
+| CV-tekst | `cv.txt` og `cv.pdf` i sett 1–5 gir alle ordene. En bilde-PDF (`test/fixtures/bilde.pdf`) og en skadet PDF (`test/fixtures/skadet.pdf`) gir `pdf_uten_tekst`. Filnavn med æøå og TXT med æøå virker, og en Latin-1-fil blir avvist (FR-13) | FR-12, FR-13, FR-16 |
 | API | Registrering, innlogging, utlogging, `401` uten sesjon, `404` for andres analyse, alle avvisningene i FR-13 til FR-17 uten KI-kall (spion på klienten), sletting uten rader igjen, seeding fra tom database | FR-5–FR-11, FR-13–FR-20, FR-36–FR-39, NFR-4, NFR-7 |
 | Logger | Fang loggen under en analyse og sjekk at ingen linje fra CV-en finnes der | NFR-3 |
 
@@ -675,7 +689,6 @@ Alle 42 FR-er i PRD-en har et sted i arkitekturen.
 | Endelig ordlyd i systemprompten og JSON-skjemaet | E04 | Under E04, målt mot sett 1–4 |
 | Effort (`low` eller `medium`) og om Sonnet 5.5 trengs | E04 | Etter første evaluering (OKR-1 til OKR-4) |
 | Hvordan evalueringsskriptet parer KI-ens krav med fasitens krav | E04 | Under E04 |
-| Sperre mot mange innloggingsforsøk (rate limiting) | E02 | Ikke i v1, med mindre tiden strekker til. Krever ingen pakke |
 | Utseendet på sidene i detalj | E07 | Følger DESIGN.md |
 
 ## Open questions
@@ -695,6 +708,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-10 | 1.0.0 | Første utkast |
 | 2026-12-10 | 1.1.0 | Svar fra gruppa på OQ-A til OQ-C. AD-5 er strengere: tegnavtrykk i stedet for Jaccard ≥ 0,9. AD-13: appen lytter på `0.0.0.0` i containeren, og porten er prøvd. AD-11: `multer` 2.5.0 og `npm audit`. Unntak for eksempelsvaret i AD-3 |
 | 2026-12-10 | 1.1.2 | Utsatte beslutninger: tone-delen av OQ-6 er avgjort i PRD 1.8 |
+| 2026-12-10 | 1.2.0 | Krav fra faglærers guide, steg 13–20 (PRD 1.10). Endret: AD-10 (`docs/ki-prompt.md` og KI-kode bare i `lib/`), AD-6 (ugyldig nøkkel stopper oppstarten med en tydelig melding, og et felt som ikke kan dekrypteres gir ikke krasj), AD-7 (utløpte sesjoner slettes automatisk og innloggingssperre for FR-8 i stedet for «ikke i v1»), AD-11 (skadet PDF og filnavn med æøå), API-tabellen (`429`), mappelista (`docs/ki-prompt.md`, `docs/tilgjengelighet.md`, `docs/skjermbilder/`) og testtabellen |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 
 ## Godkjent av
