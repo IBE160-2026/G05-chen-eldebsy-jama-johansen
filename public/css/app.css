@@ -1,0 +1,163 @@
+/* CV-assistenten. Tokens fra DESIGN.md (palett P1 «Blekk og papir», UX-6).
+   Komponentene bruker bare de semantiske rollene. Resten av komponentene kommer i E07. */
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f5f6;
+  --color-ink: #1d232a;
+  --color-ink-muted: #555d66;
+  --color-border-decor: #c4c9cf;
+  --color-border-field: #6b737c;
+  --color-primary: #1f4e79;
+  --color-primary-hover: #173b5c;
+  --color-on-primary: #ffffff;
+  --color-link: #1f4e79;
+  --color-focus: #1f4e79;
+  --color-demo-bg: #fff1c2;
+  --color-demo-ink: #3d2f00;
+  --color-demo-line: #c9a227;
+
+  --font-stack: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --content-max: 45rem; /* 720 px */
+  --gutter: 1rem; /* 16 px under 600 px */
+  --touch-min: 2.75rem; /* 44 px */
+}
+
+@media (min-width: 600px) {
+  :root {
+    --gutter: 2rem; /* 32 px fra 600 px */
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-stack);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.5rem; /* 24 px under 600 px */
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 var(--space-4);
+}
+
+@media (min-width: 600px) {
+  h1 {
+    font-size: 1.75rem; /* 28 px */
+  }
+}
+
+a {
+  color: var(--color-link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Hopp til hovedinnhold: skjult til den får fokus. */
+.hopp-lenke {
+  position: absolute;
+  left: var(--space-2);
+  top: -10rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-link);
+  z-index: 10;
+}
+
+.hopp-lenke:focus {
+  top: var(--space-2);
+}
+
+/* Demobanner (banner-demo): over toppmenyen, hele bredden, kan ikke lukkes (FR-2). */
+.demobanner {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-demo-bg);
+  color: var(--color-demo-ink);
+  border-bottom: 1px solid var(--color-demo-line);
+  font-weight: 600;
+}
+
+/* Toppmeny (nav). Mobilmenyen «☰ Meny» kommer i E07. */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-height: 3.5rem;
+  padding: 0 var(--gutter);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-decor);
+}
+
+.appnavn {
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.meny {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meny a,
+.lenkeknapp {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  color: var(--color-link);
+}
+
+.meny a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.lenkeknapp {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+main {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--gutter);
+}
+
+footer {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--gutter);
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+}
