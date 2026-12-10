@@ -32,6 +32,13 @@ test('docker-compose.yml: porten bare på 127.0.0.1, valgfri .env og volumet cv-
   assert.match(dc, /^volumes:\s*\n\s+cv-data:/m);
 });
 
+test('docker-compose.yml: healthcheck mot /api/meta med node, ikke curl (guiden steg 13)', () => {
+  const dc = les('docker-compose.yml');
+  assert.match(dc, /^\s+healthcheck:\s*$/m);
+  assert.match(dc, /test: \["CMD", "node", "-e", ".*\/api\/meta/);
+  assert.doesNotMatch(linjer(dc).join('\n'), /curl|wget/, 'slim-imaget har verken curl eller wget');
+});
+
 test('.dockerignore holder hemmeligheter, data, tester og dokumentasjon utenfor bildet (NFR-2)', () => {
   const ignorert = new Set(linjer(les('.dockerignore')).map((l) => l.replace(/\/$/, '')));
   for (const sti of ['.env', 'data', 'node_modules', '.git', '.docs', '.logs', 'test']) {

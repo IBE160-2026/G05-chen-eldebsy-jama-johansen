@@ -11,5 +11,12 @@ services:
     volumes:
       - cv-data:/app/data
     restart: unless-stopped
+    # Slim-imaget har ikke curl, så sjekken bruker Node sin fetch mot /api/meta.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/meta').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 volumes:
   cv-data:
