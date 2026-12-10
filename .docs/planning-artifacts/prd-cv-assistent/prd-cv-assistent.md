@@ -2,10 +2,10 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.5.0
+version: 1.6.0
 status: draft
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 sources:
   - ../briefs/brief-IBE160-2026-09-26/brief.md
   - ../briefs/brief-IBE160-2026-09-26/tilbakemelding-product-brief.md
@@ -37,6 +37,7 @@ sources:
 - [Epic-kart](#epic-kart): E01 til E07 og rekkefølgen
 - [Utsatte beslutninger, risikoer og åpne spørsmål](#utsatte-beslutninger-risikoer-og-åpne-spørsmål): OQ-1 til OQ-7, R1 til R9, frister
 - [Sjekkliste: er hver FR testbar?](#sjekkliste-er-hver-fr-testbar): testtype per FR
+- [Endringslogg](#endringslogg): endringer etter første versjon
 - [Godkjent av](#godkjent-av)
 
 ## Problem og brukere
@@ -229,7 +230,7 @@ Kravene gjelder for alle epics og er bestått eller ikke bestått. Tall som kan 
 
 - **NFR-10 — Vern mot prompt injection:** Appen skal behandle CV- og annonsetekst bare som data. Instruksjoner i teksten skal ikke endre analysen eller forslagene.
 - **NFR-11 — Ingen oppdiktet erfaring:** Appen skal aldri foreslå tekst som påstår erfaring eller kompetanse som ikke står i CV-en.
-- **NFR-12 — Ordrette sitater:** Hvert sitat som appen viser i gap-analysen, skal stå ordrett i CV-teksten (100 %). Appen sjekker hvert sitat før det vises (FR-25).
+- **NFR-12 — Ordrette sitater:** Hvert sitat som appen viser i gap-analysen, skal stå ordrett i CV-teksten (100 %). Appen sjekker hvert sitat før det vises (FR-25). Unntak: det faste eksempelsvaret i demomodus (FR-4) sjekkes ikke, fordi sitatene er fra testsett 1 og ikke fra den opplastede CV-en. Det er alltid merket som eksempelsvar (M11).
 - **NFR-13 — Aldri stille bytte til demomodus:** HVIS et KI-kall feiler, SÅ skal appen ikke vise et mock-svar i stedet.
 - **NFR-14 — Norsk:** Appen skal bruke norsk i grensesnittet og i alle KI-svar.
 
@@ -304,8 +305,10 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
 - **FR-3 — Mock-svar for testsett:** *(Må)* Når CV og annonse er fra testsett 1–5, skal appen i demomodus vise det lagrede svaret for settet.
   - For hvert av sett 1–5 har svaret samme krav og statuser som fasiten.
   - Det gjelder både når CV-en lastes opp som `cv.txt` og som `cv.pdf`.
+  - Gjenkjenningen er streng: en CV som bare ligner et testsett (annet navn, én linje fjernet eller lagt til, ett tegn endret), får eksempelsvaret og aldri et lagret fasit-svar.
 - **FR-4 — Eksempelsvar for annen tekst:** *(Må)* Når CV eller annonse ikke er fra et testsett, skal appen i demomodus vise ett fast eksempelsvar, merket med at det ikke gjelder den opplastede CV-en.
   - Gitt en CV som ikke er fra testdata, så vises eksempelsvaret med merket synlig over gap-analysen.
+  - Eksempelsvaret går ikke gjennom sitatsjekken i FR-25 (unntaket i NFR-12), så ingen sitater fjernes og ingen statuser nedjusteres.
 - **FR-5 — Testbruker og eksempelanalyse:** *(Må)* Når appen starter og testbrukeren eller eksempelanalysen av sett 1 mangler, skal appen legge dem inn.
   - Gitt en tom database, når appen starter, så kan testbrukeren fra README logge inn og ser eksempelanalysen i analysehistorikken.
   - Gitt at eksempelanalysen er slettet, når appen starter på nytt, så finnes den igjen.
@@ -507,10 +510,10 @@ Lagret for denne epicen:
 
 | ID | Spørsmål | Eier | Trengs innen |
 |---|---|---|---|
-| **OQ-1 — Gjenkjenne testsett** | Hvordan appen kjenner igjen at CV og annonse er fra et testsett, også når CV-en er `cv.pdf` | Arkitekturen | 10. desember, før E01 |
+| **OQ-1 — Gjenkjenne testsett** | Hvordan appen kjenner igjen at CV og annonse er fra et testsett, også når CV-en er `cv.pdf` | Arkitekturen | Avgjort 2026-12-10: AD-5 i arkitekturen |
 | **OQ-2 — Eksempelknappen** | Hvilket testsett «Prøv med eksempel» fyller inn | UX | 10. desember, før E03 |
-| **OQ-3 — Biblioteker** | Bibliotek for tekst fra PDF og for filopplasting (ett av hver) | Arkitekturen | 10. desember |
-| **OQ-4 — Ny pakke** | `@axe-core/playwright` føres inn i pakkelista i [decisions.md](../decisions.md) | Mahad, i arkitekturen | 10. desember |
+| **OQ-3 — Biblioteker** | Bibliotek for tekst fra PDF og for filopplasting (ett av hver) | Arkitekturen | Avgjort 2026-12-10: `pdfjs-dist` og `multer` (AD-11) |
+| **OQ-4 — Ny pakke** | `@axe-core/playwright` føres inn i pakkelista i [decisions.md](../decisions.md) | Mahad, i arkitekturen | Gjort 2026-12-10 |
 | **OQ-5 — Briefen** | PRD-en avgjør fire åpne spørsmål i briefen: neste steg for gap (v1), kryptering i ro (v1), tone (v1) og nøkkelord (senere trinn). Briefen får en kort rev. 3-merknad som viser til PRD-en | Mahad | Gjort 2026-12-09 |
 | **OQ-6 — Eksempelsvaret** | Hva det faste eksempelsvaret i demomodus inneholder, og om mock-svarene har brevforslag for hver tone eller bare for nøytral | E01 | 12. desember |
 | **OQ-7 — Godkjenning** | PRD-en godkjennes av gruppa på samme måte som decisions.md (Mahad og David) | Gruppa | 10. desember |
@@ -592,6 +595,12 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 | FR-40 | Tekst om Anthropic | E06 | Må | Playwright: riktig tekst i demomodus og i Claude-modus | Ja |  |
 | FR-41 | Personvernside | E06 | Bør | Playwright: siden har alle punktene i FR-41 | Ja |  |
 | FR-42 | Bare tastatur | E07 | Må | Playwright med bare tastatur gjennom kjerneflyten, og en manuell sjekk | Ja |  |
+
+## Endringslogg
+
+| Dato | Versjon | Endring | Hvem |
+|---|---|---|---|
+| 2026-12-10 | 1.6.0 | NFR-12 og FR-4: eksempelsvaret i demomodus er unntatt fra sitatsjekken og alltid merket (M11). FR-3: gjenkjenningen av testsett skal være streng. OQ-1, OQ-3 og OQ-4 er avgjort i arkitekturen | Avgjort av Mahad Jama og David Chen, skrevet inn av Claude |
 
 ## Godkjent av
 
