@@ -14,3 +14,6 @@
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-4: legge @axe-core/playwright i pakkelista i decisions.md (Mahad) (løst 2026-12-10, pakkelista i decisions.md)
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — David må godkjenne PRD, UX og arkitektur (løst 2026-12-10)
 - [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — E01: installere pakkene med eksakt versjon og kjøre npm audit
+- [ ] 2026-12-10 [epics-og-stories](992-2026-12-10-10-29-47-epics-og-stories.md) — gruppa må godkjenne de 18 storyene (refined: false til da)
+- [ ] 2026-12-10 [epics-og-stories](992-2026-12-10-10-29-47-epics-og-stories.md) — OQ-6: brevforslag for alle tre tonene eller bare nøytral i mock-svarene (blokkerer 1-3)
+- [ ] 2026-12-10 [epics-og-stories](992-2026-12-10-10-29-47-epics-og-stories.md) — 3-1, 4-1 og 4-2 er nær grensen for én økt; del ved behov
