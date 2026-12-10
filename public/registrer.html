@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Opprett konto – CV-assistenten</title>
     <link rel="stylesheet" href="/css/app.css">
+    <script type="module" src="/js/registrer.js"></script>
   </head>
   <body>
     <header>
@@ -19,8 +20,24 @@
       </nav>
     </header>
     <main id="hovedinnhold" tabindex="-1">
-      <h1>Opprett konto</h1>
-      <!-- Innholdet kommer i story 2-1. -->
+      <div class="auth">
+        <h1>Opprett konto</h1>
+        <p class="meta">Du trenger bare e-post og passord. Vi sender ingen e-post.</p>
+        <form id="registrer-skjema" novalidate>
+          <div class="field">
+            <label for="epost">E-post</label>
+            <input id="epost" name="epost" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="passord">Passord</label>
+            <p class="help" id="passord-hjelp">Minst 8 tegn</p>
+            <input id="passord" name="passord" type="password" autocomplete="new-password" aria-describedby="passord-hjelp" required>
+          </div>
+          <div id="skjemafeil" role="alert"></div>
+          <button class="btn btn-primary" type="submit">Opprett konto</button>
+        </form>
+        <p class="auth-lenke"><a href="/logg-inn">Har du konto? Logg inn</a></p>
+      </div>
     </main>
     <footer>
       <p>CV-assistenten · IBE160, gruppe G05</p>

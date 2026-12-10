@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Logg inn – CV-assistenten</title>
     <link rel="stylesheet" href="/css/app.css">
+    <script type="module" src="/js/logg-inn.js"></script>
   </head>
   <body>
     <header>
@@ -19,8 +20,24 @@
       </nav>
     </header>
     <main id="hovedinnhold" tabindex="-1">
-      <h1>Logg inn</h1>
-      <!-- Innholdet kommer i story 2-1. -->
+      <div class="auth">
+        <h1>Logg inn</h1>
+        <p class="meta">Se hvordan CV-en din svarer på en stillingsannonse, og hvorfor.</p>
+        <!--UTLOPT-->
+        <form id="logg-inn-skjema" novalidate>
+          <div class="field">
+            <label for="epost">E-post</label>
+            <input id="epost" name="epost" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="passord">Passord</label>
+            <input id="passord" name="passord" type="password" autocomplete="current-password" required>
+          </div>
+          <div id="skjemafeil" role="alert"></div>
+          <button class="btn btn-primary" type="submit">Logg inn</button>
+        </form>
+        <p class="auth-lenke"><a href="/registrer">Ny bruker? Opprett konto</a></p>
+      </div>
     </main>
     <footer>
       <p>CV-assistenten · IBE160, gruppe G05</p>
