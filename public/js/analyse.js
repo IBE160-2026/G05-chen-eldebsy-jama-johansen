@@ -1,7 +1,8 @@
 // Resultatsiden /analyse/:id (story 4-1): score, merknader og kravkort med filter.
+// Story 5-1: KI-forslag ved kravene (FR-32), brevforslag med kravnumre (FR-33) og «Hopp til brevutkast» (UX-3).
 // Henter GET /api/analyser/:id. All tekst fra analysen settes med textContent, aldri som HTML.
-// Score, antall og sitatsjekk er regnet ut på serveren (FR-25, FR-26, AD-3). Siden bare viser dem.
-// Brevforslag, «Hopp til brevutkast» og KI-forslag per krav kommer i E05 (5-1, 5-2).
+// Score, antall, sitatsjekk og rydding i brevforslagene er gjort på serveren (FR-25, FR-26, FR-33, AD-3).
+// Siden bare viser dem.
 import { MELDINGER } from './messages.js';
 
 const NETTVERKSFEIL = 'Noe gikk galt. Prøv igjen.';
@@ -72,7 +73,17 @@ function statusmerke(status) {
   return el('span', { klasse: `merke ${klasse}` }, ikon(tegn), el('span', { tekst: ord }));
 }
 
-/** Kravkortet: tittel, statusmerke, «Ønskelig», ATS-relevans, sitat eller «Ingen dekning», og begrunnelse. */
+/** KI-boksen: «Forslag fra KI» og teksten under (DESIGN.md, «KI-boks»). */
+function aiBoks(...innhold) {
+  return el('div', { klasse: 'ai-boks' }, el('span', { klasse: 'ai-etikett', tekst: MELDINGER.forslagFraKi }), ...innhold);
+}
+
+/**
+ * Kravkortet: tittel, statusmerke, «Ønskelig», ATS-relevans, sitat eller «Ingen dekning», begrunnelse,
+ * og KI-forslaget når kravet er delvis (formuleringsforslag) eller mangler (neste steg, FR-32).
+ * Har KI-en ikke gitt noe forslag (f.eks. et krav som sitatsjekken satte ned fra dekket), viser kortet
+ * ingen KI-boks. Appen skriver ikke egen tekst i stedet (NFR-11).
+ */
 function kravkort(k) {
   const merker = el('div', { klasse: 'merker' }, statusmerke(k.status));
   if (k.onskelig) merker.append(el('span', { klasse: 'merke onskelig', tekst: 'Ønskelig' }));
@@ -93,6 +104,7 @@ function kravkort(k) {
     kort.append(el('blockquote', {}, el('span', { klasse: 'ledetekst', tekst: 'Sitat fra CV-en:' }), `«${k.sitat}»`));
   }
   kort.append(el('p', { klasse: 'begrunnelse', tekst: k.begrunnelse }));
+  if (k.status !== 'dekket' && k.forslag) kort.append(aiBoks(el('p', { tekst: k.forslag })));
   return kort;
 }
 
@@ -126,6 +138,30 @@ function lagFilter(kort, antall) {
   }
 }
 
+/** Brevforslagene med «Bygger på krav …», under én felles KI-merking (FR-33, EXPERIENCE.md «Brevforslag»). */
+function visBrevforslag(brevforslag) {
+  $('brev').textContent = MELDINGER.brevforslagOverskrift.replace('{antall}', String(brevforslag.length));
+  $('brevforslag-ki').textContent = MELDINGER.brevforslagKi;
+  $('brevforslag').append(...brevforslag.map((b) => el(
+    'li',
+    { klasse: 'brevforslag-kort' },
+    el('p', { tekst: b.tekst }),
+    el('p', { klasse: 'meta', tekst: MELDINGER.byggerPaKrav.replace('{krav}', b.kravNr.join(', ')) }),
+  )));
+}
+
+/** «Hopp til brevutkast» flytter fokus til overskriften, ikke bare rullingen (UX-3, EXPERIENCE.md). */
+function lagHopp() {
+  const lenke = $('hopp-til-brev');
+  lenke.textContent = MELDINGER.hoppTilBrevutkast;
+  lenke.addEventListener('click', (e) => {
+    e.preventDefault();
+    const overskrift = $('brev');
+    overskrift.scrollIntoView();
+    overskrift.focus();
+  });
+}
+
 function visAnalyse(analyse) {
   settTittel(analyse.stillingstittel || MELDINGER.utenTittel);
   $('analysert').textContent = `Analysert ${dato(analyse.opprettet)} · Tone: ${TONE[analyse.tone] ?? analyse.tone}`;
@@ -136,6 +172,8 @@ function visAnalyse(analyse) {
   const kort = analyse.krav.map(kravkort);
   $('kravkort').append(...kort);
   lagFilter(kort, analyse.antall);
+  visBrevforslag(analyse.brevforslag ?? []);
+  lagHopp();
   $('resultat').hidden = false;
 }
 

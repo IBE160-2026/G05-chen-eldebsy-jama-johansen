@@ -27,9 +27,10 @@
       <div id="lastefeil" role="alert"></div>
       <p id="ikke-funnet" hidden><a href="/historikk">Til analysehistorikken</a></p>
 
-      <!-- Fylles av /js/analyse.js fra GET /api/analyser/:id (story 4-1). Brevforslag og utkast kommer i E05. -->
+      <!-- Fylles av /js/analyse.js fra GET /api/analyser/:id (story 4-1, 5-1). -->
       <div id="resultat" hidden>
         <p class="meta" id="analysert"></p>
+        <p><a href="#brev" id="hopp-til-brev">Hopp til brevutkast ↓</a></p>
         <div id="merknader"></div>
 
         <section class="score" aria-label="Match-score">
@@ -51,6 +52,16 @@
           <p class="sr-only" role="status" id="filterstatus"></p>
           <div id="kravkort"></div>
           <p id="ingen-treff" hidden></p>
+        </section>
+
+        <!-- Brevforslagene (story 5-1, FR-33). All KI-tekst her står under én felles KI-merking. -->
+        <section aria-labelledby="brev">
+          <h2 id="brev" tabindex="-1">Forslag til søknadsbrevet</h2>
+          <div class="ai-boks">
+            <span class="ai-etikett">Forslag fra KI</span>
+            <span id="brevforslag-ki"></span>
+          </div>
+          <ul class="brevforslag" id="brevforslag"></ul>
         </section>
       </div>
     </main>

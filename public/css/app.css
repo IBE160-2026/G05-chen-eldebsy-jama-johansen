@@ -624,6 +624,60 @@ dialog h2 {
   font-weight: 700;
 }
 
+/* KI-boksen (story 5-1, DESIGN.md «KI-boks»): lilla betyr bare «KI». Brukes ved formuleringsforslag og neste steg,
+   og én gang over lista med brevforslag. */
+:root {
+  --color-ai: #4a3aa8;
+  --color-ai-bg: #f1effb;
+}
+
+.ai-boks {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--color-ai);
+  border-radius: 0 6px 6px 0;
+  background: var(--color-ai-bg);
+  color: var(--color-ink);
+}
+
+.ai-etikett {
+  display: block;
+  color: var(--color-ai);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.ai-boks p {
+  margin: var(--space-1) 0 0;
+}
+
+/* Brevforslagene (FR-33, DESIGN.md «Brevforslag»). 5-2 legger avkrysningsboksen til venstre. */
+.brevforslag {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brevforslag-kort {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-field);
+  border-radius: 6px;
+}
+
+.brevforslag-kort p {
+  margin: 0;
+}
+
+.brevforslag-kort .meta {
+  margin-top: var(--space-1);
+}
+
+#brev:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 /* Under 600 px står statusmerket under tittelen (DESIGN.md, «Statusmerke»). */
 @media (max-width: 599px) {
   .kravkort-topp {
