@@ -39,11 +39,14 @@ test('FR-1: med falsk nøkkel er modus claude, og ingen kall går ut', async (t)
   assert.deepEqual(eksterne, []);
 });
 
-test('ukjent /api-rute gir 404 i feilformatet', async (t) => {
+test('ukjent /api-rute gir 404 i feilformatet med sesjon, og 401 uten (FR-10)', async (t) => {
   const app = await startApp();
   t.after(() => app.close());
 
-  const res = await fetch(`${app.url}/api/finnes-ikke`);
+  assert.equal((await fetch(`${app.url}/api/finnes-ikke`)).status, 401);
+
+  const cookie = await app.registrer();
+  const res = await fetch(`${app.url}/api/finnes-ikke`, { headers: { Cookie: cookie } });
   assert.equal(res.status, 404);
   const body = await res.json();
   assert.equal(body.feil.kode, 'ikke_funnet');

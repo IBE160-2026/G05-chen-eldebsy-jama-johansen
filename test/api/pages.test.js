@@ -13,12 +13,18 @@ const SIDER = [
   { sti: '/personvern', tittel: 'Personvern – CV-assistenten' },
 ];
 
+// De beskyttede sidene krever innlogging (FR-10), så alle sidene hentes med en sesjon.
+function hent(app, sti, cookie) {
+  return fetch(`${app.url}${sti}`, { headers: { Cookie: cookie } });
+}
+
 test('FR-2: alle seks sidene har demobanneret i demomodus', async (t) => {
   const app = await startApp({ env: {} });
   t.after(() => app.close());
+  const cookie = await app.registrer();
 
   for (const { sti, tittel } of SIDER) {
-    const res = await fetch(`${app.url}${sti}`);
+    const res = await hent(app, sti, cookie);
     assert.equal(res.status, 200, sti);
     assert.match(res.headers.get('content-type'), /text\/html/);
     const html = await res.text();
@@ -32,9 +38,10 @@ test('FR-2: alle seks sidene har demobanneret i demomodus', async (t) => {
 test('FR-2: i Claude-modus finnes ikke banneret i HTML-en', async (t) => {
   const app = await startApp({ env: { ANTHROPIC_API_KEY: 'sk-ant-falsk-nokkel' } });
   t.after(() => app.close());
+  const cookie = await app.registrer();
 
   for (const { sti } of SIDER) {
-    const res = await fetch(`${app.url}${sti}`);
+    const res = await hent(app, sti, cookie);
     assert.equal(res.status, 200, sti);
     const html = await res.text();
     assert.ok(!html.includes('demobanner'), `banneret finnes på ${sti}`);
@@ -46,9 +53,10 @@ test('FR-2: i Claude-modus finnes ikke banneret i HTML-en', async (t) => {
 test('sidene følger tilgjengelighetsgulvet: lang="nb", hopp-lenke og landemerker', async (t) => {
   const app = await startApp();
   t.after(() => app.close());
+  const cookie = await app.registrer();
 
   for (const { sti } of SIDER) {
-    const html = await (await fetch(`${app.url}${sti}`)).text();
+    const html = await (await hent(app, sti, cookie)).text();
     assert.ok(html.includes('<html lang="nb">'), sti);
     assert.ok(html.includes('href="#hovedinnhold"'), sti);
     for (const tag of ['<header', '<nav', '<main id="hovedinnhold"', '<footer']) {
@@ -63,7 +71,7 @@ test('sidene følger tilgjengelighetsgulvet: lang="nb", hopp-lenke og landemerke
   }
 });
 
-test('GET / sender til /logg-inn', async (t) => {
+test('GET / uten sesjon sender til /logg-inn', async (t) => {
   const app = await startApp();
   t.after(() => app.close());
 
