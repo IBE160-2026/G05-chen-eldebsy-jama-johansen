@@ -3,7 +3,7 @@ title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
 version: 1.6.0
-status: draft
+status: final
 created: "2026-12-09"
 updated: "2026-12-10"
 sources:
@@ -516,7 +516,7 @@ Lagret for denne epicen:
 | **OQ-4 — Ny pakke** | `@axe-core/playwright` føres inn i pakkelista i [decisions.md](../decisions.md) | Mahad, i arkitekturen | Gjort 2026-12-10 |
 | **OQ-5 — Briefen** | PRD-en avgjør fire åpne spørsmål i briefen: neste steg for gap (v1), kryptering i ro (v1), tone (v1) og nøkkelord (senere trinn). Briefen får en kort rev. 3-merknad som viser til PRD-en | Mahad | Gjort 2026-12-09 |
 | **OQ-6 — Eksempelsvaret** | Hva det faste eksempelsvaret i demomodus inneholder, og om mock-svarene har brevforslag for hver tone eller bare for nøytral | E01 | 12. desember |
-| **OQ-7 — Godkjenning** | PRD-en godkjennes av gruppa på samme måte som decisions.md (Mahad og David) | Gruppa | 10. desember |
+| **OQ-7 — Godkjenning** | PRD-en godkjennes av gruppa på samme måte som decisions.md (Mahad og David) | Gruppa | Gjort 2026-12-10: Mahad og David |
 
 **Risikoer**
 
@@ -607,6 +607,6 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 | Navn | Dato |
 |---|---|
 | Mahad Jama | 2026-12-09 |
-| David Chen | |
+| David Chen | 2026-12-10 |
 
-Status står som `draft` til David har godkjent. Da settes den til `final`.
+Godkjent av begge 2026-12-10. Status er `final`. Endringer etter dette føres i endringsloggen.
