@@ -21,3 +21,4 @@
 - [ ] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): raden for OQ-2 i PRD-en får «Avgjort i UX-5» når PRD-en godkjennes (UQ-3)
 - [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): David Chen, Hatem M Eldebsy og Emelie Klingstrøm Johansen fyller inn linjen sin i `.docs/planning-artifacts/godkjenning.md`. Ingen appkode før det
 - [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): OQ-6, resten: innholdet i `mock-svar/eksempel.json` (E01, frist 12. desember)
+- [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): avgjør om storyene skal refines (`refined: false` gir `ready_to_refine` i `tickets.py next`) før bygget starter, eller om akseptkriteriene sjekkes i planen når storyen startes
