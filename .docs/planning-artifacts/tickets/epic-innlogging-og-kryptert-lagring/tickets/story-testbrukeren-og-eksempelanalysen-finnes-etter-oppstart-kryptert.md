@@ -11,7 +11,7 @@ context:
   - .docs/planning-artifacts/decisions.md
   - README.md
 after: [1, "1.3", "1.2"]
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---

@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.0
+version: 1.2.1
 status: final
 created: "2026-12-10"
 updated: "2026-12-10"
@@ -281,7 +281,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 ### AD-12 — Logging med hviteliste
 - **Binds:** all
 - **Prevents:** CV-tekst, sitater eller annonser i logger (NFR-3).
-- **Rule:** all logging går gjennom `lib/log.js`, som bare skriver tillatte felt: tid, metode, rute (uten id), status, ms, feilkode og modus. Request- og responsbody logges aldri. Feil fra Anthropic logges med type og HTTP-status, ikke melding.
+- **Rule:** all logging går gjennom `lib/log.js`, som bare skriver tillatte felt: tid, metode, rute (uten id), status, ms, feilkode og modus. Request- og responsbody logges aldri. Feil fra Anthropic logges med type og HTTP-status, ikke melding. Unntak (AD-6): når et felt ikke kan dekrypteres, skriver `lib/log.js` én linje med tid, feilkode, analyse-id og feltnavn, aldri innholdet.
 - **Why:** NFR-3.
 
 ### AD-13 — Én container, volum og port bare på 127.0.0.1 [ADOPTED]
@@ -709,6 +709,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-10 | 1.1.0 | Svar fra gruppa på OQ-A til OQ-C. AD-5 er strengere: tegnavtrykk i stedet for Jaccard ≥ 0,9. AD-13: appen lytter på `0.0.0.0` i containeren, og porten er prøvd. AD-11: `multer` 2.5.0 og `npm audit`. Unntak for eksempelsvaret i AD-3 |
 | 2026-12-10 | 1.1.2 | Utsatte beslutninger: tone-delen av OQ-6 er avgjort i PRD 1.8 |
 | 2026-12-10 | 1.2.0 | Krav fra faglærers guide, steg 13–20 (PRD 1.10). Endret: AD-10 (`docs/ki-prompt.md` og KI-kode bare i `lib/`), AD-6 (ugyldig nøkkel stopper oppstarten med en tydelig melding, og et felt som ikke kan dekrypteres gir ikke krasj), AD-7 (utløpte sesjoner slettes automatisk og innloggingssperre for FR-8 i stedet for «ikke i v1»), AD-11 (skadet PDF og filnavn med æøå), API-tabellen (`429`), mappelista (`docs/ki-prompt.md`, `docs/tilgjengelighet.md`, `docs/skjermbilder/`) og testtabellen |
+| 2026-12-10 | 1.2.1 | AD-12: unntak for linjen om feil ved dekryptering (analyse-id og feltnavn), så AD-12 og AD-6 sier det samme. Godkjent av Mahad i story 2-2 |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 
 ## Godkjent av
