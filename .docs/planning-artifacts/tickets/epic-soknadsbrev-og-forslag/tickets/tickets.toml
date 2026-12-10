@@ -1,0 +1,30 @@
+# Stories i Søknadsbrev og CV-forslag i forslagsmodus (E05). Rekkefølgen er byggerekkefølgen. Story-ID i commits: «5-<id>».
+
+[[entry]]
+id = 1
+type = "story"
+title = "Forslag per krav og brevforslag i valgt tone"
+description = "Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og brevforslag i valgt tone, hvert med kravene det bygger på."
+verify = "Kjør sett 1 i demomodus og se 6 brevforslag med kravnumre, og et neste steg ved hvert krav som mangler."
+covers = ["FR-32", "FR-33"]
+okrs = ["OKR-3", "OKR-4"]
+invariants = ["NFR-11", "NFR-14"]
+context = [".docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md", ".docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md", ".docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md", ".docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html"]
+after = ["4.2"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Brukeren setter sammen og kopierer et brevutkast"
+description = "Brukeren huker av brevforslag, får et utkast med bare den valgte teksten i rekkefølge og kopierer det med «Kopier utkast»."
+verify = "Huk av forslag 1 og 3 i sett 1, trykk «Kopier utkast» og lim inn teksten: den er forslag 1 og 3 i rekkefølge."
+covers = ["FR-34", "FR-35"]
+invariants = ["NFR-11"]
+context = [".docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md", ".docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md", ".docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

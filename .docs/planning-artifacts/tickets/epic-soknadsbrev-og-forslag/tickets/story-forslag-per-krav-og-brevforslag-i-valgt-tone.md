@@ -1,0 +1,57 @@
+---
+id: 1
+type: story
+title: "Forslag per krav og brevforslag i valgt tone"
+parent: epic-soknadsbrev-og-forslag
+covers: ["FR-32", "FR-33"]
+okrs: ["OKR-3", "OKR-4"]
+invariants: ["NFR-11", "NFR-14"]
+context:
+  - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
+  - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
+  - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
+  - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
+after: ["4.2"]
+refined: false
+hitl: false
+risk: medium
+---
+
+# 5-1 Forslag per krav og brevforslag i valgt tone
+
+## Description
+
+Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og brevforslag i valgt tone, hvert med kravene det bygger på.
+
+## Requirements
+
+- **FR-32 — Delvis:** Ved hvert delvis krav skal appen vise et formuleringsforslag ved kravet.
+- **FR-32 — Mangler:** Ved hvert krav som mangler, skal appen vise et neste steg ved kravet.
+- **FR-33 — Brevforslag:** Appen skal vise ett brevforslag per dekket eller delvis krav, i tonen som ble valgt.
+- **FR-33 — Kravnumre:** Hvert brevforslag skal vise hvilke krav det bygger på.
+- **FR-33 — Rydding:** HVIS et brevforslag bare bygger på krav som mangler, SÅ skal `analyze()` fjerne det.
+- **NFR-11 — Ingen oppdiktet:** Prompten skal forby forslag som påstår erfaring som ikke står i CV-en.
+- **UX — Hopp:** Resultatsiden skal ha lenken «Hopp til brevutkast».
+
+## Invariants & Boundaries
+
+- Binding invariants: `NFR-11`, `NFR-14`
+- Must not change: Brevforslagene kommer i samme KI-kall som gap-analysen (arkitekturen).
+
+## Verification
+
+| Case / ID | Input / Condition | Expected Observable Output | Check Method |
+| --- | --- | --- | --- |
+| FR-33 | Sett 1 i demomodus | 6 brevforslag med kravnumre | node:test, Playwright |
+| FR-33 | Stub med brevforslag på bare krav som mangler | Forslaget er fjernet | node:test |
+| FR-32 | Sett 1 | Forslag ved delvis, neste steg ved de 2 som mangler, ingen ved dekket | node:test |
+
+Verify: Kjør sett 1 i demomodus og se 6 brevforslag med kravnumre, og et neste steg ved hvert krav som mangler.
+
+## References
+
+- parent — .docs/planning-artifacts/tickets/epic-soknadsbrev-og-forslag/epic-soknadsbrev-og-forslag.md, section Requirements
+- architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md (AD-3; API, Analyse)
+- design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#component-patterns
+- design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#key-flows (Flow 3)
+- design — .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html

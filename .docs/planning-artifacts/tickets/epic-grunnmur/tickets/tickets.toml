@@ -1,0 +1,44 @@
+# Stories i Grunnmur (E01). Rekkefølgen er byggerekkefølgen. Story-ID i commits: «1-<id>».
+
+[[entry]]
+id = 1
+type = "story"
+title = "Appen starter lokalt i demomodus med database og sider"
+description = "Prosjektet får `package.json` med låste pakker, Express, SQLite-skjemaet, logging og de seks sidene som skall med demobanner, med `node:test` på plass."
+verify = "Kjør `npm ci && npm start` uten `.env`, åpne http://127.0.0.1:3000 og se demobanneret på «Logg inn». `npm test` er grønn."
+covers = ["FR-1", "FR-2"]
+invariants = ["NFR-2", "NFR-3", "NFR-9", "NFR-16", "NFR-17"]
+context = [".docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md", ".docs/planning-artifacts/decisions.md", ".docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md", ".docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Sensor starter appen med Docker, og testene kjører i CI"
+description = "Dockerfile, `docker-compose.yml` med volum og port på 127.0.0.1, Playwright-oppsettet og GitHub Actions, så en ny klon starter med én kommando og testene kjører på hver push."
+verify = "Kjør `docker compose up --build` i en ny klon uten `.env`, åpne http://localhost:3000 og se demobanneret, og se grønn CI på GitHub."
+covers = ["NFR-15"]
+invariants = ["NFR-2", "NFR-9", "NFR-15", "NFR-17"]
+context = [".docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md", ".docs/planning-artifacts/decisions.md"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Demomodus kjenner igjen testsett og gir mock-svar"
+description = "`analyze()` er eneste inngang til KI-en og får klienten utenfra. I demomodus kjenner den igjen testsett 1–5 med et strengt tegnavtrykk og gir fasit-svaret, ellers det merkede eksempelsvaret."
+verify = "Kjør `npm test`: sett 1–5 gir sitt mock-svar, og en CV som ligner sett 1 med ett tegn endret gir eksempelsvaret."
+covers = ["FR-3", "FR-4"]
+invariants = ["NFR-9", "NFR-12", "NFR-18", "NFR-19"]
+context = [".docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md", "testdata/README.md", "testdata/sett-1-utvikler/fasit.md"]
+after = [1]
+hitl = false
+risk = "medium"
+unknown = "Skal mock-svarene ha brevforslag for alle tre tonene, eller bare for nøytral (PRD OQ-6)?"
+refine = true

@@ -1,0 +1,29 @@
+# Stories i Design og universell utforming (E07). Rekkefølgen er byggerekkefølgen. Story-ID i commits: «7-<id>».
+
+[[entry]]
+id = 1
+type = "story"
+title = "Alle skjermer består axe og virker på 360 px"
+description = "Playwright kjører axe på alle seks sider og tilstandene deres og sjekker 360 px, og avvik fra DESIGN.md rettes."
+verify = "Kjør `npm run test:e2e`: axe-testene og 360 px-testene er grønne for alle skjermer og tilstander."
+covers = ["NFR-21", "NFR-22"]
+invariants = ["NFR-21", "NFR-22"]
+context = [".docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md", ".docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md", ".docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html"]
+after = ["6.1", "6.2", "5.2"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Hele kjerneflyten med bare tastatur, sjekket manuelt"
+description = "Playwright går gjennom kjerneflyten med bare tastatur, og et gruppemedlem sjekker med skjermleser og Lighthouse og skriver resultatet i `docs/tilgjengelighet.md`."
+verify = "Kjør tastaturtesten i Playwright, og les `docs/tilgjengelighet.md` med resultatet av den manuelle sjekken."
+covers = ["FR-42"]
+invariants = ["NFR-21"]
+context = [".docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md", ".docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md"]
+after = [1]
+hitl = true
+risk = "low"
+refine = true

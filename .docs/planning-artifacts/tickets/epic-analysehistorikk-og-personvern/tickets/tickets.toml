@@ -1,0 +1,29 @@
+# Stories i Analysehistorikk og personvern (E06). Rekkefølgen er byggerekkefølgen. Story-ID i commits: «6-<id>».
+
+[[entry]]
+id = 1
+type = "story"
+title = "Brukeren ser, åpner og sletter egne analyser"
+description = "Analysehistorikken viser egne analyser nyeste først, åpner dem uten nytt KI-kall og sletter én eller alle for godt etter bekreftelse."
+verify = "Logg inn som testbrukeren, åpne eksempelanalysen fra historikken, slett alle analyser via D2 og se M17 og M14."
+covers = ["FR-36", "FR-37", "FR-38", "FR-39"]
+invariants = ["NFR-4", "NFR-7"]
+context = [".docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md", ".docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md", ".docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md", ".docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html"]
+after = ["4.1", "5.1"]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Appen er åpen om Anthropic og personvern"
+description = "Skjemaet sier om CV og annonse sendes til Anthropic, og personvernsiden forklarer hva som lagres, hvordan og hvordan det slettes."
+verify = "Åpne «Ny analyse» i demomodus og i Claude-modus og se riktig tekst, og åpne «Personvern» uten innlogging."
+covers = ["FR-40", "FR-41"]
+invariants = ["NFR-8", "NFR-9"]
+context = [".docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md", ".docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md", ".docs/planning-artifacts/ux-system-cv-assistent/decisions.md", ".docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html"]
+after = ["3.1", "2.3", 1]
+hitl = false
+risk = "low"
+refine = true
