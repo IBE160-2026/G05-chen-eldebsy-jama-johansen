@@ -142,3 +142,11 @@ test('FR-12: hentCvTekst endrer ikke bufferen den får', async () => {
   await hentCvTekst(innhold);
   assert.deepEqual(innhold, kopi);
 });
+
+test('AD-11: filnavn som multer leser som latin1, gjøres om til UTF-8 (story 3-2)', async () => {
+  const { filnavnUtf8 } = await import('../../lib/cv-text.js');
+  const sendt = 'CV Åse Ødegård.pdf';
+  assert.equal(filnavnUtf8(Buffer.from(sendt, 'utf8').toString('latin1')), sendt);
+  assert.equal(filnavnUtf8('cv.txt'), 'cv.txt');
+  assert.equal(filnavnUtf8(undefined), '');
+});
