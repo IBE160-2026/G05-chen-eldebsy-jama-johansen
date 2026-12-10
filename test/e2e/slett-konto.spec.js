@@ -53,6 +53,8 @@ test('FR-11: «Avbryt» og Esc i D3 sletter ingenting, og fokus går tilbake til
 
   // Brukeren finnes fortsatt: utlogging og ny innlogging virker.
   await page.getByRole('button', { name: 'Logg ut' }).click();
+  // Vent til utloggingen har navigert, ellers avbryter den page.goto i loggInn (ERR_ABORTED).
+  await expect(page).toHaveURL(/\/logg-inn$/);
   await loggInn(page, epost);
   await expect(page).toHaveURL(/\/ny-analyse$/);
 });
