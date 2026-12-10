@@ -30,3 +30,5 @@
 - [ ] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): 1-3 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): gruppa leser gjennom begrunnelser, ATS-forklaringer, forslag og brevforslag i `mock-svar/` (skrevet av KI, NFR-11)
 - [ ] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): 4-1 må hoppe over sitatsjekken for eksempelsvaret (NFR-12)
+- [ ] 2026-12-10 [story-2-1-registrering-og-innlogging](988-2026-12-10-13-27-55-story-2-1-registrering-og-innlogging.md): 2-1 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-2-1-registrering-og-innlogging](988-2026-12-10-13-27-55-story-2-1-registrering-og-innlogging.md): `personvern.html` viser bare menyen for utlogget bruker, også når brukeren er logget inn (2-3 eller 6-2)
