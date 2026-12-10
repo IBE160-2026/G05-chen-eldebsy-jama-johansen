@@ -164,6 +164,7 @@ Mål: WCAG 2.1 nivå AA på alle skjermer i kjerneflyten (NFR-21). Det sjekkes m
 4. Hun blir logget inn og kommer til «Ny analyse» (FR-7).
 5. Over «Analyser» ser hun infoboksen «Hvor teksten din går» med riktig tekst for modusen (FR-40).
 - **Feil:** hvis e-posten finnes fra før, står FR-6-teksten over knappen, og passordfeltet tømmes.
+- **Sperret innlogging:** etter 5 feilede innlogginger med samme e-post på 15 minutter står sperremeldingen fra FR-8 i feilboksen (`role="alert"`) over «Logg inn», og passordfeltet tømmes. E-postfeltet står igjen.
 
 ### Flow 2: Sensor går gjennom kjerneflyten i demomodus (UJ-2)
 
@@ -186,7 +187,7 @@ Mål: WCAG 2.1 nivå AA på alle skjermer i kjerneflyten (NFR-21). Det sjekkes m
 ### Flow 4: Emil laster opp feil fil (UJ-4)
 
 1. Emil velger `CV.docx`. Under filfeltet står «Bare PDF og TXT støttes i denne versjonen.» Annonsen står igjen.
-2. Han velger en skannet PDF og får FR-16-teksten. En tom fil gir M1, og en fil på over 5 MB gir M2.
+2. Han velger en skannet PDF og får FR-16-teksten. En skadet PDF gir samme tekst. En tom fil gir M1, og en fil på over 5 MB gir M2.
 3. Han limer inn «test» og får M3 under annonsefeltet. Ingen KI-kall blir gjort (FR-20).
 4. En CV på 16 000 tegn går gjennom, og resultatet viser M5.
 
@@ -208,6 +209,7 @@ Godkjent i [UX-8](decisions.md#ux-8--meldingstekster-og-tone) og [UX-9](decision
 | — | PDF uten tekst | Fant ingen tekst i PDF-en. Prøv en PDF med tekst eller en TXT-fil. | PRD, FR-16 |
 | — | E-post finnes ved registrering | Kunne ikke opprette konto. Har du allerede en konto, prøv å logge inn. | PRD, FR-6 |
 | — | Feil ved innlogging | Feil e-post eller passord | PRD, FR-8 |
+| — | Innlogging sperret (5 feil på 15 minutter) | For mange feilede innlogginger. Vent 15 minutter og prøv igjen. | PRD, FR-8 |
 | — | Sitat ikke bekreftet | Sitatet kunne ikke bekreftes i CV-en | PRD, FR-25 |
 | — | Krav som mangler | Ingen dekning i CV-en | PRD, FR-24 |
 | — | Venting | Analyserer … dette kan ta opptil 30 sekunder | PRD, FR-30 |

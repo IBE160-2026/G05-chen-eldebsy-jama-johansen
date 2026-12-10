@@ -2,7 +2,7 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.9.0
+version: 1.10.0
 status: final
 created: "2026-12-09"
 updated: "2026-12-10"
@@ -325,6 +325,7 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
 - **FR-7 — Innlogget etter registrering:** *(Må)* Når registreringen lykkes, skal appen logge inn brukeren og vise «Ny analyse».
 - **FR-8 — Innlogging:** *(Må)* Når en bruker sender riktig e-post og passord, skal appen logge brukeren inn.
   - Feil passord og ukjent e-post gir begge «Feil e-post eller passord», så meldingen ikke avslører om e-posten finnes.
+  - HVIS en e-post har hatt 5 feilede innlogginger i løpet av 15 minutter, SÅ skal appen avvise nye forsøk med den e-posten med «For mange feilede innlogginger. Vent 15 minutter og prøv igjen.», også når passordet er riktig. Det gjelder også ukjente e-poster, så sperren ikke avslører om e-posten finnes.
 - **FR-9 — Utlogging:** *(Må)* Når brukeren logger ut, skal appen avslutte sesjonen.
   - Etter utlogging gir «tilbake» i nettleseren ingen tilgang til analyser.
 - **FR-10 — Krever innlogging:** *(Må)* HVIS en bruker som ikke er logget inn, åpner en side for opplasting, resultat eller analysehistorikk, SÅ skal appen vise innloggingssiden.
@@ -343,6 +344,7 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
 - **FR-14 — Tom fil:** *(Må)* HVIS CV-filen er tom, SÅ skal appen vise en melding på norsk om at filen er tom.
 - **FR-15 — For stor fil:** *(Må)* HVIS CV-filen er større enn 5 MB, SÅ skal appen avvise den med en melding på norsk om grensen.
 - **FR-16 — PDF uten tekst:** *(Må)* HVIS appen ikke finner tekst i en PDF, SÅ skal den vise «Fant ingen tekst i PDF-en. Prøv en PDF med tekst eller en TXT-fil.»
+  - En skadet PDF, som begynner med `%PDF-` men ikke kan leses, gir samme melding.
 - **FR-17 — Lengde på annonsen:** *(Må)* HVIS annonseteksten har færre enn 100 eller flere enn 10 000 tegn, SÅ skal appen avvise den med en melding på norsk om grensene.
   - 99 og 10 001 tegn blir avvist. 100 og 10 000 tegn blir godtatt.
 - **FR-18 — Lang CV:** *(Må)* HVIS CV-teksten har mer enn 15 000 tegn, SÅ skal appen analysere de første 15 000 tegnene og si fra om det.
@@ -568,7 +570,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 | FR-5 | Testbruker og eksempelanalyse | E02 | Må (eksempelanalysen Bør) | node:test: tom database og slettet eksempelanalyse blir lagt inn igjen ved oppstart | Ja |  |
 | FR-6 | Registrering | E02 | Må | node:test (API): 7 tegn, ugyldig e-post og e-post i bruk blir avvist med riktig melding | Ja |  |
 | FR-7 | Innlogget etter registrering | E02 | Må | Playwright: registrering ender på «Ny analyse» | Ja |  |
-| FR-8 | Innlogging | E02 | Må | node:test (API): riktig og feil passord, samme melding ved feil | Ja |  |
+| FR-8 | Innlogging | E02 | Må | node:test (API): riktig og feil passord, samme melding ved feil. 5 feil på 15 minutter gir sperremeldingen, også for ukjent e-post | Ja | Falske tidtakere for 15 minutter |
 | FR-9 | Utlogging | E02 | Må | Playwright: etter utlogging gir «tilbake» ingen tilgang | Ja |  |
 | FR-10 | Krever innlogging | E02 | Må | node:test (API): alle beskyttede ruter uten sesjon gir ingen data | Ja |  |
 | FR-11 | Slette konto | E02 | Må | node:test: ingen rader igjen etter sletting. Playwright: avbrutt bekreftelse sletter ingenting | Ja |  |
@@ -576,7 +578,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 | FR-13 | Feil filformat | E03 | Må | node:test: `.docx` og `.png` gir eksakt melding | Ja |  |
 | FR-14 | Tom fil | E03 | Må | node:test: tom fil gir melding om at filen er tom | Ja | Eksakt tekst avgjøres i UX |
 | FR-15 | For stor fil | E03 | Må | node:test: fil på 5 MB + 1 byte blir avvist | Ja | Eksakt tekst avgjøres i UX |
-| FR-16 | PDF uten tekst | E03 | Må | node:test: PDF med bare bilde gir eksakt melding | Ja | Trenger en fiktiv bilde-PDF i testdata |
+| FR-16 | PDF uten tekst | E03 | Må | node:test: PDF med bare bilde og skadet PDF gir eksakt melding | Ja | Trenger en fiktiv bilde-PDF i testdata |
 | FR-17 | Lengde på annonsen | E03 | Må | node:test: grenseverdiene 99, 100, 10 000 og 10 001 tegn | Ja |  |
 | FR-18 | Lang CV | E03 | Må | node:test: 15 001 tegn gir 15 000 tegn til KI-modulen og en beskjed | Ja |  |
 | FR-19 | Input står igjen | E03 | Må | Playwright: annonse og valg står igjen etter avvist fil | Ja |  |
@@ -608,6 +610,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 
 | Dato | Versjon | Endring | Hvem |
 |---|---|---|---|
+| 2026-12-10 | 1.10.0 | FR-8: 5 feilede innlogginger på 15 minutter per e-post gir en egen melding (sperre mot gjetting av passord), også for ukjente e-poster. FR-16: en skadet PDF gir samme melding som en PDF uten tekst. Begge kommer fra faglærers guide, steg 14 og 15 | Avgjort av Mahad Jama, skrevet inn av Claude |
 | 2026-12-10 | 1.9.0 | Epic-kart og R7: epicene bygges parallelt etter avhengighetene, ikke som én rekke. «Trenger» er oppdatert for E03–E06, og E06 trenger ikke lenger E05. R7: Må-stories i E01–E04 går foran når flere stories er klare. Ingen krav er endret | Bestilt av Mahad Jama i sprintplanen, skrevet inn av Claude |
 | 2026-12-10 | 1.8.0 | OQ-6, tonene: mock-svaret for sett 1 har brevforslag i alle tre tonene. Sett 2–5 og eksempelsvaret har bare nøytral, og resultatet viser «Tone: nøytral». Nye akseptkriterier i FR-3, FR-4 og FR-33 | Meldt av Mahad Jama i sprintplanen, skrevet inn av Claude |
 | 2026-12-10 | 1.7.0 | FR-5 (testbruker og eksempelanalyse) er flyttet fra E01 til E02, fordi den trenger scrypt og kryptering fra E02. Kravet er uendret | Foreslått av Claude i epics og stories. Godkjennes av gruppa sammen med storyene |
