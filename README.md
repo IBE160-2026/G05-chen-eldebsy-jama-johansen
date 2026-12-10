@@ -37,12 +37,27 @@ Gjenkjenningen er streng. Mellomrom, linjeskift og rekkefølgen på linjene bety
 
 ## Konto og innlogging
 
-Lag en konto under «Opprett konto» med en e-postadresse og et passord på minst 8 tegn. Appen sender ingen e-post, så adressen trenger ikke å finnes. En fast testbruker kommer i story 2-2.
+**Testbruker for sensor:** logg inn med
+
+- E-post: `sensor@eksempel.no`
+- Passord: `Testbruker123`
+
+Testbrukeren har en eksempelanalyse av testsett 1. E-post og passord er offentlige, så kontoen er **bare for fiktive data**. Ikke last opp en ekte CV med den. Appen legger inn testbrukeren og eksempelanalysen ved oppstart hvis de mangler (`lib/seed.js`). Sletter du dem, kommer de tilbake neste gang appen starter.
+
+Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og et passord på minst 8 tegn. Appen sender ingen e-post, så adressen trenger ikke å finnes.
 
 - Passord lagres bare som scrypt-hash med tilfeldig salt (`lib/users.js`).
 - Sesjonen ligger i cookien `sid` (`HttpOnly`, `SameSite=Lax`). Databasen har bare en SHA-256-hash av tokenet. Sesjonen utløper etter 8 timer uten aktivitet (`lib/sessions.js`).
 - Etter 5 feilede innlogginger med samme e-post på 15 minutter må du vente 15 minutter. Telleren ligger i minnet og nullstilles når appen startes på nytt.
 - Sidene «Ny analyse», «Resultat» og «Analysehistorikk» krever innlogging, og det gjør også alle `/api`-ruter unntatt `meta`, `registrer` og `logg-inn`.
+
+## Kryptering og nøkkel
+
+Stillingstittel, CV-tekst, annonse og resultat lagres kryptert med AES-256-GCM, hvert felt for seg (`lib/crypto.js`). Et felt som flyttes til en annen analyse, kan ikke dekrypteres.
+
+- Nøkkelen er 32 byte i base64 i `ENCRYPTION_KEY` i `.env`. Uten den lager appen `data/encryption.key` med tilgang 0600 ved første oppstart. I Docker ligger fila i volumet `cv-data`.
+- Er nøkkelen ugyldig, stopper appen med én linje som sier hva som er feil, og exit-kode 1. Lag en ny nøkkel med `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
+- Byttes nøkkelen, kan gamle analyser ikke leses. Appen kjører videre, og API-et svarer `500 kan_ikke_lese_data` for dem.
 
 ## Kjøre appen uten Docker
 
