@@ -50,6 +50,7 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 - Sesjonen ligger i cookien `sid` (`HttpOnly`, `SameSite=Lax`). Databasen har bare en SHA-256-hash av tokenet. Sesjonen utløper etter 8 timer uten aktivitet (`lib/sessions.js`).
 - Etter 5 feilede innlogginger med samme e-post på 15 minutter må du vente 15 minutter. Telleren ligger i minnet og nullstilles når appen startes på nytt.
 - Under «Personvern» → «Dine data» kan du slette kontoen for godt. Brukeren, sesjonene og alle analysene slettes med `ON DELETE CASCADE`, og databasen har `PRAGMA secure_delete = ON` (`lib/db.js`). Etterpå er du logget ut. Testbrukeren kan også slettes, og den kommer tilbake neste gang appen starter.
+- «Personvern» er åpen for alle og sier hva som lagres, at det lagres kryptert, hva som sendes til Anthropic, hvor lenge dataene ligger, hvordan du sletter dem og hva som skjer hvis nøkkelen går tapt. «Ny analyse» sier i demomodus at ingenting sendes ut, og i Claude-modus at CV-en og annonsen sendes til Anthropic (`lib/pages.js`). Sidene henter ingen skrifter, skript eller bilder fra andre domener.
 - Sidene «Ny analyse», «Resultat» og «Analysehistorikk» krever innlogging, og det gjør også alle `/api`-ruter unntatt `meta`, `registrer` og `logg-inn`.
 
 ## Kryptering og nøkkel
@@ -81,4 +82,4 @@ npx playwright install chromium     # én gang, laster ned nettleseren
 npm run test:e2e                    # Playwright: appen i nettleseren, i demomodus
 ```
 
-Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`).
+Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel. Der lastes bare sider, så ingen KI-kall gjøres. GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`).
