@@ -39,3 +39,6 @@
 - [ ] 2026-12-10 [story-3-1-cv-som-pdf-eller-txt](986-2026-12-10-14-00-01-story-3-1-cv-som-pdf-eller-txt.md): 3-2 må bruke `hentCvTekst` og `MAKS_FILSTORRELSE` i ruten (multer `memoryStorage`, 413) og gjøre filnavnet om fra latin1 til UTF-8
 - [ ] 2026-12-10 [story-2-3-slett-konto](985-2026-12-10-14-09-35-story-2-3-slett-konto.md): 2-3 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-2-3-slett-konto](985-2026-12-10-14-09-35-story-2-3-slett-konto.md): 6-1 legger «Slett alle analyser» (D2) i `DINE_DATA` i `lib/pages.js` og bruker `bekreft()` fra `public/js/felles/dialog.js`
+- [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): 6-2 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): «Slik sletter du» nevner sletting i analysehistorikken, som 6-1 må bygge
+- [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): utlogget bruker får «Dine data nedenfor» i teksten, men ser ikke boksen. Vurderes i 7-1
