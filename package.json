@@ -1,0 +1,25 @@
+{
+  "name": "cv-assistent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI CV- og søknadsassistent (IBE160, G05)",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13 <23"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/unit/**/*.test.js\" \"test/api/**/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.19.0",
+    "express": "5.3.0",
+    "multer": "2.5.0",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}
