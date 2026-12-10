@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.0.0
+version: 1.1.0
 status: draft
 created: "2026-12-10"
 updated: "2026-12-10"
@@ -41,7 +41,9 @@ sources:
 - [FR traceability](#fr-traceability): hvert FR-1 til FR-42 med modul og test
 - [Deviations between PRD, UX and architecture](#deviations-between-prd-ux-and-architecture): avvik og hvordan de løses
 - [Explicitly deferred decisions](#explicitly-deferred-decisions): det som venter på epicene
-- [Open questions](#open-questions): det gruppa må svare på
+- [Open questions](#open-questions): svarene fra gruppa
+- [Endringslogg](#endringslogg)
+- [Godkjent av](#godkjent-av)
 
 ## Context and inherited invariants
 
@@ -134,7 +136,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
    - `brevforslag[]` med `tekst` og `kravNr[]`.
    - `stillingstittel` (kan være tom).
    - Passer ikke svaret, prøver den én gang til. Feiler det igjen, kaster den `KiUgyldigSvar` (FR-28).
-3. **Sjekker sitatene** (`lib/quotes.js`): normaliserer mellomrom og linjeskift i både sitat og CV-tekst og sjekker at sitatet finnes. Finnes det ikke, fjernes sitatet, meldingen settes og statusen går ett nivå ned (FR-25, NFR-12).
+3. **Sjekker sitatene** (`lib/quotes.js`), men ikke for eksempelsvaret (NFR-12): normaliserer mellomrom og linjeskift i både sitat og CV-tekst og sjekker at sitatet finnes. Finnes det ikke, fjernes sitatet, meldingen settes og statusen går ett nivå ned (FR-25, NFR-12).
 4. **Rydder brevforslagene:** et brevforslag som bare bygger på krav som nå mangler, fjernes (FR-33).
 5. **Regner score** (`lib/score.js`, FR-26) og setter «Uten tittel» når tittelen er tom (FR-27).
 
@@ -190,7 +192,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 ### AD-3 — Deterministisk kode har siste ord
 - **Binds:** E04, E05
 - **Prevents:** at KI-en avgjør score, slipper gjennom oppdiktede sitater eller lager brevforslag på krav som mangler.
-- **Rule:** KI-svaret er et forslag som valideres. Koden regner score, sjekker sitater, nedjusterer status, setter «Uten tittel» og fjerner brevforslag som bare bygger på manglende krav, alltid i denne rekkefølgen.
+- **Rule:** KI-svaret er et forslag som valideres. Koden regner score, sjekker sitater, nedjusterer status, setter «Uten tittel» og fjerner brevforslag som bare bygger på manglende krav, alltid i denne rekkefølgen. Unntak: det faste eksempelsvaret (FR-4) går ikke gjennom sitatsjekken og har alltid `eksempelsvar: true` (NFR-12 etter PRD 1.6).
 - **Why:** FR-25, FR-26, NFR-12. Sjekket mot OKR-2: nedjustering kan senke treffet hvis sitatsjekken er for streng, derfor normaliseres mellomrom (R3).
 
 ### AD-4 — Modus ved oppstart, aldri stille bytte
@@ -199,11 +201,17 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 - **Rule:** `lib/config.js` setter `modus` til `claude` hvis `ANTHROPIC_API_KEY` finnes, ellers til `demo`. Modusen endres ikke mens appen kjører. I demomodus lages Claude-klienten aldri.
 - **Why:** FR-1, NFR-9, NFR-13.
 
-### AD-5 — Testsett kjennes igjen på ordmengde (avgjør OQ-1)
+### AD-5 — Streng gjenkjenning av testsett med tegnavtrykk (avgjør OQ-1)
 - **Binds:** E01, E03, E04
-- **Prevents:** at `cv.pdf`, der linjene kommer i en annen rekkefølge, ikke blir kjent igjen.
-- **Rule:** `lib/testset.js` normaliserer tekst (Unicode NFKC, små bokstaver, alt som ikke er bokstav eller tall blir mellomrom) og lager mengden av ord. Et testsett treffer når både CV-ens og annonsens ordmengde har Jaccard-likhet på minst 0,9 med `cv.txt` og `annonse.txt` i **samme** sett. Fingeravtrykkene lages ved oppstart fra `testdata/`.
-- **Why:** rekkefølgen på ordene spiller ingen rolle, og linjer som slås sammen i PDF-en gir de samme ordene. 0,9 tåler små forskjeller fra PDF-uttrekket, men ikke en annen CV. Testen i FR-3 sjekker sett 1–5 som både TXT og PDF.
+- **Prevents:** at en vanlig CV som ligner et testsett får et lagret fasit-svar, og at `cv.pdf` ikke blir kjent igjen.
+- **Rule:**
+  - `lib/testset.js` lager et *tegnavtrykk* av teksten: Unicode NFKC, små bokstaver, bare bokstaver og tall, sortert, og så SHA-256.
+  - Et testsett treffer bare når **både** CV-ens og annonsens avtrykk er helt like avtrykkene av `cv.txt` og `annonse.txt` i **samme** sett. Ingen terskel og ingen likhetsgrad.
+  - Avtrykkene lages ved oppstart fra `testdata/`. Ellers brukes eksempelsvaret (FR-4).
+- **Why:** sorteringen gjør at linjer kan bytte plass og ord kan deles, slik det skjer i PDF-uttrekket. Ett endret, fjernet eller nytt tegn gir et annet avtrykk.
+  - Målt 2026-12-10 med `pdfjs-dist` 6.5.438: alle fem `cv.pdf` gir samme avtrykk som `cv.txt`. Sett 2 trengte dette, fordi PDF-en deler «demens» i «demen s», så sammenligning ord for ord feilet.
+  - Sett 1 med annet navn, én linje fjernet, ett ord lagt til eller ett årstall endret ga ingen treff.
+  - En likhetsgrad (Jaccard ≥ 0,9 i første utkast) var for løs: sett 1 med én linje fjernet fikk 0,978 og ville truffet.
 
 ### AD-6 — Feltkryptering med AES-256-GCM
 - **Binds:** E02, E04, E05, E06
@@ -256,7 +264,10 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
   - Filtypen avgjøres av innholdet: PDF begynner med `%PDF-`, og TXT må være gyldig UTF-8 (BOM fjernes). Endelsen og MIME-typen avgjør ikke.
   - Tekst hentes fra PDF med `pdfjs-dist` (legacy-bygget for Node, `isEvalSupported: false`).
   - Filen lagres aldri. Bare teksten går videre (FR-12).
-- **Why:** `pdfjs-dist` er Mozillas eget bibliotek og vedlikeholdes aktivt. `pdf-parse` og `unpdf` er innpakninger rundt det samme. Valget krever ja fra gruppa før pakken legges til (CLAUDE.md).
+  - Versjonene låses eksakt i `package.json` (`multer` 2.5.0, `pdfjs-dist` 6.5.438). `npm audit` kjøres etter installasjonen og skal gi 0 funn.
+- **Why:** `pdfjs-dist` er Mozillas eget bibliotek og vedlikeholdes aktivt. `pdf-parse` og `unpdf` er innpakninger rundt det samme.
+  - Gruppa sa ja 2026-12-10 (OQ-B).
+  - `multer` 2.0.x ble valgt bort, fordi `npm audit` 2026-12-10 fant en sårbarhet med høy alvorlighet i alle versjoner til og med 2.4.0 (blant annet DoS og omgåelse av størrelsesgrensen). 2.5.0 og hele pakkelista ga 0 funn.
 
 ### AD-12 — Logging med hviteliste
 - **Binds:** all
@@ -267,8 +278,13 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 ### AD-13 — Én container, volum og port bare på 127.0.0.1 [ADOPTED]
 - **Binds:** E01
 - **Prevents:** at appen blir synlig på lokalnettet, og at data forsvinner ved omstart.
-- **Rule:** `docker-compose.yml` har én tjeneste med `ports: "127.0.0.1:3000:3000"`, det navngitte volumet `cv-data` på `/app/data` og `.env` som valgfri fil.
+- **Rule:**
+  - Inne i containeren lytter appen på `0.0.0.0` (`ENV HOST=0.0.0.0` i Dockerfile), ellers kommer ikke trafikken fra Docker fram.
+  - Begrensningen til maskinen selv ligger i `docker-compose.yml`: `ports: "127.0.0.1:3000:3000"`.
+  - Med `npm start` utenfor Docker er `HOST` som standard `127.0.0.1`.
+  - Compose har det navngitte volumet `cv-data` på `/app/data` og `.env` som valgfri fil.
 - **Why:** decisions.md punkt 3 og NFR-15.
+  - Prøvd 2026-12-10 med en testcontainer på `node:22.24.0-bookworm-slim` og denne compose-fila. Med `0.0.0.0` svarte både http://localhost:3000 og http://127.0.0.1:3000, men ikke maskinens IP på lokalnettet. Med `127.0.0.1` inne i containeren svarte ingenting.
 
 ### AD-14 — Tidsgrense og nye forsøk
 - **Binds:** E04
@@ -313,12 +329,12 @@ Versjonene er sjekket i npm-registeret og på nodejs.org 2026-12-10. Pakkene lå
 | `node:test` | innebygd | Enhets- og API-tester | decisions.md punkt 5 |
 | `express` | 5.3.0 | Webserver | decisions.md, pakkelista |
 | `@anthropic-ai/sdk` | 1.19.0 | Claude-kall | decisions.md, pakkelista |
-| `multer` | 2.5.0 | Opplasting | **Ny, krever ja fra gruppa** (AD-11) |
-| `pdfjs-dist` | 6.5.438 (krever Node ≥ 22.13) | Tekst fra PDF | **Ny, krever ja fra gruppa** (AD-11) |
+| `multer` | 2.5.0 | Opplasting | Ja fra gruppa 2026-12-10 (AD-11). Ikke 2.0.x (sårbar) |
+| `pdfjs-dist` | 6.5.438 (krever Node ≥ 22.13) | Tekst fra PDF | Ja fra gruppa 2026-12-10 (AD-11) |
 | `@playwright/test` | 1.65.2 (dev) | Nettlesertester | decisions.md, pakkelista |
-| `@axe-core/playwright` | 4.14.1 (dev, krever Node ≥ 22.12) | WCAG-sjekk | Godkjent av Mahad 2026-12-09 (NFR-21). Mangler i pakkelista i decisions.md (OQ-4) |
+| `@axe-core/playwright` | 4.14.1 (dev, krever Node ≥ 22.12) | WCAG-sjekk | Godkjent av Mahad 2026-12-09 (NFR-21). Står i pakkelista i decisions.md |
 
-`@anthropic-ai/sdk` 1.19.0 kom ut 2026-12-09. Gir den problemer, går vi til forrige 1.x-versjon. Utviklermaskiner med Node 24 kan kjøre appen, men Docker og CI bruker Node 22, så det er den som gjelder (`engines: ">=22.13 <23"` og `.nvmrc` med `22`).
+`npm audit` på hele lista ga 0 funn 2026-12-10 (prøvd i en midlertidig mappe). Pakkene installeres i den første storyen i E01, fordi CLAUDE.md ikke tillater kode før sprintplanen er godkjent. Da kjøres `npm audit` på nytt. `@anthropic-ai/sdk` 1.19.0 kom ut 2026-12-09. Gir den problemer, går vi til forrige 1.x-versjon. Utviklermaskiner med Node 24 kan kjøre appen, men Docker og CI bruker Node 22, så det er den som gjelder (`engines: ">=22.13 <23"` og `.nvmrc` med `22`).
 
 ## Structural seed and operations
 
@@ -364,7 +380,7 @@ package.json  package-lock.json  playwright.config.js  .github/workflows/test.ym
 
 - Basert på `node:22.24.0-bookworm-slim`.
 - `npm ci --omit=dev`, så `COPY` av appen, `ENV NODE_ENV=production` og `DATA_DIR=/app/data`.
-- Kjører som brukeren `node`, med `EXPOSE 3000` og `CMD ["node", "server.js"]`.
+- Kjører som brukeren `node`, med `ENV HOST=0.0.0.0`, `EXPOSE 3000` og `CMD ["node", "server.js"]`.
 - `.dockerignore` utelater `node_modules`, `data`, `.env`, `.git`, `.docs`, `.logs` og `test`.
 - `testdata/` er med, fordi «Prøv med eksempel» og demomodus trenger den.
 
@@ -396,7 +412,8 @@ Sensor kjører `docker compose up --build` og åpner http://127.0.0.1:3000. `doc
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Modell. Reserve: `claude-sonnet-5-5` |
 | `ANTHROPIC_EFFORT` | `low` | Effort for Claude-kallet |
 | `ENCRYPTION_KEY` | (tom) | 32 byte i base64. Tom gir `data/encryption.key` |
-| `PORT` | `3000` | Port inne i containeren |
+| `PORT` | `3000` | Port appen lytter på |
+| `HOST` | `127.0.0.1` | Adresse appen lytter på. Dockerfile setter `0.0.0.0` (AD-13) |
 | `DATA_DIR` | `./data` | Mappe for `app.db` og nøkkelfila |
 
 `.env.example` forklarer hvordan man lager en nøkkel: `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
@@ -540,7 +557,8 @@ Fordi bare input som er gyldig sendes videre, kalles `analyze()` aldri før `lib
 
 | Område | Hva som testes | FR/NFR |
 |---|---|---|
-| Enhet | `score.js` (69, 69, 63, 63, 38 % for fasitene), `quotes.js` (normalisering og nedjustering), `testset.js` (sett 1–5 som TXT og PDF blir kjent igjen, en annen CV blir det ikke), `crypto.js` (rundtur, feil AAD feiler), `schema.js`, `validate.js` (grenseverdier), `utkast.js` (rekkefølge, ingen ny tekst) | FR-3, FR-17, FR-25, FR-26, FR-34 |
+| Enhet | `score.js` (69, 69, 63, 63, 38 % for fasitene), `quotes.js` (normalisering og nedjustering), `testset.js` (sett 1–5 som TXT og PDF blir kjent igjen. Sett 1 med annet navn, én linje fjernet, ett ord lagt til eller ett tall endret blir det ikke. CV fra sett 2 med annonse fra sett 1 blir det ikke), `crypto.js` (rundtur, feil AAD feiler), `schema.js`, `validate.js` (grenseverdier), `utkast.js` (rekkefølge, ingen ny tekst) | FR-3, FR-17, FR-25, FR-26, FR-34 |
+| CV som ikke er et testsett | `test/fixtures/ikke-testsett-cv.txt` (oppdiktet, ligner sett 1) gir eksempelsvaret med `eksempelsvar: true` og aldri et fasit-svar | FR-3, FR-4 |
 | Mock mot fasit | Hver `mock-svar/sett-N.json` har samme krav og statuser som tabellen i `testdata/sett-N-*/fasit.md` | FR-3 |
 | KI-modulen | Stub som svarer feil to ganger (to kall og `ki_ugyldig_svar`), stub som kaster feil eller er for treg (falske tidtakere i `node:test`), og at ingen mock vises ved feil | FR-28, FR-29, NFR-13 |
 | CV-tekst | `cv.txt` og `cv.pdf` i sett 1–5 gir alle ordene. En bilde-PDF (`test/fixtures/bilde.pdf`) gir `pdf_uten_tekst` | FR-12, FR-16 |
@@ -638,12 +656,12 @@ Alle 42 FR-er i PRD-en har et sted i arkitekturen.
 
 | # | Avvik | Mellom | Løsning |
 |---|---|---|---|
-| D1 | **Eksempelsvaret og NFR-12.** Eksempelsvaret (FR-4) har sitater fra Saras CV, ikke fra CV-en som ble lastet opp. NFR-12 krever at hvert sitat står ordrett i CV-teksten, og sitatsjekken ville nedjustert alle kravene | PRD (FR-4 mot NFR-12) | **Gruppa må avgjøre** (OQ-A). Forslag: eksempelsvaret hopper over sitatsjekken og vises med M11. PRD-en får et unntak i NFR-12 for svar merket som eksempelsvar |
+| D1 | **Eksempelsvaret og NFR-12.** Eksempelsvaret (FR-4) har sitater fra Saras CV, ikke fra CV-en som ble lastet opp, og ville feilet sitatsjekken | PRD (FR-4 mot NFR-12) | **Løst 2026-12-10 (OQ-A):** PRD 1.6 unntar eksempelsvaret fra sitatsjekken. Det er alltid merket (M11) |
 | D2 | **Bestillingens mappeliste** har ikke `prompts/`, `mock-svar/`, `scripts/` og `docs/` | Bestilling og PRD | Lagt til. PRD-en krever promptfiler (NFR-18), mock-svar (FR-3), evalueringsskript (FR-31) og `docs/evaluering.md` |
 | D3 | **Stiene i UX** var merket `[ASSUMPTION]` (UQ-1) | UX og arkitektur | Stiene er beholdt slik UX foreslo. UQ-1 kan lukkes |
 | D4 | **Testbruker:** decisions.md sier «brukernavn og passord», PRD og UX sier e-post | decisions.md og PRD | Arkitekturen bruker e-post, som PRD-en. Ingen endring trengs i decisions.md for å bygge |
-| D5 | **`@axe-core/playwright`** er godkjent i PRD-en (NFR-21), men mangler i pakkelista i decisions.md (OQ-4) | PRD og decisions.md | Står i Stack. decisions.md bør oppdateres (Mahad, OQ-4) |
-| D6 | **To nye pakker:** `multer` og `pdfjs-dist` var åpne i decisions.md | decisions.md og arkitektur | Foreslått i AD-11. Krever ja fra gruppa før de installeres (OQ-B) |
+| D5 | **`@axe-core/playwright`** er godkjent i PRD-en (NFR-21), men mangler i pakkelista i decisions.md (OQ-4) | PRD og decisions.md | **Løst 2026-12-10:** står i pakkelista i decisions.md |
+| D6 | **To nye pakker:** `multer` og `pdfjs-dist` var åpne i decisions.md | decisions.md og arkitektur | **Løst 2026-12-10 (OQ-B):** gruppa sa ja. `multer` 2.5.0 i stedet for 2.0.x, fordi 2.0.x er sårbar. Står i pakkelista i decisions.md |
 | D7 | **Statuskode ved registrering:** FR-6 vil ikke avsløre at e-posten finnes, men en egen statuskode (409) ville gjort det | PRD og API | Alle avvisninger ved registrering gir 400. Den kjente begrensningen i UX-8 gjelder fortsatt |
 | D8 | **Tillegg som ikke står i PRD-en:** Origin-sjekk (AD-7), `secure_delete` (AD-15), HTTP-sikkerhetshoder og tilfeldige analyse-id-er (AD-8) | PRD og arkitektur | Små tillegg uten nye pakker. De gjør NFR-4, NFR-6 og NFR-7 sikrere. Ingen PRD-endring trengs |
 | D9 | **Godkjenning:** PRD, UX-spesifikasjonen og UX-beslutningene har `status: draft` og mangler Davids godkjenning (OQ-7, UQ-4) | Prosess | Arkitekturen bygger på utkastene. Endres de, oppdateres arkitekturen |
@@ -653,7 +671,7 @@ Alle 42 FR-er i PRD-en har et sted i arkitekturen.
 
 | Beslutning | Eier | Når den tas |
 |---|---|---|
-| Innhold i `mock-svar/eksempel.json`, og om mock-svarene har brevforslag for hver tone (OQ-6) | E01 | Før E01 er ferdig. Se OQ-A |
+| Innhold i `mock-svar/eksempel.json`, og om mock-svarene har brevforslag for hver tone (OQ-6) | E01 | Før E01 er ferdig |
 | Endelig ordlyd i systemprompten og JSON-skjemaet | E04 | Under E04, målt mot sett 1–4 |
 | Effort (`low` eller `medium`) og om Sonnet 5.5 trengs | E04 | Etter første evaluering (OKR-1 til OKR-4) |
 | Hvordan evalueringsskriptet parer KI-ens krav med fasitens krav | E04 | Under E04 |
@@ -662,8 +680,26 @@ Alle 42 FR-er i PRD-en har et sted i arkitekturen.
 
 ## Open questions
 
-| ID | Spørsmål | Hvem svarer | Epic |
-|---|---|---|---|
-| **OQ-A** | Eksempelsvaret og sitatsjekken (D1): skal eksempelsvaret hoppe over sitatsjekken med M11, og skal PRD-en få et unntak i NFR-12? | Gruppa (PRD først) | E01, E04 |
-| **OQ-B** | Ja til de nye pakkene `multer` 2.5.0 og `pdfjs-dist` 6.5.438 (AD-11)? | Gruppa | E03 |
-| **OQ-C** | Skal arkitekturen godkjennes på samme måte som decisions.md, med en «Godkjent av»-tabell? | Gruppa | — |
+Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og David Chen:
+
+| ID | Spørsmål | Svar |
+|---|---|---|
+| OQ-A | Eksempelsvaret og sitatsjekken (D1) | Eksempelsvaret hopper over sitatsjekken og merkes (M11). PRD 1.6 er oppdatert |
+| OQ-B | Nye pakker for opplasting og PDF | Ja til `multer` og `pdfjs-dist`. Versjonene er sjekket med `npm view` og `npm audit`. `multer` 2.5.0, fordi 2.0.x er sårbar |
+| OQ-C | Godkjenning av arkitekturen | Ja, med en «Godkjent av»-tabell som i decisions.md |
+
+## Endringslogg
+
+| Dato | Versjon | Endring |
+|---|---|---|
+| 2026-12-10 | 1.0.0 | Første utkast |
+| 2026-12-10 | 1.1.0 | Svar fra gruppa på OQ-A til OQ-C. AD-5 er strengere: tegnavtrykk i stedet for Jaccard ≥ 0,9. AD-13: appen lytter på `0.0.0.0` i containeren, og porten er prøvd. AD-11: `multer` 2.5.0 og `npm audit`. Unntak for eksempelsvaret i AD-3 |
+
+## Godkjent av
+
+| Navn | Dato |
+|---|---|
+| Mahad Jama | 2026-12-10 |
+| David Chen | |
+
+Status står som `draft` til David har godkjent. Da settes den til `final`.
