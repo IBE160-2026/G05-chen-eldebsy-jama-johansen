@@ -35,6 +35,15 @@ I demomodus kaller appen aldri Claude. Den gir et lagret svar fra `mock-svar/`:
 
 Gjenkjenningen er streng. Mellomrom, linjeskift og rekkefølgen på linjene betyr ikke noe, så `cv.pdf` kjennes også igjen. Men ett endret tegn, for eksempel et annet navn eller årstall, gir eksempelsvaret (`lib/testset.js`). Bare sett 1 har brevforslag i alle tre tonene. De andre settene og eksempelsvaret gir nøytral tone.
 
+## Konto og innlogging
+
+Lag en konto under «Opprett konto» med en e-postadresse og et passord på minst 8 tegn. Appen sender ingen e-post, så adressen trenger ikke å finnes. En fast testbruker kommer i story 2-2.
+
+- Passord lagres bare som scrypt-hash med tilfeldig salt (`lib/users.js`).
+- Sesjonen ligger i cookien `sid` (`HttpOnly`, `SameSite=Lax`). Databasen har bare en SHA-256-hash av tokenet. Sesjonen utløper etter 8 timer uten aktivitet (`lib/sessions.js`).
+- Etter 5 feilede innlogginger med samme e-post på 15 minutter må du vente 15 minutter. Telleren ligger i minnet og nullstilles når appen startes på nytt.
+- Sidene «Ny analyse», «Resultat» og «Analysehistorikk» krever innlogging, og det gjør også alle `/api`-ruter unntatt `meta`, `registrer` og `logg-inn`.
+
 ## Kjøre appen uten Docker
 
 Krever Node.js 22 (se `.nvmrc`). Også her starter appen i demomodus uten `.env`.
