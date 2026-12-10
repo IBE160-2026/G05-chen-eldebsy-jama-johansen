@@ -31,11 +31,24 @@
           <p class="help meta" id="cv-hjelp">PDF eller TXT, maks 5 MB</p>
           <input id="cv" name="cv" type="file" accept=".pdf,.txt" aria-describedby="cv-hjelp">
         </div>
-        <!-- Annonsen og tonen kommer i story 3-2 og 3-3, over infoboksen. Knappen «Analyser» kommer under den. -->
+        <h2 class="step-h"><label for="annonse">2 &nbsp;Stillingsannonsen</label></h2>
+        <p class="help meta" id="annonse-hjelp">Lim inn hele annonseteksten, minst 100 og maks 10 000 tegn.</p>
+        <textarea id="annonse" name="annonse" aria-describedby="annonse-hjelp annonse-teller"></textarea>
+        <p class="counter" id="annonse-teller">0 / 10 000 tegn</p>
+        <fieldset>
+          <legend>3 &nbsp;Tone i brevforslagene</legend>
+          <div class="radios">
+            <label><input type="radio" name="tone" value="formell"> Formell</label>
+            <label><input type="radio" name="tone" value="noytral" checked> Nøytral</label>
+            <label><input type="radio" name="tone" value="personlig"> Personlig</label>
+          </div>
+        </fieldset>
         <div class="infoboks">
           <strong>Hvor teksten din går</strong>
           <p><!--ANTHROPIC-TEKST--></p>
         </div>
+        <div id="skjemafeil" role="alert"></div>
+        <button class="btn btn-primary btn-wide-m" type="submit">Analyser</button>
       </form>
     </main>
     <footer>
