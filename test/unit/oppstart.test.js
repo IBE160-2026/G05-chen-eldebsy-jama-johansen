@@ -90,3 +90,17 @@ test('NFR-16: oppstarten lager DATA_DIR og app.db med tabellene, også når mapp
   const tabeller = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((r) => r.name);
   for (const navn of ['brukere', 'sesjoner', 'analyser']) assert.ok(tabeller.includes(navn), `${navn} mangler`);
 });
+
+test('en opptatt port gir exit-kode 1 og ingen «kjører på»-linje (code review E01 R7)', async (t) => {
+  const { createServer } = await import('node:net');
+  const opptatt = createServer();
+  await new Promise((ok) => opptatt.listen(0, '127.0.0.1', ok));
+  t.after(() => opptatt.close());
+  const port = String(opptatt.address().port);
+
+  const { kode, utdata } = await kjorServer(t, () => ({ PORT: port, HOST: '127.0.0.1' }));
+  assert.equal(kode, 1);
+  assert.doesNotMatch(utdata, /kjører på/);
+  assert.match(utdata, new RegExp(port));
+  assert.doesNotMatch(utdata, /\bat .+:\d+:\d+/);
+});
