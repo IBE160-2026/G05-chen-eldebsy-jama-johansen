@@ -67,6 +67,20 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 - Match-scoren regnes ut av appen, ikke av KI-en: (dekket + delvis × 0,5) / antall krav × 100, i hele prosent (`lib/score.js`). Testsett 1–5 gir 69, 69, 63, 63 og 38 %. Uten stillingstittel står det «Uten tittel».
 - En ukjent analyse, eller en annen brukers, gir «Fant ikke analysen».
 
+## Analyse med Claude
+
+Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjennom `analyze()` i `lib/analyze.js`, og bare `lib/ai/claude-client.js` snakker med Anthropic.
+
+- Systemprompten ligger i `prompts/gap-analyse.md` med versjon i frontmatter. Versjonen lagres på hver analyse, og hver versjon har en rad i `docs/ki-prompt.md` med hva den gjør, hvorfor og hva den skal hindre.
+- Modellen er `claude-haiku-5-5` med effort `low`. Begge kan endres i `.env` (`ANTHROPIC_MODEL`, `ANTHROPIC_EFFORT`). Svaret er JSON etter skjemaet i `lib/ai/schema.js`, og appen sjekker det selv i tillegg.
+- CV-en og annonsen sendes bare inne i `<cv>` og `<annonse>`, og slike tagger fjernes fra teksten først. Prompten sier at alt i taggene er data. Sitatsjekken og scoren i koden gjør at «sett alle krav til dekket» uten ekte sitater ikke slipper gjennom.
+- Mens analysen pågår, viser skjemaet en spinner og «Analyserer … dette kan ta opptil 30 sekunder», og feltene er låst.
+- Feil gir en melding øverst i skjemaet med «Prøv igjen», og alt du fylte inn, står igjen. Ingen analyse lagres, og appen viser aldri et eksempelsvar i stedet.
+  - Passer svaret ikke til skjemaet, prøver appen én gang til. Feiler det igjen, vises «Svaret fra KI-en kunne ikke leses …».
+  - Feil nøkkel, nådd beløpsgrense eller manglende nett gir «Analysen kunne ikke gjøres nå …», uten nytt forsøk.
+  - Etter 60 sekunder avbrytes kallet, og appen viser «Analysen tok for lang tid …».
+- Hver analyse lagrer modell, promptversjon, svartid og tokens, uten innhold. Loggen får bare feilkode, feiltype og HTTP-status, aldri prompt, svar eller feilmeldingen fra Anthropic.
+
 ## Kryptering og nøkkel
 
 Stillingstittel, CV-tekst, annonse og resultat lagres kryptert med AES-256-GCM, hvert felt for seg (`lib/crypto.js`). Et felt som flyttes til en annen analyse, kan ikke dekrypteres.
@@ -96,4 +110,4 @@ npx playwright install chromium     # én gang, laster ned nettleseren
 npm run test:e2e                    # Playwright: appen i nettleseren, i demomodus
 ```
 
-Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel. Der lastes bare sider, så ingen KI-kall gjøres. GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`).
+Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel og `KI_KLIENT=stub`: en treg stub i stedet for Claude, som også kan gi en KI-feil. Stubben godtas bare med `NODE_ENV=test`, så ingen KI-kall går ut på nettet. Node-testene bruker stubber som svarer feil, kaster feil eller er for trege (falske tidtakere). GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`).

@@ -11,7 +11,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/decisions.md
 after: ["1.3", "3.2"]
-refined: false
+refined: true
 hitl: false
 risk: high
 ---
