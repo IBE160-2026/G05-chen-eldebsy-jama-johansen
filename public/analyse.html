@@ -6,6 +6,7 @@
     <title>Resultat – CV-assistenten</title>
     <link rel="stylesheet" href="/css/app.css">
     <script type="module" src="/js/felles/logg-ut.js"></script>
+    <script type="module" src="/js/analyse.js"></script>
   </head>
   <body>
     <header>
@@ -22,8 +23,36 @@
       </nav>
     </header>
     <main id="hovedinnhold" tabindex="-1">
-      <h1>Resultat</h1>
-      <!-- Innholdet kommer i story 4-1. -->
+      <h1 id="tittel">Resultat</h1>
+      <div id="lastefeil" role="alert"></div>
+      <p id="ikke-funnet" hidden><a href="/historikk">Til analysehistorikken</a></p>
+
+      <!-- Fylles av /js/analyse.js fra GET /api/analyser/:id (story 4-1). Brevforslag og utkast kommer i E05. -->
+      <div id="resultat" hidden>
+        <p class="meta" id="analysert"></p>
+        <div id="merknader"></div>
+
+        <section class="score" aria-label="Match-score">
+          <p class="sr-only" id="score-tekst"></p>
+          <div aria-hidden="true">
+            <p class="score-tall" id="score-tall"></p>
+            <p class="meta">match-score</p>
+          </div>
+          <div class="score-detaljer" aria-hidden="true">
+            <div class="stolpe" id="stolpe"><span></span><span></span><span></span></div>
+            <p class="antall" id="antall"></p>
+            <p class="meta">Regnet ut av appen: dekket teller 1, delvis 0,5.</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="krav-overskrift">
+          <h2 id="krav-overskrift">Krav i annonsen (<span id="krav-antall"></span>)</h2>
+          <div class="filtre" role="group" aria-label="Vis krav med status" id="filtre"></div>
+          <p class="sr-only" role="status" id="filterstatus"></p>
+          <div id="kravkort"></div>
+          <p id="ingen-treff" hidden></p>
+        </section>
+      </div>
     </main>
     <footer>
       <p>CV-assistenten · IBE160, gruppe G05</p>
