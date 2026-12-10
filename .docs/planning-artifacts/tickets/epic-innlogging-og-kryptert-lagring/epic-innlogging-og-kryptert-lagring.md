@@ -60,7 +60,7 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 
 ## Boundaries
 
-- Non-goal: glemt passord, e-postbekreftelse og sperre mot mange innloggingsforsøk (arkitekturen, utsatte beslutninger).
+- Non-goal: glemt passord og e-postbekreftelse (arkitekturen, utsatte beslutninger). Sperren mot mange feilede innlogginger er med i FR-8 (PRD 1.10, story 2-1).
 - Non-goal: sletting av analyser (E06). E02 eier sletting av hele kontoen.
 
 ## References
