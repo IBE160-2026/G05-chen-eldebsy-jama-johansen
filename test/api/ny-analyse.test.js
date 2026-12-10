@@ -169,3 +169,63 @@ test('NFR-3: verken CV-teksten eller annonsen havner i loggen', async (t) => {
   const logg = app.logLines.join('\n');
   for (const ord of ['Sara', 'Nguyen', 'Sommerutvikler', 'Hemmelig']) assert.ok(!logg.includes(ord), ord);
 });
+
+// Story 3-3: «Prøv med eksempel» og tone (FR-21, FR-22, UX-5).
+
+test('FR-21: GET /api/eksempel gir annonsen og navnet på CV-en fra sett 1, og krever innlogging', async (t) => {
+  const { app, cookie } = await oppsett(t);
+  assert.equal((await app.get('/api/eksempel')).status, 401);
+  const res = await app.get('/api/eksempel', { cookie });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { annonse: ANNONSE, cvNavn: 'Sara Nguyen Lie (testsett 1)' });
+});
+
+/** Sender skjemaet med eksempel=sett-1 i stedet for en fil. */
+function sendEksempel(app, { eksempel = 'sett-1', annonse = ANNONSE, tone, cv } = {}, { cookie } = {}) {
+  const form = new FormData();
+  form.append('eksempel', eksempel);
+  if (cv !== undefined) form.append('cv', new Blob([cv]), 'cv.txt');
+  if (annonse !== undefined) form.append('annonse', annonse);
+  if (tone !== undefined) form.append('tone', tone);
+  return fetch(`${app.url}/api/analyser`, { method: 'POST', headers: { Cookie: cookie, Origin: app.url }, body: form });
+}
+
+test('FR-21: eksempel=sett-1 uten fil gir 201 og en ny analyse av sett 1', async (t) => {
+  const { app, spion, cookie } = await oppsett(t);
+  const res = await sendEksempel(app, {}, { cookie });
+  assert.equal(res.status, 201);
+  const { id } = await res.json();
+  const analyse = await (await app.get(`/api/analyser/${id}`, { cookie })).json();
+  assert.equal(analyse.stillingstittel, 'Sommerutvikler – web');
+  assert.equal(analyse.merknader.eksempelsvar, false, 'CV-en fra sett 1 kjennes igjen');
+  assert.equal(spion.kall[0].cvText, CV_TXT.toString('utf8'));
+});
+
+test('FR-21: et annet eksempel enn sett-1, eller både eksempel og fil, avvises uten KI-kall', async (t) => {
+  const { app, spion, cookie } = await oppsett(t);
+  for (const input of [{ eksempel: 'sett-2' }, { eksempel: '../../etc/passwd' }, { cv: CV_TXT }]) {
+    const res = await sendEksempel(app, input, { cookie });
+    assert.equal(res.status, 400, JSON.stringify(input));
+    assert.equal((await res.json()).feil.kode, 'ugyldig_foresporsel');
+  }
+  assert.equal(spion.kall.length, 0);
+});
+
+test('FR-22: tone=sint gir 400 med feltet «tone», og analyze() kalles ikke', async (t) => {
+  const { app, spion, cookie } = await oppsett(t);
+  const res = await send(app, { cv: CV_TXT, annonse: ANNONSE, tone: 'sint' }, { cookie });
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).feil, { kode: 'ugyldig_tone', melding: MELDINGER.ugyldigTone, felt: 'tone' });
+  assert.equal(spion.kall.length, 0);
+  assert.equal(antallAnalyser(app), 0);
+});
+
+test('FR-22: uten tone brukes nøytral, og alle tre tonene godtas', async (t) => {
+  const { app, cookie } = await oppsett(t);
+  for (const tone of [undefined, 'formell', 'noytral', 'personlig']) {
+    const res = await sendEksempel(app, { tone }, { cookie });
+    assert.equal(res.status, 201, String(tone));
+    const { id } = await res.json();
+    assert.equal((await (await app.get(`/api/analyser/${id}`, { cookie })).json()).tone, tone ?? 'noytral');
+  }
+});

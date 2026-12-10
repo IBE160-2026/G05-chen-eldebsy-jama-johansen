@@ -51,3 +51,37 @@ test('Rute: gyldig CV og annonse fra sett 1 gir en ny analyse og går til /analy
   await page.getByRole('button', { name: 'Analyser' }).click();
   await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
 });
+
+// Story 3-3: «Prøv med eksempel» og tone (FR-21, FR-22, UX-5).
+
+test('FR-22: skjemaet åpnes med Nøytral valgt', async ({ page }) => {
+  await expect(page.getByRole('group', { name: /Tone i brevforslagene/ })).toBeVisible();
+  await expect(page.getByLabel('Nøytral')).toBeChecked();
+  await expect(page.getByLabel('Formell')).not.toBeChecked();
+  await expect(page.getByLabel('Personlig')).not.toBeChecked();
+});
+
+test('FR-21: «Prøv med eksempel» + «Analyser» lagrer en ny analyse av sett 1 uten opplasting', async ({ page }) => {
+  const for_ = (await (await page.request.get('/api/analyser')).json()).length;
+
+  await page.getByRole('button', { name: 'Prøv med eksempel' }).click();
+  await expect(page.getByText('Eksempel-CV: Sara Nguyen Lie (testsett 1)')).toBeVisible();
+  await expect(page.getByLabel(/Stillingsannonsen/)).toHaveValue(ANNONSE);
+  await expect(page.getByLabel('Velg CV-fil')).toBeHidden();
+  await page.getByRole('button', { name: 'Analyser' }).click();
+  await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
+
+  const analyser = await (await page.request.get('/api/analyser')).json();
+  expect(analyser.length).toBe(for_ + 1);
+  expect(analyser[0].stillingstittel).toBe('Sommerutvikler – web');
+});
+
+test('FR-21: «Bruk egen fil» viser filvalget igjen, og da kreves en fil', async ({ page }) => {
+  await page.getByRole('button', { name: 'Prøv med eksempel' }).click();
+  await page.getByRole('button', { name: 'Bruk egen fil' }).click();
+  await expect(page.getByText('Eksempel-CV: Sara Nguyen Lie (testsett 1)')).toBeHidden();
+  await expect(page.getByLabel('Velg CV-fil')).toBeVisible();
+  await expect(page.getByLabel('Velg CV-fil')).toBeFocused();
+  await page.getByRole('button', { name: 'Analyser' }).click();
+  await expect(page.getByText('Velg en CV-fil.')).toBeVisible();
+});
