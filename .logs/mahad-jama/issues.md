@@ -26,3 +26,4 @@
 - [ ] 2026-12-10 [story-1-1-app-database-og-sider](992-2026-12-10-12-45-50-story-1-1-app-database-og-sider.md): 1-1 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-1-2-docker-og-ci](991-2026-12-10-12-59-24-story-1-2-docker-og-ci.md): 1-2 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-1-2-docker-og-ci](991-2026-12-10-12-59-24-story-1-2-docker-og-ci.md): oppgrader `actions/checkout` og `actions/setup-node` fra v4 (Node 20 er utgått på GitHub-runnerne)
+- [ ] 2026-12-10 [krav-fra-guiden-steg-13-20](990-2026-12-10-13-08-24-krav-fra-guiden-steg-13-20.md): gruppa (særlig David Chen) ser over PRD 1.10 og arkitektur 1.2, som er endret etter godkjenningen
