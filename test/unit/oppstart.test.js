@@ -104,3 +104,21 @@ test('en opptatt port gir exit-kode 1 og ingen «kjører på»-linje (code revie
   assert.match(utdata, new RegExp(port));
   assert.doesNotMatch(utdata, /\bat .+:\d+:\d+/);
 });
+
+test('NFR-6, AD-7: oppstarten rydder sesjoner som har vært uten aktivitet i mer enn 8 timer (code review E02 R2)', async (t) => {
+  const { openDb } = await import('../../lib/db.js');
+  const lagGammelSesjon = (dataDir) => {
+    mkdirSync(dataDir, { recursive: true });
+    const db = openDb(join(dataDir, 'app.db'));
+    db.prepare("INSERT INTO brukere (id, epost, passord_hash) VALUES (99, 'gammel@eksempel.no', 'scrypt$x')").run();
+    const niTimerSiden = new Date(Date.now() - 9 * 60 * 60 * 1000).toISOString();
+    db.prepare('INSERT INTO sesjoner (token_hash, bruker_id, opprettet, sist_aktiv) VALUES (?, 99, ?, ?)').run('gammel', niTimerSiden, niTimerSiden);
+    db.close();
+    return {};
+  };
+  const { utdata, dataDir } = await kjorServer(t, lagGammelSesjon, { stoppNar: /kjører på/ });
+  assert.match(utdata, /CV-assistenten kjører på/);
+  const db = openDb(join(dataDir, 'app.db'));
+  t.after(() => db.close());
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sesjoner').get().n, 0);
+});
