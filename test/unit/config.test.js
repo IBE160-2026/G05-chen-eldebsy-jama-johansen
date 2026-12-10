@@ -44,3 +44,11 @@ test('konfigurasjonen kan ikke endres mens appen kjører (AD-4)', () => {
   const config = loadConfig({});
   assert.ok(Object.isFrozen(config));
 });
+
+test('Story 4-2: KI_KLIENT=stub godtas bare med NODE_ENV=test (arkitekturen, «Testing»)', () => {
+  assert.equal(loadConfig({}).kiKlient, null);
+  assert.equal(loadConfig({ KI_KLIENT: 'stub' }).kiKlient, null);
+  assert.equal(loadConfig({ KI_KLIENT: 'stub', NODE_ENV: 'production' }).kiKlient, null);
+  assert.equal(loadConfig({ KI_KLIENT: 'stub', NODE_ENV: 'test' }).kiKlient, 'stub');
+  assert.equal(loadConfig({ KI_KLIENT: 'annet', NODE_ENV: 'test' }).kiKlient, null);
+});

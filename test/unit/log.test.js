@@ -48,3 +48,17 @@ test('AD-12: ruter med ukjent innhold blir ikke logget som de er', () => {
   assert.equal(ruteUtenId('/Sara%20Nguyen%20Lie'), '/:id');
   assert.equal(ruteUtenId('/api/x/Æøå tekst'), '/api/x/:id');
 });
+
+test('NFR-3 og AD-12 (story 4-2): KI-feil logges med feilkode, type og HTTP-status, aldri meldingen', () => {
+  const { log, linjer } = nyLogg();
+  log.kiFeil({ feilkode: 'ki_feil', type: 'authentication_error', httpStatus: 401, melding: 'Sara Nguyen Lie' });
+  log.kiFeil({ feilkode: 'ki_tidsavbrudd' });
+  log.kiFeil({ feilkode: 'noe annet', type: 'Sara Nguyen Lie har CV', httpStatus: '401 Sara' });
+  assert.deepEqual(JSON.parse(linjer[0]), {
+    tid: '2026-12-10T12:00:00.000Z', feilkode: 'ki_feil', type: 'authentication_error', httpStatus: 401,
+  });
+  assert.deepEqual(JSON.parse(linjer[1]), { tid: '2026-12-10T12:00:00.000Z', feilkode: 'ki_tidsavbrudd' });
+  // Ukjent feilkode, type med mellomrom og status som ikke er et tall blir ikke skrevet.
+  assert.deepEqual(JSON.parse(linjer[2]), { tid: '2026-12-10T12:00:00.000Z' });
+  assert.ok(!linjer.join('\n').includes('Sara'));
+});

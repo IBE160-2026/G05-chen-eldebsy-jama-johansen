@@ -38,10 +38,22 @@ if (nokkel) {
   await seed({ db, nokkel, root: ROOT });
 
   // Demomodus: mock-klienten leser testsettene og mock-svarene én gang ved oppstart (AD-4, AD-5).
-  // Claude-klienten kobles på i story 4-2. Den lages aldri i demomodus.
-  const aiClient = config.modus === 'demo'
-    ? createMockClient({ testdataDir: join(ROOT, 'testdata'), mockDir: join(ROOT, 'mock-svar') })
-    : null;
+  // Claude-modus: Claude-klienten (4-2). SDK-en lastes bare her, så den aldri lages i demomodus (NFR-9).
+  // Med KI_KLIENT=stub og NODE_ENV=test brukes en treg stub uten nett, bare for Playwright (config.js).
+  let aiClient;
+  if (config.modus === 'demo') {
+    aiClient = createMockClient({ testdataDir: join(ROOT, 'testdata'), mockDir: join(ROOT, 'mock-svar') });
+  } else if (config.kiKlient === 'stub') {
+    const { createTregStubClient } = await import('./test/helpers/stub-klient.js');
+    aiClient = createTregStubClient();
+  } else {
+    const { createClaudeClient } = await import('./lib/ai/claude-client.js');
+    aiClient = createClaudeClient({
+      apiKey: config.anthropicApiKey,
+      model: config.anthropicModel,
+      effort: config.anthropicEffort,
+    });
+  }
 
   const app = createApp({ config, db, aiClient, log, nokkel });
   app.locals.sessions.startRydding();
