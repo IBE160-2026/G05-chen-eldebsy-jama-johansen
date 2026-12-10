@@ -1,0 +1,80 @@
+// Oppstart med og uten krypteringsnøkkel, kjørt som barneprosess (story 2-2, NFR-2, AD-6).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT } from '../helpers/testdata.js';
+
+const SERVER = join(ROOT, 'server.js');
+
+/**
+ * Starter server.js i en tom mappe, så en eventuell .env i repoet ikke leses.
+ * Gir { kode, utdata } når prosessen avslutter, eller når `stoppNar` treffer utdataene.
+ */
+function kjorServer(t, env, { stoppNar } = {}) {
+  const cwd = mkdtempSync(join(tmpdir(), 'cv-oppstart-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const dataDir = join(cwd, 'data');
+  return new Promise((resolve, reject) => {
+    const barn = spawn(process.execPath, [SERVER], {
+      cwd,
+      env: { PATH: process.env.PATH, SYSTEMROOT: process.env.SYSTEMROOT, DATA_DIR: dataDir, PORT: '0', ...env(dataDir) },
+    });
+    let utdata = '';
+    const tidsavbrudd = setTimeout(() => {
+      barn.kill();
+      reject(new Error(`server.js svarte ikke: ${utdata}`));
+    }, 20000);
+    const les = (data) => {
+      utdata += data;
+      if (stoppNar && stoppNar.test(utdata)) barn.kill();
+    };
+    barn.stdout.on('data', les);
+    barn.stderr.on('data', les);
+    barn.on('close', (kode) => {
+      clearTimeout(tidsavbrudd);
+      resolve({ kode, utdata, dataDir });
+    });
+  });
+}
+
+const SEKSTEN = randomBytes(16).toString('base64');
+
+function lagOdelagtFil(dataDir) {
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(join(dataDir, 'encryption.key'), 'odelagt-nokkel\n');
+  return {};
+}
+
+// [navn, miljø, hemmeligheten som ikke skal stå i loggen, hva meldingen skal nevne]
+const tilfeller = [
+  ['ENCRYPTION_KEY=abc', () => ({ ENCRYPTION_KEY: 'abc' }), 'abc', /ENCRYPTION_KEY/],
+  ['en nøkkel på 16 byte', () => ({ ENCRYPTION_KEY: SEKSTEN }), SEKSTEN, /ENCRYPTION_KEY/],
+  ['en ødelagt data/encryption.key', lagOdelagtFil, 'odelagt-nokkel', /encryption\.key/],
+];
+
+for (const [navn, env, hemmelig, nevner] of tilfeller) {
+  test(`NFR-2: ${navn} gir exit-kode 1 og én norsk linje uten stack trace og uten nøkkelen`, async (t) => {
+    const { kode, utdata } = await kjorServer(t, env);
+    assert.equal(kode, 1);
+    const linjer = utdata.trim().split(/\r?\n/);
+    assert.equal(linjer.length, 1, `forventet én linje, fikk:\n${utdata}`);
+    assert.match(linjer[0], nevner);
+    assert.match(linjer[0], /32 byte i base64/);
+    assert.match(linjer[0], /Lag en ny nøkkel/);
+    assert.doesNotMatch(utdata, /\bat .+:\d+:\d+/);
+    assert.equal(utdata.includes(hemmelig), false);
+  });
+}
+
+test('NFR-2: uten ENCRYPTION_KEY starter appen og lager data/encryption.key med tilgang 0600', async (t) => {
+  const { utdata, dataDir } = await kjorServer(t, () => ({}), { stoppNar: /kjører på/ });
+  assert.match(utdata, /CV-assistenten kjører på/);
+  const fil = join(dataDir, 'encryption.key');
+  assert.ok(existsSync(fil));
+  // Windows har ikke Unix-tilganger. CI og Docker kjører Linux, der sjekken gjelder.
+  if (process.platform !== 'win32') assert.equal(statSync(fil).mode & 0o777, 0o600);
+});
