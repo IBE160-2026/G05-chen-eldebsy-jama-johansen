@@ -8,8 +8,9 @@
 - [ ] 2026-12-08 [fem-testsett](996-2026-12-08-20-51-35-fem-testsett.md) — hvis en cv.txt endres: oppdater linjenumrene i fasit.md og kjør lag-pdf.sh på nytt
 - [ ] 2026-12-10 [godkjenning-tekniske-beslutninger](995-2026-12-10-09-35-36-godkjenning-tekniske-beslutninger.md) — brief.md: statuslinja i teksten sier «rev. 2», men frontmatter sier «rev. 3»
 - [ ] 2026-12-10 [godkjenning-tekniske-beslutninger](995-2026-12-10-09-35-36-godkjenning-tekniske-beslutninger.md) — Node 22 går ut av støtte rundt april 2027; vurder Node 24 hvis appen skal leve videre
-- [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-A: avgjøre eksempelsvar mot sitatsjekken i NFR-12 (PRD først)
-- [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-B: ja fra gruppa til multer 2.5.0 og pdfjs-dist 6.5.438
-- [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-C: godkjenningstabell for arkitekturen
-- [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-4: legge @axe-core/playwright i pakkelista i decisions.md (Mahad)
+- [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-A: avgjøre eksempelsvar mot sitatsjekken i NFR-12 (PRD først) (løst 2026-12-10, PRD 1.6)
+- [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-B: ja fra gruppa til multer 2.5.0 og pdfjs-dist 6.5.438 (løst 2026-12-10, multer 2.5.0 og pdfjs-dist, npm audit 0 funn)
+- [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-C: godkjenningstabell for arkitekturen (løst 2026-12-10, tabell i arkitekturen)
+- [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-4: legge @axe-core/playwright i pakkelista i decisions.md (Mahad) (løst 2026-12-10, pakkelista i decisions.md)
 - [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — David må godkjenne PRD, UX og arkitektur
+- [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — E01: installere pakkene med eksakt versjon og kjøre npm audit
