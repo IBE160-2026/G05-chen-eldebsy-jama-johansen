@@ -17,8 +17,10 @@
 - [x] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-6, innholdet i eksempelsvaret i demomodus, og om mock-svarene har brevforslag for alle tre toner: tonene avgjort i PRD 1.8. Innholdet i eksempelsvaret er eget punkt under (løst 2026-12-10)
 - [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): E04, lag fiktive testfiler med prompt injection i CV og annonse
 - [x] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): David Chen godkjenner UX-spesifikasjonen (UQ-4), og så settes `status: final` på ux-dokumentet, DESIGN.md og EXPERIENCE.md: D9 i arkitekturen, alle har `status: final` (løst 2026-12-10)
-- [ ] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): arkitekturen bekrefter eller endrer stiene i EXPERIENCE.md (UQ-1, før E02)
+- [x] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): arkitekturen bekrefter eller endrer stiene i EXPERIENCE.md (UQ-1, før E02): D3 i arkitekturen, stiene er brukt i 1-1 (løst 2026-12-10)
 - [ ] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): raden for OQ-2 i PRD-en får «Avgjort i UX-5» når PRD-en godkjennes (UQ-3)
 - [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): David Chen, Hatem M Eldebsy og Emelie Klingstrøm Johansen fyller inn linjen sin i `.docs/planning-artifacts/godkjenning.md`. Ingen appkode før det
 - [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): OQ-6, resten: innholdet i `mock-svar/eksempel.json` (E01, frist 12. desember)
-- [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): avgjør om storyene skal refines (`refined: false` gir `ready_to_refine` i `tickets.py next`) før bygget starter, eller om akseptkriteriene sjekkes i planen når storyen startes
+- [x] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): avgjør om storyene skal refines (`refined: false` gir `ready_to_refine` i `tickets.py next`) før bygget starter, eller om akseptkriteriene sjekkes i planen når storyen startes: sjekkes i planen når storyen startes (sprintplan 2.0.0) (løst 2026-12-10)
+- [ ] 2026-12-10 [story-1-1-app-database-og-sider](992-2026-12-10-12-45-50-story-1-1-app-database-og-sider.md): 1-2 lager Playwright-testen av at banneret vises på alle seks sidene i demomodus (FR-2)
+- [ ] 2026-12-10 [story-1-1-app-database-og-sider](992-2026-12-10-12-45-50-story-1-1-app-database-og-sider.md): 1-1 står i review og trenger gjennomgang før den settes til done
