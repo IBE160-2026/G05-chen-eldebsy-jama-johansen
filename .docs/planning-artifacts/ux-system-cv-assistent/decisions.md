@@ -1,6 +1,6 @@
 ---
 title: "UX-beslutninger for v1"
-status: til godkjenning i gruppa
+status: godkjent
 created: 2026-12-09
 grunnlag:
   - ../prd-cv-assistent/prd-cv-assistent.md
@@ -136,4 +136,4 @@ prøver mange adresser, kan fortsatt gjette seg til det. Det kan bare hindres me
 | Navn | Dato |
 |---|---|
 | Mahad Jama | 2026-12-09 |
-| David Chen | |
+| David Chen | 2026-12-10 |

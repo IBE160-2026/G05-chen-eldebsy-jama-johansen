@@ -1,8 +1,8 @@
 ---
 name: CV-assistenten
 description: Rolig, lesbar webapp der studenten ser hvordan CV-en svarer på en stillingsannonse, og hvorfor. Én kolonne, systemskrift, én aksentfarge.
-status: draft
-updated: 2026-12-09
+status: final
+updated: 2026-12-10
 sources:
   - ../prd-cv-assistent/prd-cv-assistent.md
   - decisions.md

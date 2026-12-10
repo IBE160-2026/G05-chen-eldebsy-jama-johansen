@@ -5,9 +5,9 @@ label: "System UX Design"
 version: 1.0.0
 category: ux-product
 companions: [DESIGN.md, EXPERIENCE.md]
-status: draft
+status: final
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 view: offer
 mode: freeform
 sources:
@@ -116,7 +116,7 @@ Mockupen åpnes i Chrome eller Edge. Verktøylinja øverst bytter side, tilstand
 |---|---|---|---|
 | **UQ-1 — Stier** | Stiene i [EXPERIENCE.md#information-architecture](EXPERIENCE.md#information-architecture) (`/ny-analyse`, `/analyse/{id}` osv.) er forslag. Arkitekturen kan endre dem, og da oppdateres EXPERIENCE.md | Arkitekturen | Før E02 |
 | **UQ-2 — Eksempelsvaret** | Hva det faste eksempelsvaret i demomodus inneholder (OQ-6 i PRD-en). UX bestemmer bare merkingen (M11) | E01 | 12. desember |
-| **UQ-4 — Godkjenning** | UX-spesifikasjonen godkjennes av gruppa på samme måte som PRD-en (Mahad og David). Til da står `status: draft` på dette dokumentet, DESIGN.md og EXPERIENCE.md | Gruppa | Før epics og stories |
+| **UQ-4 — Godkjenning** | UX-spesifikasjonen godkjennes av gruppa på samme måte som PRD-en (Mahad og David). Til da står `status: draft` på dette dokumentet, DESIGN.md og EXPERIENCE.md | Gruppa | Gjort 2026-12-10: Mahad og David |
 | **UQ-3 — OQ-2 i PRD-en** | UX-5 avgjør OQ-2. Raden i PRD-en kan få «Avgjort i UX-5» når gruppa godkjenner PRD-en | Mahad | Når PRD-en godkjennes |
 
 **Kjent begrensning:** meldingen fra FR-6 kan ikke helt skjule om en e-post er registrert ([UX-8](decisions.md#ux-8--meldingstekster-og-tone)).

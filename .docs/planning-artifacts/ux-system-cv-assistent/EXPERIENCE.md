@@ -1,7 +1,7 @@
 ---
 name: CV-assistenten
-status: draft
-updated: 2026-12-09
+status: final
+updated: 2026-12-10
 sources:
   - ../prd-cv-assistent/prd-cv-assistent.md
   - ../decisions.md
