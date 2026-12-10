@@ -29,12 +29,12 @@
 - [ ] 2026-12-10 [krav-fra-guiden-steg-13-20](990-2026-12-10-13-08-24-krav-fra-guiden-steg-13-20.md): gruppa (særlig David Chen) ser over PRD 1.10 og arkitektur 1.2, som er endret etter godkjenningen
 - [ ] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): 1-3 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): gruppa leser gjennom begrunnelser, ATS-forklaringer, forslag og brevforslag i `mock-svar/` (skrevet av KI, NFR-11)
-- [ ] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): 4-1 må hoppe over sitatsjekken for eksempelsvaret (NFR-12)
+- [x] 2026-12-10 [story-1-3-demomodus-og-mock-svar](989-2026-12-10-13-17-05-story-1-3-demomodus-og-mock-svar.md): 4-1 må hoppe over sitatsjekken for eksempelsvaret (NFR-12) (løst 2026-12-10, i 4-1)
 - [ ] 2026-12-10 [story-2-1-registrering-og-innlogging](988-2026-12-10-13-27-55-story-2-1-registrering-og-innlogging.md): 2-1 står i review og trenger gjennomgang før den settes til done
 - [x] 2026-12-10 [story-2-1-registrering-og-innlogging](988-2026-12-10-13-27-55-story-2-1-registrering-og-innlogging.md): `personvern.html` viser bare menyen for utlogget bruker, også når brukeren er logget inn (2-3 eller 6-2) (løst 2026-12-10, rettet i 2-3)
 - [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 2-2 står i review og trenger gjennomgang før den settes til done
-- [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 må regne ut `match_score` (69 %) for eksempelanalysen i `lib/seed.js`. Til nå er den `null`
-- [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 og 6-1 utvider svaret fra `GET /api/analyser/:id` (`antall`, `sitatIkkeBekreftet`) og legger sletting til i `lib/analyses.js`
+- [x] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 må regne ut `match_score` (69 %) for eksempelanalysen i `lib/seed.js`. Til nå er den `null` (løst 2026-12-10, i 4-1)
+- [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 og 6-1 utvider svaret fra `GET /api/analyser/:id` (`antall`, `sitatIkkeBekreftet`) og legger sletting til i `lib/analyses.js` (4-1-delen, `antall` og `sitatIkkeBekreftet`, er gjort 2026-12-10. Sletting gjenstår for 6-1)
 - [ ] 2026-12-10 [story-3-1-cv-som-pdf-eller-txt](986-2026-12-10-14-00-01-story-3-1-cv-som-pdf-eller-txt.md): 3-1 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-3-1-cv-som-pdf-eller-txt](986-2026-12-10-14-00-01-story-3-1-cv-som-pdf-eller-txt.md): 3-2 må bruke `hentCvTekst` og `MAKS_FILSTORRELSE` i ruten (multer `memoryStorage`, 413) og gjøre filnavnet om fra latin1 til UTF-8
 - [ ] 2026-12-10 [story-2-3-slett-konto](985-2026-12-10-14-09-35-story-2-3-slett-konto.md): 2-3 står i review og trenger gjennomgang før den settes til done
@@ -42,3 +42,7 @@
 - [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): 6-2 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): «Slik sletter du» nevner sletting i analysehistorikken, som 6-1 må bygge
 - [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): utlogget bruker får «Dine data nedenfor» i teksten, men ser ikke boksen. Vurderes i 7-1
+- [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): 4-1 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): 5-1 må bestemme hva kortet viser når sitatsjekken senker et krav fra dekket til delvis (`forslag: null`, FR-32)
+- [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): to Playwright-tester i `ny-analyse.spec.js` (3-2, 3-3) feiler på Windows med `core.autocrlf=true`, fordi `annonse.txt` får CRLF
+- [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): «Ønskelig»-merket er ikke sett i nettleseren, fordi sett 1 ikke har ønskelige krav
