@@ -4,7 +4,7 @@ dato: 2026-12-10
 reviewer: David Chen (med Claude, bmad-code-review)
 bygget_av: Mahad H Jama
 commits: c871da8..6ba082a (23 commits, uten commitene for 3-1 som ligger imellom)
-status: venter på svar
+status: rettet, må avgjøres venter på gruppa
 ---
 
 # Code review E02 Innlogging og kryptert lagring
@@ -36,27 +36,29 @@ status: venter på svar
 
 ## Skal rettes
 
-- [ ] **R1 (middels) – Sperren etter 5 feil kan omgås med samtidige forsøk (FR-8).** [lib/routes/auth.js:33-41]
+David sa ja til å rette alle (2026-12-10). Hvert punkt har en test som ble rød før rettelsen eller når koden ble brutt med vilje, og en egen «Fiks:»-commit. Etterpå: `npm test` 209 av 209, Playwright 21 av 21, og `docker compose up --build` ble `healthy` både uten `.env` og med en `.env` med tomme `HOST=`, `PORT=` og `DATA_DIR=`.
+
+- [x] **R1 (middels) – Sperren etter 5 feil kan omgås med samtidige forsøk (FR-8).** Rettet i dee8435. [lib/routes/auth.js:33-41]
   - `erSperret` sjekkes før scrypt, som er asynkron. `registrerFeil` kjører først etterpå.
   - Mange forsøk som sendes samtidig, kommer derfor alle forbi sjekken.
   - **Retting:**
     - Registrer forsøket før passordet sjekkes, og nullstill ved riktig passord.
     - Test: 10 samtidige feil forsøk skal gi 429 på de som kommer etter grensen.
   - Kilde: edge-case-hunter.
-- [ ] **R2 (middels) – Ingen test viser at `server.js` rydder utløpte sesjoner ved oppstart (NFR-6, AD-7).** [server.js:47]
+- [x] **R2 (middels) – Ingen test viser at `server.js` rydder utløpte sesjoner ved oppstart (NFR-6, AD-7).** Rettet i 1fa04fd. [server.js:47]
   - Linja `startRydding()` kan fjernes uten at noen test blir rød.
   - **Retting:** et tilfelle i `oppstart.test.js` med en sesjon som er 9 timer gammel. Etter «kjører på» skal den være borte.
   - Kilde: verification-gap og intent-alignment.
-- [ ] **R3 (middels) – Testen sjekker ikke at ryddingen skjer hver time.** [lib/sessions.js, test/unit/sessions.test.js:96-109]
+- [x] **R3 (middels) – Testen sjekker ikke at ryddingen skjer hver time.** Rettet i 22d234c. [lib/sessions.js, test/unit/sessions.test.js:96-109]
   - Tidtakeren kunne gjort ingenting, og testen ville vært grønn.
   - **Retting:** bruk `t.mock.timers`, la en sesjon utløpe etter oppstart, `tick` én time, og sjekk at den er borte.
   - Kilde: verification-gap.
-- [ ] **R4 (lav) – `/` med en utløpt sesjon viser ikke M15.** [lib/pages.js:81]
+- [x] **R4 (lav) – `/` med en utløpt sesjon viser ikke M15.** Rettet i c31808e. [lib/pages.js:81]
   - De beskyttede sidene sender til `/logg-inn?utlopt=1`, men `/` sender alltid til `/logg-inn`.
   - Sesjonen slettes på denne forespørselen, så meldingen kommer aldri.
   - **Retting:** samme sjekk av `req.sesjonUtlopt` som på linje 50, med test.
   - Kilde: edge-case-hunter.
-- [ ] **R5 (lav) – README overdriver sperren.** [README.md:51]
+- [x] **R5 (lav) – README overdriver sperren.** Rettet i 6df4f4c. [README.md:51]
   - README sier «må du vente 15 minutter».
   - Sperren varer egentlig til 15 minutter etter den *første* feilen i vinduet, ofte kortere.
   - **Retting:** skriv det presist.

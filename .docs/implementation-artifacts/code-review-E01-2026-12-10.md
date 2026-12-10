@@ -4,7 +4,7 @@ dato: 2026-12-10
 reviewer: David Chen (med Claude, bmad-code-review)
 bygget_av: Mahad H Jama
 commits: cfab12f..4eef7a6 (inkludert fiks 0cb3ccb)
-status: venter på svar
+status: rettet, må avgjøres venter på gruppa
 ---
 
 # Code review E01 Grunnmur
@@ -51,7 +51,9 @@ status: venter på svar
 
 ## Skal rettes
 
-- [ ] **R1 (høy) – En `.env` laget fra `.env.example` gjør appen utilgjengelig i Docker.** [.env.example:17-21, docker-compose.yml:8-10, lib/config.js:24]
+David sa ja til å rette alle (2026-12-10). Hvert punkt har en test som ble rød før rettelsen eller når koden ble brutt med vilje, og en egen «Fiks:»-commit. Etterpå: `npm test` 209 av 209, Playwright 21 av 21, og `docker compose up --build` ble `healthy` både uten `.env` og med en `.env` med tomme `HOST=`, `PORT=` og `DATA_DIR=`.
+
+- [x] **R1 (høy) – En `.env` laget fra `.env.example` gjør appen utilgjengelig i Docker.** Rettet i 16f5ace. [.env.example:17-21, docker-compose.yml:8-10, lib/config.js:24]
   - **Hvorfor:**
     - `.env.example` har tomme linjer for `HOST=`, `PORT=` og `DATA_DIR=`.
     - Compose sender dem videre som tomme strenger, og de overstyrer `ENV HOST=0.0.0.0` i imaget.
@@ -63,7 +65,7 @@ status: venter på svar
     - Kommenter ut de valgfrie linjene i `.env.example`.
     - Test i `docker.test.js`.
   - Kilde: blind-hunter og edge-case-hunter.
-- [ ] **R2 (middels) – Brevforslag i personlig tone påstår ting som ikke står i CV-en (NFR-11, FR-33).** [mock-svar/sett-1.json, brevforslag.personlig]
+- [x] **R2 (middels) – Brevforslag i personlig tone påstår ting som ikke står i CV-en (NFR-11, FR-33).** Rettet i 1f2c57d. [mock-svar/sett-1.json, brevforslag.personlig]
   - Setning 5 sier «Jeg ble nysgjerrig på API-er da …».
   - Setning 6 sier «… og jeg liker å gjøre tekniske ting enkle å forstå». Det er en påstått egenskap.
   - Setning 4 sier «jeg lærte mye av å samarbeide».
@@ -71,25 +73,25 @@ status: venter på svar
   - Sett 2–5 og eksempelsvaret er sjekket setning for setning, og alt der står i CV-en.
   - **Retting:** skriv setningene om så de bare bygger på CV-en. Den personlige tonen kan komme fra ordvalg og fra «Om meg»-teksten.
   - Kilde: egen sjekk av `mock-svar/` (punkt 4 i oppgaven).
-- [ ] **R3 (middels) – Ingen test viser at `server.js` lager `DATA_DIR/app.db` med tabellene (NFR-16).** [server.js, test/unit/oppstart.test.js]
+- [x] **R3 (middels) – Ingen test viser at `server.js` lager `DATA_DIR/app.db` med tabellene (NFR-16).** Rettet i 80b90d0. [server.js, test/unit/oppstart.test.js]
   - Alle testene lager sin egen database med `openDb`.
   - **Retting:** et tilfelle i `oppstart.test.js` som starter serveren med en `DATA_DIR` som ikke finnes, og sjekker `brukere`, `sesjoner` og `analyser`.
   - Kilde: verification-gap.
-- [ ] **R4 (middels) – Ingen test hindrer at `mock-svar/` havner i `.dockerignore`.** [test/unit/docker.test.js:41-48]
+- [x] **R4 (middels) – Ingen test hindrer at `mock-svar/` havner i `.dockerignore`.** Rettet i 0d2fd3e. [test/unit/docker.test.js:41-48]
   - Demomodus i containeren ville da krasje ved oppstart.
   - **Retting:** sjekk at `mock-svar`, `lib`, `public` og `server.js` ikke er ignorert, slik det alt gjøres for `testdata`.
   - Kilde: verification-gap.
-- [ ] **R5 (middels) – Sidene kan rammes inn i en annen side (clickjacking).** [lib/app.js:25]
+- [x] **R5 (middels) – Sidene kan rammes inn i en annen side (clickjacking).** Rettet i c048e8b. [lib/app.js:25]
   - CSP-en er bare `default-src 'self'`.
   - Kontosletting (2-3) kan da lures fram i en usynlig ramme.
   - **Retting:** `frame-ancestors 'none'; base-uri 'none'; form-action 'self'`, med test i `pages.test.js`.
   - Kilde: blind-hunter.
-- [ ] **R6 (lav) – Klientfeil blir 500 «serverfeil».** [lib/app.js:92-105]
+- [x] **R6 (lav) – Klientfeil blir 500 «serverfeil».** Rettet i 38e9002. [lib/app.js:92-105]
   - En ødelagt prosentkoding, for eksempel `/api/analyser/%E0`, gir `err.status` 400 fra Express. Prøvd i Express.
   - Feilhåndteringen svarer likevel 500 og logger det som serverfeil.
   - **Retting:** bruk `err.status` når den er 4xx.
   - Kilde: verification-gap.
-- [ ] **R7 (lav) – Oppstarten melder «kjører på …» selv om porten er opptatt.** [server.js, `app.listen`]
+- [x] **R7 (lav) – Oppstarten melder «kjører på …» selv om porten er opptatt.** Rettet i a392d8a. [server.js, `app.listen`]
   - Express 5 gir feilen til callbacken, men callbacken sjekker den ikke.
   - **Retting:** ved feil logges én linje med `log.stopp`, og `exitCode` settes til 1.
   - Kilde: edge-case-hunter og blind-hunter.
