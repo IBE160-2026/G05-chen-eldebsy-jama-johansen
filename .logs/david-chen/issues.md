@@ -12,5 +12,5 @@
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-B: ja fra gruppa til multer 2.5.0 og pdfjs-dist 6.5.438 (løst 2026-12-10, multer 2.5.0 og pdfjs-dist, npm audit 0 funn)
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-C: godkjenningstabell for arkitekturen (løst 2026-12-10, tabell i arkitekturen)
 - [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — OQ-4: legge @axe-core/playwright i pakkelista i decisions.md (Mahad) (løst 2026-12-10, pakkelista i decisions.md)
-- [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — David må godkjenne PRD, UX og arkitektur
+- [x] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — David må godkjenne PRD, UX og arkitektur (løst 2026-12-10)
 - [ ] 2026-12-10 [arkitektur](994-2026-12-10-09-44-14-arkitektur.md) — E01: installere pakkene med eksakt versjon og kjøre npm audit
