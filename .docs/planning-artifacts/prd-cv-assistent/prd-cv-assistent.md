@@ -2,7 +2,7 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.6.0
+version: 1.7.0
 status: final
 created: "2026-12-09"
 updated: "2026-12-10"
@@ -309,13 +309,12 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
 - **FR-4 — Eksempelsvar for annen tekst:** *(Må)* Når CV eller annonse ikke er fra et testsett, skal appen i demomodus vise ett fast eksempelsvar, merket med at det ikke gjelder den opplastede CV-en.
   - Gitt en CV som ikke er fra testdata, så vises eksempelsvaret med merket synlig over gap-analysen.
   - Eksempelsvaret går ikke gjennom sitatsjekken i FR-25 (unntaket i NFR-12), så ingen sitater fjernes og ingen statuser nedjusteres.
+### E02 Innlogging og kryptert lagring
+
 - **FR-5 — Testbruker og eksempelanalyse:** *(Må)* Når appen starter og testbrukeren eller eksempelanalysen av sett 1 mangler, skal appen legge dem inn.
   - Gitt en tom database, når appen starter, så kan testbrukeren fra README logge inn og ser eksempelanalysen i analysehistorikken.
   - Gitt at eksempelanalysen er slettet, når appen starter på nytt, så finnes den igjen.
   - Testbrukeren er Må. Eksempelanalysen er Bør, siden den hører til analysehistorikken (FR-36).
-
-### E02 Innlogging og kryptert lagring
-
 - **FR-6 — Registrering:** *(Må)* Når en ny bruker sender inn e-post og et passord på minst 8 tegn, skal appen opprette kontoen.
   - Et passord på 7 tegn blir avvist med en melding på norsk.
   - En ugyldig e-postadresse blir avvist med en melding på norsk.
@@ -444,8 +443,8 @@ flowchart LR
 
 ### E01: Grunnmur
 
-- **Eier:** CAP-1. **FR:** FR-1 til FR-5. **NFR:** NFR-2, NFR-3, NFR-9, NFR-15 til NFR-19.
-- **Leverer:** prosjektoppsett, SQLite, KI-modulen med mock, demomodus med banner, seeding av testbruker og eksempelanalyse, Docker og testoppsett med CI.
+- **Eier:** CAP-1. **FR:** FR-1 til FR-4. **NFR:** NFR-2, NFR-3, NFR-9, NFR-15 til NFR-19.
+- **Leverer:** prosjektoppsett, SQLite, KI-modulen med mock, demomodus med banner, Docker og testoppsett med CI.
 - **Ferdig når:** en ny klon starter med `docker compose up --build` uten `.env`, viser demobanneret, og `npm test` er grønn i CI uten nøkkel.
 - **Trenger:** ingenting. Bygges først.
 
@@ -455,8 +454,8 @@ Lagret for denne epicen:
 
 ### E02: Innlogging og kryptert lagring
 
-- **Eier:** CAP-2, CAP-3. **FR:** FR-6 til FR-11. **NFR:** NFR-1, NFR-4 til NFR-7.
-- **Leverer:** registrering, innlogging, utlogging, sesjon som utløper, tilgang bare til egne data, kryptering i ro og sletting av konto.
+- **Eier:** CAP-2, CAP-3 og testbrukeren i CAP-1. **FR:** FR-5 til FR-11. **NFR:** NFR-1, NFR-4 til NFR-7.
+- **Leverer:** seeding av testbruker og eksempelanalyse, registrering, innlogging, utlogging, sesjon som utløper, tilgang bare til egne data, kryptering i ro og sletting av konto.
 - **Ferdig når:** en ny bruker kan registrere seg, logge inn og ut og slette kontoen, og en bruker kommer ikke til en annen brukers data.
 - **Trenger:** database og testoppsett fra E01.
 
@@ -557,7 +556,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 | FR-2 | Demobanner | E01 | Må | Playwright: banner på alle sider i demomodus, ikke i Claude-modus | Ja |  |
 | FR-3 | Mock-svar for testsett | E01 | Må | node:test: sett 1–5 som TXT og PDF gir fasitens krav og statuser | Ja | Avhenger av OQ-1 |
 | FR-4 | Eksempelsvar for annen tekst | E01 | Må | node:test og Playwright: annen CV gir merket eksempelsvar | Ja | Innholdet avgjøres i OQ-6 |
-| FR-5 | Testbruker og eksempelanalyse | E01 | Må (eksempelanalysen Bør) | node:test: tom database og slettet eksempelanalyse blir lagt inn igjen ved oppstart | Ja |  |
+| FR-5 | Testbruker og eksempelanalyse | E02 | Må (eksempelanalysen Bør) | node:test: tom database og slettet eksempelanalyse blir lagt inn igjen ved oppstart | Ja |  |
 | FR-6 | Registrering | E02 | Må | node:test (API): 7 tegn, ugyldig e-post og e-post i bruk blir avvist med riktig melding | Ja |  |
 | FR-7 | Innlogget etter registrering | E02 | Må | Playwright: registrering ender på «Ny analyse» | Ja |  |
 | FR-8 | Innlogging | E02 | Må | node:test (API): riktig og feil passord, samme melding ved feil | Ja |  |
@@ -600,6 +599,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 
 | Dato | Versjon | Endring | Hvem |
 |---|---|---|---|
+| 2026-12-10 | 1.7.0 | FR-5 (testbruker og eksempelanalyse) er flyttet fra E01 til E02, fordi den trenger scrypt og kryptering fra E02. Kravet er uendret | Foreslått av Claude i epics og stories. Godkjennes av gruppa sammen med storyene |
 | 2026-12-10 | 1.6.0 | NFR-12 og FR-4: eksempelsvaret i demomodus er unntatt fra sitatsjekken og alltid merket (M11). FR-3: gjenkjenningen av testsett skal være streng. OQ-1, OQ-3 og OQ-4 er avgjort i arkitekturen | Avgjort av Mahad Jama og David Chen, skrevet inn av Claude |
 
 ## Godkjent av

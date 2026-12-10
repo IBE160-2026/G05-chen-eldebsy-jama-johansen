@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.1.0
+version: 1.1.1
 status: final
 created: "2026-12-10"
 updated: "2026-12-10"
@@ -595,10 +595,10 @@ Fordi bare input som er gyldig sendes videre, kalles `analyze()` aldri før `lib
 
 | Epic | Kapabilitet | Moduler og filer | AD-er |
 |---|---|---|---|
-| E01 Grunnmur | CAP-1 | `server.js`, `lib/app.js`, `config.js`, `db.js`, `analyze.js` (skjelett), `ai/mock-client.js`, `testset.js`, `seed.js`, `pages.js`, `log.js`, `mock-svar/`, Docker, CI | AD-1, AD-2, AD-4, AD-5, AD-9, AD-12, AD-13 |
-| E02 Innlogging og kryptert lagring | CAP-2, CAP-3 | `users.js`, `sessions.js`, `crypto.js`, `routes/auth.js`, `routes/konto.js`, `logg-inn.html`, `registrer.html` | AD-6, AD-7, AD-15 |
+| E01 Grunnmur | CAP-1 | `server.js`, `lib/app.js`, `config.js`, `db.js`, `analyze.js` (skjelett), `ai/mock-client.js`, `testset.js`, `pages.js`, `log.js`, `mock-svar/`, Docker, CI | AD-1, AD-2, AD-4, AD-5, AD-9, AD-12, AD-13 |
+| E02 Innlogging og kryptert lagring | CAP-2, CAP-3 | `users.js`, `sessions.js`, `crypto.js`, `analyses.js` (lagre og hente), `seed.js` (FR-5), `routes/auth.js`, `routes/konto.js`, `logg-inn.html`, `registrer.html` | AD-6, AD-7, AD-15 |
 | E03 CV og annonse | CAP-4 | `cv-text.js`, `validate.js`, `routes/analyser.js` (POST), `ny-analyse.html` | AD-11 |
-| E04 Gap-analyse | CAP-5, CAP-10 | `analyze.js`, `ai/claude-client.js`, `ai/schema.js`, `ai/prompt.js`, `prompts/`, `quotes.js`, `score.js`, `analyses.js`, `scripts/evaluer.js` | AD-3, AD-8, AD-10, AD-14 |
+| E04 Gap-analyse | CAP-5, CAP-10 | `analyze.js`, `ai/claude-client.js`, `ai/schema.js`, `ai/prompt.js`, `prompts/`, `quotes.js`, `score.js`, `scripts/evaluer.js` | AD-3, AD-8, AD-10, AD-14 |
 | E05 Søknadsbrev og forslag | CAP-6 | Brevforslag i `analyze.js`, `analyse.html`, `public/js/felles/utkast.js` | AD-3 |
 | E06 Analysehistorikk og personvern | CAP-7, CAP-8 | `routes/analyser.js` (GET, DELETE), `historikk.html`, `personvern.html` | AD-8, AD-15 |
 | E07 Design og universell utforming | CAP-9 | `public/css/`, axe-testene i `test/e2e/` | AD-9 |
@@ -694,6 +694,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 |---|---|---|
 | 2026-12-10 | 1.0.0 | Første utkast |
 | 2026-12-10 | 1.1.0 | Svar fra gruppa på OQ-A til OQ-C. AD-5 er strengere: tegnavtrykk i stedet for Jaccard ≥ 0,9. AD-13: appen lytter på `0.0.0.0` i containeren, og porten er prøvd. AD-11: `multer` 2.5.0 og `npm audit`. Unntak for eksempelsvaret i AD-3 |
+| 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 
 ## Godkjent av
 
