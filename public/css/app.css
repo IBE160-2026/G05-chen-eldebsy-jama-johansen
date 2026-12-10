@@ -294,6 +294,19 @@ input[type='file'] {
   font: inherit;
 }
 
+/* Infoboksen «Hvor teksten din går» på «Ny analyse» (story 6-2, FR-40, mockups/kjerneflyt.html) */
+.infoboks {
+  margin: var(--space-6) 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 5px solid var(--color-ink-muted);
+  border-radius: 6px;
+  background: var(--color-surface-subtle);
+}
+
+.infoboks p {
+  margin: var(--space-1) 0 0;
+}
+
 /* Knapper og bekreftelsesdialog for sletting (story 2-3, DESIGN.md: button-secondary, button-danger, dialog) */
 .actions {
   display: flex;
