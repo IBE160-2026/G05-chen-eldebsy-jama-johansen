@@ -12,7 +12,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
 after: ["1.3", "2.2", "3.1"]
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---

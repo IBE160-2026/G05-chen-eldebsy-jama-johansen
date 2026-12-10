@@ -60,6 +60,13 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 - Avvises noe, står annonsen og tonen igjen, og ingen KI-kall blir gjort (`lib/routes/analyser.js`).
 - «Prøv med eksempel» fyller inn CV-en og annonsen fra testsett 1, så du kan prøve appen uten egne filer. Tonen for brevforslagene er formell, nøytral eller personlig, og nøytral er valgt fra før.
 
+## Resultatet
+
+- Resultatsiden viser match-scoren og hvert krav i annonsen med status (dekket, delvis, mangler), ordrett sitat fra CV-en eller «Ingen dekning i CV-en», begrunnelse og ATS-relevans. Ønskelige krav er merket. Filteret Alle/Mangler/Delvis/Dekket viser bare krav med valgt status.
+- Koden har siste ord over KI-svaret: hvert sitat sjekkes mot CV-teksten etter at mellomrom og linjeskift er normalisert (`lib/quotes.js`). Står sitatet ikke der, fjernes det, siden sier «Sitatet kunne ikke bekreftes i CV-en», og statusen går ett nivå ned. Eksempelsvaret sjekkes ikke, men er alltid merket.
+- Match-scoren regnes ut av appen, ikke av KI-en: (dekket + delvis × 0,5) / antall krav × 100, i hele prosent (`lib/score.js`). Testsett 1–5 gir 69, 69, 63, 63 og 38 %. Uten stillingstittel står det «Uten tittel».
+- En ukjent analyse, eller en annen brukers, gir «Fant ikke analysen».
+
 ## Kryptering og nøkkel
 
 Stillingstittel, CV-tekst, annonse og resultat lagres kryptert med AES-256-GCM, hvert felt for seg (`lib/crypto.js`). Et felt som flyttes til en annen analyse, kan ikke dekrypteres.
