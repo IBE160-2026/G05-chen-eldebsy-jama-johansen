@@ -240,6 +240,18 @@ test('NFR-6: sist_aktiv 8 t + 1 min tilbake gir 302 til /logg-inn?utlopt=1, og s
   assert.ok(!(await (await fetch(`${app.url}/logg-inn`)).text()).includes(MELDINGER.M15));
 });
 
+test('NFR-6: / med utløpt sesjon sender også til /logg-inn?utlopt=1, så M15 vises (code review E02 R4)', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  const cookie = await app.registrer('rot-gammel@eksempel.no');
+  app.db.prepare('UPDATE sesjoner SET sist_aktiv = ?').run(new Date(Date.now() - (8 * 60 + 1) * MIN).toISOString());
+
+  const res = await fetch(`${app.url}/`, { headers: { Cookie: cookie }, redirect: 'manual' });
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), '/logg-inn?utlopt=1');
+});
+
 test('NFR-6: utløpt sesjon mot API-et gir 401', async (t) => {
   const app = await startApp();
   t.after(() => app.close());
