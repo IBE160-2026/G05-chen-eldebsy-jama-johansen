@@ -22,5 +22,7 @@
 - [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): David Chen, Hatem M Eldebsy og Emelie Klingstrøm Johansen fyller inn linjen sin i `.docs/planning-artifacts/godkjenning.md`. Ingen appkode før det
 - [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): OQ-6, resten: innholdet i `mock-svar/eksempel.json` (E01, frist 12. desember)
 - [x] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): avgjør om storyene skal refines (`refined: false` gir `ready_to_refine` i `tickets.py next`) før bygget starter, eller om akseptkriteriene sjekkes i planen når storyen startes: sjekkes i planen når storyen startes (sprintplan 2.0.0) (løst 2026-12-10)
-- [ ] 2026-12-10 [story-1-1-app-database-og-sider](992-2026-12-10-12-45-50-story-1-1-app-database-og-sider.md): 1-2 lager Playwright-testen av at banneret vises på alle seks sidene i demomodus (FR-2)
+- [x] 2026-12-10 [story-1-1-app-database-og-sider](992-2026-12-10-12-45-50-story-1-1-app-database-og-sider.md): 1-2 lager Playwright-testen av at banneret vises på alle seks sidene i demomodus (FR-2) (løst 2026-12-10)
 - [ ] 2026-12-10 [story-1-1-app-database-og-sider](992-2026-12-10-12-45-50-story-1-1-app-database-og-sider.md): 1-1 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-1-2-docker-og-ci](991-2026-12-10-12-59-24-story-1-2-docker-og-ci.md): 1-2 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-1-2-docker-og-ci](991-2026-12-10-12-59-24-story-1-2-docker-og-ci.md): oppgrader `actions/checkout` og `actions/setup-node` fra v4 (Node 20 er utgått på GitHub-runnerne)
