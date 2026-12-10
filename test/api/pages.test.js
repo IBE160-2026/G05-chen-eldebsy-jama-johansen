@@ -102,3 +102,30 @@ test('CSS serveres, men HTML-filene med plassholder gjør ikke det', async (t) =
   const raa = await fetch(`${app.url}/logg-inn.html`);
   assert.equal(raa.status, 404);
 });
+
+// Story 3-1: nettleseren og serveren bruker samme meldingstekster fra lib/messages.js (UX).
+test('UX: /js/messages.js er lib/messages.js, servert som JavaScript', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+
+  const res = await fetch(`${app.url}/js/messages.js`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /javascript/);
+  const kilde = await res.text();
+  assert.ok(kilde.includes('Filen er tom. Velg en CV-fil med innhold.'));
+  assert.ok(kilde.includes('Filen er for stor. Grensen er 5 MB.'));
+  assert.ok(!/^\s*import\s/m.test(kilde), 'fila må virke i nettleseren uten import');
+});
+
+test('FR-12: «Ny analyse» har CV-feltet for PDF og TXT, maks 5 MB', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  const cookie = await app.registrer();
+
+  const html = await (await hent(app, '/ny-analyse', cookie)).text();
+  assert.match(html, /<h2[^>]*>1\s*(&nbsp;)?\s*CV-en din<\/h2>/);
+  assert.match(html, /<input id="cv" name="cv" type="file" accept="\.pdf,\.txt"/);
+  assert.match(html, /<label for="cv"[^>]*>Velg CV-fil<\/label>/);
+  assert.ok(html.includes('PDF eller TXT, maks 5 MB'));
+  assert.ok(html.includes('<script type="module" src="/js/ny-analyse.js"></script>'));
+});

@@ -19,10 +19,12 @@ export async function postJson(url, data) {
   }
 }
 
-/** Fjerner alle feilmeldinger i skjemaet. */
-export function nullstillFeil(form, feilboks) {
-  feilboks.textContent = '';
-  feilboks.classList.remove('alert');
+/** Fjerner alle feilmeldinger i skjemaet. Feilboksen kan mangle (skjemaet «Ny analyse» i 3-1). */
+export function nullstillFeil(form, feilboks = null) {
+  if (feilboks) {
+    feilboks.textContent = '';
+    feilboks.classList.remove('alert');
+  }
   for (const felt of form.querySelectorAll('[aria-invalid]')) {
     felt.removeAttribute('aria-invalid');
     const feilId = `${felt.id}-feil`;

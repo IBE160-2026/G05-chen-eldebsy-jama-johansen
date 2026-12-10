@@ -6,6 +6,7 @@
     <title>Ny analyse – CV-assistenten</title>
     <link rel="stylesheet" href="/css/app.css">
     <script type="module" src="/js/felles/logg-ut.js"></script>
+    <script type="module" src="/js/ny-analyse.js"></script>
   </head>
   <body>
     <header>
@@ -23,7 +24,15 @@
     </header>
     <main id="hovedinnhold" tabindex="-1">
       <h1>Ny analyse</h1>
-      <!-- Innholdet kommer i story 3-1 og 3-2. -->
+      <form id="analyse-skjema" novalidate>
+        <h2 class="step-h">1 &nbsp;CV-en din</h2>
+        <div class="filebox">
+          <label for="cv" class="legend">Velg CV-fil</label>
+          <p class="help meta" id="cv-hjelp">PDF eller TXT, maks 5 MB</p>
+          <input id="cv" name="cv" type="file" accept=".pdf,.txt" aria-describedby="cv-hjelp">
+        </div>
+        <!-- Annonsen, tonen og knappen «Analyser» kommer i story 3-2 og 3-3. -->
+      </form>
     </main>
     <footer>
       <p>CV-assistenten · IBE160, gruppe G05</p>
