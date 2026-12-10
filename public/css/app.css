@@ -288,6 +288,27 @@ input[type='password'] {
   font-weight: 600;
 }
 
+/* «Prøv med eksempel» (story 3-3, mockups/kjerneflyt.html) */
+.box {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-decor);
+  border-radius: 6px;
+  background: var(--color-surface-subtle);
+}
+
+.box-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+#eksempel-cv .btn {
+  margin-top: var(--space-2);
+}
+
 /* Del 2 og 3 av «Ny analyse» (story 3-2): annonsen, telleren og tonen */
 textarea {
   width: 100%;

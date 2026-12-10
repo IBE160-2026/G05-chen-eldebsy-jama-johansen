@@ -1,4 +1,5 @@
-// «Ny analyse» (story 3-1 og 3-2, FR-13–FR-20, M12).
+// «Ny analyse» (story 3-1, 3-2 og 3-3, FR-13–FR-22, M12).
+// «Prøv med eksempel» henter annonsen fra testsett 1 og sender eksempel=sett-1 i stedet for en fil (UX-5).
 // Nettleseren sjekker først, med de samme tekstene og grensene som serveren (lib/messages.js,
 // lib/validate.js). Serveren sjekker alt på nytt, og filtypen avgjøres av innholdet der (AD-11).
 // Skjemaet sendes med fetch, så annonsen og tonen står igjen ved feil (FR-19).
@@ -17,6 +18,49 @@ const annonse = document.getElementById('annonse');
 const teller = document.getElementById('annonse-teller');
 const feilboks = document.getElementById('skjemafeil');
 const knapp = form.querySelector('button[type="submit"]');
+const egenFil = document.getElementById('egen-fil');
+const eksempelCv = document.getElementById('eksempel-cv');
+const eksempelFelt = eksempelCv.querySelector('input[name="eksempel"]');
+
+/** Er eksempelet valgt, sendes eksempel=sett-1 og ingen fil. Det deaktiverte feltet sendes ikke. */
+const brukerEksempel = () => !eksempelFelt.disabled;
+
+function visEksempel(cvNavn) {
+  document.getElementById('eksempel-cv-navn').textContent = `Eksempel-CV: ${cvNavn}`;
+  cv.value = '';
+  cv.disabled = true;
+  egenFil.hidden = true;
+  eksempelFelt.disabled = false;
+  eksempelCv.hidden = false;
+  eksempelCv.focus();
+}
+
+function visEgenFil() {
+  eksempelFelt.disabled = true;
+  eksempelCv.hidden = true;
+  cv.disabled = false;
+  egenFil.hidden = false;
+  cv.focus();
+}
+
+document.getElementById('prov-eksempel').addEventListener('click', async () => {
+  nullstillFeil(form, feilboks);
+  try {
+    const res = await fetch('/api/eksempel');
+    if (!res.ok) throw new Error(String(res.status));
+    const { annonse: tekst, cvNavn } = await res.json();
+    annonse.value = tekst;
+    oppdaterTeller();
+    visEksempel(cvNavn);
+  } catch {
+    visFeilboks(feilboks, NETTVERKSFEIL);
+  }
+});
+
+document.getElementById('bruk-egen-fil').addEventListener('click', () => {
+  nullstillFeil(form, feilboks);
+  visEgenFil();
+});
 
 const antallTegn = (tekst) => [...tekst.trim()].length;
 
@@ -61,7 +105,7 @@ form.addEventListener('submit', async (event) => {
   nullstillFeil(form, feilboks);
 
   const feil = [];
-  const filFeil = sjekkFil(cv.files[0]);
+  const filFeil = brukerEksempel() ? null : sjekkFil(cv.files[0]);
   if (filFeil) feil.push([cv, filFeil]);
   const annonseFeil = sjekkAnnonse(annonse.value);
   if (annonseFeil) feil.push([annonse, annonseFeil]);

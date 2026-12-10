@@ -24,12 +24,23 @@
     </header>
     <main id="hovedinnhold" tabindex="-1">
       <h1>Ny analyse</h1>
+      <div class="box box-row">
+        <span>Vil du se hvordan det virker først?</span>
+        <button class="btn btn-secondary" type="button" id="prov-eksempel">Prøv med eksempel</button>
+      </div>
       <form id="analyse-skjema" novalidate>
         <h2 class="step-h">1 &nbsp;CV-en din</h2>
-        <div class="filebox">
+        <div class="filebox" id="egen-fil">
           <label for="cv" class="legend">Velg CV-fil</label>
           <p class="help meta" id="cv-hjelp">PDF eller TXT, maks 5 MB</p>
           <input id="cv" name="cv" type="file" accept=".pdf,.txt" aria-describedby="cv-hjelp">
+        </div>
+        <!-- «Prøv med eksempel» viser denne i stedet for filvalget (UX-5, FR-21). -->
+        <div class="filebox" id="eksempel-cv" tabindex="-1" hidden>
+          <strong id="eksempel-cv-navn">Eksempel-CV</strong>
+          <p class="meta">CV-en og annonsen fra testsett 1. Bare teksten lagres, ikke filen.</p>
+          <input type="hidden" name="eksempel" value="sett-1" disabled>
+          <button class="btn btn-secondary" type="button" id="bruk-egen-fil">Bruk egen fil</button>
         </div>
         <h2 class="step-h"><label for="annonse">2 &nbsp;Stillingsannonsen</label></h2>
         <p class="help meta" id="annonse-hjelp">Lim inn hele annonseteksten, minst 100 og maks 10 000 tegn.</p>
