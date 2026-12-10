@@ -24,6 +24,7 @@ docker compose up --build
 - Porten er bare åpen på maskinen selv (`127.0.0.1`), ikke på lokalnettet.
 - Databasen ligger i Docker-volumet `cv-data`, så dataene er der fortsatt etter `docker compose down` og `up`.
 - `docker compose down -v` sletter volumet og nullstiller appen.
+- `docker compose ps` viser `healthy` når appen svarer. Helsesjekken spør `/api/meta` hvert 30. sekund.
 
 ## Kjøre appen uten Docker
 
