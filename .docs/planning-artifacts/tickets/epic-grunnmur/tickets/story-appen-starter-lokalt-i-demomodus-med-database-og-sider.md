@@ -12,7 +12,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
 after: []
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
