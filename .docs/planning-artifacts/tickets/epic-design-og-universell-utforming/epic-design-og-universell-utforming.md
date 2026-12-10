@@ -62,3 +62,7 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 - prd — .docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md, section Epic-kart (E07)
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md, section Capability map
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
+
+## Notes
+
+- Decision: 2026-12-10 — Parallell sprintplan: 7-1 har alle storyene som lager eller endrer en skjerm direkte i `after` (3-3, 4-2, 5-2, 6-1, 6-2). 7-2 venter på 7-1, så den manuelle sjekken gjøres på den ferdige versjonen.

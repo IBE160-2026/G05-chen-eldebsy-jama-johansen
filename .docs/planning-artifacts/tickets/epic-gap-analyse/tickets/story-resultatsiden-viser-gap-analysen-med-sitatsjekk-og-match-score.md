@@ -3,7 +3,6 @@ id: 1
 type: story
 title: "Resultatsiden viser gap-analysen med sitatsjekk og match-score"
 parent: epic-gap-analyse
-assignee: "David Chen"
 covers: ["FR-23", "FR-24", "FR-25", "FR-26", "FR-27"]
 okrs: ["OKR-2"]
 invariants: ["NFR-7", "NFR-12", "NFR-14"]
@@ -12,7 +11,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
-after: ["1.3", "3.1"]
+after: ["1.3", "2.2", "3.1"]
 refined: false
 hitl: false
 risk: medium
@@ -66,3 +65,7 @@ Verify: Kjør sett 1 i demomodus og se 69 %, 8 krav med sitat eller «Ingen dekn
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#state-patterns
 - design — .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
 - design — .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
+
+## Notes
+
+- Decision: 2026-12-10 — Trenger 2-2 direkte (lagrede analyser og NFR-7). Før gikk den via 3-1. 3-1 trengs for sitattesten med `cv.pdf`. Resultatsiden kan bygges før skjemaet sender inn (3-2) ved å åpne testbrukerens eksempelanalyse av sett 1 (parallell sprintplan).

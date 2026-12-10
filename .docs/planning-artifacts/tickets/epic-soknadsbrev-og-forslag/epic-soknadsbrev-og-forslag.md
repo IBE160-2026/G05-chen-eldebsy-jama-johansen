@@ -71,3 +71,7 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 - prd — .docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md, section Epic-kart (E05)
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md, section Capability map
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
+
+## Notes
+
+- Decision: 2026-12-10 — Parallell sprintplan: 5-1 trenger 4-1 (resultatsiden), ikke 4-2, og bygges mot mock-svarene. NFR-11-regelen i prompten ligger i 4-2. NFR-11 binder fortsatt forslagene i E05.

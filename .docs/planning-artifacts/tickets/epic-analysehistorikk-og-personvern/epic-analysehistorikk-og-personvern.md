@@ -66,3 +66,7 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 - prd — .docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md, section Epic-kart (E06)
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md, section Capability map
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
+
+## Notes
+
+- Decision: 2026-12-10 — Parallell sprintplan: E06 trenger ikke E05. 6-1 trenger 4-1 og 2-3, og 6-2 trenger bare 2-3. «Slett alle analyser» i «Dine data» (FR-39) er flyttet fra 6-2 til 6-1, som eier FR-39.

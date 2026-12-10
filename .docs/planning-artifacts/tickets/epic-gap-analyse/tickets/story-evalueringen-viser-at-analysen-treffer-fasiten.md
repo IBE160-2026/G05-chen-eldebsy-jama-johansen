@@ -3,7 +3,6 @@ id: 3
 type: story
 title: "Evalueringen viser at analysen treffer fasiten"
 parent: epic-gap-analyse
-assignee: "David Chen"
 covers: ["FR-31"]
 okrs: ["OKR-1", "OKR-2", "OKR-3", "OKR-4"]
 invariants: ["NFR-10", "NFR-11", "NFR-12", "NFR-20"]
@@ -11,7 +10,7 @@ context:
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md
   - testdata/README.md
-after: [2]
+after: [1, 2]
 refined: false
 hitl: true
 risk: high
@@ -63,3 +62,4 @@ Verify: Kjør `npm run evaluer` med nøkkel og se at `docs/evaluering.md` viser 
 ## Notes
 
 - Decision: 2026-12-10 — `hitl = true`, fordi et gruppemedlem må kjøre skriptet med egen nøkkel og betale for kallene.
+- Decision: 2026-12-10 — Trenger 4-1 direkte, fordi OKR-2 måles etter sitatsjekken. Før gikk den via 4-2 (parallell sprintplan).

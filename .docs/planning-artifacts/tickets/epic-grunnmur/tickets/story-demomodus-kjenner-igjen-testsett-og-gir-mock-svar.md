@@ -3,7 +3,6 @@ id: 3
 type: story
 title: "Demomodus kjenner igjen testsett og gir mock-svar"
 parent: epic-grunnmur
-assignee: "David Chen"
 covers: ["FR-3", "FR-4"]
 okrs: []
 invariants: ["NFR-9", "NFR-12", "NFR-18", "NFR-19"]

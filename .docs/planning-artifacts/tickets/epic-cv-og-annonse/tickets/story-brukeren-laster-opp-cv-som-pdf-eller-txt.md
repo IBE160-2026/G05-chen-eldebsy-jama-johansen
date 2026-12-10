@@ -3,7 +3,6 @@ id: 1
 type: story
 title: "Brukeren laster opp CV som PDF eller TXT"
 parent: epic-cv-og-annonse
-assignee: "David Chen"
 covers: ["FR-12", "FR-13", "FR-14", "FR-15", "FR-16"]
 okrs: []
 invariants: ["NFR-3", "NFR-17"]
@@ -13,7 +12,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
   - testdata/README.md
-after: ["2.2", "1.3"]
+after: ["1.3"]
 refined: false
 hitl: false
 risk: medium
@@ -25,16 +24,16 @@ risk: medium
 
 **Brukerhistorie:** Som student vil jeg laste opp CV-en som PDF eller TXT og få beskjed hvis filen ikke kan brukes, så jeg vet hva jeg må rette.
 
-Skjemaet «Ny analyse» tar imot CV-filen, henter teksten fra PDF eller TXT i minnet og avviser feil filtype, tom fil, for stor fil og PDF uten tekst.
+`lib/cv-text.js` og filkontrollene henter teksten fra PDF eller TXT i minnet og avviser feil filtype, tom fil, for stor fil og PDF uten tekst. CV-feltet i skjemaet «Ny analyse» kommer også her. Ruten `POST /api/analyser`, som kobler dette til innlogging og lagring, bygges i 3-2.
 
 ## Requirements
 
 - **FR-12 — Tekst:** NÅR brukeren laster opp en PDF eller TXT, skal `lib/cv-text.js` hente ut teksten i minnet.
-- **FR-12 — Ingen fil lagret:** Appen skal lagre CV-teksten og aldri selve filen.
-- **FR-12 — Testsett i PDF:** NÅR `cv.pdf` fra sett 1–5 lastes opp i demomodus, skal appen gi mock-svaret for settet (FR-3).
+- **FR-12 — Ingen fil lagret:** Filen skal leses i minnet og kastes. Bare teksten går videre.
+- **FR-12 — Testsett i PDF:** NÅR teksten fra `cv.pdf` i sett 1–5 sendes til `analyze()` i demomodus, skal den gi mock-svaret for settet (FR-3).
 - **FR-13 — Filtype:** HVIS innholdet ikke er PDF eller gyldig UTF-8-tekst, SÅ skal appen vise «Bare PDF og TXT støttes i denne versjonen.»
 - **FR-14 — Tom fil:** HVIS filen er tom, SÅ skal appen vise M1.
-- **FR-15 — For stor:** HVIS filen er større enn 5 MB, SÅ skal appen svare 413 og vise M2.
+- **FR-15 — For stor:** HVIS filen er større enn 5 MB, SÅ skal filkontrollen avvise den med M2. Ruten svarer 413 (3-2).
 - **FR-16 — PDF uten tekst:** HVIS PDF-en ikke har tekst, SÅ skal appen vise meldingen fra FR-16.
 - **UX — Samme tekst:** Nettleseren og serveren skal bruke samme meldingstekster fra `lib/messages.js`.
 
@@ -42,6 +41,7 @@ Skjemaet «Ny analyse» tar imot CV-filen, henter teksten fra PDF eller TXT i mi
 
 - Binding invariants: `NFR-3`, `NFR-17`
 - Must not change: Filen leses i minnet med multer `memoryStorage` og kastes etterpå (AD-11).
+- Non-goal: ruten `POST /api/analyser` med innlogging, lagring og 413 (3-2).
 
 ## Verification
 
@@ -49,13 +49,13 @@ Skjemaet «Ny analyse» tar imot CV-filen, henter teksten fra PDF eller TXT i mi
 | --- | --- | --- | --- |
 | FR-12 | `cv.txt` og `cv.pdf` i sett 1–5 | Alle linjene i `cv.txt` finnes i teksten | node:test |
 | FR-12 | `cv.pdf` fra hvert av sett 1–5 | Samme tegnavtrykk som `cv.txt` i samme sett (AD-5) | node:test |
-| FR-12 | `cv.pdf` + annonse fra hvert av sett 1–5 | Mock-svaret for samme sett | node:test |
+| FR-12 | Tekst fra `cv.pdf` + annonse fra hvert av sett 1–5, rett til `analyze()` | Mock-svaret for samme sett | node:test |
 | FR-13 | `.docx` og `.png`, også med endelsen `.pdf` | FR-13-teksten | node:test |
 | FR-14 | 0 byte | M1 | node:test |
-| FR-15 | 5 MB + 1 byte | 413 og M2 | node:test |
+| FR-15 | 5 MB + 1 byte | M2 | node:test |
 | FR-16 | `test/fixtures/bilde.pdf` | FR-16-teksten | node:test |
 
-Verify: Last opp `testdata/sett-1-utvikler/cv.pdf`, og last opp en `.png` og se «Bare PDF og TXT støttes i denne versjonen.»
+Verify: Kjør `npm test`: `cv.pdf` og `cv.txt` fra sett 1–5 gir samme tegnavtrykk, og en `.png` gir «Bare PDF og TXT støttes i denne versjonen.»
 
 ## References
 
@@ -65,3 +65,7 @@ Verify: Last opp `testdata/sett-1-utvikler/cv.pdf`, og last opp en `.png` og se 
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#meldingstekster
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#key-flows (Flow 4)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
+
+## Notes
+
+- Decision: 2026-12-10 — Trenger bare 1-3. Uttrekket og filkontrollene trenger ikke innlogging eller lagring. Ruten `POST /api/analyser` er flyttet til 3-2, som trenger 2-2 (parallell sprintplan).

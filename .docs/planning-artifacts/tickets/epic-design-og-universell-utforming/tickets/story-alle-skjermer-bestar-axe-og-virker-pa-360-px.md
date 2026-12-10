@@ -3,7 +3,6 @@ id: 1
 type: story
 title: "Alle skjermer består axe og virker på 360 px"
 parent: epic-design-og-universell-utforming
-assignee: "David Chen"
 covers: ["NFR-21", "NFR-22"]
 okrs: []
 invariants: ["NFR-21", "NFR-22"]
@@ -11,7 +10,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
-after: ["6.1", "6.2", "5.2"]
+after: ["3.3", "4.2", "5.2", "6.1", "6.2"]
 refined: false
 hitl: false
 risk: medium
@@ -53,3 +52,7 @@ Verify: Kjør `npm run test:e2e`: axe-testene og 360 px-testene er grønne for a
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#accessibility-floor
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#responsive--platform
 - design — .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
+
+## Notes
+
+- Decision: 2026-12-10 — Alle storyene som lager eller endrer en skjerm, står nå direkte i `after`, fordi kjeden ikke lenger er én rekke (parallell sprintplan).

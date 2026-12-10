@@ -3,7 +3,6 @@ id: 1
 type: story
 title: "Ny bruker registrerer seg, logger inn og ut"
 parent: epic-innlogging-og-kryptert-lagring
-assignee: "Mahad H Jama"
 covers: ["FR-6", "FR-7", "FR-8", "FR-9", "FR-10"]
 okrs: []
 invariants: ["NFR-5", "NFR-6", "NFR-14"]

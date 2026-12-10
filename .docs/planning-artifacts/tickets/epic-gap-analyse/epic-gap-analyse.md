@@ -59,7 +59,7 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **4-1** | Resultatsiden viser gap-analysen med sitatsjekk og match-score | FR-23, FR-24, FR-25, FR-26, FR-27 | NFR-7, NFR-12, NFR-14 | OKR-2 |
-| **4-2** | Gap-analyse med Claude, med feilhåndtering og vern mot prompt injection | FR-28, FR-29, FR-30 | NFR-3, NFR-10, NFR-13, NFR-14, NFR-18, NFR-20 | OKR-3 |
+| **4-2** | Gap-analyse med Claude, med feilhåndtering og vern mot prompt injection | FR-28, FR-29, FR-30 | NFR-3, NFR-10, NFR-11, NFR-13, NFR-14, NFR-18, NFR-20 | OKR-3 |
 | **4-3** | Evalueringen viser at analysen treffer fasiten | FR-31 | NFR-10, NFR-11, NFR-12, NFR-20 | OKR-1, OKR-2, OKR-3, OKR-4 |
 
 ## Done when
@@ -85,3 +85,4 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 ## Notes
 
 - Decision: 2026-12-10 — Prompten justeres bare mot sett 1–4. Sett 5 er «ukjent» og brukes bare til måling (PRD, R2).
+- Decision: 2026-12-10 — Parallell sprintplan: 4-1 og 4-2 kan bygges samtidig. 4-1 trenger 1-3, 2-2 og 3-1, og 4-2 trenger 1-3 og 3-2. 4-3 trenger begge. NFR-11-regelen i prompten er flyttet hit (4-2) fra 5-1, fordi 4-2 eier prompten.

@@ -3,7 +3,6 @@ id: 1
 type: story
 title: "Appen starter lokalt i demomodus med database og sider"
 parent: epic-grunnmur
-assignee: "David Chen"
 covers: ["FR-1", "FR-2"]
 okrs: []
 invariants: ["NFR-2", "NFR-3", "NFR-9", "NFR-16", "NFR-17"]

@@ -3,7 +3,6 @@ id: 2
 type: story
 title: "Appen er åpen om Anthropic og personvern"
 parent: epic-analysehistorikk-og-personvern
-assignee: "Mahad H Jama"
 covers: ["FR-40", "FR-41"]
 okrs: []
 invariants: ["NFR-8", "NFR-9"]
@@ -12,7 +11,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/decisions.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
-after: ["3.1", "2.3", 1]
+after: ["2.3"]
 refined: false
 hitl: false
 risk: low
@@ -34,7 +33,6 @@ Skjemaet sier om CV og annonse sendes til Anthropic, og personvernsiden forklare
 - **FR-41 — Sletting:** Personvernsiden skal si at data ligger til brukeren sletter dem, og hvordan brukeren sletter dem.
 - **FR-41 — Nøkkel:** Personvernsiden skal si at dataene ikke kan leses hvis krypteringsnøkkelen går tapt.
 - **FR-41 — Dine data:** «Dine data» med sletteknappene skal vises bare for innloggede brukere.
-- **FR-39 — Slett alle:** NÅR brukeren velger «Slett alle analyser» i «Dine data», skal appen åpne dialog D2.
 - **NFR-9 — Ingen CDN:** Sidene skal ikke laste skrifter, skript eller bilder fra andre domener.
 
 ## Invariants & Boundaries
@@ -58,3 +56,7 @@ Verify: Åpne «Ny analyse» i demomodus og i Claude-modus og se riktig tekst, o
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md (AD-9)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/decisions.md (UX-4, UX-9)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#information-architecture
+
+## Notes
+
+- Decision: 2026-12-10 — Trenger bare 2-3 («Dine data»). Teksten om Anthropic legges i sideskallet fra 1-1, så 3-1 trengs ikke. «Slett alle analyser» er flyttet til 6-1, som eier FR-39 (parallell sprintplan).

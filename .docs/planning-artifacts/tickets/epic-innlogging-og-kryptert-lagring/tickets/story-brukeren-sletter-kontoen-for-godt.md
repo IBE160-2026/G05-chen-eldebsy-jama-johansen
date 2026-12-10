@@ -3,7 +3,6 @@ id: 3
 type: story
 title: "Brukeren sletter kontoen for godt"
 parent: epic-innlogging-og-kryptert-lagring
-assignee: "Mahad H Jama"
 covers: ["FR-11"]
 okrs: []
 invariants: ["NFR-4"]
@@ -11,7 +10,7 @@ context:
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
-after: [1, 2]
+after: [1, "1.2"]
 refined: false
 hitl: false
 risk: low
@@ -55,3 +54,7 @@ Verify: Logg inn, slett kontoen via personvernsiden, se M18, og se at innlogging
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#key-flows (Flow 5)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#meldingstekster (D3, M18)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/decisions.md (UX-9)
+
+## Notes
+
+- Decision: 2026-12-10 — Trenger ikke 2-2. Testen av sletting legger inn analyserader direkte med SQL, så kryptering og seeding trengs ikke. Trenger 1-2 for Playwright (parallell sprintplan).

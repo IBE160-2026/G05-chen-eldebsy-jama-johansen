@@ -2,7 +2,7 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.8.0
+version: 1.9.0
 status: final
 created: "2026-12-09"
 updated: "2026-12-10"
@@ -430,18 +430,24 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
 | **CAP-10 — Måling mot fasit** | Evalueringsskript og `docs/evaluering.md` | E04 | OKR-1, OKR-2, OKR-3, OKR-4 |
 
 ## Epic-kart
-Inndelingen er valgt av Mahad 2026-12-09 og følger byggestegene i gruppas guide. Rekkefølgen er E01 → E02 → E03 → E04 → E05 → E06 → E07. **E01 tas først**, fordi alle de andre epicene trenger databasen, KI-modulen med mock og testoppsettet.
+Inndelingen er valgt av Mahad 2026-12-09 og følger byggestegene i gruppas guide. Nummereringen E01–E07 følger kjerneflyten, men epicene bygges parallelt så langt avhengighetene tillater (se «Trenger» under hver epic og sprintplanen). **E01 tas først**, fordi alle de andre epicene trenger databasen, KI-modulen med mock og testoppsettet. E07 tas sist, fordi den sjekker alle skjermene.
 
 Tilgjengelighet (NFR-21, NFR-22, FR-42) bygges inn i hver epic mens vi går. E07 er sluttsjekken. Gruppa er **minst sikker på E04**, fordi kvaliteten på KI-svarene er vanskeligst å treffe.
 
 ```mermaid
 flowchart LR
   E01[E01 Grunnmur] --> E02[E02 Innlogging og kryptert lagring]
-  E02 --> E03[E03 CV og annonse]
-  E03 --> E04[E04 Gap-analyse]
+  E01 --> E03[E03 CV og annonse]
+  E02 --> E03
+  E02 --> E04[E04 Gap-analyse]
+  E03 --> E04
   E04 --> E05[E05 Søknadsbrev og CV-forslag]
-  E05 --> E06[E06 Analysehistorikk og personvern]
-  E06 --> E07[E07 Design og universell utforming]
+  E02 --> E06[E06 Analysehistorikk og personvern]
+  E04 --> E06
+  E03 --> E07[E07 Design og universell utforming]
+  E04 --> E07
+  E05 --> E07
+  E06 --> E07
 ```
 
 ### E01: Grunnmur
@@ -467,7 +473,7 @@ Lagret for denne epicen:
 - **Eier:** CAP-4. **FR:** FR-12 til FR-22.
 - **Leverer:** skjemaet «Ny analyse» med opplasting av PDF/TXT, innlimt annonse, tonevalg, «Prøv med eksempel» og alle feilmeldinger fra UJ-4.
 - **Ferdig når:** alle CV-ene i sett 1–5 gir tekst både fra PDF og TXT, og alle avvisningene i UJ-4 gir riktig melding uten KI-kall.
-- **Trenger:** innlogging fra E02.
+- **Trenger:** KI-modulen med mock fra E01 (opplastingen), og innlogging og lagring fra E02 (innsendingen).
 
 Lagret for denne epicen:
 
@@ -479,7 +485,7 @@ Lagret for denne epicen:
 - **Leverer:** prompt og kall for gap-analysen, sitatsjekk, match-score, stillingstittel, feilhåndtering, venting og evalueringsskriptet.
 - **Ferdig når:** demomodus viser fasiten for sett 1–5 med riktig match-score, og evalueringsskriptet har gitt minst Godkjent på OKR-1 til OKR-4.
 - **OKR:** OKR-1, OKR-2, OKR-3, OKR-4.
-- **Trenger:** KI-modulen fra E01 og input fra E03.
+- **Trenger:** KI-modulen fra E01, lagrede analyser og testbrukeren fra E02, og input fra E03.
 
 Lagret for denne epicen:
 
@@ -491,14 +497,14 @@ Lagret for denne epicen:
 - **Leverer:** formuleringsforslag og neste steg per krav, brevforslag i valgt tone, avhuking, utkast og «Kopier». CV-forslag betyr formuleringsforslag per krav, slik briefen sier i avsnittet om ATS-relevans. Appen skriver ikke om CV-en.
 - **Ferdig når:** sett 1 gir 6 brevforslag med kravene de bygger på, og utkastet inneholder bare teksten i de avhukede forslagene.
 - **OKR:** OKR-3, OKR-4.
-- **Trenger:** gap-analysen fra E04.
+- **Trenger:** resultatsiden fra E04. Prompten fra E04 ber om brevforslagene i samme kall.
 
 ### E06: Analysehistorikk og personvern
 
 - **Eier:** CAP-7, CAP-8 og sletting i CAP-3. **FR:** FR-36 til FR-41. **NFR:** NFR-8.
 - **Leverer:** analysehistorikk, åpning og sletting av egne analyser, teksten om Anthropic og personvernsiden. Kalles «analysehistorikk», ikke «tidligere søknader», som er et senere trinn.
 - **Ferdig når:** en bruker kan åpne og slette egne analyser, og slettede analyser finnes ikke i databasen.
-- **Trenger:** lagrede analyser fra E04 og E05.
+- **Trenger:** «Dine data» og sletting av konto fra E02, og resultatsiden fra E04. Brevforslagene fra E05 vises i en åpnet analyse når E05 er ferdig.
 
 ### E07: Design og universell utforming
 
@@ -530,7 +536,7 @@ Lagret for denne epicen:
 | **R4 — `node:sqlite`** | Modulen er eksperimentell i Node 22 | `better-sqlite3` er reserve, men krever ja fra gruppa |
 | **R5 — Tapt krypteringsnøkkel** | Dataene kan ikke leses igjen | Godtas i v1 og står på personvernsiden (FR-41) |
 | **R6 — Mock skjuler kvaliteten** | Sensor ser bare mock-svar i demomodus | `docs/evaluering.md` viser målt kvalitet med ekte modell |
-| **R7 — Omfang** | 42 FR-er og 7 epics på kort tid | Hver FR er merket Må eller Bør. Ved dårlig tid kuttes bare Bør-krav (FR-21, FR-22, FR-35 til FR-38 og FR-41), i omvendt rekkefølge av epicene. Må-kravene i E05 og E06 kuttes aldri, fordi briefen krever dem. E01–E04 bygges først, og E07 bygges inn underveis |
+| **R7 — Omfang** | 42 FR-er og 7 epics på kort tid | Hver FR er merket Må eller Bør. Ved dårlig tid kuttes bare Bør-krav (FR-21, FR-22, FR-35 til FR-38 og FR-41), i omvendt rekkefølge av epicene. Må-kravene i E05 og E06 kuttes aldri, fordi briefen krever dem. Når flere stories er klare samtidig, går Må-stories i E01–E04 foran, og E07 bygges inn underveis |
 | **R8 — Tid og bemanning** | Bare to bidrar aktivt, og fristen er kort | Prioriteringen i R7 og små tickets |
 | **R9 — Nøkkel eller kvote** | API-nøkkelen slutter å virke eller kvoten går tom før demo | Demomodus virker alltid uten nøkkel (FR-1) |
 
@@ -602,6 +608,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 
 | Dato | Versjon | Endring | Hvem |
 |---|---|---|---|
+| 2026-12-10 | 1.9.0 | Epic-kart og R7: epicene bygges parallelt etter avhengighetene, ikke som én rekke. «Trenger» er oppdatert for E03–E06, og E06 trenger ikke lenger E05. R7: Må-stories i E01–E04 går foran når flere stories er klare. Ingen krav er endret | Bestilt av Mahad Jama i sprintplanen, skrevet inn av Claude |
 | 2026-12-10 | 1.8.0 | OQ-6, tonene: mock-svaret for sett 1 har brevforslag i alle tre tonene. Sett 2–5 og eksempelsvaret har bare nøytral, og resultatet viser «Tone: nøytral». Nye akseptkriterier i FR-3, FR-4 og FR-33 | Meldt av Mahad Jama i sprintplanen, skrevet inn av Claude |
 | 2026-12-10 | 1.7.0 | FR-5 (testbruker og eksempelanalyse) er flyttet fra E01 til E02, fordi den trenger scrypt og kryptering fra E02. Kravet er uendret | Foreslått av Claude i epics og stories. Godkjennes av gruppa sammen med storyene |
 | 2026-12-10 | 1.6.0 | NFR-12 og FR-4: eksempelsvaret i demomodus er unntatt fra sitatsjekken og alltid merket (M11). FR-3: gjenkjenningen av testsett skal være streng. OQ-1, OQ-3 og OQ-4 er avgjort i arkitekturen | Avgjort av Mahad Jama og David Chen, skrevet inn av Claude |

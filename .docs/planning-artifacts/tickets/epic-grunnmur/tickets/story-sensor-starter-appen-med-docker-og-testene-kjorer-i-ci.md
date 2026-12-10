@@ -3,7 +3,6 @@ id: 2
 type: story
 title: "Sensor starter appen med Docker, og testene kjører i CI"
 parent: epic-grunnmur
-assignee: "David Chen"
 covers: ["NFR-15"]
 okrs: []
 invariants: ["NFR-2", "NFR-9", "NFR-15", "NFR-17"]

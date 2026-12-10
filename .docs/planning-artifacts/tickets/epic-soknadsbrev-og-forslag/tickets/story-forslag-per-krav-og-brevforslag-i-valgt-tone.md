@@ -3,7 +3,6 @@ id: 1
 type: story
 title: "Forslag per krav og brevforslag i valgt tone"
 parent: epic-soknadsbrev-og-forslag
-assignee: "Mahad H Jama"
 covers: ["FR-32", "FR-33"]
 okrs: ["OKR-3", "OKR-4"]
 invariants: ["NFR-11", "NFR-14"]
@@ -12,7 +11,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
-after: ["4.2"]
+after: ["4.1"]
 refined: false
 hitl: false
 risk: medium
@@ -34,7 +33,6 @@ Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og br
 - **FR-33 — Demomodus (OQ-6):** I demomodus har bare sett 1 alle tre tonene. For sett 2–5 og eksempelsvaret skal resultatet vise nøytrale brevforslag og «Tone: nøytral», uansett valgt tone.
 - **FR-33 — Kravnumre:** Hvert brevforslag skal vise hvilke krav det bygger på.
 - **FR-33 — Rydding:** HVIS et brevforslag bare bygger på krav som mangler, SÅ skal `analyze()` fjerne det.
-- **NFR-11 — Ingen oppdiktet:** Prompten skal forby forslag som påstår erfaring som ikke står i CV-en.
 - **UX — Hopp:** Resultatsiden skal ha lenken «Hopp til brevutkast».
 
 ## Invariants & Boundaries
@@ -59,3 +57,7 @@ Verify: Kjør sett 1 i demomodus og se 6 brevforslag med kravnumre, og et neste 
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#component-patterns
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#key-flows (Flow 3)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
+
+## Notes
+
+- Decision: 2026-12-10 — Trenger 4-1 (resultatsiden og etterbehandlingen i `analyze()`), ikke 4-2. Forslagene bygges mot mock-svarene. NFR-11-regelen i prompten er flyttet til 4-2, som eier prompten. NFR-11 binder fortsatt denne storyen (parallell sprintplan).

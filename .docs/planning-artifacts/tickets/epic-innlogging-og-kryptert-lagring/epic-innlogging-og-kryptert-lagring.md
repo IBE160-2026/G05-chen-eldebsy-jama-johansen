@@ -73,3 +73,4 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 ## Notes
 
 - Decision: 2026-12-10 — FR-5 er flyttet hit fra E01 (PRD 1.7).
+- Decision: 2026-12-10 — Parallell sprintplan: 2-3 trenger ikke 2-2, så 2-2 og 2-3 kan bygges samtidig. 2-2 og 2-3 trenger 1-2 for Playwright.

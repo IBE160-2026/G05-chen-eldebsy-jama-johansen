@@ -3,7 +3,6 @@ id: 3
 type: story
 title: "Prøv med eksempel og valg av tone"
 parent: epic-cv-og-annonse
-assignee: "David Chen"
 covers: ["FR-21", "FR-22"]
 okrs: []
 invariants: ["NFR-14"]
@@ -12,7 +11,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/decisions.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
-after: [1]
+after: [2]
 refined: false
 hitl: false
 risk: low
@@ -54,3 +53,7 @@ Verify: Logg inn som testbrukeren, trykk «Prøv med eksempel» og «Analyser»,
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md (API, GET /api/eksempel)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/decisions.md (UX-5)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#key-flows (Flow 2)
+
+## Notes
+
+- Decision: 2026-12-10 — Trenger 3-2 i stedet for 3-1, fordi «Analyser» trenger ruten `POST /api/analyser` (parallell sprintplan).

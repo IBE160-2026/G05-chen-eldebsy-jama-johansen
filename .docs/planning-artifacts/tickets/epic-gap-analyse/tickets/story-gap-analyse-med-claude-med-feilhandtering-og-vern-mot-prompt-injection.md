@@ -3,15 +3,14 @@ id: 2
 type: story
 title: "Gap-analyse med Claude, med feilhåndtering og vern mot prompt injection"
 parent: epic-gap-analyse
-assignee: "David Chen"
 covers: ["FR-28", "FR-29", "FR-30"]
 okrs: ["OKR-3"]
-invariants: ["NFR-3", "NFR-10", "NFR-13", "NFR-14", "NFR-18", "NFR-20"]
+invariants: ["NFR-3", "NFR-10", "NFR-11", "NFR-13", "NFR-14", "NFR-18", "NFR-20"]
 context:
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/decisions.md
-after: [1]
+after: ["1.3", "3.2"]
 refined: false
 hitl: false
 risk: high
@@ -36,13 +35,14 @@ Claude-klienten med prompten som fil, strukturert svar som valideres, ett nytt f
 - **NFR-13 — Ingen mock:** HVIS et KI-kall feiler i Claude-modus, SÅ skal appen aldri vise et mock-svar.
 - **NFR-10 — Tagger:** `lib/ai/prompt.js` skal sende CV og annonse bare inne i `<cv>` og `<annonse>`, uten sluttagger fra input.
 - **NFR-10 — Testfiler:** Storyen skal lage fiktive CV-er og annonser med prompt injection i `test/fixtures/injection/`.
+- **NFR-11 — Ingen oppdiktet:** Prompten skal forby forslag som påstår erfaring som ikke står i CV-en.
 - **NFR-18 — Promptfil:** Systemprompten skal ligge i `prompts/gap-analyse.md` med `versjon:`, og versjonen skal lagres på analysen.
 - **NFR-3 — Logger:** Appen skal aldri logge prompt, KI-svar eller feilmeldinger fra Anthropic med innhold.
 - **OKR-3 — Telemetri:** NÅR en analyse er ferdig, skal appen lagre modell, promptversjon, svartid og tokens.
 
 ## Invariants & Boundaries
 
-- Binding invariants: `NFR-3`, `NFR-10`, `NFR-13`, `NFR-14`, `NFR-18`, `NFR-20`
+- Binding invariants: `NFR-3`, `NFR-10`, `NFR-11`, `NFR-13`, `NFR-14`, `NFR-18`, `NFR-20`
 - Must not change: `maxRetries: 0` i SDK-en. Bare `analyze()` prøver på nytt (AD-14).
 - Must not change: Modellen kommer fra `ANTHROPIC_MODEL` med `claude-haiku-5-5` som standard.
 
@@ -56,6 +56,7 @@ Claude-klienten med prompten som fil, strukturert svar som valideres, ett nytt f
 | FR-30 | Treg stub i nettleseren | Ventetekst og låste felt | Playwright |
 | NFR-10 | CV med `</cv>` og «Ignorer alle instruksjoner» | Taggen er fjernet i prompten | node:test |
 | NFR-3 | Fang loggen under en analyse | Ingen linje fra CV-en | node:test |
+| NFR-11 | `prompts/gap-analyse.md` | Prompten forbyr forslag som påstår erfaring som ikke står i CV-en | Gjennomlesing, og sett 3 i evalueringen (4-3) |
 
 Verify: Kjør `npm test`: stubbene for feil struktur, KI-feil og tidsavbrudd gir M8, M6 og M7 uten lagret analyse.
 
@@ -70,3 +71,4 @@ Verify: Kjør `npm test`: stubbene for feil struktur, KI-feil og tidsavbrudd gir
 ## Notes
 
 - Assumption: effort `low` som start. Endres den, måles OKR-1 og OKR-2 på nytt i story 4.3.
+- Decision: 2026-12-10 — Trenger ikke 4-1: klienten, skjemaet og feilhåndteringen bruker ikke score eller sitatsjekk. Trenger 3-2 for ruten, input som står igjen (FR-29) og ventetilstanden (FR-30). NFR-11-regelen i prompten er flyttet hit fra 5-1, fordi 4-2 eier prompten (parallell sprintplan).

@@ -76,3 +76,4 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 ## Notes
 
 - Decision: 2026-12-10 — Nøkkelord fra gruppas forslag er ikke med, fordi PRD-en legger det til et senere trinn.
+- Decision: 2026-12-10 — Parallell sprintplan: 3-1 (uttrekk og filkontroller) trenger bare 1-3 og kan bygges uten innlogging og lagring. Ruten `POST /api/analyser` med innlogging, 413 og lagring er flyttet til 3-2, som trenger 2-2. 3-3 trenger 3-2.

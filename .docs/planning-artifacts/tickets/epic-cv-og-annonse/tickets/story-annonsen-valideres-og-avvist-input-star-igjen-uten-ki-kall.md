@@ -3,7 +3,6 @@ id: 2
 type: story
 title: "Annonsen valideres, og avvist input står igjen uten KI-kall"
 parent: epic-cv-og-annonse
-assignee: "David Chen"
 covers: ["FR-17", "FR-18", "FR-19", "FR-20"]
 okrs: []
 invariants: ["NFR-3"]
@@ -11,7 +10,7 @@ context:
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
-after: [1]
+after: [1, "2.2"]
 refined: false
 hitl: false
 risk: low
@@ -23,7 +22,7 @@ risk: low
 
 **Brukerhistorie:** Som student vil jeg få tydelig beskjed om annonsen er for kort eller for lang, uten å miste det jeg har skrevet.
 
-Annonsen sjekkes mot 100–10 000 tegn, lang CV kuttes med M5, og ved avvisning står annonsen og tonen igjen uten at `analyze()` blir kalt.
+Ruten `POST /api/analyser` krever innlogging, kjører filkontrollene fra 3-1 og sjekker annonsen mot 100–10 000 tegn. Lang CV kuttes med M5. Ved avvisning står annonsen og tonen igjen uten at `analyze()` blir kalt, og gyldig input gir en lagret analyse.
 
 ## Requirements
 
@@ -33,6 +32,9 @@ Annonsen sjekkes mot 100–10 000 tegn, lang CV kuttes med M5, og ved avvisning 
 - **FR-19 — Står igjen:** HVIS appen avviser input, SÅ skal annonsen og tonen stå igjen og fokus gå til første felt med feil.
 - **FR-20 — Ingen kall:** HVIS noe av input er ugyldig, SÅ skal appen ikke kalle `analyze()`.
 - **M12 — Mangler:** HVIS CV eller annonse mangler, SÅ skal appen vise M12 ved feltet.
+- **Rute — Innlogging:** `POST /api/analyser` skal kreve sesjon og Origin (FR-10).
+- **FR-15 — 413:** HVIS filen er større enn 5 MB, SÅ skal ruten svare 413 med M2.
+- **Rute — Lagret:** NÅR input er gyldig, skal ruten kalle `analyze()`, lagre analysen kryptert og svare `201 { id }`, og nettleseren gå til `/analyse/:id`.
 
 ## Invariants & Boundaries
 
@@ -47,6 +49,9 @@ Annonsen sjekkes mot 100–10 000 tegn, lang CV kuttes med M5, og ved avvisning 
 | FR-18 | CV på 15 001 tegn | 15 000 tegn analysert, `cvAvkortet: true` | node:test |
 | FR-19 | Avvist fil med annonse og tone «formell» | Annonse og tone står igjen | Playwright |
 | FR-20 | Hvert avvisningstilfelle i FR-13–FR-17 | Spionen på `analyze()` er ikke kalt | node:test |
+| FR-15 | 5 MB + 1 byte til ruten | 413 og M2 | node:test |
+| FR-10 | `POST /api/analyser` uten cookie | 401 | node:test |
+| Rute | Gyldig CV og annonse fra sett 1 | 201, og analysen finnes for brukeren | node:test |
 
 Verify: Lim inn 99 tegn og se M3 med annonsen fortsatt i feltet, og se i testen at `analyze()` ikke ble kalt.
 
@@ -56,3 +61,7 @@ Verify: Lim inn 99 tegn og se M3 med annonsen fortsatt i feltet, og se i testen 
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md (API, POST /api/analyser; Consistency conventions, Validering)
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#state-patterns
 - design — .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md#meldingstekster
+
+## Notes
+
+- Decision: 2026-12-10 — Ruten `POST /api/analyser` med innlogging, 413 og lagring er flyttet hit fra 3-1, så 3-1 kan bygges uten innlogging og lagring. Derfor trenger 3-2 også 2-2 (parallell sprintplan).

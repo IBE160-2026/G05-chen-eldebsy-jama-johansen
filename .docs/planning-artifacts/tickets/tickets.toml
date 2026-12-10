@@ -1,5 +1,6 @@
-# Epicene for CV-assistenten v1, tatt ordrett fra PRD-ens epic-kart. Rekkefølgen er byggerekkefølgen.
-# `owner` og `reviewer` kommer fra sprintplanen (.docs/planning-artifacts/sprintplan/sprintplan.md). tickets.py leser dem ikke.
+# Epicene for CV-assistenten v1, tatt ordrett fra PRD-ens epic-kart. Rekkefølgen følger kjerneflyten. Epicene bygges parallelt etter `after`.
+# Ingen faste eiere: den som starter en story, setter seg selv som assignee (regelen i sprintplan/sprintplan.md).
+# `after` er epicene som storyene i epicen trenger. Storyenes egne `after` avgjør når de kan starte.
 
 [[epic]]
 id = 1
@@ -7,8 +8,6 @@ slug = "epic-grunnmur"
 title = "Grunnmur"
 description = "En ny klon starter med docker compose up --build uten .env, i demomodus med banner og mock-svar, og npm test er grønn i CI uten nøkkel."
 covers = ["E01", "CAP-1"]
-owner = "David Chen"
-reviewer = "Mahad H Jama" # H5-gjennomgang: den som ikke bygget epicen
 
 [[epic]]
 id = 2
@@ -16,8 +15,6 @@ slug = "epic-innlogging-og-kryptert-lagring"
 title = "Innlogging og kryptert lagring"
 description = "En bruker kan registrere seg, logge inn og ut og slette kontoen, testbrukeren finnes, og data lagres kryptert."
 covers = ["E02", "CAP-2", "CAP-3"]
-owner = "Mahad H Jama"
-reviewer = "David Chen" # H5-gjennomgang: den som ikke bygget epicen
 after = [{ epic = 1, needs = "database, sider med banner og testoppsett" }]
 
 [[epic]]
@@ -26,9 +23,7 @@ slug = "epic-cv-og-annonse"
 title = "CV og annonse"
 description = "Skjemaet «Ny analyse» tar imot CV som PDF/TXT, innlimt annonse og tone, og avviser ugyldig input med riktig melding uten KI-kall."
 covers = ["E03", "CAP-4"]
-owner = "David Chen"
-reviewer = "Mahad H Jama" # H5-gjennomgang: den som ikke bygget epicen
-after = [{ epic = 1, needs = "analyze() med mock-svar og avtrykk av testsett" }, { epic = 2, needs = "innlogging og sesjon" }]
+after = [{ epic = 1, needs = "analyze() med mock-svar og avtrykk av testsett (3-1)" }, { epic = 2, needs = "innlogging, sesjon og lagring for ruten (3-2)" }]
 
 [[epic]]
 id = 4
@@ -36,10 +31,8 @@ slug = "epic-gap-analyse"
 title = "Gap-analyse"
 description = "Brukeren ser hvert krav med status, ordrett sitat, begrunnelse, ATS-relevans og match-score, både i demomodus og med Claude, og evalueringen gir minst Godkjent på OKR-1 til OKR-4."
 covers = ["E04", "CAP-5", "CAP-10"]
-owner = "David Chen"
-reviewer = "Mahad H Jama" # H5-gjennomgang: den som ikke bygget epicen
 okrs = ["OKR-1", "OKR-2", "OKR-3", "OKR-4"]
-after = [{ epic = 1, needs = "KI-modulen med mock" }, { epic = 3, needs = "validert CV og annonse" }]
+after = [{ epic = 1, needs = "KI-modulen med mock" }, { epic = 2, needs = "lagrede analyser og testbrukeren (4-1)" }, { epic = 3, needs = "PDF-uttrekket (4-1) og ruten med skjemaet (4-2)" }]
 
 [[epic]]
 id = 5
@@ -47,10 +40,8 @@ slug = "epic-soknadsbrev-og-forslag"
 title = "Søknadsbrev og CV-forslag i forslagsmodus"
 description = "Brukeren ser forslag per krav og brevforslag i valgt tone, huker av forslag og kopierer et utkast uten ny tekst."
 covers = ["E05", "CAP-6"]
-owner = "Mahad H Jama"
-reviewer = "David Chen" # H5-gjennomgang: den som ikke bygget epicen
 okrs = ["OKR-3", "OKR-4"]
-after = [{ epic = 4, needs = "gap-analysen og resultatsiden" }]
+after = [{ epic = 4, needs = "resultatsiden (5-1)" }]
 
 [[epic]]
 id = 6
@@ -58,9 +49,7 @@ slug = "epic-analysehistorikk-og-personvern"
 title = "Analysehistorikk og personvern"
 description = "Brukeren ser, åpner og sletter egne analyser, og appen er åpen om hva som sendes til Anthropic og hva som lagres."
 covers = ["E06", "CAP-7", "CAP-8"]
-owner = "Mahad H Jama"
-reviewer = "David Chen" # H5-gjennomgang: den som ikke bygget epicen
-after = [{ epic = 2, needs = "«Dine data» med sletting av konto" }, { epic = 3, needs = "skjemaet «Ny analyse»" }, { epic = 4, needs = "lagrede analyser" }, { epic = 5, needs = "brevforslag i lagret analyse" }]
+after = [{ epic = 2, needs = "«Dine data» med sletting av konto" }, { epic = 4, needs = "resultatsiden for åpnede analyser (6-1)" }]
 
 [[epic]]
 id = 7
@@ -68,6 +57,4 @@ slug = "epic-design-og-universell-utforming"
 title = "Design og universell utforming"
 description = "Alle skjermer i kjerneflyten følger UX-dokumentet, virker på 360 px og består WCAG 2.1 AA med axe og med bare tastatur."
 covers = ["E07", "CAP-9"]
-owner = "David Chen"
-reviewer = "Mahad H Jama" # H5-gjennomgang: den som ikke bygget epicen
-after = [{ epic = 5, needs = "brevutkastet" }, { epic = 6, needs = "alle skjermene i kjerneflyten" }]
+after = [{ epic = 3, needs = "skjemaet «Ny analyse» (3-3)" }, { epic = 4, needs = "ventetilstand og feilmeldinger (4-2)" }, { epic = 5, needs = "brevutkastet (5-2)" }, { epic = 6, needs = "historikk og personvern (6-1, 6-2)" }]

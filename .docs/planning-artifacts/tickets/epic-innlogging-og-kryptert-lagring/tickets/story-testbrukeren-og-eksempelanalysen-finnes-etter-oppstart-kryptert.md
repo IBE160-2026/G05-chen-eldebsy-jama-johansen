@@ -3,7 +3,6 @@ id: 2
 type: story
 title: "Testbrukeren og eksempelanalysen finnes etter oppstart, kryptert"
 parent: epic-innlogging-og-kryptert-lagring
-assignee: "Mahad H Jama"
 covers: ["FR-5"]
 okrs: []
 invariants: ["NFR-1", "NFR-2", "NFR-3"]
@@ -11,7 +10,7 @@ context:
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/decisions.md
   - README.md
-after: [1, "1.3"]
+after: [1, "1.3", "1.2"]
 refined: false
 hitl: false
 risk: medium
@@ -57,3 +56,7 @@ Verify: Start appen med tom `DATA_DIR`, logg inn med testbrukeren fra README og 
 - parent — .docs/planning-artifacts/tickets/epic-innlogging-og-kryptert-lagring/epic-innlogging-og-kryptert-lagring.md, section Requirements
 - architecture — .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md (AD-6; Data model; Structural seed and operations, Testbrukeren)
 - decisions — .docs/planning-artifacts/decisions.md (punkt 7)
+
+## Notes
+
+- Decision: 2026-12-10 — Trenger 1-2 fordi Playwright settes opp der. Alle stories etter 2-2 får dermed Playwright (parallell sprintplan).
