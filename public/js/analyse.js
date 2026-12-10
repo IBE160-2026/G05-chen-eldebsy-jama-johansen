@@ -1,9 +1,11 @@
 // Resultatsiden /analyse/:id (story 4-1): score, merknader og kravkort med filter.
 // Story 5-1: KI-forslag ved kravene (FR-32), brevforslag med kravnumre (FR-33) og «Hopp til brevutkast» (UX-3).
+// Story 5-2: avhuking, utkast og «Kopier utkast» (FR-34, FR-35). Avhukingen lagres ikke noe sted.
 // Henter GET /api/analyser/:id. All tekst fra analysen settes med textContent, aldri som HTML.
 // Score, antall, sitatsjekk og rydding i brevforslagene er gjort på serveren (FR-25, FR-26, FR-33, AD-3).
 // Siden bare viser dem.
 import { MELDINGER } from './messages.js';
+import { lagUtkast } from './felles/utkast.js';
 
 const NETTVERKSFEIL = 'Noe gikk galt. Prøv igjen.';
 const TONE = { formell: 'formell', noytral: 'nøytral', personlig: 'personlig' };
@@ -14,6 +16,7 @@ const STATUS = {
   mangler: { klasse: 'mangler', ikon: '✕', ord: 'Mangler' },
 };
 const FILTRE = ['alle', 'mangler', 'delvis', 'dekket'];
+const KOPIERT_MS = 3000;
 
 const $ = (id) => document.getElementById(id);
 
@@ -138,16 +141,85 @@ function lagFilter(kort, antall) {
   }
 }
 
-/** Brevforslagene med «Bygger på krav …», under én felles KI-merking (FR-33, EXPERIENCE.md «Brevforslag»). */
+/**
+ * Ett brevforslag som avkrysningsboks. Etiketten er hele forslagsteksten, og «Bygger på krav …» står under
+ * og er koblet til boksen med aria-describedby (EXPERIENCE.md, «Brevforslag»). Ingen er huket av fra før.
+ */
+function brevforslagKort(b) {
+  const id = `brevforslag-${b.nr}`;
+  const boks = el('input');
+  boks.type = 'checkbox';
+  boks.id = id;
+  boks.value = String(b.nr);
+  boks.setAttribute('aria-describedby', `${id}-krav`);
+  const etikett = el('label', { tekst: b.tekst });
+  etikett.htmlFor = id;
+  const krav = el('p', { klasse: 'meta', tekst: MELDINGER.byggerPaKrav.replace('{krav}', b.kravNr.join(', ')) });
+  krav.id = `${id}-krav`;
+  return el('li', { klasse: 'brevforslag-kort' }, boks, el('div', {}, etikett, krav));
+}
+
+/** Brevforslagene under én felles KI-merking (FR-33), og utkastet av dem som er huket av (FR-34). */
 function visBrevforslag(brevforslag) {
   $('brev').textContent = MELDINGER.brevforslagOverskrift.replace('{antall}', String(brevforslag.length));
   $('brevforslag-ki').textContent = MELDINGER.brevforslagKi;
-  $('brevforslag').append(...brevforslag.map((b) => el(
-    'li',
-    { klasse: 'brevforslag-kort' },
-    el('p', { tekst: b.tekst }),
-    el('p', { klasse: 'meta', tekst: MELDINGER.byggerPaKrav.replace('{krav}', b.kravNr.join(', ')) }),
-  )));
+  $('brevforslag').append(...brevforslag.map(brevforslagKort));
+  lagUtkastOgKopier(brevforslag);
+}
+
+/** Merker utkastteksten, så brukeren kan kopiere selv med Ctrl+C (M13b). */
+function merk(node) {
+  const omrade = document.createRange();
+  omrade.selectNodeContents(node);
+  const utvalg = window.getSelection();
+  utvalg.removeAllRanges();
+  utvalg.addRange(omrade);
+}
+
+/**
+ * Utkastet oppdateres med en gang en boks endres. Uten avkrysning står «Huk av minst ett forslag …», og
+ * «Kopier utkast» har aria-disabled, så den fortsatt kan få fokus (EXPERIENCE.md, «Utkast» og «Kopier»).
+ */
+function lagUtkastOgKopier(brevforslag) {
+  const boksene = [...$('brevforslag').querySelectorAll('input[type="checkbox"]')];
+  const utkastBoks = $('utkast');
+  const knapp = $('kopier');
+  const status = $('kopistatus');
+  const feil = $('kopifeil');
+  let utkast = '';
+  let tidtaker;
+
+  function oppdater() {
+    utkast = lagUtkast(brevforslag, boksene.filter((b) => b.checked).map((b) => Number(b.value)));
+    utkastBoks.textContent = utkast || MELDINGER.ingenForslagValgt;
+    utkastBoks.classList.toggle('tomt', !utkast);
+    knapp.setAttribute('aria-disabled', String(!utkast));
+    feil.textContent = '';
+  }
+
+  for (const boks of boksene) boks.addEventListener('change', oppdater);
+
+  knapp.textContent = MELDINGER.kopierUtkast;
+  knapp.addEventListener('click', async () => {
+    clearTimeout(tidtaker);
+    feil.textContent = '';
+    status.textContent = '';
+    if (!utkast) {
+      status.textContent = MELDINGER.ingenForslagValgt;
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(utkast);
+      knapp.textContent = MELDINGER.M13a;
+      status.textContent = MELDINGER.M13a;
+      tidtaker = setTimeout(() => { knapp.textContent = MELDINGER.kopierUtkast; }, KOPIERT_MS);
+    } catch {
+      // Uten tilgang til utklippstavlen (eller uten navigator.clipboard): M13b, og teksten markeres (FR-35).
+      feil.textContent = MELDINGER.M13b;
+      merk(utkastBoks);
+    }
+  });
+  oppdater();
 }
 
 /** «Hopp til brevutkast» flytter fokus til overskriften, ikke bare rullingen (UX-3, EXPERIENCE.md). */

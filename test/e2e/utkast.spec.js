@@ -58,9 +58,12 @@ test('FR-34: utkastet følger avkrysningen med en gang, og uten avkrysning står
   await expect(utkast(page)).toHaveText(INGEN_VALGT);
   await expect(kopier(page)).toHaveAttribute('aria-disabled', 'true');
 
-  // Et trykk uten avkrysning kopierer ingenting, men sier hva som mangler.
+  // Knappen kan fortsatt få fokus (aria-disabled, ikke disabled). Et trykk kopierer ingenting, men sier hva som
+  // mangler. Playwright venter på knapper med aria-disabled, så klikket må tvinges.
+  await kopier(page).focus();
+  await expect(kopier(page)).toBeFocused();
   await page.evaluate(() => navigator.clipboard.writeText('urørt'));
-  await kopier(page).click();
+  await kopier(page).click({ force: true });
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('urørt');
   await expect(page.getByRole('status').filter({ hasText: INGEN_VALGT })).toBeAttached();
 });
