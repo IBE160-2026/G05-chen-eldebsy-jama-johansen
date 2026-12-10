@@ -4,7 +4,7 @@ Hvert medlem skriver inn navn og dato når de har lest dokumentene. Ingen appkod
 
 Dokumentene: [PRD](prd-cv-assistent/prd-cv-assistent.md), [UX](ux-system-cv-assistent/ux-system-cv-assistent.md), [arkitektur](arch-spine-cv-assistent/arch-spine-cv-assistent.md) og [stories](tickets/).
 
-- PRD, UX, arkitektur og stories er lest og godkjent av Mahad H Jama, 2026-12-10
-- PRD, UX, arkitektur og stories er lest og godkjent av David Chen, 2026-12-10
+- PRD, UX, arkitektur og stories er lest og godkjent av Mahad H Jama, 2026-12-10 (sprintplan 2.0.0)
+- PRD, UX, arkitektur og stories er lest og godkjent av David Chen, 2026-12-10 (sprintplan 2.0.0)
 - PRD, UX, arkitektur og stories er lest og godkjent av Hatem M Eldebsy, 
 - PRD, UX, arkitektur og stories er lest og godkjent av Emelie Klingstrøm Johansen, 
