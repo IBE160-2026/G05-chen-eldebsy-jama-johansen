@@ -34,6 +34,7 @@ Svar på planen: «Ja, kjør på med 6-2 og den rettede teksten.»
   - `8d4ca6c` plan, README og KI-logg
 - `npm test`: 200/200 grønne. `npm run test:e2e`: 26/26 grønne, kjørt to ganger. Storyen gjelder ikke Docker.
 - 6-2 står i review.
+- Pull ga en konflikt i KI-loggen med Davids code review av E01 og E02. Brukeren valgte å beholde begge radene, Davids først. Etter mergen feilet to nye oppstartstester fra David på Windows (EPERM, fordi temp-mappa ble slettet før databasen var lukket). De er rettet i en egen «Fiks:»-commit. Etter det er 213/213 node-tester og 26/26 Playwright-tester grønne, og alt er pushet.
 
 ### Åpne punkter
 - 6-2 står i review og trenger gjennomgang før den settes til done.
