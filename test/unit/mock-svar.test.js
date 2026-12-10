@@ -104,3 +104,12 @@ test('Mock-svarene har ingen score som appen bruker (FR-26)', () => {
     assert.equal(svar.eksempelsvar, undefined, `${navn}: merket settes av analyze(), ikke i fila`);
   }
 });
+
+test('NFR-11: brevforslagene i sett 1 påstår ikke egenskaper eller følelser som ikke står i CV-en (code review E01 R2)', () => {
+  // Funnet i H5-gjennomgangen: tre setninger i personlig tone la til ting som ikke står i cv.txt.
+  const oppdiktet = ['nysgjerrig på API', 'liker å gjøre tekniske ting', 'lærte mye av å samarbeide'];
+  const tekst = Object.values(lesMockSvar('sett-1').brevforslag).flat().map((f) => f.tekst).join('\n');
+  for (const frase of oppdiktet) {
+    assert.ok(!tekst.includes(frase), `sett 1 påstår «${frase}», som ikke står i CV-en`);
+  }
+});
