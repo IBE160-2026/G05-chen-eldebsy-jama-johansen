@@ -1,6 +1,6 @@
 ---
 title: "Tekniske beslutninger for v1"
-status: til godkjenning i gruppa
+status: godkjent
 created: 2026-12-09
 grunnlag:
   - briefs/brief-IBE160-2026-09-26/brief.md (rev. 2)
@@ -199,4 +199,4 @@ Alt annet (database, kryptering, passord, tester) er innebygd i Node 22.
 | Navn | Dato |
 |---|---|
 | Mahad Jama | 2026-12-09 |
-| David Chen | |
+| David Chen | 2026-12-10 |
