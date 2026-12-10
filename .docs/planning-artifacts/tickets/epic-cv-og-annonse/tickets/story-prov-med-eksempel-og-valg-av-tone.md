@@ -21,6 +21,8 @@ risk: low
 
 ## Description
 
+**Brukerhistorie:** Som sensor eller ny bruker vil jeg prøve appen med et ferdig eksempel og velge tone, så jeg ser hva den gjør uten egne filer.
+
 «Prøv med eksempel» fyller inn CV og annonse fra testsett 1, og brukeren velger tone for brevforslagene.
 
 ## Requirements

@@ -19,6 +19,8 @@ risk: low
 
 ## Description
 
+**Brukerhistorie:** Som bruker som ikke kan bruke mus vil jeg gjennomføre hele kjerneflyten med tastatur, fra innlogging til kopiert utkast.
+
 Playwright går gjennom kjerneflyten med bare tastatur, og et gruppemedlem sjekker med skjermleser og Lighthouse og skriver resultatet i `docs/tilgjengelighet.md`.
 
 ## Requirements

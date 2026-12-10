@@ -21,6 +21,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg få forslag per krav og brevforslag i tonen jeg valgte, så jeg vet hva jeg kan skrive i søknaden.
+
 Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og brevforslag i valgt tone, hvert med kravene det bygger på.
 
 ## Requirements

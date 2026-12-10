@@ -20,6 +20,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som sensor vil jeg få riktig svar for testsettene uten API-nøkkel, så jeg kan sjekke gap-analysen mot fasiten.
+
 `analyze()` er eneste inngang til KI-en og får klienten utenfra. I demomodus kjenner den igjen testsett 1–5 med et strengt tegnavtrykk og gir fasit-svaret, ellers det merkede eksempelsvaret.
 
 ## Requirements

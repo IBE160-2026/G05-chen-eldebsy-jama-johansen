@@ -20,6 +20,8 @@ risk: high
 
 ## Description
 
+**Brukerhistorie:** Som gruppe vil vi måle analysen mot fasiten, så vi vet at den treffer godt nok før innlevering.
+
 `scripts/evaluer.js` kjører sett 1–5 tre ganger med ekte nøkkel og skriver `docs/evaluering.md`. Et gruppemedlem kjører det med egen nøkkel og beløpsgrense.
 
 ## Requirements

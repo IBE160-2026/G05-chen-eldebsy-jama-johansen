@@ -21,6 +21,8 @@ risk: low
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg vite hva som sendes til Anthropic og hva som lagres, før jeg laster opp CV-en.
+
 Skjemaet sier om CV og annonse sendes til Anthropic, og personvernsiden forklarer hva som lagres, hvordan og hvordan det slettes.
 
 ## Requirements

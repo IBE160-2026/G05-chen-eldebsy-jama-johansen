@@ -20,6 +20,8 @@ risk: low
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg få tydelig beskjed om annonsen er for kort eller for lang, uten å miste det jeg har skrevet.
+
 Annonsen sjekkes mot 100–10 000 tegn, lang CV kuttes med M5, og ved avvisning står annonsen og tonen igjen uten at `analyze()` blir kalt.
 
 ## Requirements

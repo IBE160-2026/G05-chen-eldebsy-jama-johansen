@@ -20,6 +20,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som bruker med skjermleser eller mobil vil jeg at alle skjermene virker for meg, så jeg kan bruke appen som andre.
+
 Playwright kjører axe på alle seks sider og tilstandene deres og sjekker 360 px, og avvik fra DESIGN.md rettes.
 
 ## Requirements

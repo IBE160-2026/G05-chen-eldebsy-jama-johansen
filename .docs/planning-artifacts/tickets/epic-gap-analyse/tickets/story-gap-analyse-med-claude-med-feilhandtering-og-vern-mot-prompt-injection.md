@@ -20,6 +20,8 @@ risk: high
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg få en ekte analyse fra Claude og en tydelig feilmelding hvis noe går galt, så jeg kan prøve igjen uten å fylle ut på nytt.
+
 Claude-klienten med prompten som fil, strukturert svar som valideres, ett nytt forsøk, tidsgrense, feilmeldinger og ventetilstand, alt testet med stubber uten nett.
 
 ## Requirements

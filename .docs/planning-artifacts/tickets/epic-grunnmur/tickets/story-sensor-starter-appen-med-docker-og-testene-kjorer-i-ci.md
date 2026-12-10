@@ -19,6 +19,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som sensor vil jeg starte appen med én kommando uten nøkkel, så jeg kan vurdere den uten oppsett.
+
 Dockerfile, `docker-compose.yml` med volum og port på 127.0.0.1, Playwright-oppsettet og GitHub Actions, så en ny klon starter med én kommando og testene kjører på hver push.
 
 ## Requirements

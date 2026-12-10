@@ -21,6 +21,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som utvikler i gruppa vil jeg ha appen, databasen og sidene på plass med grønne tester, så alle andre stories har noe å bygge på.
+
 Prosjektet får `package.json` med låste pakker, Express, SQLite-skjemaet, logging og de seks sidene som skall med demobanner, med `node:test` på plass.
 
 ## Requirements

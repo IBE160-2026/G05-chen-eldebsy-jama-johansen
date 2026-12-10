@@ -21,6 +21,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg lage en konto og logge inn og ut, så bare jeg ser analysene mine.
+
 Sidene «Logg inn» og «Opprett konto», scrypt-hash, sesjoner i SQLite og innloggingssjekk på beskyttede sider og ruter.
 
 ## Requirements

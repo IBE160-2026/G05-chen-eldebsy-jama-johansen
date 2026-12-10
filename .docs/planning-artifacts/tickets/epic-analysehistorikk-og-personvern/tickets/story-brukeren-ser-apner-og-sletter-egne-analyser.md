@@ -21,6 +21,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg se, åpne og slette analysene mine, så jeg har kontroll over egne data.
+
 Analysehistorikken viser egne analyser nyeste først, åpner dem uten nytt KI-kall og sletter én eller alle for godt etter bekreftelse.
 
 ## Requirements

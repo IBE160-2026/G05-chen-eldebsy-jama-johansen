@@ -20,6 +20,8 @@ risk: low
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg slette kontoen min med alle data for godt, så ingenting om meg blir liggende igjen.
+
 «Slett konto» i «Dine data» med dialog D3 sletter brukeren, sesjonene og alle analysene for godt og logger ut.
 
 ## Requirements

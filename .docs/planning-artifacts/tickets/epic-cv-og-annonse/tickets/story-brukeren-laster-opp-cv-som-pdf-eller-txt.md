@@ -22,6 +22,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg laste opp CV-en som PDF eller TXT og få beskjed hvis filen ikke kan brukes, så jeg vet hva jeg må rette.
+
 Skjemaet «Ny analyse» tar imot CV-filen, henter teksten fra PDF eller TXT i minnet og avviser feil filtype, tom fil, for stor fil og PDF uten tekst.
 
 ## Requirements

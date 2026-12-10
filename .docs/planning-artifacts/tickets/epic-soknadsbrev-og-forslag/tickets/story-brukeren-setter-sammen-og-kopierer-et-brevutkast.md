@@ -20,6 +20,8 @@ risk: low
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg velge forslagene jeg liker og kopiere dem som et utkast, så jeg kan lime dem inn i søknaden min.
+
 Brukeren huker av brevforslag, får et utkast med bare den valgte teksten i rekkefølge og kopierer det med «Kopier utkast».
 
 ## Requirements

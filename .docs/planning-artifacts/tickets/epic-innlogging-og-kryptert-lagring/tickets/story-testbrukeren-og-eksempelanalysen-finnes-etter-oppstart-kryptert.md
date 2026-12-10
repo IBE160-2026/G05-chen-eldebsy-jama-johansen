@@ -20,6 +20,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som sensor vil jeg logge inn med en ferdig testbruker som har en eksempelanalyse, så jeg ser appen med data med en gang.
+
 Feltkryptering med AES-256-GCM og seeding av testbrukeren med eksempelanalysen av sett 1, så sensor kan logge inn i en tom database.
 
 ## Requirements

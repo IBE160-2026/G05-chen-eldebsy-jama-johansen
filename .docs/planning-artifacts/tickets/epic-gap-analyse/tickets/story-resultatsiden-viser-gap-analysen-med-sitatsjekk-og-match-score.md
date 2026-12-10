@@ -21,6 +21,8 @@ risk: medium
 
 ## Description
 
+**Brukerhistorie:** Som student vil jeg se hvilke krav CV-en dekker, med ordrette sitater og begrunnelse, så jeg kan stole på vurderingen.
+
 Resultatsiden viser score og hvert krav med status, sitat, begrunnelse og ATS-relevans, med filter, og koden sjekker sitater og regner scoren.
 
 ## Requirements
