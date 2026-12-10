@@ -46,3 +46,6 @@
 - [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): 5-1 må bestemme hva kortet viser når sitatsjekken senker et krav fra dekket til delvis (`forslag: null`, FR-32)
 - [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): to Playwright-tester i `ny-analyse.spec.js` (3-2, 3-3) feiler på Windows med `core.autocrlf=true`, fordi `annonse.txt` får CRLF
 - [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): «Ønskelig»-merket er ikke sett i nettleseren, fordi sett 1 ikke har ønskelige krav
+- [ ] 2026-12-10 [story-4-2-gap-analyse-med-claude](982-2026-12-10-17-06-25-story-4-2-gap-analyse-med-claude.md): 4-2 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-4-2-gap-analyse-med-claude](982-2026-12-10-17-06-25-story-4-2-gap-analyse-med-claude.md): prompten er ikke prøvd med ekte nøkkel. 4-3 kjører evalueringen, med `test/fixtures/injection/` og sett 3 for NFR-11
+- [ ] 2026-12-10 [story-4-2-gap-analyse-med-claude](982-2026-12-10-17-06-25-story-4-2-gap-analyse-med-claude.md): 5-1 bygger visningen av `forslag` og brevforslagene fra Claude-svaret og ryddingen i FR-33
