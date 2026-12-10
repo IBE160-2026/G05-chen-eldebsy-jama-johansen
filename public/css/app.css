@@ -293,3 +293,54 @@ input[type='file'] {
   min-height: var(--touch-min);
   font: inherit;
 }
+
+/* Knapper og bekreftelsesdialog for sletting (story 2-3, DESIGN.md: button-secondary, button-danger, dialog) */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-subtle);
+}
+
+.btn-danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: #ffffff;
+}
+
+dialog {
+  max-width: 480px;
+  padding: var(--space-6);
+  border: 1px solid var(--color-ink);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+dialog::backdrop {
+  background: rgba(29, 35, 42, 0.5);
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+/* «Dine data» på personvernsiden (UX-4) */
+.dinedata {
+  margin-top: var(--space-8);
+  padding: var(--space-4) var(--space-6);
+  border: 2px solid var(--color-ink);
+  border-radius: 8px;
+}
+
+.dinedata h2 {
+  margin-top: 0;
+}
