@@ -12,7 +12,7 @@ context:
   - .docs/planning-artifacts/ux-system-cv-assistent/decisions.md
   - .docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html
 after: [2]
-refined: false
+refined: true
 hitl: false
 risk: low
 ---
