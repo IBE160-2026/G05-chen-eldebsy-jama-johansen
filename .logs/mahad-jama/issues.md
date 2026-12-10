@@ -9,13 +9,15 @@
 - [ ] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): de andre i gruppa kan legge navnet sitt i egen `_bmad/custom/rules.user.toml`
 - [x] 2026-12-08 [bmad-oppsett](997-2026-12-08-16-15-28-bmad-oppsett.md): sjekk at første BMad-dokument (PRD) havner i `.docs/planning-artifacts/`: løst med `active_initiative` i `_bmad/config.toml` (løst 2026-12-08)
 - [ ] 2026-12-09 [tekniske-beslutninger](996-2026-12-09-19-20-15-tekniske-beslutninger.md): David Chen fyller inn dato i godkjent-tabellen (Mahad Jama godkjente 2026-12-09) i `.docs/planning-artifacts/decisions.md`
-- [ ] 2026-12-09 [tekniske-beslutninger](996-2026-12-09-19-20-15-tekniske-beslutninger.md): velg bibliotek for PDF-uttrekk og filopplasting i arkitekturen (gruppa sier ja før nye pakker)
-- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): David Chen godkjenner PRD-en, og så settes `status: final` (OQ-7)
-- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-1, hvordan appen kjenner igjen testsett også fra `cv.pdf` (arkitekturen, før E01)
+- [x] 2026-12-09 [tekniske-beslutninger](996-2026-12-09-19-20-15-tekniske-beslutninger.md): velg bibliotek for PDF-uttrekk og filopplasting i arkitekturen (gruppa sier ja før nye pakker): `pdfjs-dist` og `multer` (AD-11) (løst 2026-12-10)
+- [x] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): David Chen godkjenner PRD-en, og så settes `status: final` (OQ-7): godkjent 2026-12-10, `status: final` (løst 2026-12-10)
+- [x] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-1, hvordan appen kjenner igjen testsett også fra `cv.pdf` (arkitekturen, før E01): AD-5, tegnavtrykk (løst 2026-12-10)
 - [x] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-2, hvilket testsett «Prøv med eksempel» fyller inn (UX): sett 1, se UX-5 (løst 2026-12-09)
-- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-4, før `@axe-core/playwright` inn i pakkelista i decisions.md (arkitekturen)
-- [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-6, innholdet i eksempelsvaret i demomodus, og om mock-svarene har brevforslag for alle tre toner
+- [x] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-4, før `@axe-core/playwright` inn i pakkelista i decisions.md (arkitekturen): gjort i arkitekturen (løst 2026-12-10)
+- [x] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): OQ-6, innholdet i eksempelsvaret i demomodus, og om mock-svarene har brevforslag for alle tre toner: tonene avgjort i PRD 1.8. Innholdet i eksempelsvaret er eget punkt under (løst 2026-12-10)
 - [ ] 2026-12-09 [prd-v1](995-2026-12-09-19-59-00-prd-v1.md): E04, lag fiktive testfiler med prompt injection i CV og annonse
-- [ ] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): David Chen godkjenner UX-spesifikasjonen (UQ-4), og så settes `status: final` på ux-dokumentet, DESIGN.md og EXPERIENCE.md
+- [x] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): David Chen godkjenner UX-spesifikasjonen (UQ-4), og så settes `status: final` på ux-dokumentet, DESIGN.md og EXPERIENCE.md: D9 i arkitekturen, alle har `status: final` (løst 2026-12-10)
 - [ ] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): arkitekturen bekrefter eller endrer stiene i EXPERIENCE.md (UQ-1, før E02)
 - [ ] 2026-12-09 [ux-spesifikasjon](994-2026-12-09-20-46-31-ux-spesifikasjon.md): raden for OQ-2 i PRD-en får «Avgjort i UX-5» når PRD-en godkjennes (UQ-3)
+- [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): David Chen, Hatem M Eldebsy og Emelie Klingstrøm Johansen fyller inn linjen sin i `.docs/planning-artifacts/godkjenning.md`. Ingen appkode før det
+- [ ] 2026-12-10 [sprintplan](993-2026-12-10-10-56-33-sprintplan.md): OQ-6, resten: innholdet i `mock-svar/eksempel.json` (E01, frist 12. desember)
