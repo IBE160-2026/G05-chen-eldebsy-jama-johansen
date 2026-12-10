@@ -46,7 +46,7 @@ Testene ble skrevet først og sett røde: `utkast.test.js` fant ikke `public/js/
 |---|---|---|
 | FR-34 Utkast i rekkefølge | `utkast.test.js`, `utkast.spec.js` | Forslag 3 og 1 huket av gir forslag 1 + forslag 3, både i `lagUtkast()` og i nettleseren |
 | FR-34 Ingen ny tekst | `utkast.test.js` | Utkastet minus teksten i de valgte forslagene er tomt. Ingen linjeskift og ingen doble mellomrom |
-| FR-34 Ikke lagret | `utkast.spec.js` | Etter ny åpning er ingen bokser huket av, utkastet viser teksten for ingen valgt, og `localStorage` og `sessionStorage` er tomme. Serveren får ingen forespørsel om avhuking |
+| FR-34 Ikke lagret | `utkast.spec.js` | Etter ny åpning er ingen bokser huket av, utkastet viser teksten for ingen valgt, og `localStorage` og `sessionStorage` er tomme. Avhukingen sender ingenting til serveren (lest i `analyse.js`, ikke testet) |
 | FR-34 Ingen valgt | `utkast.spec.js` | «Huk av minst ett forslag for å lage et utkast.» og `aria-disabled="true"`. Et trykk kopierer ingenting og sier teksten i statusregionen |
 | FR-35 Kopier | `utkast.spec.js` | Utklippstavlen har forslag 1 og 3. Knappen og statusregionen viser «Kopiert!» (M13a), og knappen går tilbake til «Kopier utkast» |
 | FR-35 Feil | `utkast.spec.js` | En utklippstavle som avviser, gir M13b, og utkastteksten er markert |
