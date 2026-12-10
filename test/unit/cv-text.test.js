@@ -64,7 +64,8 @@ for (const nr of SETT) {
     const fasit = lesMockSvar(`sett-${nr}`);
     assert.equal(svar.eksempelsvar, false);
     assert.equal(svar.stillingstittel, fasit.stillingstittel);
-    assert.deepEqual(svar.krav, fasit.krav);
+    // Alle sitatene i mock-svaret står i PDF-teksten, så ingen blir fjernet av sitatsjekken (FR-25, 4-1).
+    assert.deepEqual(svar.krav, fasit.krav.map((k) => ({ ...k, sitatIkkeBekreftet: false })));
   });
 }
 
