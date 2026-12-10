@@ -35,3 +35,5 @@
 - [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 2-2 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 må regne ut `match_score` (69 %) for eksempelanalysen i `lib/seed.js`. Til nå er den `null`
 - [ ] 2026-12-10 [story-2-2-testbruker-og-kryptering](987-2026-12-10-13-52-51-story-2-2-testbruker-og-kryptering.md): 4-1 og 6-1 utvider svaret fra `GET /api/analyser/:id` (`antall`, `sitatIkkeBekreftet`) og legger sletting til i `lib/analyses.js`
+- [ ] 2026-12-10 [story-3-1-cv-som-pdf-eller-txt](986-2026-12-10-14-00-01-story-3-1-cv-som-pdf-eller-txt.md): 3-1 står i review og trenger gjennomgang før den settes til done
+- [ ] 2026-12-10 [story-3-1-cv-som-pdf-eller-txt](986-2026-12-10-14-00-01-story-3-1-cv-som-pdf-eller-txt.md): 3-2 må bruke `hentCvTekst` og `MAKS_FILSTORRELSE` i ruten (multer `memoryStorage`, 413) og gjøre filnavnet om fra latin1 til UTF-8
