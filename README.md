@@ -137,6 +137,9 @@ Vil du bruke Claude, kopierer du `.env.example` til `.env` og fyller inn `ANTHRO
 npm test                            # node:test: logikk og API, database i minnet
 npx playwright install chromium     # én gang, laster ned nettleseren
 npm run test:e2e                    # Playwright: appen i nettleseren, i demomodus
+npm run skjermbilder                # skjermbilder av alle sider i docs/skjermbilder/ (ikke en del av test:e2e)
 ```
 
 Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel og `KI_KLIENT=stub`: en treg stub i stedet for Claude, som også kan gi en KI-feil. Stubben godtas bare med `NODE_ENV=test`, så ingen KI-kall går ut på nettet. Node-testene bruker stubber som svarer feil, kaster feil eller er for trege (falske tidtakere). GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`). `testdata/` sjekkes alltid ut med LF (`.gitattributes`), også på Windows med `core.autocrlf=true`.
+
+**Tilgjengelighet (story 7-1, NFR-21, NFR-22):** `test/e2e/tilgjengelighet.spec.js` kjører axe (`@axe-core/playwright`, WCAG 2.1 A og AA og `heading-order`) på alle seks sider og tilstandene deres i 1280 og 360 px: venting, feil i felt, M6, M7, M8, eksempelsvar, «Fant ikke analysen», tom historikk og dialogene D1–D3. Testene sjekker også at hver side har én `h1`, at ingenting ruller vannrett på 360 px, at knapper, menylenker og avkrysningsbokser er minst 44 × 44 px, at feltene har synlige etiketter og koblede feilmeldinger, at statusmeldinger står i `role="status"`, og at menyen blir «☰ Meny» under 600 px (uten JavaScript vises lenkene). Sidene og tilstandene står i `test/e2e/hjelpere.js`. `npm run skjermbilder` bruker den samme lista og lagrer PNG i 1280, 375 og 360 px i `docs/skjermbilder/` (se [docs/skjermbilder/README.md](docs/skjermbilder/README.md)).
