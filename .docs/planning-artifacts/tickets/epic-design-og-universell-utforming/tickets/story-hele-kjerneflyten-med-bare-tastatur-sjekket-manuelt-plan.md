@@ -103,6 +103,16 @@ context:
 - Synlig fokus måles med `getComputedStyle` på det fokuserte elementet: `outline-style` ikke `none` og `outline-width` over 0, eller en `box-shadow`.
 - Tastaturtesten kjører på 1280 px. Menyen på 360 px er testet i 7-1.
 
+## Observasjoner til sammenligningen med mockupen
+
+Fra code review 6-1 og 7-1 (2026-12-11, A2): sammenligningen blir i 7-2 og gjøres av et gruppemedlem. Dette er KI-ens observasjoner til hjelp, ikke selve sammenligningen. Claude tok bilder av mockupen (`mockups/kjerneflyt.html`) for «Analysehistorikk» og «Ny analyse» i 1280 og 360 px og sammenlignet dem med `docs/skjermbilder/`:
+
+- Oppsett, rekkefølge, tekster, knapper og «☰ Meny» stemmer på begge skjermene.
+- På 360 px går «Slett» i historikken over hele bredden av blokken. I mockupen er den en liten knapp. DESIGN.md sier bare at hver rad blir en blokk.
+- `historikk-*.png` viser fire like analyser («Sommerutvikler – web», 69 %), fordi andre tester har laget analyser for testbrukeren. Mockupen viser ulike titler, også «Uten tittel». Et nytt bilde med ulike analyser viser mer.
+- Radioknappene for tone er mindre enn i mockupen. Trykkflaten er likevel minst 44 px med etiketten (testet i 7-1).
+- `logg-inn-feil-*.png` (fra R11) er tatt på Windows, de andre bildene på Mac, så skriften er litt ulik.
+
 ## Verification
 
 **Commands:**
