@@ -54,3 +54,15 @@ Testene ble skrevet først og sett røde: `utkast.test.js` fant ikke `public/js/
 | Verify i storyen | `utkast.spec.js` og skjermbilde på 360 px | Forslag 1 og 3 i sett 1, «Kopier utkast», og teksten i utklippstavlen er forslag 1 og 3 i rekkefølge |
 
 `npm test`: 359 av 359 grønne. Playwright: 51 av 51 grønne (i sky-økten med den forhåndsinstallerte Chromium via en lokal innpakning av `playwright.config.js`, som ikke ligger i repoet). En axe-sjekk (WCAG 2.1 AA) av resultatsiden med to forslag huket av fant ingen brudd på 1100 px eller 360 px, og siden ruller ikke vannrett på 360 px. Storyen gjelder ikke Docker.
+
+## Code Review
+
+### 2026-12-11
+
+Code review E05 (Mahad, bmad-code-review): 5 må avgjøres, 6 skal rettes, 1 utsatt og 13 avvist for hele epicen. Alt står i [code-review-E05-2026-12-11.md](../../../../implementation-artifacts/code-review-E05-2026-12-11.md). Her er funnene for 5-2:
+
+- [ ] [Review][Decision] A1 Et eksempelsvar kan bli til et utkast om en annen person. Anbefalt: (a) M11 også over brevforslagene
+- [ ] [Review][Decision] A5 Utkastet er KI-tekst uten KI-merking. Anbefalt: (a) «Bare teksten i forslagene fra KI som du har huket av.»
+- [ ] [Review][Patch] R1 «Kopiert!» kan bli stående på knappen [public/js/analyse.js:192-221]
+- [ ] [Review][Patch] R2 Ingen test for at avhukingen ikke sender noe til serveren [test/e2e/utkast.spec.js]
+- [x] [Review][Defer] U1 KI-loggens «Vår vurdering» for 5-1 og 5-2 er skrevet av KI [docs/ki-bruk-og-kvalitetssikring.md]. Utsatt: bare David kan skrive sin egen vurdering

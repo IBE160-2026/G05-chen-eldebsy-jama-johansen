@@ -63,3 +63,17 @@ Testene ble skrevet først og sett røde: node-testene feilet fordi `ryddBrevfor
 | Ikke endret | `git diff` | Brevforslagene kommer fortsatt fra samme KI-kall. Prompten, skjemaet og PRD-en er ikke endret |
 
 `npm test`: 353 av 353 grønne. Playwright: 46 av 46 grønne (i sky-økten med den forhåndsinstallerte Chromium via en lokal innpakning av `playwright.config.js`, som ikke ligger i repoet). En axe-sjekk (WCAG 2.1 AA) av resultatsiden fant ingen brudd på 1100 px eller 360 px, og siden ruller ikke vannrett på 360 px. Storyen gjelder ikke Docker.
+
+## Code Review
+
+### 2026-12-11
+
+Code review E05 (Mahad, bmad-code-review): 5 må avgjøres, 6 skal rettes, 1 utsatt og 13 avvist for hele epicen. Alt står i [code-review-E05-2026-12-11.md](../../../../implementation-artifacts/code-review-E05-2026-12-11.md). Her er funnene for 5-1:
+
+- [ ] [Review][Decision] A2 Et delvis krav kan stå uten formuleringsforslag, og README lover at det alltid har ett. Anbefalt: (a) en fast tekst fra appen i stedet for KI-boksen
+- [ ] [Review][Decision] A3 «Bygger på krav» viser krav som mangler. Anbefalt: (b) ryddingen fjerner forslaget hvis det bygger på et krav som mangler
+- [ ] [Review][Decision] A4 Ingen tom-tilstand ved 0 brevforslag. Anbefalt: (a) ny meldingstekst, og utkastet skjules
+- [ ] [Review][Patch] R3 Tonen for sett 2, 4 og 5 er ikke testet gjennom analyze() [test/unit/brevforslag.test.js]
+- [ ] [Review][Patch] R4 Samme kravnummer to ganger eller feil rekkefølge i «Bygger på krav» [lib/analyze.js:66]
+- [ ] [Review][Patch] R5 Ingen test for at KI-tekst vises som tekst [public/js/analyse.js:110]
+- [ ] [Review][Patch] R6 Planen peker på feil testfil og nevner en nettlesertest som ikke finnes [denne fila]
