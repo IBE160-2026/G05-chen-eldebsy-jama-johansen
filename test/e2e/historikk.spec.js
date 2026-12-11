@@ -179,6 +179,22 @@ test('R1: feiler hentingen av antallet i «Dine data», vises feilen, og D2 åpn
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
+test('R2: feiler slettingen i «Dine data», vises feilen, og fokus går tilbake til «Slett alle analyser»', async ({ page }) => {
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await page.goto('/personvern');
+  const slettAlle = page.getByRole('region', { name: 'Dine data' }).getByRole('button', { name: 'Slett alle analyser' });
+  await expect(slettAlle).toBeVisible();
+
+  await page.route('**/api/analyser', (route) => (route.request().method() === 'DELETE'
+    ? route.fulfill({ status: 500, json: { feil: { kode: 'intern_feil', melding: 'Testfeil fra serveren.' } } })
+    : route.continue()));
+  await slettAlle.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Testfeil fra serveren.');
+  await expect(slettAlle).toBeFocused();
+});
+
 test('Verify, FR-37: testbrukeren åpner eksempelanalysen fra historikken uten at noe slettes', async ({ page }) => {
   // Slettingen i Verify er testet med en ny bruker over, og med testbrukeren mot en egen server i planfila,
   // fordi de andre testfilene bruker testbrukerens eksempelanalyse samtidig.
