@@ -8,7 +8,7 @@ test('FR-5: testbrukeren fra README logger inn og har eksempelanalysen av sett 1
   await page.getByRole('button', { name: 'Logg inn' }).click();
   await expect(page).toHaveURL(/\/ny-analyse$/);
 
-  // Historikksiden kommer i 6-1. Til da sjekkes analysen via API-et med samme cookie.
+  // Analysen sjekkes via API-et med samme cookie. Historikksiden er testet i historikk.spec.js (6-1).
   const svar = await page.request.get('/api/analyser');
   expect(svar.status()).toBe(200);
   const analyser = await svar.json();
