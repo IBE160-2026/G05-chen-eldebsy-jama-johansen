@@ -3,7 +3,7 @@ title: "Evalueringen viser at analysen treffer fasiten"
 type: feature
 ticket: 3
 created: '2026-12-11'
-status: built
+status: in-progress
 assignee: "David Chen"
 baseline_revision: '82d9b7b4aab5926ce7c26820384f03938159f56b'
 route: full
