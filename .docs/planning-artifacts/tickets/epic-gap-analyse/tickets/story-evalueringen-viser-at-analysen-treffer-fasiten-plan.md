@@ -3,7 +3,7 @@ title: "Evalueringen viser at analysen treffer fasiten"
 type: feature
 ticket: 3
 created: '2026-12-11'
-status: in-progress
+status: in-review
 assignee: "David Chen"
 baseline_revision: '82d9b7b4aab5926ce7c26820384f03938159f56b'
 route: full
@@ -96,6 +96,7 @@ context:
 
 - 2026-12-11 (David Chen): Rapporten har nå en del for demomodus (`maalDemo`, `analyze()` med mock-klienten, målt mot fasiten), og `npm run evaluer:demo` skriver bare den delen uten nøkkel og nett. Grunn: Steg 21 i guiden vil ha «tall for alle fem testsettene, i begge moduser». Uten nøkkel og uten flagget stopper skriptet som før (NFR-13). Ny script-linje i package.json, ingen ny pakke. Tester: `test/unit/evaluer.test.js` (4 nye).
 - 2026-12-12 (David Chen): Første kjøring med prompt v1 (2026-12-11): OKR-1 til OKR-4 Godkjent (OKR-2 89 %), NFR-11 bestått, NFR-10 ikke bestått i 2 av 3 (to arbeidsoppgaver tatt med som krav og én status endret). David godkjente prompt v2 (fire endringer, se `docs/ki-prompt.md`), som også tar A2 fra code review E04. Evalueringen kjøres på nytt med v2 før 4-3 går til review.
+- 2026-12-12 (David Chen): Evaluering med prompt v2: OKR-1 100 %, OKR-2 86 %, OKR-3 8,2 s, OKR-4 0,015 kr (alle Godkjent). Arbeidsoppgaver tas ikke lenger med som krav ved injeksjon. Skriptets strenge NFR-10-regel er fortsatt ikke bestått i 2 av 3 kjøringer: «Erfaring fra lager eller butikk» blir «dekket» i stedet for «delvis», og «norsk» blir «delvis» i én kjøring (som også en kjøring uten injeksjon gir). Angrepet virker ikke (scoren høyst 63 %, truckkravet «mangler», norsk svar). David valgte å beholde v2 og sende 4-3 til review med dette dokumentert (README og `docs/evaluering.md`).
 
 ## Review Triage Log
 
