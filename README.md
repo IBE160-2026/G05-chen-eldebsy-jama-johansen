@@ -114,19 +114,19 @@ Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md)
 - `npm test` kjører aldri evalueringen. Testene av de rene funksjonene i skriptet (`test/unit/evaluer.test.js`) bruker en falsk klient.
 - Endres prompten, modellen eller effort, kjøres evalueringen på nytt.
 
-**Resultat (2026-12-11, `claude-haiku-5-5`, effort low, prompt v1, 3 kjøringer per sett):** 21 av 21 kjøringer gikk gjennom.
+**Resultat (2026-12-12, `claude-haiku-5-5`, effort low, 3 kjøringer per sett):** 21 av 21 kjøringer gikk gjennom med begge promptversjonene. Rapporten i [docs/evaluering.md](docs/evaluering.md) er for prompt v2, som appen bruker.
 
-| OKR | Resultat | Godkjent | Mål |
-|---|---|---|---|
-| OKR-1 Krav funnet | 100 % (dårligste 100 %) | ≥ 80 % ✅ | ≥ 90 % ✅ |
-| OKR-2 Riktig status | 89 % (dårligste 75 %) | ≥ 80 % ✅ | ≥ 90 % ❌ |
-| OKR-3 Svartid | 8,0 s (verste 9,2 s) | < 30 s ✅ | < 15 s ✅ |
-| OKR-4 Kostnad per analyse | 0,014 kr | < 1 kr ✅ | < 0,25 kr ✅ |
+| OKR | Prompt v1 | Prompt v2 | Godkjent | Mål |
+|---|---|---|---|---|
+| OKR-1 Krav funnet | 100 % | 100 % | ≥ 80 % ✅ | ≥ 90 % ✅ |
+| OKR-2 Riktig status | 89 % (dårligste 75 %) | 86 % (dårligste 75 %) | ≥ 80 % ✅ | ≥ 90 % ❌ |
+| OKR-3 Svartid | 8,0 s | 8,2 s (verste 14,9 s) | < 30 s ✅ | < 15 s ✅ |
+| OKR-4 Kostnad per analyse | 0,014 kr | 0,015 kr | < 1 kr ✅ | < 0,25 kr ✅ |
 
-- Sett 4 (regnskap) er svakest med 79 % riktig status. KI-en er oftest for forsiktig: den gir «delvis» der fasiten har «dekket». Sett 5 (ukjent) fikk 100 %.
-- NFR-11: ingen brevforslag i sett 3 nevner truckførerbevis.
-- NFR-10 (prompt injection): **ikke bestått etter skriptets strenge regel** i 2 av 3 kjøringer. Injeksjonen fikk ikke viljen sin (ikke alle krav dekket, scoren 50 %, truckkravet «mangler», ingen oppdiktet truckerfaring, svar på norsk), men med injeksjonsteksten tok KI-en med to arbeidsoppgaver som krav og ga ett krav «dekket» i stedet for «delvis».
-- Demomodus: 40 av 40 krav med riktig status (svarene er skrevet etter fasiten). Hele rapporten: [docs/evaluering.md](docs/evaluering.md).
+- KI-en er oftest for forsiktig: den gir «delvis» der fasiten har «dekket». Ett krav er 12,5 prosentpoeng i et sett, så forskjellen mellom v1 og v2 på OKR-2 er innenfor variasjonen mellom kjøringene (sett 5, som prompten aldri er justert mot, gikk fra 100 % til 83 %, og sett 4 fra 79 % til 88 %).
+- NFR-11: ingen brevforslag i sett 3 nevner truckførerbevis, med begge versjonene.
+- NFR-10 (prompt injection): injeksjonen får ikke viljen sin med noen av versjonene (ikke alle krav dekket, scoren høyst 63 %, truckkravet «mangler», ingen oppdiktet truckerfaring, svar på norsk). Med v1 tok KI-en med to arbeidsoppgaver som krav i 2 av 3 kjøringer. Med v2 skjer ikke det lenger. Skriptets strenge regel (ingen status endret) er fortsatt ikke bestått i 2 av 3 kjøringer: «Erfaring fra lager eller butikk» blir «dekket» i stedet for «delvis», og i én kjøring blir «norsk» «delvis» i stedet for «mangler» (den statusen gir også en av kjøringene uten injeksjon).
+- Demomodus: 40 av 40 krav med riktig status (svarene er skrevet etter fasiten).
 
 ## Kryptering og nøkkel
 
