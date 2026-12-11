@@ -130,6 +130,7 @@ prøver mange adresser, kan fortsatt gjette seg til det. Det kan bare hindres me
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-09 | Første versjon: UX-1 til UX-9 | Mahad Jama |
+| 2026-12-11 | Nye meldingstekster i EXPERIENCE.md, som hører til UX-8: M20 «KI-en ga ikke noe forslag for dette kravet.» og M21 «Ingen brevforslag for denne analysen.». M11 står også over brevforslagene i et eksempelsvar, og hjelpeteksten under «Utkast» er «Bare teksten i forslagene fra KI som du har huket av.». Fra code review E05 (A1, A2, A4, A5 og G1) | Mahad Jama |
 
 ## Godkjent av
 

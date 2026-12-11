@@ -711,8 +711,8 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-10 | 1.2.0 | Krav fra faglærers guide, steg 13–20 (PRD 1.10). Endret: AD-10 (`docs/ki-prompt.md` og KI-kode bare i `lib/`), AD-6 (ugyldig nøkkel stopper oppstarten med en tydelig melding, og et felt som ikke kan dekrypteres gir ikke krasj), AD-7 (utløpte sesjoner slettes automatisk og innloggingssperre for FR-8 i stedet for «ikke i v1»), AD-11 (skadet PDF og filnavn med æøå), API-tabellen (`429`), mappelista (`docs/ki-prompt.md`, `docs/tilgjengelighet.md`, `docs/skjermbilder/`) og testtabellen |
 | 2026-12-10 | 1.2.1 | AD-12: unntak for linjen om feil ved dekryptering (analyse-id og feltnavn), så AD-12 og AD-6 sier det samme. Godkjent av Mahad i story 2-2 |
 | 2026-12-11 | 1.2.2 | API-tabellen: `POST /api/analyser` har også `400 ugyldig_tone` og `400 ugyldig_foresporsel` fra story 3-3 og fra multer, og M4 når annonsen er over multers grense. Funnet i code review E03 (R7) |
-| 2026-12-11 | 1.2.4 | AD-3: et brevforslag som bygger på minst ett krav som mangler, fjernes (før: bare når alle kravene manglet), og kravnumrene blir unike og sortert. PRD 1.11.0 (FR-33). Avgjort av Mahad i code review E05 (A3, R4) |
 | 2026-12-11 | 1.2.3 | AD-11 rettet etter koden: feil fra en skadet PDF logges ikke, og filnavnet vises, lagres og logges ikke, fordi det kan inneholde brukerens navn (NFR-3). Avgjort av Mahad i code review E03 (A2) |
+| 2026-12-11 | 1.2.4 | AD-3: et brevforslag som bygger på minst ett krav som mangler, fjernes (før: bare når alle kravene manglet), og kravnumrene blir unike og sortert. PRD 1.11.0 (FR-33). Avgjort av Mahad i code review E05 (A3, R4) |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 
 ## Godkjent av
