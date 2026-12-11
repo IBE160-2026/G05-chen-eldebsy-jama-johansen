@@ -94,6 +94,20 @@ test('FR-35, M13b: kopiering som feiler gir M13b, og utkastteksten blir markert'
   await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeVisible();
 });
 
+test('FR-34 (R2): avhuking, utkast og «Kopier utkast» sender ingenting til serveren', async ({ page }) => {
+  await apneEksempel(page);
+  const foresporsler = [];
+  page.on('request', (req) => foresporsler.push(`${req.method()} ${new URL(req.url()).pathname}`));
+
+  await avkrysning(page, 1).check();
+  await avkrysning(page, 3).check();
+  await avkrysning(page, 1).uncheck();
+  await kopier(page).click();
+  await expect(page.getByRole('button', { name: 'Kopiert!' })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(foresporsler).toEqual([]);
+});
+
 /** Utklippstavle som lykkes til testen setter window.kopiFeiler = true. */
 async function styrtUtklippstavle(page) {
   await page.addInitScript(() => {
