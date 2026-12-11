@@ -198,8 +198,16 @@ test('FR-40: «Ny analyse» i demomodus sier at ingenting sendes ut', async (t) 
   assert.ok(!html.includes(TEKST_CLAUDE));
   assert.ok(!html.includes('<!--ANTHROPIC-TEKST-->'), 'plassholderen står igjen');
   // Infoboksen står inne i skjemaet, etter CV-delen (EXPERIENCE.md, Skjema på «Ny analyse»).
-  assert.ok(html.indexOf('id="cv"') < html.indexOf('Hvor teksten din går'));
-  assert.ok(html.indexOf('Hvor teksten din går') < html.indexOf('</form>'));
+  // Alle tre må finnes, ellers gir indexOf -1 og rekkefølgen blir grønn uansett (R4, code review E06 6-2).
+  const cvFelt = html.indexOf('id="cv"');
+  const infoboks = html.indexOf('Hvor teksten din går');
+  const skjemaSlutt = html.indexOf('</form>');
+  assert.ok(cvFelt > -1, 'CV-feltet mangler');
+  assert.ok(cvFelt < infoboks, 'infoboksen står ikke etter CV-feltet');
+  assert.ok(infoboks < skjemaSlutt, 'infoboksen står ikke inne i skjemaet');
+  // Skjermlesere leser teksten når «Analyser» får fokus (R3, code review E06 6-2, EXPERIENCE.md).
+  assert.match(html, /<div class="infoboks" id="hvor-teksten-gar">/);
+  assert.match(html, /<button[^>]*type="submit"[^>]*aria-describedby="hvor-teksten-gar"/);
 });
 
 test('FR-40: «Ny analyse» i Claude-modus sier at CV og annonse sendes til Anthropic', async (t) => {
@@ -212,6 +220,12 @@ test('FR-40: «Ny analyse» i Claude-modus sier at CV og annonse sendes til Anth
   assert.ok(!html.includes(TEKST_DEMO));
   assert.ok(!html.includes('<!--ANTHROPIC-TEKST-->'), 'plassholderen står igjen');
 });
+
+const UKRYPTERT = 'Ukryptert lagres e-postadressen, når kontoen og hver analyse ble laget, tonen, match-scoren, '
+  + 'om analysen er et eksempelsvar, når du logget inn og sist var aktiv, og teknisk informasjon om hver analyse: '
+  + 'modell, promptversjon, svartid, antall tokens og om CV-en ble kortet ned.';
+const SLIK_SLETTER_DU = 'Når du er logget inn, finner du «Dine data» nederst på denne siden. '
+  + 'Der kan du slette alle analysene eller hele kontoen.';
 
 const PERSONVERN_AVSNITT = [
   'Hva vi lagrer',
@@ -235,10 +249,15 @@ test('FR-41: personvernsiden har de seks avsnittene med h2, i riktig rekkefølge
   }
   // Det FR-41 krever at siden sier.
   assert.ok(html.includes('Selve CV-filen lagres ikke.'));
-  assert.ok(html.includes('CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.'));
+  // Alt som krypteres, også stillingstittelen, og det som lagres ukryptert (R1, code review E06 6-2).
+  assert.ok(html.includes('Stillingstittelen, CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.'));
+  assert.ok(html.includes('for hver analyse: stillingstittelen, teksten fra CV-en, annonsen og resultatet.'));
+  assert.ok(html.includes(UKRYPTERT));
   assert.ok(html.includes('Med Claude sendes CV-en og annonsen til Anthropic for analyse.'));
   assert.ok(html.includes('Dataene ligger til du sletter dem selv.'));
-  assert.ok(html.includes('kan du også slette hele kontoen'));
+  // Utlogget finnes ikke «Dine data», så teksten sier at boksen er der når du er logget inn (R2, code review E06 6-2).
+  assert.ok(html.includes(SLIK_SLETTER_DU));
+  assert.ok(!html.includes('«Dine data» nedenfor'));
   assert.ok(html.includes('Mister appen krypteringsnøkkelen, kan dataene ikke leses igjen.'));
 });
 
@@ -251,4 +270,5 @@ test('FR-41: på personvernsiden står «Dine data» etter de seks avsnittene n�
   const sisteAvsnitt = html.indexOf('Hvis nøkkelen går tapt');
   assert.ok(sisteAvsnitt > -1, 'avsnittet om nøkkelen mangler');
   assert.ok(sisteAvsnitt < html.indexOf('id="dine-data"'));
+  assert.ok(html.includes(SLIK_SLETTER_DU), 'teksten om sletting er lik for innloggede');
 });

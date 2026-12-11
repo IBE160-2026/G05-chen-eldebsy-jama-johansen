@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Personvern – CV-assistenten</title>
     <link rel="stylesheet" href="/css/app.css">
+    <script type="module" src="/js/felles/meny.js"></script>
     <script type="module" src="/js/felles/logg-ut.js"></script>
     <script type="module" src="/js/personvern.js"></script>
   </head>
@@ -23,11 +24,12 @@
       <h1>Personvern</h1>
       <section aria-labelledby="hva-vi-lagrer">
         <h2 id="hva-vi-lagrer">Hva vi lagrer</h2>
-        <p>E-postadressen din, passordet som en hash (ikke i klartekst), og for hver analyse: teksten fra CV-en, annonsen og resultatet. Selve CV-filen lagres ikke.</p>
+        <p>E-postadressen din, passordet som en hash (ikke i klartekst), og for hver analyse: stillingstittelen, teksten fra CV-en, annonsen og resultatet. Selve CV-filen lagres ikke.</p>
+        <p>Ukryptert lagres e-postadressen, når kontoen og hver analyse ble laget, tonen, match-scoren, om analysen er et eksempelsvar, når du logget inn og sist var aktiv, og teknisk informasjon om hver analyse: modell, promptversjon, svartid, antall tokens og om CV-en ble kortet ned.</p>
       </section>
       <section aria-labelledby="kryptert-lagring">
         <h2 id="kryptert-lagring">Kryptert lagring</h2>
-        <p>CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.</p>
+        <p>Stillingstittelen, CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.</p>
       </section>
       <section aria-labelledby="hvem-ser">
         <h2 id="hvem-ser">Hvem som ser teksten</h2>
@@ -39,7 +41,7 @@
       </section>
       <section aria-labelledby="slik-sletter-du">
         <h2 id="slik-sletter-du">Slik sletter du</h2>
-        <p>Slett én analyse eller alle i analysehistorikken. Under «Dine data» nedenfor kan du også slette hele kontoen.</p>
+        <p>Slett én analyse eller alle i analysehistorikken. Når du er logget inn, finner du «Dine data» nederst på denne siden. Der kan du slette alle analysene eller hele kontoen.</p>
       </section>
       <section aria-labelledby="nokkelen">
         <h2 id="nokkelen">Hvis nøkkelen går tapt</h2>

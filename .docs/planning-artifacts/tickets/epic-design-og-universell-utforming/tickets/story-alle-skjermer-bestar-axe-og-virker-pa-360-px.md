@@ -22,7 +22,7 @@ risk: medium
 
 **Brukerhistorie:** Som bruker med skjermleser eller mobil vil jeg at alle skjermene virker for meg, så jeg kan bruke appen som andre.
 
-Playwright kjører axe på alle seks sider og tilstandene deres, sjekker 360 px, etiketter, feil i felt, statusmeldinger og trykkflater, og tar skjermbilder i 1280 og 360 px. Avvik fra DESIGN.md rettes.
+Playwright kjører axe på alle seks sider og tilstandene deres, sjekker 360 px, etiketter, feil i felt, statusmeldinger og trykkflater, og tar skjermbilder i 1280, 375 og 360 px. Avvik fra DESIGN.md rettes.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ Playwright kjører axe på alle seks sider og tilstandene deres, sjekker 360 px,
 - **NFR-21 — Feil i felt:** Hvert felt med feil skal ha `aria-invalid="true"` og `aria-describedby` som peker på feilmeldingen.
 - **NFR-21 — Statusmeldinger:** Venting, kopiering, filter og sletting skal stå i en region med `role="status"`, og feilboksen skal ha `role="alert"`.
 - **UX — Trykkflater:** Knapper, menylenker og avkrysningsbokser skal ha en trykkflate på minst 44 × 44 px på 360 px.
-- **UX — Skjermbilder:** Playwright skal lagre skjermbilder av alle sider og tilstander i 1280 og 360 px i `docs/skjermbilder/`. Sammenligningen med mockup og wireframe gjøres i 7-2.
+- **UX — Skjermbilder:** Playwright skal lagre skjermbilder av alle sider og tilstander i 1280, 375 og 360 px i `docs/skjermbilder/`. Sammenligningen med mockup og wireframe gjøres i 7-2.
 
 ## Invariants & Boundaries
 
@@ -53,7 +53,7 @@ Playwright kjører axe på alle seks sider og tilstandene deres, sjekker 360 px,
 | NFR-21 | Send skjemaene med feil | Feltet har `aria-invalid` og `aria-describedby` til meldingen | Playwright |
 | NFR-21 | Kopier, filtrer og slett | Meldingen står i `role="status"` | Playwright |
 | UX | Knapper og avkrysningsbokser på 360 px | Minst 44 × 44 px | Playwright |
-| UX | Skjermbildetesten | Ett bilde per side og tilstand i 1280 og 360 px i `docs/skjermbilder/` | Playwright |
+| UX | Skjermbildetesten | Ett bilde per side og tilstand i 1280, 375 og 360 px i `docs/skjermbilder/` | Playwright |
 
 Verify: Kjør `npm run test:e2e`: axe-testene og 360 px-testene er grønne for alle skjermer og tilstander.
 
@@ -69,3 +69,4 @@ Verify: Kjør `npm run test:e2e`: axe-testene og 360 px-testene er grønne for a
 
 - Decision: 2026-12-10 — Alle storyene som lager eller endrer en skjerm, står nå direkte i `after`, fordi kjeden ikke lenger er én rekke (parallell sprintplan).
 - Decision: 2026-12-10 — Krav fra faglærers guide, steg 19 og 20: skjermbilder, overskrifter, etiketter, feil koblet til feltet, statusmeldinger og trykkflater.
+- Decision: 2026-12-11 — Skjermbildene lagres også i 375 px, som er guidens bredde (steg 19). Rulling og trykkflater testes fortsatt på 360 px (NFR-22). Avgjort av David.

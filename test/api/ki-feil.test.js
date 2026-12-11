@@ -80,6 +80,12 @@ test('FR-28: feil struktur to ganger gir 502 ki_ugyldig_svar med M8, 2 kall og i
   assert.equal(aiClient.kall.length, 2);
   assert.equal(antallAnalyser(app), 0);
   ingenCvILoggen(app);
+  // Loggen sier hvorfor og hvor mange tokens som ble brukt, uten innhold (R2 og R3, code review E04).
+  const kiLinje = app.logLines.map((l) => JSON.parse(l)).find((l) => l.feilkode === 'ki_ugyldig_svar');
+  assert.deepEqual(
+    { arsak: kiLinje.arsak, tokensInn: kiLinje.tokensInn, tokensUt: kiLinje.tokensUt },
+    { arsak: 'skjema', tokensInn: 2000, tokensUt: 1000 },
+  );
 });
 
 test('FR-29 og NFR-13: autentiseringsfeil gir 502 ki_feil med M6, 1 kall, ingen analyse og ikke mock-svaret', async (t) => {

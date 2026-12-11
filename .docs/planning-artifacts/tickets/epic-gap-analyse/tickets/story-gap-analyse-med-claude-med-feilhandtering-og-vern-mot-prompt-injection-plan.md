@@ -1,7 +1,7 @@
 ---
 title: "Gap-analyse med Claude, med feilhåndtering og vern mot prompt injection"
 ticket: 2
-status: in-review
+status: done
 assignee: "Mahad H Jama"
 ---
 

@@ -93,8 +93,23 @@ Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjenn
 - Feil gir en melding øverst i skjemaet med «Prøv igjen», og alt du fylte inn, står igjen. Ingen analyse lagres, og appen viser aldri et eksempelsvar i stedet.
   - Passer svaret ikke til skjemaet, prøver appen én gang til. Feiler det igjen, vises «Svaret fra KI-en kunne ikke leses …».
   - Feil nøkkel, nådd beløpsgrense eller manglende nett gir «Analysen kunne ikke gjøres nå …», uten nytt forsøk.
-  - Etter 60 sekunder avbrytes kallet, og appen viser «Analysen tok for lang tid …».
-- Hver analyse lagrer modell, promptversjon, svartid og tokens, uten innhold. Loggen får bare feilkode, feiltype og HTTP-status, aldri prompt, svar eller feilmeldingen fra Anthropic.
+  - Etter 60 sekunder avbrytes analysen, også om det nye forsøket pågår. Appen viser da «Analysen tok for lang tid …».
+- Hver analyse lagrer modell, promptversjon, svartid og tokens, uten innhold. Ved KI-feil får loggen bare feilkode, feiltype, HTTP-status, årsaken til M8 og tokens, aldri prompt, svar eller feilmeldingen fra Anthropic.
+
+## Evaluering mot fasiten
+
+`npm run evaluer` (`scripts/evaluer.js`) måler gap-analysen med Claude mot fasitene i `testdata/` og skriver resultatet til [docs/evaluering.md](docs/evaluering.md). **Den gjør ekte kall til Anthropic og koster penger**: 21 analyser, anslått rundt 0,5 kr i alt med Haiku 5.5. Bruk en nøkkel med beløpsgrense.
+
+- Krever `ANTHROPIC_API_KEY` i `.env`. Uten nøkkel stopper skriptet med en melding og exit-kode 1. Det bytter aldri til demomodus, og ingen rapport skrives.
+- Kjører `analyze()` fra `lib/` med samme prompt, modell og effort som appen, tre ganger per sett for sett 1–5, etter hverandre. Sett 5 er «ukjent» (prompten justeres aldri mot det) og vises for seg.
+- KI-kravene pares med fasitkravene på ordlikhet, og rapporten viser alle parene, så gruppa kan sjekke dem.
+- Rapporten viser krav funnet (OKR-1) og riktig status (OKR-2) med snitt og dårligste kjøring, fordelingen dekket/delvis/mangler mot fasiten, svartid (OKR-3) og kostnad i kroner (OKR-4), med prisen og kursen som er brukt. Den sier fra om noe brevforslag i sett 3 nevner truckførerbevis (NFR-11).
+- Filene i `test/fixtures/injection/` kjøres tre ganger med og tre ganger uten injeksjonsblokkene. Statusene skal være de samme, ikke alle krav «dekket», scoren under 100 og truckkravet ikke «dekket» (NFR-10).
+- Rapporten og konsollen viser bare krav, statuser og tall, aldri CV-tekst, sitater eller brevforslag.
+- `npm test` kjører aldri evalueringen. Testene av de rene funksjonene i skriptet (`test/unit/evaluer.test.js`) bruker en falsk klient.
+- Endres prompten, modellen eller effort, kjøres evalueringen på nytt.
+
+**Resultat:** ikke kjørt ennå. Sammendraget kommer her når evalueringen er kjørt.
 
 ## Kryptering og nøkkel
 
@@ -123,6 +138,11 @@ Vil du bruke Claude, kopierer du `.env.example` til `.env` og fyller inn `ANTHRO
 npm test                            # node:test: logikk og API, database i minnet
 npx playwright install chromium     # én gang, laster ned nettleseren
 npm run test:e2e                    # Playwright: appen i nettleseren, i demomodus
+npm run skjermbilder                # skjermbilder av alle sider i docs/skjermbilder/ (ikke en del av test:e2e)
 ```
 
 Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel og `KI_KLIENT=stub`: en treg stub i stedet for Claude, som også kan gi en KI-feil. Stubben godtas bare med `NODE_ENV=test`, så ingen KI-kall går ut på nettet. Node-testene bruker stubber som svarer feil, kaster feil eller er for trege (falske tidtakere). GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`). `testdata/` sjekkes alltid ut med LF (`.gitattributes`), også på Windows med `core.autocrlf=true`.
+
+**Tilgjengelighet (story 7-1, NFR-21, NFR-22):** `test/e2e/tilgjengelighet.spec.js` kjører axe (`@axe-core/playwright`, WCAG 2.1 A og AA og `heading-order`) på alle seks sider og tilstandene deres i 1280 og 360 px: venting, feil i felt, M6, M7, M8, eksempelsvar, «Fant ikke analysen», tom historikk og dialogene D1–D3. Testene sjekker også at hver side har én `h1`, at ingenting ruller vannrett på 360 px, at knapper, menylenker og avkrysningsbokser er minst 44 × 44 px, at feltene har synlige etiketter og koblede feilmeldinger, at statusmeldinger står i `role="status"`, og at menyen blir «☰ Meny» under 600 px (uten JavaScript vises lenkene). Sidene og tilstandene står i `test/e2e/hjelpere.js`. `npm run skjermbilder` bruker den samme lista og lagrer PNG i 1280, 375 og 360 px i `docs/skjermbilder/` (se [docs/skjermbilder/README.md](docs/skjermbilder/README.md)).
+
+**Bare tastatur (story 7-2, FR-42):** `test/e2e/tastatur.spec.js` går gjennom kjerneflyten i 1280 px uten mus: logger inn testbrukeren, åpner filvelgeren med Mellomrom og velger CV-en fra testsett 1, skriver inn annonsen, trykker «Analyser», bruker filterknappene og «Hopp til brevutkast», huker av to brevforslag med Mellomrom og trykker «Kopier utkast» til knappen viser «Kopiert!». På «Logg inn», «Ny analyse», resultatet og historikken går testen med Tab gjennom hele siden og sjekker at «Hopp til hovedinnhold» er først, at rekkefølgen følger siden, at elementet er synlig og at fokusringen syns. D1 og D2 åpnes med Enter og Mellomrom: fokus går inn i dialogen, Escape lukker den, fokus går tilbake til knappen, og ingenting slettes. Den manuelle sjekken med VoiceOver og Lighthouse står i [docs/tilgjengelighet.md](docs/tilgjengelighet.md), og sammenligningen av skjermbildene med mockupen i [docs/skjermbilder/README.md](docs/skjermbilder/README.md). Begge fylles ut av et gruppemedlem.
