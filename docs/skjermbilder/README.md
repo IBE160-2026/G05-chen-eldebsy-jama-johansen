@@ -21,7 +21,7 @@ Skriptet kjører `test/e2e/skjermbilder.spec.js` og skriver over bildene her. Sp
 |---|---|
 | `logg-inn` | «Logg inn», utlogget |
 | `logg-inn-utlopt` | «Logg inn» med M15 etter utløpt sesjon |
-| `logg-inn-feil` | «Logg inn» med feil passord (feilboksen) |
+| `logg-inn-feil` | «Logg inn» med en e-post som ikke finnes (feilboksen) |
 | `registrer` | «Opprett konto» |
 | `registrer-feil` | «Opprett konto» med feil i e-postfeltet (M9) |
 | `ny-analyse` | «Ny analyse», tomt skjema |
@@ -58,7 +58,7 @@ Bildene i 1280, 375 og 360 px sammenlignes med den klikkbare mockupen [kjernefly
 |---|---|---|---|---|---|
 | `logg-inn` | Logg inn | [1280](logg-inn-1280.png) · [375](logg-inn-375.png) · [360](logg-inn-360.png) | Mockup: «Logg inn» | – | – |
 | `logg-inn-utlopt` | Logg inn med M15 | [1280](logg-inn-utlopt-1280.png) · [375](logg-inn-utlopt-375.png) · [360](logg-inn-utlopt-360.png) | Mockup: «Logg inn» · EXPERIENCE.md, M15 | – | – |
-| `logg-inn-feil` | Logg inn med feil passord | [1280](logg-inn-feil-1280.png) · [375](logg-inn-feil-375.png) · [360](logg-inn-feil-360.png) | Mockup: «Logg inn» | – | – |
+| `logg-inn-feil` | Logg inn med feil e-post eller passord | [1280](logg-inn-feil-1280.png) · [375](logg-inn-feil-375.png) · [360](logg-inn-feil-360.png) | Mockup: «Logg inn» | – | – |
 | `registrer` | Opprett konto | [1280](registrer-1280.png) · [375](registrer-375.png) · [360](registrer-360.png) | Mockup: «Opprett konto» | – | – |
 | `registrer-feil` | Opprett konto med feil (M9, M10) | [1280](registrer-feil-1280.png) · [375](registrer-feil-375.png) · [360](registrer-feil-360.png) | Mockup: «Opprett konto» · EXPERIENCE.md, M9 og M10 | – | – |
 | `ny-analyse` | Ny analyse, tomt skjema | [1280](ny-analyse-1280.png) · [375](ny-analyse-375.png) · [360](ny-analyse-360.png) | Mockup: «Ny analyse» · wireframe A, skjemaet | – | – |

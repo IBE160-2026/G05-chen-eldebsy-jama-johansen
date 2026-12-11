@@ -119,11 +119,12 @@ async function aapneDialog(page, knapp, navn) {
 export const TILSTANDER = [
   { navn: 'logg-inn', oppsett: (page) => page.goto('/logg-inn') },
   {
-    // Feil passord gir feilboksen med role="alert" (R11, code review 6-1 og 7-1).
+    // Feil innlogging gir feilboksen med role="alert" (R11, code review 6-1 og 7-1). E-posten finnes ikke, så
+    // feilene teller ikke mot sperren for testbrukeren (5 feil på 15 minutter, FR-8), som de andre testene bruker.
     navn: 'logg-inn-feil',
     oppsett: async (page) => {
       await page.goto('/logg-inn');
-      await page.getByLabel('E-post').fill(TESTBRUKER.epost);
+      await page.getByLabel('E-post').fill('ukjent@eksempel.no');
       await page.getByLabel('Passord').fill('feil-passord');
       await page.getByRole('button', { name: 'Logg inn' }).click();
       await expect(page.locator('#skjemafeil')).toHaveText(MELDINGER.feilInnlogging);
