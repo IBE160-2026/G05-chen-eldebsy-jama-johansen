@@ -175,6 +175,15 @@ function m11Merknad() {
 function visBrevforslag(brevforslag, eksempelsvar) {
   if (eksempelsvar) $('brevforslag-ki').closest('.ai-boks').before(m11Merknad());
   $('brev').textContent = MELDINGER.brevforslagOverskrift.replace('{antall}', String(brevforslag.length));
+  if (brevforslag.length === 0) {
+    // Ingenting å huke av: M21 i stedet for KI-boksen og lista, og ingen utkast (FR-34, EXPERIENCE.md).
+    $('brevforslag-ki').closest('.ai-boks').hidden = true;
+    $('brevforslag').hidden = true;
+    $('utkast-seksjon').hidden = true;
+    $('ingen-brevforslag').textContent = MELDINGER.M21;
+    $('ingen-brevforslag').hidden = false;
+    return;
+  }
   $('brevforslag-ki').textContent = MELDINGER.brevforslagKi;
   $('brevforslag').append(...brevforslag.map(brevforslagKort));
   lagUtkastOgKopier(brevforslag);

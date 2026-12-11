@@ -165,3 +165,22 @@ test('FR-34: avkrysningsboksene virker med tastaturet (Mellomrom)', async ({ pag
   await expect(avkrysning(page, 5)).toBeChecked();
   await expect(utkast(page)).toHaveText(FORSLAG[4].tekst);
 });
+
+test('FR-34 (A4): uten brevforslag står M21 i stedet for KI-boksen og lista, og «Utkast» vises ikke', async ({ page }) => {
+  const analyser = await (await page.request.get('/api/analyser')).json();
+  const { id } = analyser.findLast((a) => a.stillingstittel === 'Sommerutvikler – web');
+  await page.route(`**/api/analyser/${id}`, async (route) => {
+    const svar = await route.fetch();
+    await route.fulfill({ response: svar, json: { ...(await svar.json()), brevforslag: [] } });
+  });
+  await page.goto(`/analyse/${id}`);
+
+  const seksjon = page.locator('section[aria-labelledby="brev"]');
+  await expect(seksjon.getByRole('heading', { level: 2 })).toHaveText('Forslag til søknadsbrevet (0)');
+  await expect(seksjon.getByText('Ingen brevforslag. Ingen av kravene i annonsen er dekket i CV-en.', { exact: true })).toBeVisible();
+  await expect(seksjon.locator('.ai-boks')).toBeHidden();
+  await expect(page.locator('#brevforslag')).toBeHidden();
+  await expect(page.getByRole('heading', { level: 2, name: 'Utkast' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeHidden();
+  await expect(page.getByText(INGEN_VALGT)).toBeHidden();
+});

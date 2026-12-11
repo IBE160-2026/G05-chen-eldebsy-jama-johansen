@@ -178,4 +178,5 @@ test('FR-33 (R4): kravnumre som går igjen, fjernes, og numrene sorteres, så si
 
 test('code review E05: meldingstekstene står ordrett som i EXPERIENCE.md', () => {
   assert.equal(MELDINGER.M20, 'KI-en ga ikke noe forslag for dette kravet.');
+  assert.equal(MELDINGER.M21, 'Ingen brevforslag. Ingen av kravene i annonsen er dekket i CV-en.');
 });
