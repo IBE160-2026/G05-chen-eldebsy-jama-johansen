@@ -94,6 +94,8 @@ context:
 
 ## Plan Change Log
 
+- 2026-12-11 (David Chen): Rapporten har nå en del for demomodus (`maalDemo`, `analyze()` med mock-klienten, målt mot fasiten), og `npm run evaluer:demo` skriver bare den delen uten nøkkel og nett. Grunn: Steg 21 i guiden vil ha «tall for alle fem testsettene, i begge moduser». Uten nøkkel og uten flagget stopper skriptet som før (NFR-13). Ny script-linje i package.json, ingen ny pakke. Tester: `test/unit/evaluer.test.js` (4 nye).
+
 ## Review Triage Log
 
 **Runde 1 (quick):** 2 medium, 5 low, 1 intent_gap, 1 false.
