@@ -170,6 +170,22 @@ test('FR-20: ingen avvisning kaller analyze() eller lagrer noe (FR-13–FR-17, M
   assert.equal(antallAnalyser(app), 0);
 });
 
+// Code review E03, R6: endelsen avgjør ikke filtypen (AD-11). En DOCX er en ZIP med byte som ikke er gyldig UTF-8.
+test('FR-13: DOCX og PNG med endelsen .pdf eller .txt gir FR-13-teksten ved CV-feltet uten KI-kall', async (t) => {
+  const { app, spion, cookie } = await oppsett(t);
+  const DOCX = Buffer.concat([
+    Buffer.from('504b0304140006000800000021009f8e', 'hex'),
+    Buffer.from('[Content_Types].xml'),
+    Buffer.from('ad92cb4ec3301045f748fc43e42dc4ba', 'hex'),
+  ]);
+  for (const [innhold, cvNavn] of [[DOCX, 'cv.pdf'], [DOCX, 'cv.txt'], [PNG, 'cv.pdf'], [PNG, 'cv.txt']]) {
+    const res = await send(app, { cv: innhold, cvNavn, annonse: ANNONSE }, { cookie });
+    assert.equal(res.status, 400, cvNavn);
+    assert.deepEqual((await res.json()).feil, { kode: 'feil_filtype', melding: MELDINGER.feilFiltype, felt: 'cv' }, cvNavn);
+  }
+  assert.equal(spion.kall.length, 0);
+});
+
 test('AD-11: cv.pdf fra sett 1 sendt som «CV Åse Ødegård.pdf» gir 201 og samme analyse som med vanlig navn', async (t) => {
   const { app, cookie } = await oppsett(t);
   const hent = async (cvNavn) => {

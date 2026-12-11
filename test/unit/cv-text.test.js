@@ -81,10 +81,10 @@ const PNG = Buffer.concat([
 ]);
 
 for (const [navn, innhold] of [['docx', DOCX], ['png', PNG]]) {
-  test(`FR-13: en ${navn}-fil gir FR-13-teksten, også med endelsen .pdf`, async () => {
+  // hentCvTekst får bare innholdet, ikke filnavnet. Endelsen .pdf og .txt testes gjennom ruten
+  // (test/api/ny-analyse.test.js, code review E03 R6).
+  test(`FR-13: en ${navn}-fil gir FR-13-teksten`, async () => {
     assertAvvist(await hentCvTekst(innhold), 'feil_filtype', FR13);
-    assertAvvist(await hentCvTekst(innhold, { filnavn: 'cv.pdf' }), 'feil_filtype', FR13);
-    assertAvvist(await hentCvTekst(innhold, { filnavn: 'cv.txt' }), 'feil_filtype', FR13);
   });
 }
 
