@@ -3,7 +3,7 @@ title: "Alle skjermer består axe og virker på 360 px"
 type: feature
 ticket: 1
 created: '2026-12-11'
-status: in-review
+status: done
 assignee: "David Chen"
 baseline_revision: '25e57ee9ef168e1b27140406f77e66f48b5d3c7e'
 route: full
@@ -126,3 +126,5 @@ context:
 ### 2026-12-11 (Mahad H Jama, bmad-code-review)
 
 Funnene står i `.docs/implementation-artifacts/code-review-6-1-og-7-1-2026-12-11.md`: 2 må avgjøres (A1 og A2, avgjort av Mahad), 14 skal rettes (R1–R9 gjelder 6-1, R10–R14 gjelder 7-1), 2 utsatt (U1 og U2, i `.logs/mahad-jama/issues.md`) og 28 avvist.
+
+Alle punktene er rettet: R10–R14 og G1–G2 for 7-1, og A2 er ført i planen for 7-2. Commitene står i code-review-6-1-og-7-1-2026-12-11.md. Storyen er satt til done 2026-12-11 etter code review 6-1 og 7-1, med `refined: true` (R14).

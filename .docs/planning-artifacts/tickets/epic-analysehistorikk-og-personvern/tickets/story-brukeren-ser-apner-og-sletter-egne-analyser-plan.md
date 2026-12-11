@@ -1,7 +1,7 @@
 ---
 title: "Brukeren ser, åpner og sletter egne analyser"
 ticket: 1
-status: in-review
+status: done
 assignee: "David Chen"
 ---
 
@@ -61,3 +61,5 @@ Testene ble skrevet først og sett røde: 3 av 7 API-tester (de som sletter) og 
 ### 2026-12-11 (Mahad H Jama, bmad-code-review)
 
 Funnene står i `.docs/implementation-artifacts/code-review-6-1-og-7-1-2026-12-11.md`: 2 må avgjøres (A1 og A2, avgjort av Mahad), 14 skal rettes (R1–R9 gjelder 6-1, R10–R14 gjelder 7-1), 2 utsatt (U1 og U2, i `.logs/mahad-jama/issues.md`) og 28 avvist.
+
+Alle punktene er rettet: A1, R1, R3–R9 og G2–G5 for 6-1 (R2 var ikke en feil, men har fått en test). Commitene står i code-review-6-1-og-7-1-2026-12-11.md. Storyen er satt til done 2026-12-11 etter code review 6-1 og 7-1.
