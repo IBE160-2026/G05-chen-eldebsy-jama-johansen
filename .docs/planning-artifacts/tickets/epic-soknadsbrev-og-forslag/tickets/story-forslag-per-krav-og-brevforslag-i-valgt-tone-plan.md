@@ -18,7 +18,7 @@ David Chen godkjente planen på forhånd 2026-12-10. Storyen ble bygget i en sky
 - `public/js/analyse.js`: KI-boksen «Forslag fra KI» ved hvert krav som er delvis eller mangler og har forslag (FR-32), lista med brevforslag med «Bygger på krav 1, 3» (FR-33), og at lenken flytter fokus til overskriften. All tekst settes med `textContent`
 - `public/css/app.css`: fargene `ai` og `ai-bg` fra DESIGN.md, `.ai-boks` og brevforslagskortene
 - Tester (skrives først):
-  - `test/unit/analyze.test.js`: sett 1 gir 6 brevforslag med kravnumre, alle på dekkede eller delvise krav. Sett 3 gir nøytrale brevforslag, bare på dekkede eller delvise krav, og ingen nevner truck (NFR-11). Forslag ved delvis og mangler, ikke ved dekket (FR-32). En stub med brevforslag på bare manglende krav får det fjernet, også etter at sitatsjekken har satt et krav ned til mangler. Et forslag som bygger på både et dekket og et manglende krav, blir stående. Samme rydding i Claude-modus med stub-klienten
+  - `test/unit/brevforslag.test.js` (ny): sett 1 gir 6 brevforslag med kravnumre, alle på dekkede eller delvise krav. Sett 3 gir nøytrale brevforslag, bare på dekkede eller delvise krav, og ingen nevner truck (NFR-11). Forslag ved delvis og mangler, ikke ved dekket (FR-32). En stub med brevforslag på bare manglende krav får det fjernet, også etter at sitatsjekken har satt et krav ned til mangler. Et forslag som bygger på både et dekket og et manglende krav, blir stående. Samme rydding i Claude-modus med stub-klienten
   - `test/api/brevforslag.test.js` (ny): API-et gir brevforslagene med `kravNr`, i lagret tone, og et forslag på bare manglende krav blir aldri lagret
   - `test/e2e/brevforslag.spec.js` (ny): sett 1 viser 6 brevforslag med «Bygger på krav …», en felles KI-boks, KI-bokser ved krav 5, 6 og 7 og ingen ved de dekkede, og «Hopp til brevutkast» gir fokus på overskriften. Sett 3 gjennom skjemaet med tone formell viser «Tone: nøytral»
 
@@ -30,7 +30,7 @@ Ingen nye pakker. Ingen endring i PRD-en, prompten eller skjemaet.
 - **Nummerering etter rydding:** de gjenværende forslagene nummereres på nytt, så «forslag 1 og 3» i 5-2 alltid peker på det brukeren ser
 - **Et krav som sitatsjekken setter ned fra dekket til delvis, har ikke noe formuleringsforslag** (KI-en gir aldri forslag til et dekket krav, se «Åpent for 5-1» i planen for 4-1). Appen skriver ikke egen tekst i stedet, fordi all KI-tekst skal komme fra KI-en og NFR-11 forbyr å finne på noe. Kortet viser «Sitatet kunne ikke bekreftes i CV-en» som før. Dette er et åpent spørsmål til gruppa (se under)
 - **Et krav som settes ned fra delvis til mangler**, beholder KI-forslaget og viser det i KI-boksen
-- **Tonen:** OQ-6 er allerede løst i `velgTone()` (E01). 5-1 legger bare til testene for sett 3 og eksempelsvaret i nettleseren
+- **Tonen:** OQ-6 er allerede løst i `velgTone()` (E01). 5-1 legger bare til testene: sett 3 i node:test og i nettleseren, og eksempelsvaret i node:test
 - **Lenken «Hopp til brevutkast»** bruker `href="#brev"`, og et klikk flytter i tillegg fokus til overskriften med `focus()`, slik UX krever
 
 ## Åpne spørsmål til gruppa (fra guidens steg 17, ikke bygget)
@@ -49,17 +49,17 @@ Testene ble skrevet først og sett røde: node-testene feilet fordi `ryddBrevfor
 
 | Krav | Sjekket med | Resultat |
 |---|---|---|
-| FR-32 Delvis | `brevforslag.test.js`, `brevforslag.spec.js` | Krav 6 i sett 1 har formuleringsforslag i KI-boksen «Forslag fra KI». Alle delvise krav i sett 1–5 har forslag |
-| FR-32 Mangler | `brevforslag.test.js`, `brevforslag.spec.js` | Krav 5 og 7 i sett 1 og krav 7 og 8 i sett 3 har neste steg. Ingen KI-boks ved dekkede krav |
-| FR-33 Brevforslag i valgt tone | `brevforslag.test.js`, `test/api/brevforslag.test.js` | Sett 1 gir 6 forslag i formell, nøytral og personlig, ett per dekket eller delvis krav (krav 1, 2, 3, 4, 6, 8) |
-| FR-33 Demomodus (OQ-6) | `brevforslag.test.js`, `test/api/brevforslag.test.js`, `brevforslag.spec.js` | Sett 3 med formell eller personlig og eksempelsvaret med personlig gir nøytrale forslag og «Tone: nøytral» |
-| FR-33 Kravnumre | `brevforslag.test.js`, `brevforslag.spec.js` | Hvert forslag har `kravNr`, og siden viser «Bygger på krav 1» … «Bygger på krav 8» |
-| FR-33 Rydding | `brevforslag.test.js`, `test/api/brevforslag.test.js` | Et forslag på bare krav 5, eller på 5 og 7, fjernes, og resten nummereres 1–6. Et forslag på 2 og 5 blir stående. Et krav som sitatsjekken setter ned til mangler, tar med seg forslaget sitt (5 igjen). Det samme i Claude-modus med stub, og ingenting av dette blir lagret |
-| UX Hopp | `brevforslag.spec.js` | «Hopp til brevutkast ↓» gir fokus på «Forslag til søknadsbrevet (6)», med mus og med Enter |
-| FR-33 To testsett | `brevforslag.test.js`, `brevforslag.spec.js` | Sett 1 (utvikler) og sett 3 (butikk), i node:test og i nettleseren |
-| NFR-11 Sett 3 | `brevforslag.test.js`, `brevforslag.spec.js` | Ingen brevforslag nevner «truck» eller «T1», og ingen bygger på krav 7 eller 8. Om Claude holder seg til CV-en, kan bare evalueringen (4-3) sjekke |
+| FR-32 Delvis | `test/unit/brevforslag.test.js`, `test/e2e/brevforslag.spec.js` | Krav 6 i sett 1 har formuleringsforslag i KI-boksen «Forslag fra KI». Alle delvise krav i sett 1–5 har forslag |
+| FR-32 Mangler | `test/unit/brevforslag.test.js`, `test/e2e/brevforslag.spec.js` | Krav 5 og 7 i sett 1 og krav 7 og 8 i sett 3 har neste steg. Ingen KI-boks ved dekkede krav |
+| FR-33 Brevforslag i valgt tone | `test/unit/brevforslag.test.js`, `test/api/brevforslag.test.js` | Sett 1 gir 6 forslag i formell, nøytral og personlig, ett per dekket eller delvis krav (krav 1, 2, 3, 4, 6, 8) |
+| FR-33 Demomodus (OQ-6) | `test/unit/brevforslag.test.js`, `test/api/brevforslag.test.js`, `test/e2e/brevforslag.spec.js` | Sett 3 med formell eller personlig og eksempelsvaret med personlig gir nøytrale forslag og «Tone: nøytral». Eksempelsvaret er bare testet i node:test |
+| FR-33 Kravnumre | `test/unit/brevforslag.test.js`, `test/e2e/brevforslag.spec.js` | Hvert forslag har `kravNr`, og siden viser «Bygger på krav 1» … «Bygger på krav 8» |
+| FR-33 Rydding | `test/unit/brevforslag.test.js`, `test/api/brevforslag.test.js` | Et forslag på bare krav 5, eller på 5 og 7, fjernes, og resten nummereres 1–6. Et forslag på 2 og 5 blir stående. Et krav som sitatsjekken setter ned til mangler, tar med seg forslaget sitt (5 igjen). Det samme i Claude-modus med stub, og ingenting av dette blir lagret |
+| UX Hopp | `test/e2e/brevforslag.spec.js` | «Hopp til brevutkast ↓» gir fokus på «Forslag til søknadsbrevet (6)», med mus og med Enter |
+| FR-33 To testsett | `test/unit/brevforslag.test.js`, `test/e2e/brevforslag.spec.js` | Sett 1 (utvikler) og sett 3 (butikk), i node:test og i nettleseren |
+| NFR-11 Sett 3 | `test/unit/brevforslag.test.js`, `test/e2e/brevforslag.spec.js` | Ingen brevforslag nevner «truck» eller «T1», og ingen bygger på krav 7 eller 8. Om Claude holder seg til CV-en, kan bare evalueringen (4-3) sjekke |
 | NFR-14 Norsk | Mock-svarene og `messages.js` | Alle forslag og tekster er på norsk |
-| Verify i storyen | `brevforslag.spec.js` og skjermbilde | Sett 1 i demomodus viser 6 brevforslag med kravnumre og et neste steg ved krav 5 og 7 |
+| Verify i storyen | `test/e2e/brevforslag.spec.js` og skjermbilde | Sett 1 i demomodus viser 6 brevforslag med kravnumre og et neste steg ved krav 5 og 7 |
 | Ikke endret | `git diff` | Brevforslagene kommer fortsatt fra samme KI-kall. Prompten, skjemaet og PRD-en er ikke endret |
 
 `npm test`: 353 av 353 grønne. Playwright: 46 av 46 grønne (i sky-økten med den forhåndsinstallerte Chromium via en lokal innpakning av `playwright.config.js`, som ikke ligger i repoet). En axe-sjekk (WCAG 2.1 AA) av resultatsiden fant ingen brudd på 1100 px eller 360 px, og siden ruller ikke vannrett på 360 px. Storyen gjelder ikke Docker.
