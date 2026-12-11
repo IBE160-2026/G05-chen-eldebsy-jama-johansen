@@ -61,3 +61,6 @@
 - [ ] 2026-12-11 [code-review-e03](981-2026-12-11-12-03-57-code-review-e03.md): U10 – en CV i TXT med CRLF får `\r` talt med i grensen på 15 000 tegn, så M5 kan komme litt for tidlig
 - [ ] 2026-12-11 [code-review-e05](980-2026-12-11-16-12-42-code-review-e05.md) — U1: David må selv skrive «Vår vurdering» i KI-loggen for 5-1 og 5-2 (KI fylte den ut i sky-økten)
 - [ ] 2026-12-11 [code-review-e05](980-2026-12-11-16-12-42-code-review-e05.md) — David kan lukke de åpne spørsmålene 1–5 og «H5-gjennomgang av E05» i sin issues.md: avgjort i PRD-en, EXPERIENCE.md og code review E05
+- [ ] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): U1, teksten «Noe gikk galt. Prøv igjen.» er kopiert i `historikk.js`, `personvern.js` og `felles/slett-alle.js`, og bør ligge i `MELDINGER`
+- [ ] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): U2, de gamle e2e-specene har egne kopier av hjelperne i `test/e2e/hjelpere.js`. Rydd etter 7-2
+- [ ] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): et gruppemedlem sammenligner skjermbildene med mockupen i 7-2 (observasjonene står i planen for 7-2)
