@@ -62,8 +62,6 @@ test('FR-22: skjemaet åpnes med Nøytral valgt', async ({ page }) => {
 });
 
 test('FR-21: «Prøv med eksempel» + «Analyser» lagrer en ny analyse av sett 1 uten opplasting', async ({ page }) => {
-  const for_ = (await (await page.request.get('/api/analyser')).json()).length;
-
   await page.getByRole('button', { name: 'Prøv med eksempel' }).click();
   await expect(page.getByText('Eksempel-CV: Sara Nguyen Lie (testsett 1)')).toBeVisible();
   await expect(page.getByLabel(/Stillingsannonsen/)).toHaveValue(ANNONSE);
@@ -71,9 +69,12 @@ test('FR-21: «Prøv med eksempel» + «Analyser» lagrer en ny analyse av sett 
   await page.getByRole('button', { name: 'Analyser' }).click();
   await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
 
-  const analyser = await (await page.request.get('/api/analyser')).json();
-  expect(analyser.length).toBe(for_ + 1);
-  expect(analyser[0].stillingstittel).toBe('Sommerutvikler – web');
+  // Analysen hentes med id-en fra URL-en. Å telle analysene ville bommet når andre testfiler lager
+  // analyser for testbrukeren samtidig.
+  const id = new URL(page.url()).pathname.split('/').pop();
+  const res = await page.request.get(`/api/analyser/${id}`);
+  expect(res.status()).toBe(200);
+  expect((await res.json()).stillingstittel).toBe('Sommerutvikler – web');
 });
 
 test('FR-21: «Bruk egen fil» viser filvalget igjen, og da kreves en fil', async ({ page }) => {

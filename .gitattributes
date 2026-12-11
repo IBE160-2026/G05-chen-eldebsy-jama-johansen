@@ -1,2 +1,6 @@
+# Testdata sjekkes alltid ut med LF, også med core.autocrlf=true på Windows. Ellers får tekstfeltet i
+# nettleseren LF mens testene leser CRLF fra fila (ny-analyse.spec.js). Må stå før *.pdf, så PDF-ene er binære.
+testdata/** text eol=lf
+
 # PDF-er er binære. Git skal ikke endre linjeskift i dem (test/fixtures/bilde.pdf er ren ASCII).
 *.pdf binary
