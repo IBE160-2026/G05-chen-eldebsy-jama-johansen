@@ -270,6 +270,8 @@ export const TILSTANDER = [
       await loggInn(page);
       await page.goto('/personvern');
       await expect(page.getByRole('heading', { level: 2, name: 'Dine data' })).toBeVisible();
+      // Knappen vises etter at personvern.js har hentet lista (A1). Testbrukeren har eksempelanalysen.
+      await expect(page.getByRole('button', { name: 'Slett alle analyser' })).toBeVisible();
     },
   },
   {
