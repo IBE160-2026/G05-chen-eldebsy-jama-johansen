@@ -235,7 +235,10 @@ test('FR-41: personvernsiden har de seks avsnittene med h2, i riktig rekkefølge
   }
   // Det FR-41 krever at siden sier.
   assert.ok(html.includes('Selve CV-filen lagres ikke.'));
-  assert.ok(html.includes('CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.'));
+  // Alt som krypteres, også stillingstittelen, og det som lagres ukryptert (R1, code review E06 6-2).
+  assert.ok(html.includes('Stillingstittelen, CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.'));
+  assert.ok(html.includes('Ukryptert lagres e-postadressen, når kontoen og hver analyse ble laget, tonen, match-scoren, '
+    + 'om analysen er et eksempelsvar, og når du sist var aktiv mens du er logget inn.'));
   assert.ok(html.includes('Med Claude sendes CV-en og annonsen til Anthropic for analyse.'));
   assert.ok(html.includes('Dataene ligger til du sletter dem selv.'));
   assert.ok(html.includes('kan du også slette hele kontoen'));
