@@ -24,7 +24,7 @@ const analyser = (nr, tone = 'noytral', klient = client) => {
 /** Statusen til hvert krav, slått opp på nr. */
 const statusPerNr = (krav) => new Map(krav.map((k) => [k.nr, k.status]));
 
-/** Sjekker at hvert brevforslag har tekst, kravnumre og bygger på minst ett dekket eller delvis krav. */
+/** Sjekker at hvert brevforslag har tekst, kravnumre og bare bygger på dekkede eller delvise krav (A3). */
 function sjekkBrevforslag(svar) {
   const status = statusPerNr(svar.krav);
   svar.brevforslag.forEach((b, i) => {
@@ -33,7 +33,7 @@ function sjekkBrevforslag(svar) {
     assert.ok(b.tekst.trim().length > 0, `${hvor}: har tekst`);
     assert.ok(Array.isArray(b.kravNr) && b.kravNr.length > 0, `${hvor}: har kravnumre`);
     assert.ok(b.kravNr.every((n) => status.has(n)), `${hvor}: kravnumrene finnes`);
-    assert.ok(b.kravNr.some((n) => status.get(n) !== 'mangler'), `${hvor}: bygger på et dekket eller delvis krav`);
+    assert.ok(b.kravNr.every((n) => status.get(n) !== 'mangler'), `${hvor}: bygger bare på dekkede eller delvise krav`);
   });
 }
 
