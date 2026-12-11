@@ -3,7 +3,7 @@ title: "Alle skjermer består axe og virker på 360 px"
 type: feature
 ticket: 1
 created: '2026-12-11'
-status: built
+status: in-review
 assignee: "David Chen"
 baseline_revision: '25e57ee9ef168e1b27140406f77e66f48b5d3c7e'
 route: full
