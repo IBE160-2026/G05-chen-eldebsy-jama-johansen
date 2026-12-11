@@ -47,7 +47,7 @@ test('FR-41: «Personvern» uten innlogging har alle punktene, men ikke «Dine d
   await expect(main).toContainText('krypteres (AES-256-GCM)');
   await expect(main).toContainText('Med Claude sendes CV-en og annonsen til Anthropic for analyse.');
   await expect(main).toContainText('Dataene ligger til du sletter dem selv.');
-  await expect(main).toContainText('slette hele kontoen');
+  await expect(main).toContainText('Når du er logget inn, finner du «Dine data» nederst på denne siden.');
   await expect(main).toContainText('Mister appen krypteringsnøkkelen, kan dataene ikke leses igjen.');
   await expect(page.getByRole('heading', { name: 'Dine data' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Slett konto' })).toHaveCount(0);

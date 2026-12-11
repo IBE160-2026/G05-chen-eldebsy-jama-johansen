@@ -213,6 +213,9 @@ test('FR-40: «Ny analyse» i Claude-modus sier at CV og annonse sendes til Anth
   assert.ok(!html.includes('<!--ANTHROPIC-TEKST-->'), 'plassholderen står igjen');
 });
 
+const SLIK_SLETTER_DU = 'Når du er logget inn, finner du «Dine data» nederst på denne siden. '
+  + 'Der kan du slette alle analysene eller hele kontoen.';
+
 const PERSONVERN_AVSNITT = [
   'Hva vi lagrer',
   'Kryptert lagring',
@@ -241,7 +244,9 @@ test('FR-41: personvernsiden har de seks avsnittene med h2, i riktig rekkefølge
     + 'om analysen er et eksempelsvar, og når du sist var aktiv mens du er logget inn.'));
   assert.ok(html.includes('Med Claude sendes CV-en og annonsen til Anthropic for analyse.'));
   assert.ok(html.includes('Dataene ligger til du sletter dem selv.'));
-  assert.ok(html.includes('kan du også slette hele kontoen'));
+  // Utlogget finnes ikke «Dine data», så teksten sier at boksen er der når du er logget inn (R2, code review E06 6-2).
+  assert.ok(html.includes(SLIK_SLETTER_DU));
+  assert.ok(!html.includes('«Dine data» nedenfor'));
   assert.ok(html.includes('Mister appen krypteringsnøkkelen, kan dataene ikke leses igjen.'));
 });
 
@@ -254,4 +259,5 @@ test('FR-41: på personvernsiden står «Dine data» etter de seks avsnittene n�
   const sisteAvsnitt = html.indexOf('Hvis nøkkelen går tapt');
   assert.ok(sisteAvsnitt > -1, 'avsnittet om nøkkelen mangler');
   assert.ok(sisteAvsnitt < html.indexOf('id="dine-data"'));
+  assert.ok(html.includes(SLIK_SLETTER_DU), 'teksten om sletting er lik for innloggede');
 });
