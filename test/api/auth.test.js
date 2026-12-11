@@ -1,6 +1,7 @@
 // API-testene for story 2-1: registrering, innlogging, utlogging, sperre og sesjon (FR-6–FR-10, NFR-5, NFR-6, AD-7).
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { request } from 'node:http';
 import { startApp, cookieFra } from '../helpers/start-app.js';
 import { MELDINGER } from '../../lib/messages.js';
 
@@ -325,3 +326,55 @@ test('FR-8: riktig passord etter 4 feil nullstiller telleren (code review E02 R1
     assert.equal((await app.post('/api/logg-inn', { epost: 'fire@eksempel.no', passord: 'feil-passord' })).status, 401);
   }
 });
+
+// S2 i docs/sikkerhet.md: Origin sammenlignes med Host, som klienten bestemmer. En side på et fremmed domene som peker
+// til 127.0.0.1 (DNS rebinding), sender samme fremmede navn i begge. Bare lokale vertsnavn godtas.
+function postMedHost(app, sti, { host, origin, cookie, metode = 'POST', body = {} }) {
+  const data = JSON.stringify(body);
+  return new Promise((resolve, reject) => {
+    const req = request(`${app.url}${sti}`, {
+      method: metode,
+      headers: {
+        Host: host, Origin: origin, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data),
+        ...(cookie ? { Cookie: cookie } : {}),
+      },
+    }, (res) => {
+      let tekst = '';
+      res.on('data', (del) => { tekst += del; });
+      res.on('end', () => resolve({ status: res.statusCode, body: tekst ? JSON.parse(tekst) : null }));
+    });
+    req.on('error', reject);
+    req.end(data);
+  });
+}
+
+test('S2: POST og DELETE med et fremmed vertsnavn i både Host og Origin gir 403 (DNS rebinding)', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  const ny = { epost: 'rebind@eksempel.no', passord: 'passord123' };
+
+  const reg = await postMedHost(app, '/api/registrer', { host: 'ond.example:3000', origin: 'http://ond.example:3000', body: ny });
+  assert.equal(reg.status, 403);
+  assert.equal(reg.body.feil.kode, 'ugyldig_origin');
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM brukere').get().n, 0);
+
+  const cookie = await app.registrer('offer@eksempel.no');
+  const slett = await postMedHost(app, '/api/konto', {
+    host: 'ond.example', origin: 'http://ond.example', cookie, metode: 'DELETE',
+  });
+  assert.equal(slett.status, 403);
+  assert.equal(app.db.prepare('SELECT COUNT(*) AS n FROM brukere').get().n, 1);
+});
+
+test('S2: localhost, 127.0.0.1 og [::1] med port godtas fortsatt', async (t) => {
+  const app = await startApp();
+  t.after(() => app.close());
+  const port = new URL(app.url).port;
+  for (const [i, host] of ['localhost', '127.0.0.1', '[::1]'].entries()) {
+    const res = await postMedHost(app, '/api/registrer', {
+      host: `${host}:${port}`, origin: `http://${host}:${port}`, body: { epost: `lokal${i}@eksempel.no`, passord: 'passord123' },
+    });
+    assert.equal(res.status, 201, host);
+  }
+});
+
