@@ -148,6 +148,22 @@ test('FR-39: «Slett alle analyser» i «Dine data» åpner D2, beholder kontoen
   await expect(page.getByText(M14)).toBeVisible();
 });
 
+test('FR-39 (A1): uten analyser vises ikke «Slett alle analyser» i «Dine data», heller ikke etter M17', async ({ page }) => {
+  await nyBruker(page);
+  await page.goto('/personvern');
+  const dineData = page.getByRole('region', { name: 'Dine data' });
+  await expect(dineData.getByRole('button', { name: 'Slett konto' })).toBeVisible();
+  await expect(dineData.getByRole('button', { name: 'Slett alle analyser' })).toBeHidden();
+
+  await nyAnalyse(page, SETT_1);
+  await page.reload();
+  await dineData.getByRole('button', { name: 'Slett alle analyser' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
+  await expect(status(page, M17)).toBeVisible();
+  await expect(dineData.getByRole('button', { name: 'Slett alle analyser' })).toBeHidden();
+  await expect(dineData.getByRole('button', { name: 'Slett konto' })).toBeFocused();
+});
+
 test('Verify, FR-37: testbrukeren åpner eksempelanalysen fra historikken uten at noe slettes', async ({ page }) => {
   // Slettingen i Verify er testet med en ny bruker over, og med testbrukeren mot en egen server i planfila,
   // fordi de andre testfilene bruker testbrukerens eksempelanalyse samtidig.

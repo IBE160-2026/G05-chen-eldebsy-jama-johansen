@@ -1,6 +1,7 @@
 // «Slett konto» under «Dine data» (FR-11, Flow 5). Dialog D3 først, så DELETE /api/konto.
 // Etterpå går brukeren til «Logg inn», som viser M18. Knappene finnes bare når brukeren er logget inn.
 // «Slett alle analyser» (6-1, FR-39): D2 med antallet, så DELETE /api/analyser. Kontoen blir værende, og M17 vises.
+// Knappen vises bare når brukeren har minst én analyse, og skjules igjen etter M17 (A1, code review 6-1 og 7-1).
 import { MELDINGER } from './messages.js';
 import { bekreft } from './felles/dialog.js';
 import { slettAlleAnalyser } from './felles/slett-alle.js';
@@ -59,8 +60,20 @@ slettAlleKnapp?.addEventListener('click', async () => {
     if (svar !== 'slettet') return;
     status.className = 'note';
     status.textContent = MELDINGER.M17;
-    slettAlleKnapp.focus();
+    // Knappen skjules, så fokus går til «Slett konto», neste knapp i boksen.
+    slettAlleKnapp.hidden = true;
+    knapp.focus();
   } catch (err) {
     visFeil(err instanceof TypeError ? NETTVERKSFEIL : err.message);
   }
 });
+
+/** Viser «Slett alle analyser» når brukeren har minst én analyse. Feiler hentingen, forblir knappen skjult. */
+async function visSlettAlle() {
+  if (!slettAlleKnapp) return;
+  const liste = await fetch('/api/analyser');
+  if (!liste.ok) return;
+  slettAlleKnapp.hidden = (await liste.json()).length === 0;
+}
+
+visSlettAlle().catch(() => {});
