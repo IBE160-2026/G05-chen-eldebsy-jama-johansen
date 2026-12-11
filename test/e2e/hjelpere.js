@@ -22,12 +22,18 @@ export const TESTBRUKER = Object.freeze({ epost: 'sensor@eksempel.no', passord: 
 // WCAG 2.1 A og AA, og overskrifter i rekkefølge (EXPERIENCE.md, «Accessibility Floor»).
 const AXE_TAGGER = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-/** Kjører axe på siden og feiler med en liste over bruddene. */
-export async function sjekkAxe(page) {
+/** Bruddene axe finner på siden. `.options()` må komme før `.withTags()`, ellers er ikke heading-order med. */
+export async function axeBrudd(page) {
   const { violations } = await new AxeBuilder({ page })
     .options({ rules: { 'heading-order': { enabled: true } } })
     .withTags(AXE_TAGGER)
     .analyze();
+  return violations;
+}
+
+/** Kjører axe på siden og feiler med en liste over bruddene. */
+export async function sjekkAxe(page) {
+  const violations = await axeBrudd(page);
   const brudd = violations.map((v) => `${v.id} (${v.impact}): ${v.help} – ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
   expect(brudd, `axe fant brudd på ${page.url()}`).toEqual([]);
 }

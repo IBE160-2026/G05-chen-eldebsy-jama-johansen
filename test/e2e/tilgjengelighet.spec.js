@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { MELDINGER } from '../../lib/messages.js';
-import { TILSTANDER, BREDDER, sjekkAxe, dokumentbredde, forSmaTrykkflater, loggInn, aapneEksempelanalysen } from './hjelpere.js';
+import { TILSTANDER, BREDDER, axeBrudd, sjekkAxe, dokumentbredde, forSmaTrykkflater, loggInn, aapneEksempelanalysen } from './hjelpere.js';
 
 const MOBIL = { width: 360, height: 800 };
 
@@ -39,6 +39,16 @@ test('UX: docs/skjermbilder/ har et bilde for hver tilstand i hver bredde', () =
   const mangler = TILSTANDER.flatMap(({ navn }) => BREDDER.map((b) => `${navn}-${b}.png`))
     .filter((fil) => !existsSync(join(mappe, fil)));
   expect(mangler, 'kjør npm run skjermbilder').toEqual([]);
+});
+
+// Alle axe-testene over venter 0 brudd. Denne viser at sjekken faktisk finner brudd, også heading-order,
+// som ikke er en WCAG-regel og må slås på for seg (R12, code review 6-1 og 7-1).
+test('NFR-21: axe-sjekken finner overskrifter i feil rekkefølge og bilder uten alt-tekst', async ({ page }) => {
+  await page.setContent(`<!doctype html><html lang="nb"><head><title>Test</title></head>
+    <body><main><h1>Overskrift</h1><h3>Hopper over h2</h3><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></main></body></html>`);
+  const regler = (await axeBrudd(page)).map((b) => b.id);
+  expect(regler).toContain('heading-order');
+  expect(regler).toContain('image-alt');
 });
 
 test.describe('Skjemaene', () => {
