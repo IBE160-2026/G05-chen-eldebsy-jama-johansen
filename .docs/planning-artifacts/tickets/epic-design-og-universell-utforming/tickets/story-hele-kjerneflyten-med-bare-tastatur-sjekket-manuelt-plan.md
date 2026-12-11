@@ -3,7 +3,7 @@ title: "Hele kjerneflyten med bare tastatur, sjekket manuelt"
 type: feature
 ticket: 2
 created: '2026-12-11'
-status: in-progress
+status: in-review
 assignee: "Mahad H Jama"
 baseline_revision: 'fb7da9aad67e79801a8dea1690ef122beb7be884'
 route: full
@@ -42,8 +42,8 @@ context:
 | FR-42 | Synlig fokus | Hvert element `Tab` stopper på i flyten | Elementet er synlig og har en synlig fokusmarkering (outline eller box-shadow) | — |
 | FR-42 | Logisk rekkefølge | `Tab` gjennom hver side i flyten | Fokus går i samme rekkefølge som elementene står på siden, og «Hopp til hovedinnhold» er først | — |
 | FR-42 | Dialoger | D1 (slette én) og D2 (slette alle) åpnet med tastatur | Fokus går inn i dialogen, `Escape` lukker den, fokus går tilbake til knappen som åpnet den, ingenting slettes | — |
-| NFR-21 | Manuell sjekk | `docs/tilgjengelighet.md` | Mal for skjermleser og Lighthouse per side, med plass til funn og rettinger | Merket «Ikke utfylt» |
-| UX | Sammenligning | `docs/skjermbilder/README.md` | Tabell per skjerm mot `kjerneflyt.html` og wireframen, med plass til avvik og rettinger | Merket «Ikke utfylt» |
+| NFR-21 | Manuell sjekk | `docs/tilgjengelighet.md` | Mal for skjermleser og Lighthouse per side, med plass til funn og rettinger | Utfylt av Mahad 2026-12-11 |
+| UX | Sammenligning | `docs/skjermbilder/README.md` | Tabell per skjerm mot `kjerneflyt.html` og wireframen, med plass til avvik og rettinger | Utfylt av Mahad 2026-12-11 |
 
 </frozen-after-approval>
 
@@ -78,6 +78,10 @@ context:
 - Testbrukeren får én ny analyse av sett 1 per kjøring (som i flere eldre specer). D1/D2-testen bruker en ny bruker, registrert med tastatur, med to analyser lagt inn gjennom API-et, og sammenligner id-ene før og etter Escape. Andre specer som lager analyser for testbrukeren samtidig, påvirker den derfor ikke.
 - Taket for Tab-løkkene regnes ut fra antallet elementer som kan få fokus på siden, pluss 10. En box-shadow teller bare som fokusmarkering hvis den er annerledes enn på en kopi av elementet uten fokus.
 - Malene `docs/tilgjengelighet.md` og sammenligningen i `docs/skjermbilder/README.md` er merket «Ikke utfylt» og fylles ut av et gruppemedlem.
+
+- Manuell sjekk 2026-12-11 (Mahad H Jama, Windows 11, Chrome 158.0.8127.109, Windows Skjermleser, Lighthouse i Chrome): bare tastatur, skjermleser, Lighthouse (100 på seks sider, desktop og mobil) og sammenligningen med mockupen er gjort og ført i `docs/tilgjengelighet.md` og `docs/skjermbilder/README.md`. Funn: (1) B4.7: «Analysen er slettet.» ble ikke lest opp, fordi fokus gikk til overskriften rett etter at statusen ble skrevet. Rettet i `da6ffba` (fokus til `#slettestatus`, test først). (2) D3: feilboksen for M6–M8 manglet fet overskrift, som DESIGN.md krever. Rettet i `93ac12c` (test først). Resten av avvikene mot mockupen er godtatt, fordi mockupen er eldre enn spesifikasjonen (begrunnelse per rad i README-en for skjermbildene).
+- Åpent: B4.7 er ikke sjekket på nytt med Windows Skjermleser etter rettelsen, og M15, M6–M8, M11 og «Prøv med eksempel» er ikke sjekket med skjermleser. Dette står i `docs/tilgjengelighet.md`.
+- D4–D6 i sammenligningen: en KI i en annen chat gjorde en første sammenligning. Mahad gikk så selv gjennom skjermene og bekreftet avvikene.
 
 ## Plan Change Log
 

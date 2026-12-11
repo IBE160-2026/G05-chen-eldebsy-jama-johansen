@@ -32,7 +32,7 @@ Ingen nye pakker. Ingen endring i PRD eller stakk.
 - **Steg 18 i guiden:** «gamle sesjoner ryddes bort automatisk» er allerede bygget i 2-1 (`ryddUtlopte()` hver time i `lib/sessions.js`), og personvernsiden er 6-2 (in-review). Ingenting av det bygges på nytt
 - **D2 viser antallet** analyser, slik teksten i EXPERIENCE.md krever («Alle {antall} analyser …»)
 - **Knappen «Slett»** heter «Slett {tittel}» for skjermlesere, med tittelen skjult for øyet, slik som i mockupen
-- **Etter sletting** står M16 eller M17 i en statusregion (`role="status"`), og fokus går til overskriften «Analysehistorikk», fordi knappen som åpnet dialogen er borte
+- **Etter sletting** står M16 eller M17 i en statusregion (`role="status"`), og fokus går til statusregionen (`#slettestatus`, `tabindex="-1"`), fordi knappen som åpnet dialogen er borte. Endret i 7-2 (B4.7): fokus på overskriften fikk Windows Skjermleser til å lese overskriften i stedet for M16 og M17
 
 ## Akseptkriteriene
 
