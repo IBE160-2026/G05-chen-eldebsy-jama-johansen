@@ -28,7 +28,8 @@
         <span>Vil du se hvordan det virker først?</span>
         <button class="btn btn-secondary" type="button" id="prov-eksempel">Prøv med eksempel</button>
       </div>
-      <form id="analyse-skjema" novalidate>
+      <!-- method og action gjør at skjemaet aldri sendes som GET med annonsen i URL-en, heller ikke uten JavaScript (NFR-3). -->
+      <form id="analyse-skjema" method="post" action="/api/analyser" enctype="multipart/form-data" novalidate>
         <!-- Feilboks øverst i skjemaet: KI-feil, tidsavbrudd og nettverksfeil (EXPERIENCE.md, «KI-feil», 4-2). -->
         <div id="skjemafeil" role="alert"></div>
         <h2 class="step-h">1 &nbsp;CV-en din</h2>
