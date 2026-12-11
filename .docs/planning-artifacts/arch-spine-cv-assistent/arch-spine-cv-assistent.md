@@ -2,10 +2,10 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.1
+version: 1.2.2
 status: final
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 view: offer
 mode: fast
 sources:
@@ -505,7 +505,7 @@ Alle JSON-ruter ligger under `/api`. Feil bruker feilformatet i [Consistency con
 | `POST /api/logg-ut` | Sesjon, Origin | — | `204`, sletter cookie | — |
 | `DELETE /api/konto` | Sesjon, Origin | — | `204`, sletter cookie (FR-11) | — |
 | `GET /api/eksempel` | Sesjon | — | `200 { annonse, cvNavn: "Sara Nguyen Lie (testsett 1)" }` (FR-21, UX-5) | — |
-| `POST /api/analyser` | Sesjon, Origin | `multipart/form-data`: `cv` (fil) **eller** `eksempel=sett-1`, `annonse` (tekst), `tone` (`formell`\|`noytral`\|`personlig`, standard `noytral`) | `201 { id }`. Nettleseren går til `/analyse/:id` | `400 cv_mangler`/`annonse_mangler` (M12), `400 feil_filtype` (FR-13), `400 tom_fil` (M1), `413 fil_for_stor` (M2), `400 pdf_uten_tekst` (FR-16), `400 annonse_for_kort` (M3), `400 annonse_for_lang` (M4), `502 ki_feil` (M6), `502 ki_ugyldig_svar` (M8), `504 ki_tidsavbrudd` (M7). Ingen analyse lagres ved feil |
+| `POST /api/analyser` | Sesjon, Origin | `multipart/form-data`: `cv` (fil) **eller** `eksempel=sett-1`, `annonse` (tekst), `tone` (`formell`\|`noytral`\|`personlig`, standard `noytral`) | `201 { id }`. Nettleseren går til `/analyse/:id` | `400 cv_mangler`/`annonse_mangler` (M12), `400 feil_filtype` (FR-13), `400 tom_fil` (M1), `413 fil_for_stor` (M2), `400 pdf_uten_tekst` (FR-16), `400 annonse_for_kort` (M3), `400 annonse_for_lang` (M4, også når feltet er over multers grense på 200 kB), `400 ugyldig_tone` (FR-22), `400 ugyldig_foresporsel` (eksempel som ikke er `sett-1`, eller eksempel sammen med en fil), `502 ki_feil` (M6), `502 ki_ugyldig_svar` (M8), `504 ki_tidsavbrudd` (M7). Ingen analyse lagres ved feil |
 | `GET /api/analyser` | Sesjon | — | `200 [{ id, opprettet, stillingstittel, matchScore, eksempelsvar }]`, nyeste først (FR-36) | — |
 | `GET /api/analyser/:id` | Sesjon | — | `200 Analyse` (se under) | `404 ikke_funnet` («Fant ikke analysen», også for andres analyser) |
 | `DELETE /api/analyser/:id` | Sesjon, Origin | — | `204` (FR-38) | `404 ikke_funnet` |
@@ -710,6 +710,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-10 | 1.1.2 | Utsatte beslutninger: tone-delen av OQ-6 er avgjort i PRD 1.8 |
 | 2026-12-10 | 1.2.0 | Krav fra faglærers guide, steg 13–20 (PRD 1.10). Endret: AD-10 (`docs/ki-prompt.md` og KI-kode bare i `lib/`), AD-6 (ugyldig nøkkel stopper oppstarten med en tydelig melding, og et felt som ikke kan dekrypteres gir ikke krasj), AD-7 (utløpte sesjoner slettes automatisk og innloggingssperre for FR-8 i stedet for «ikke i v1»), AD-11 (skadet PDF og filnavn med æøå), API-tabellen (`429`), mappelista (`docs/ki-prompt.md`, `docs/tilgjengelighet.md`, `docs/skjermbilder/`) og testtabellen |
 | 2026-12-10 | 1.2.1 | AD-12: unntak for linjen om feil ved dekryptering (analyse-id og feltnavn), så AD-12 og AD-6 sier det samme. Godkjent av Mahad i story 2-2 |
+| 2026-12-11 | 1.2.2 | API-tabellen: `POST /api/analyser` har også `400 ugyldig_tone` og `400 ugyldig_foresporsel` fra story 3-3, og M4 når annonsen er over multers grense. Funnet i code review E03 (R7) |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 
 ## Godkjent av
