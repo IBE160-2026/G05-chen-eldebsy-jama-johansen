@@ -57,7 +57,7 @@ Etter alle rettelsene: `npm test` 382 av 382, `npm run test:e2e` 72 av 72, og `d
     - (c) Skjemaet krever forslag ved delvis og mangler, og et svar uten gir nytt forsøk. Det dekker ikke krav som er satt ned.
   - **Anbefalt:** (a). Kortet blir ærlig, og ingen KI-tekst blir diktet opp. README endres så den sier det samme.
   - Kilde: blind-hunter, edge-case-hunter og intent-alignment.
-- [x] **A3 – «Bygger på krav 2, 5» vises selv om krav 5 mangler.** Avgjort av Mahad 2026-12-11: (b). PRD 1.11.0 og arkitektur 1.2.4. Rettet i 4ea65ed. [lib/analyze.js:62-67]
+- [x] **A3 – «Bygger på krav 2, 5» vises selv om krav 5 mangler.** Avgjort av Mahad 2026-12-11: (b). PRD 1.11.0 og arkitektur 1.2.6 (1.2.4 før fletten med Davids E04-review). Rettet i 4ea65ed. [lib/analyze.js:62-67]
   - `ryddBrevforslag()` fjerner bare forslag der alle krav mangler. Et forslag på et dekket og et manglende krav blir stående med begge numrene. Testen bekrefter det (`[2, 5]`).
   - Prompten sier «Lag aldri brevforslag om krav som mangler». Peker et forslag på et krav som mangler, kan teksten påstå noe CV-en ikke har. Det gjelder særlig når sitatsjekken har satt kravet ned fordi sitatet ikke fantes.
   - Gjelder bare Claude-modus. Ingen av mock-svarene har dette.
@@ -88,7 +88,7 @@ Etter alle rettelsene: `npm test` 382 av 382, `npm run test:e2e` 72 av 72, og `d
 
 ## Skal rettes
 
-Mahad sa ja til å rette alle 2026-12-11. Endringene i kravdokumentene for A1–A5 står i f8bd946 (PRD 1.11.0, EXPERIENCE.md, arkitektur 1.2.4 og storyene). Hver rettelse har en test som var rød før rettelsen, eller som ble rød når koden ble brutt med vilje (R2, R3, R5), og en egen «Fiks:»-commit. R6 gjelder bare dokumentasjon.
+Mahad sa ja til å rette alle 2026-12-11. Endringene i kravdokumentene for A1–A5 står i f8bd946 (PRD 1.11.0, EXPERIENCE.md, arkitektur 1.2.6 og storyene). Hver rettelse har en test som var rød før rettelsen, eller som ble rød når koden ble brutt med vilje (R2, R3, R5), og en egen «Fiks:»-commit. R6 gjelder bare dokumentasjon.
 
 - [x] **R1 (middels) – «Kopiert!» kan bli stående på knappen.** Rettet i 53c996b. [public/js/analyse.js:192-221]
   - Hvert klikk stopper tidtakeren først. Bare en vellykket kopiering starter den igjen.
@@ -144,7 +144,7 @@ Blind Hunter og Edge Case Hunter leste bare diffen for rettelsene (8a66c19..54bd
   - `sjekkBrevforslag` sjekket `some` i stedet for `every`, og toppkommentaren i `analyze.js` sa «bare bygger på krav som mangler». Sjekket ved å bryte ryddingen med vilje (2 røde).
   - Kilde: edge-case-hunter.
 - [x] **G4 (lav) – Dokumentene sporet ikke endringene riktig.** Rettet i 19f847e. [arch-spine-cv-assistent.md, ux-system-cv-assistent/decisions.md]
-  - Raden for arkitektur 1.2.4 sto over 1.2.3. M20, M21, M11 over brevforslagene og teksten fra A5 manglet i endringstabellen i UX-beslutningene, selv om EXPERIENCE.md sier at meldingstekstene er godkjent der.
+  - Raden for arkitektur 1.2.4 sto over 1.2.3. Etter fletten med Davids review av E04 er raden 1.2.6, fordi David brukte 1.2.4 og 1.2.5. M20, M21, M11 over brevforslagene og teksten fra A5 manglet i endringstabellen i UX-beslutningene, selv om EXPERIENCE.md sier at meldingstekstene er godkjent der.
   - Kilde: blind-hunter.
 
 | Avvist i gjennomgangen av rettelsene | Hvorfor |
