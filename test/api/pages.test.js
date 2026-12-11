@@ -200,6 +200,9 @@ test('FR-40: «Ny analyse» i demomodus sier at ingenting sendes ut', async (t) 
   // Infoboksen står inne i skjemaet, etter CV-delen (EXPERIENCE.md, Skjema på «Ny analyse»).
   assert.ok(html.indexOf('id="cv"') < html.indexOf('Hvor teksten din går'));
   assert.ok(html.indexOf('Hvor teksten din går') < html.indexOf('</form>'));
+  // Skjermlesere leser teksten når «Analyser» får fokus (R3, code review E06 6-2, EXPERIENCE.md).
+  assert.match(html, /<div class="infoboks" id="hvor-teksten-gar">/);
+  assert.match(html, /<button[^>]*type="submit"[^>]*aria-describedby="hvor-teksten-gar"/);
 });
 
 test('FR-40: «Ny analyse» i Claude-modus sier at CV og annonse sendes til Anthropic', async (t) => {

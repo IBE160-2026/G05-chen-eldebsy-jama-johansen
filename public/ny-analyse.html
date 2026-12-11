@@ -57,11 +57,11 @@
             <label><input type="radio" name="tone" value="personlig"> Personlig</label>
           </div>
         </fieldset>
-        <div class="infoboks">
+        <div class="infoboks" id="hvor-teksten-gar">
           <strong>Hvor teksten din går</strong>
           <p><!--ANTHROPIC-TEKST--></p>
         </div>
-        <button class="btn btn-primary btn-wide-m" type="submit"><span class="spinner" aria-hidden="true" hidden></span><span id="analyser-tekst">Analyser</span></button>
+        <button class="btn btn-primary btn-wide-m" type="submit" aria-describedby="hvor-teksten-gar"><span class="spinner" aria-hidden="true" hidden></span><span id="analyser-tekst">Analyser</span></button>
         <!-- Ventetekst mens analysen pågår (FR-30). Tom ellers. -->
         <p class="venter" id="venter" role="status"></p>
       </form>
