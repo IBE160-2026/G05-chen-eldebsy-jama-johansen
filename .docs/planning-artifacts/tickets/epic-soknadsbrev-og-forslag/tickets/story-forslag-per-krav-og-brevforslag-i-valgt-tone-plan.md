@@ -1,7 +1,7 @@
 ---
 title: "Forslag per krav og brevforslag i valgt tone"
 ticket: 1
-status: in-review
+status: done
 assignee: "David Chen"
 ---
 
@@ -70,10 +70,13 @@ Testene ble skrevet først og sett røde: node-testene feilet fordi `ryddBrevfor
 
 Code review E05 (Mahad, bmad-code-review): 5 må avgjøres, 6 skal rettes, 1 utsatt og 13 avvist for hele epicen. Alt står i [code-review-E05-2026-12-11.md](../../../../implementation-artifacts/code-review-E05-2026-12-11.md). Her er funnene for 5-1:
 
-- [ ] [Review][Decision] A2 Et delvis krav kan stå uten formuleringsforslag, og README lover at det alltid har ett. Anbefalt: (a) en fast tekst fra appen i stedet for KI-boksen
-- [ ] [Review][Decision] A3 «Bygger på krav» viser krav som mangler. Anbefalt: (b) ryddingen fjerner forslaget hvis det bygger på et krav som mangler
-- [ ] [Review][Decision] A4 Ingen tom-tilstand ved 0 brevforslag. Anbefalt: (a) ny meldingstekst, og utkastet skjules
-- [ ] [Review][Patch] R3 Tonen for sett 2, 4 og 5 er ikke testet gjennom analyze() [test/unit/brevforslag.test.js]
-- [ ] [Review][Patch] R4 Samme kravnummer to ganger eller feil rekkefølge i «Bygger på krav» [lib/analyze.js:66]
-- [ ] [Review][Patch] R5 Ingen test for at KI-tekst vises som tekst [public/js/analyse.js:110]
-- [ ] [Review][Patch] R6 Planen peker på feil testfil og nevner en nettlesertest som ikke finnes [denne fila]
+- [x] [Review][Decision] A2 Et delvis krav kan stå uten formuleringsforslag, og README lover at det alltid har ett. Anbefalt: (a) en fast tekst fra appen i stedet for KI-boksen
+- [x] [Review][Decision] A3 «Bygger på krav» viser krav som mangler. Anbefalt: (b) ryddingen fjerner forslaget hvis det bygger på et krav som mangler
+- [x] [Review][Decision] A4 Ingen tom-tilstand ved 0 brevforslag. Anbefalt: (a) ny meldingstekst, og utkastet skjules
+- [x] [Review][Patch] R3 Tonen for sett 2, 4 og 5 er ikke testet gjennom analyze() [test/unit/brevforslag.test.js]
+- [x] [Review][Patch] R4 Samme kravnummer to ganger eller feil rekkefølge i «Bygger på krav» [lib/analyze.js:66]
+- [x] [Review][Patch] R5 Ingen test for at KI-tekst vises som tekst [public/js/analyse.js:110]
+- [x] [Review][Patch] R6 Planen peker på feil testfil og nevner en nettlesertest som ikke finnes [denne fila]
+- [x] [Review][Patch] G3 Testhjelperen og toppkommentaren fulgte den gamle regelen (gjennomgang av rettelsene) [test/unit/brevforslag.test.js, lib/analyze.js:8]
+
+Alle punktene er rettet. Commitene står i code-review-E05-2026-12-11.md. Storyen er satt til done 2026-12-11 etter code review E05.

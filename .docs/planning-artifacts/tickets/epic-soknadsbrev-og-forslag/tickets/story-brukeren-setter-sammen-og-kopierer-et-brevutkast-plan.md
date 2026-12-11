@@ -1,7 +1,7 @@
 ---
 title: "Brukeren setter sammen og kopierer et brevutkast"
 ticket: 2
-status: in-review
+status: done
 assignee: "David Chen"
 ---
 
@@ -61,8 +61,12 @@ Testene ble skrevet først og sett røde: `utkast.test.js` fant ikke `public/js/
 
 Code review E05 (Mahad, bmad-code-review): 5 må avgjøres, 6 skal rettes, 1 utsatt og 13 avvist for hele epicen. Alt står i [code-review-E05-2026-12-11.md](../../../../implementation-artifacts/code-review-E05-2026-12-11.md). Her er funnene for 5-2:
 
-- [ ] [Review][Decision] A1 Et eksempelsvar kan bli til et utkast om en annen person. Anbefalt: (a) M11 også over brevforslagene
-- [ ] [Review][Decision] A5 Utkastet er KI-tekst uten KI-merking. Anbefalt: (a) «Bare teksten i forslagene fra KI som du har huket av.»
-- [ ] [Review][Patch] R1 «Kopiert!» kan bli stående på knappen [public/js/analyse.js:192-221]
-- [ ] [Review][Patch] R2 Ingen test for at avhukingen ikke sender noe til serveren [test/e2e/utkast.spec.js]
+- [x] [Review][Decision] A1 Et eksempelsvar kan bli til et utkast om en annen person. Anbefalt: (a) M11 også over brevforslagene
+- [x] [Review][Decision] A5 Utkastet er KI-tekst uten KI-merking. Anbefalt: (a) «Bare teksten i forslagene fra KI som du har huket av.»
+- [x] [Review][Patch] R1 «Kopiert!» kan bli stående på knappen [public/js/analyse.js:192-221]
+- [x] [Review][Patch] R2 Ingen test for at avhukingen ikke sender noe til serveren [test/e2e/utkast.spec.js]
 - [x] [Review][Defer] U1 KI-loggens «Vår vurdering» for 5-1 og 5-2 er skrevet av KI [docs/ki-bruk-og-kvalitetssikring.md]. Utsatt: bare David kan skrive sin egen vurdering
+- [x] [Review][Patch] G1 M21 var usann når lista var tom og krav var dekket. Nå «Ingen brevforslag for denne analysen.» (gjennomgang av rettelsene) [lib/messages.js]
+- [x] [Review][Patch] G2 En kopiering som ikke var ferdig, kunne skrive «Kopiert!» (gjennomgang av rettelsene) [public/js/analyse.js]
+
+Alle punktene er rettet. Commitene står i code-review-E05-2026-12-11.md. Storyen er satt til done 2026-12-11 etter code review E05.

@@ -69,9 +69,10 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 
 ## Forslag og brevforslag
 
-- Ved hvert krav som er delvis dekket, står et formuleringsforslag, og ved hvert krav som mangler, et neste steg. Begge står i en lilla boks merket «Forslag fra KI». Forslagene skal ikke påstå erfaring som ikke står i CV-en.
+- Ved hvert krav som er delvis dekket, står et formuleringsforslag, og ved hvert krav som mangler, et neste steg. Begge står i en lilla boks merket «Forslag fra KI». Forslagene skal ikke påstå erfaring som ikke står i CV-en. Har KI-en ikke gitt noe forslag ved kravet, for eksempel fordi sitatsjekken har satt det ned fra dekket, står «KI-en ga ikke noe forslag for dette kravet.» i stedet. Appen lager aldri forslaget selv.
 - Under kravene står «Forslag til søknadsbrevet»: ett brevforslag per krav som er dekket eller delvis, i tonen du valgte, og hvert med «Bygger på krav …». Lenken «Hopp til brevutkast ↓» øverst på resultatsiden går rett dit.
-- Et brevforslag som bare bygger på krav som mangler, fjernes av koden (`ryddBrevforslag()` i `lib/analyze.js`). Det skjer etter sitatsjekken, så et krav som settes ned til «mangler», tar med seg forslaget sitt.
+- Et brevforslag som bygger på minst ett krav som mangler, fjernes av koden (`ryddBrevforslag()` i `lib/analyze.js`), fordi teksten da kan påstå noe som ikke står i CV-en. Det skjer etter sitatsjekken, så et krav som settes ned til «mangler», tar med seg forslagene sine. Er det ingen brevforslag igjen, står «Ingen brevforslag for denne analysen.», og utkastet vises ikke.
+- Er analysen et eksempelsvar, står merket «Dette er et eksempelsvar …» også over brevforslagene, så ingen kopierer dem som om de gjaldt egen CV.
 - Huk av forslagene du vil bruke. Utkastet under består bare av teksten i dem, i samme rekkefølge som i lista, og «Kopier utkast» legger det på utklippstavlen. Avhukingen lagres ikke, så den er borte neste gang du åpner analysen. Appen skriver ikke hele søknadsbrevet for deg.
 
 ## Analysehistorikk og sletting
