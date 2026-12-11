@@ -198,7 +198,8 @@ export const TILSTANDER = [
         await route.fulfill({ json: svar });
       });
       await page.goto(`/analyse/${id}`);
-      await expect(page.getByText(MELDINGER.M11)).toBeVisible();
+      // M11 står også over brevforslagene (A1, code review E05). Her gjelder det merknaden over scoren.
+      await expect(page.locator('#merknader').getByText(MELDINGER.M11)).toBeVisible();
     },
   },
   {
