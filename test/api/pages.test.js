@@ -198,8 +198,13 @@ test('FR-40: «Ny analyse» i demomodus sier at ingenting sendes ut', async (t) 
   assert.ok(!html.includes(TEKST_CLAUDE));
   assert.ok(!html.includes('<!--ANTHROPIC-TEKST-->'), 'plassholderen står igjen');
   // Infoboksen står inne i skjemaet, etter CV-delen (EXPERIENCE.md, Skjema på «Ny analyse»).
-  assert.ok(html.indexOf('id="cv"') < html.indexOf('Hvor teksten din går'));
-  assert.ok(html.indexOf('Hvor teksten din går') < html.indexOf('</form>'));
+  // Alle tre må finnes, ellers gir indexOf -1 og rekkefølgen blir grønn uansett (R4, code review E06 6-2).
+  const cvFelt = html.indexOf('id="cv"');
+  const infoboks = html.indexOf('Hvor teksten din går');
+  const skjemaSlutt = html.indexOf('</form>');
+  assert.ok(cvFelt > -1, 'CV-feltet mangler');
+  assert.ok(cvFelt < infoboks, 'infoboksen står ikke etter CV-feltet');
+  assert.ok(infoboks < skjemaSlutt, 'infoboksen står ikke inne i skjemaet');
   // Skjermlesere leser teksten når «Analyser» får fokus (R3, code review E06 6-2, EXPERIENCE.md).
   assert.match(html, /<div class="infoboks" id="hvor-teksten-gar">/);
   assert.match(html, /<button[^>]*type="submit"[^>]*aria-describedby="hvor-teksten-gar"/);
