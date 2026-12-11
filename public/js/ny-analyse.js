@@ -94,8 +94,9 @@ function visFeil(feil) {
   feil[0][0].focus();
 }
 
+/** Telleren teller som grensen, etter trim (EXPERIENCE.md, «Skjema på Ny analyse»). */
 function oppdaterTeller() {
-  teller.textContent = `${[...annonse.value].length.toLocaleString('nb-NO')} / 10 000 tegn`;
+  teller.textContent = `${antallTegn(annonse.value).toLocaleString('nb-NO')} / 10 000 tegn (minst 100)`;
 }
 
 cv.addEventListener('change', () => {

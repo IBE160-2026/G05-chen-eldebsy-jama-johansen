@@ -8,6 +8,9 @@ const ROOT = join(import.meta.dirname, '..', '..');
 const SETT_1 = join(ROOT, 'testdata', 'sett-1-utvikler');
 const ANNONSE = readFileSync(join(SETT_1, 'annonse.txt'), 'utf8');
 
+/** Telleren slik EXPERIENCE.md viser den: tegn etter trim, slik grensen telles (code review E03, R3). */
+const tellertekst = (tekst) => `${[...tekst.trim()].length.toLocaleString('nb-NO')} / 10 000 tegn (minst 100)`;
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/logg-inn');
   await page.getByLabel('E-post').fill('sensor@eksempel.no');
@@ -47,7 +50,7 @@ test('FR-17 og M12: for kort annonse gir M3 i nettleseren, og tomt skjema gir M1
 test('Rute: gyldig CV og annonse fra sett 1 gir en ny analyse og går til /analyse/:id', async ({ page }) => {
   await page.getByLabel('Velg CV-fil').setInputFiles(join(SETT_1, 'cv.pdf'));
   await page.getByLabel(/Stillingsannonsen/).fill(ANNONSE);
-  await expect(page.getByText(/\/ 10 000 tegn/)).toBeVisible();
+  await expect(page.locator('#annonse-teller')).toHaveText(tellertekst(ANNONSE));
   await page.getByRole('button', { name: 'Analyser' }).click();
   await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
 });
@@ -65,6 +68,7 @@ test('FR-21: «Prøv med eksempel» + «Analyser» lagrer en ny analyse av sett 
   await page.getByRole('button', { name: 'Prøv med eksempel' }).click();
   await expect(page.getByText('Eksempel-CV: Sara Nguyen Lie (testsett 1)')).toBeVisible();
   await expect(page.getByLabel(/Stillingsannonsen/)).toHaveValue(ANNONSE);
+  await expect(page.locator('#annonse-teller')).toHaveText(tellertekst(ANNONSE));
   await expect(page.getByLabel('Velg CV-fil')).toBeHidden();
   await page.getByRole('button', { name: 'Analyser' }).click();
   await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
