@@ -52,7 +52,7 @@ function dato(iso) {
 function visMerknader({ eksempelsvar, cvAvkortet }) {
   const boks = $('merknader');
   // M11 og M5 står over scoren (FR-4, FR-18).
-  if (eksempelsvar) boks.append(el('div', { klasse: 'note' }, el('strong', { tekst: MELDINGER.M11 })));
+  if (eksempelsvar) boks.append(m11Merknad());
   if (cvAvkortet) boks.append(el('div', { klasse: 'note', tekst: MELDINGER.M5 }));
   for (const note of boks.children) note.setAttribute('role', 'note');
 }
@@ -161,8 +161,19 @@ function brevforslagKort(b) {
   return el('li', { klasse: 'brevforslag-kort' }, boks, el('div', {}, etikett, krav));
 }
 
-/** Brevforslagene under én felles KI-merking (FR-33), og utkastet av dem som er huket av (FR-34). */
-function visBrevforslag(brevforslag) {
+/** M11 som merknad, slik den står over scoren (FR-4). */
+function m11Merknad() {
+  const note = el('div', { klasse: 'note' }, el('strong', { tekst: MELDINGER.M11 }));
+  note.setAttribute('role', 'note');
+  return note;
+}
+
+/**
+ * Brevforslagene under én felles KI-merking (FR-33), og utkastet av dem som er huket av (FR-34).
+ * Et eksempelsvar får M11 også over brevforslagene, så ingen kopierer dem som om de gjaldt egen CV (FR-4, NFR-11).
+ */
+function visBrevforslag(brevforslag, eksempelsvar) {
+  if (eksempelsvar) $('brevforslag-ki').closest('.ai-boks').before(m11Merknad());
   $('brev').textContent = MELDINGER.brevforslagOverskrift.replace('{antall}', String(brevforslag.length));
   $('brevforslag-ki').textContent = MELDINGER.brevforslagKi;
   $('brevforslag').append(...brevforslag.map(brevforslagKort));
@@ -251,7 +262,7 @@ function visAnalyse(analyse) {
   const kort = analyse.krav.map(kravkort);
   $('kravkort').append(...kort);
   lagFilter(kort, analyse.antall);
-  visBrevforslag(analyse.brevforslag ?? []);
+  visBrevforslag(analyse.brevforslag ?? [], analyse.merknader?.eksempelsvar);
   lagHopp();
   $('resultat').hidden = false;
 }

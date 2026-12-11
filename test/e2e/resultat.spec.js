@@ -111,7 +111,8 @@ test('FR-4: en egen CV gir eksempelsvaret med M11 over scoren', async ({ page })
   await page.getByRole('button', { name: 'Analyser' }).click();
   await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
 
-  const m11 = page.getByText('Dette er et eksempelsvar. Det gjelder ikke CV-en du lastet opp.');
+  // M11 står også over brevforslagene (A1). Her gjelder det merknaden over scoren.
+  const m11 = page.locator('#merknader').getByText('Dette er et eksempelsvar. Det gjelder ikke CV-en du lastet opp.');
   await expect(m11).toBeVisible();
   const [m11Boks, score] = await Promise.all([m11.boundingBox(), page.getByText(/^\d+ %$/).boundingBox()]);
   expect(m11Boks.y).toBeLessThan(score.y);

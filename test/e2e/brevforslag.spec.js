@@ -125,3 +125,25 @@ test('R5: KI-tekst med HTML i et forslag og et brevforslag vises som tekst og bl
   await expect(page.locator('#resultat img')).toHaveCount(0);
   expect(await page.evaluate(() => window.angrepet)).toBeUndefined();
 });
+
+const M11 = 'Dette er et eksempelsvar. Det gjelder ikke CV-en du lastet opp.';
+
+test('FR-4 (A1): eksempelsvaret har M11 også over brevforslagene, over KI-boksen', async ({ page }) => {
+  await page.getByLabel('Velg CV-fil').setInputFiles(join(ROOT, 'test', 'fixtures', 'ikke-testsett-cv.txt'));
+  await page.getByLabel(/Stillingsannonsen/).fill(readFileSync(join(ROOT, 'testdata', 'sett-1-utvikler', 'annonse.txt'), 'utf8'));
+  await page.getByRole('button', { name: 'Analyser' }).click();
+  await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
+
+  await expect(page.getByText(M11, { exact: true })).toHaveCount(2);
+  const seksjon = page.locator('section[aria-labelledby="brev"]');
+  const m11 = seksjon.getByText(M11, { exact: true });
+  await expect(m11).toBeVisible();
+  const [m11Boks, kiBoks] = await Promise.all([m11.boundingBox(), seksjon.locator('.ai-boks').boundingBox()]);
+  expect(m11Boks.y).toBeLessThan(kiBoks.y);
+});
+
+test('FR-4 (A1): en analyse som ikke er et eksempelsvar, har ingen M11 ved brevforslagene', async ({ page }) => {
+  await page.goto(`/analyse/${await eksempelId(page)}`);
+  await expect(brevforslag(page)).toHaveCount(6);
+  await expect(page.getByText(M11)).toHaveCount(0);
+});
