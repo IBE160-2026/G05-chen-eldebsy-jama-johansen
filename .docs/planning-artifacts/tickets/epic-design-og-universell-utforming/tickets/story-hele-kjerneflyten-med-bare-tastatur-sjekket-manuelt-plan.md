@@ -80,7 +80,7 @@ context:
 - Malene `docs/tilgjengelighet.md` og sammenligningen i `docs/skjermbilder/README.md` er merket «Ikke utfylt» og fylles ut av et gruppemedlem.
 
 - Manuell sjekk 2026-12-11 (Mahad H Jama, Windows 11, Chrome 158.0.8127.109, Windows Skjermleser, Lighthouse i Chrome): bare tastatur, skjermleser, Lighthouse (100 på seks sider, desktop og mobil) og sammenligningen med mockupen er gjort og ført i `docs/tilgjengelighet.md` og `docs/skjermbilder/README.md`. Funn: (1) B4.7: «Analysen er slettet.» ble ikke lest opp, fordi fokus gikk til overskriften rett etter at statusen ble skrevet. Rettet i `da6ffba` (fokus til `#slettestatus`, test først). (2) D3: feilboksen for M6–M8 manglet fet overskrift, som DESIGN.md krever. Rettet i `93ac12c` (test først). Resten av avvikene mot mockupen er godtatt, fordi mockupen er eldre enn spesifikasjonen (begrunnelse per rad i README-en for skjermbildene).
-- Åpent: B4.7 er ikke sjekket på nytt med Windows Skjermleser etter rettelsen, og M15, M6–M8, M11 og «Prøv med eksempel» er ikke sjekket med skjermleser. Dette står i `docs/tilgjengelighet.md`.
+- B4.7 er sjekket på nytt av Mahad med Windows Skjermleser etter rettelsen: «Analysen er slettet.» leses opp begge gangene ved to slettinger på rad. Åpent: M15, M6–M8, M11 og «Prøv med eksempel» er ikke sjekket med skjermleser. Dette står i `docs/tilgjengelighet.md`.
 - D4–D6 i sammenligningen: en KI i en annen chat gjorde en første sammenligning. Mahad gikk så selv gjennom skjermene og bekreftet avvikene.
 
 ## Plan Change Log
