@@ -49,3 +49,5 @@
 - [ ] 2026-12-11 [story-7-1-axe-og-360-px](983-2026-12-11-15-12-28-story-7-1-axe-og-360-px.md) — 7-2: tastaturtest, VoiceOver og Lighthouse, og sammenligning av skjermbildene med mockupen
 - [x] 2026-12-11 [story-7-2-tastatur](982-2026-12-11-15-28-42-story-7-2-tastatur.md) — Gruppemedlem: VoiceOver og Lighthouse i docs/tilgjengelighet.md, og sammenligning av skjermbildene i docs/skjermbilder/README.md, så 7-2 til review (løst 2026-12-11)
 - [ ] 2026-12-11 [code-review-7-2](981-2026-12-11-22-32-47-code-review-7-2.md) — Utsatt fra reviewen av 7-2: N1 visKiFeil tåler ikke manglende melding, N2 mulig dobbel opplesning av statusregionen i NVDA og VoiceOver
+- [ ] 2026-12-11 [sikkerhetsgjennomgang](979-2026-12-11-23-05-31-sikkerhetsgjennomgang.md) — S3 utsatt: ingen grense på antall analyser per bruker i Claude-modus (beløpsgrensen på nøkkelen beskytter)
+- [ ] 2026-12-11 [sikkerhetsgjennomgang](979-2026-12-11-23-05-31-sikkerhetsgjennomgang.md) — S2: et annet vertsnavn enn localhost/127.0.0.1/[::1] må legges til i sjekkOrigin før appen kjøres bak det
