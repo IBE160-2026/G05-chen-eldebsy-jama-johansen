@@ -6,7 +6,9 @@ import { test, expect } from '@playwright/test';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const SETT_1 = join(ROOT, 'testdata', 'sett-1-utvikler');
-const ANNONSE = readFileSync(join(SETT_1, 'annonse.txt'), 'utf8');
+// Tekstfeltet i nettleseren har alltid LF. .gitattributes gir LF i testdata, men en klon som ble sjekket ut
+// før den regelen, kan fortsatt ha CRLF til fila sjekkes ut på nytt (code review E03, R5).
+const ANNONSE = readFileSync(join(SETT_1, 'annonse.txt'), 'utf8').replace(/\r\n?/g, '\n');
 
 /** Telleren slik EXPERIENCE.md viser den: tegn etter trim, slik grensen telles (code review E03, R3). */
 const tellertekst = (tekst) => `${[...tekst.trim()].length.toLocaleString('nb-NO')} / 10 000 tegn (minst 100)`;
