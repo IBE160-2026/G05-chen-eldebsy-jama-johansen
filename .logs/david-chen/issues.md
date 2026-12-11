@@ -51,4 +51,6 @@
 - [ ] 2026-12-11 [code-review-7-2](981-2026-12-11-22-32-47-code-review-7-2.md) — Utsatt fra reviewen av 7-2: N1 visKiFeil tåler ikke manglende melding, N2 mulig dobbel opplesning av statusregionen i NVDA og VoiceOver
 - [ ] 2026-12-11 [sikkerhetsgjennomgang](979-2026-12-11-23-05-31-sikkerhetsgjennomgang.md) — S3 utsatt: ingen grense på antall analyser per bruker i Claude-modus (beløpsgrensen på nøkkelen beskytter)
 - [ ] 2026-12-11 [sikkerhetsgjennomgang](979-2026-12-11-23-05-31-sikkerhetsgjennomgang.md) — S2: et annet vertsnavn enn localhost/127.0.0.1/[::1] må legges til i sjekkOrigin før appen kjøres bak det
-- [ ] 2026-12-11 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — NFR-10 ikke bestått i 2 av 3: avgjør prompt v2 og ny måling, eller dokumenter. 4-3 står som in-progress
+- [x] 2026-12-11 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — NFR-10 ikke bestått i 2 av 3: avgjør prompt v2 og ny måling, eller dokumenter. 4-3 står som in-progress (løst 2026-12-12, v2 beholdt)
+- [ ] 2026-12-12 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — Mahad går gjennom 4-3 (evalueringen og prompt v2)
+- [ ] 2026-12-12 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — NFR-10: injeksjonsteksten dytter «Erfaring fra lager eller butikk» fra delvis til dekket i 2 av 3 kjøringer (dokumentert, ikke rettet)
