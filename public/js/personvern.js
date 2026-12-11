@@ -55,6 +55,12 @@ slettAlleKnapp?.addEventListener('click', async () => {
       window.location.assign('/logg-inn');
       return;
     }
+    // Uten antallet åpnes ikke D2 (R1, code review 6-1 og 7-1).
+    if (!liste.ok) {
+      const body = await liste.json().catch(() => ({}));
+      visFeil(body.feil?.melding ?? NETTVERKSFEIL);
+      return;
+    }
     const svar = await slettAlleAnalyser(slettAlleKnapp, (await liste.json()).length);
     if (svar === 'utlogget') window.location.assign('/logg-inn');
     if (svar !== 'slettet') return;
