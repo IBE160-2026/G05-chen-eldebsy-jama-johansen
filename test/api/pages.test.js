@@ -221,6 +221,9 @@ test('FR-40: «Ny analyse» i Claude-modus sier at CV og annonse sendes til Anth
   assert.ok(!html.includes('<!--ANTHROPIC-TEKST-->'), 'plassholderen står igjen');
 });
 
+const UKRYPTERT = 'Ukryptert lagres e-postadressen, når kontoen og hver analyse ble laget, tonen, match-scoren, '
+  + 'om analysen er et eksempelsvar, når du logget inn og sist var aktiv, og teknisk informasjon om hver analyse: '
+  + 'modell, promptversjon, svartid, antall tokens og om CV-en ble kortet ned.';
 const SLIK_SLETTER_DU = 'Når du er logget inn, finner du «Dine data» nederst på denne siden. '
   + 'Der kan du slette alle analysene eller hele kontoen.';
 
@@ -248,8 +251,8 @@ test('FR-41: personvernsiden har de seks avsnittene med h2, i riktig rekkefølge
   assert.ok(html.includes('Selve CV-filen lagres ikke.'));
   // Alt som krypteres, også stillingstittelen, og det som lagres ukryptert (R1, code review E06 6-2).
   assert.ok(html.includes('Stillingstittelen, CV-teksten, annonsen og resultatet krypteres (AES-256-GCM) før de lagres.'));
-  assert.ok(html.includes('Ukryptert lagres e-postadressen, når kontoen og hver analyse ble laget, tonen, match-scoren, '
-    + 'om analysen er et eksempelsvar, og når du sist var aktiv mens du er logget inn.'));
+  assert.ok(html.includes('for hver analyse: stillingstittelen, teksten fra CV-en, annonsen og resultatet.'));
+  assert.ok(html.includes(UKRYPTERT));
   assert.ok(html.includes('Med Claude sendes CV-en og annonsen til Anthropic for analyse.'));
   assert.ok(html.includes('Dataene ligger til du sletter dem selv.'));
   // Utlogget finnes ikke «Dine data», så teksten sier at boksen er der når du er logget inn (R2, code review E06 6-2).
