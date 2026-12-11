@@ -34,7 +34,11 @@
 - [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Må avgjøres (gruppa, guide steg 17): malbrev merket «Demomodus»? PRD-en bruker brevforslagene i mock-svarene
 - [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Må avgjøres (gruppa): fast tekst ved delvis-krav uten KI-forslag (dekket satt ned av sitatsjekken)? Trenger ny meldingstekst i EXPERIENCE.md
 - [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — H5-gjennomgang av E05 (5-1 og 5-2) gjenstår
-- [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Commitene for 6-1 må pushes fra Davids Mac med bundle-fila (eller fra skyen når Claude-appen er godkjent for IBE160-2026), og så PR mot main
+- [x] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Commitene for 6-1 må pushes fra Davids Mac med bundle-fila (eller fra skyen når Claude-appen er godkjent for IBE160-2026), og så PR mot main (løst 2026-12-11, PR #2 er merget)
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Si fra til Mahad at David har tatt 6-1 (in-progress kunne ikke pushes før start)
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — H5-gjennomgang av E06 (6-1 og 6-2) gjenstår
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Steg 19 og 20 (E07: 7-1, og 7-2 som er manuell) gjenstår. Må avgjøres: guiden sier skjermbilder på 375 px, PRD og UX sier 360 px
+- [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — A2: prompt v2 (regel for mer enn 20 krav og ATS «middels») venter til evalueringen i 4-3
+- [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — R4–R8 fra code review E04 er ikke rettet: test for «Ønskelig», «Prøv igjen» ved M7/M8, test av modellvalget, to tester med feil navn, «Fant ikke analysen» for /analyse/<id>/
+- [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — U1: sjekk at ligaturer og myk bindestrek i PDF ikke gir avviste sitater (i 4-3)
+- [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — 4-3 (evalueringen) er ledig og trenger API-nøkkel med beløpsgrense
