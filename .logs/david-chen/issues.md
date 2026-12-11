@@ -38,7 +38,7 @@
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Si fra til Mahad at David har tatt 6-1 (in-progress kunne ikke pushes før start)
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — H5-gjennomgang av E06 (6-1 og 6-2) gjenstår (6-2 er gjennomgått 2026-12-11, 6-1 gjenstår for Mahad)
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Steg 19 og 20 (E07: 7-1, og 7-2 som er manuell) gjenstår. Må avgjøres: guiden sier skjermbilder på 375 px, PRD og UX sier 360 px (avgjort 2026-12-11: bilder i 1280, 375 og 360 px)
-- [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — A2: prompt v2 (regel for mer enn 20 krav og ATS «middels») venter til evalueringen i 4-3
+- [x] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — A2: prompt v2 (regel for mer enn 20 krav og ATS «middels») venter til evalueringen i 4-3 (løst 2026-12-12, prompt v2)
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — R4–R8 fra code review E04 er ikke rettet: test for «Ønskelig», «Prøv igjen» ved M7/M8, test av modellvalget, to tester med feil navn, «Fant ikke analysen» for /analyse/<id>/
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — U1: sjekk at ligaturer og myk bindestrek i PDF ikke gir avviste sitater (i 4-3)
 - [x] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — 4-3 (evalueringen) er ledig og trenger API-nøkkel med beløpsgrense (bygget 2026-12-11, venter på kjøring) (løst 2026-12-11)
