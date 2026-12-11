@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   lesFasit, parKrav, maalKjoring, kostnadKr, lagRapport, kjorEvaluering, lesTestsett, lesInjeksjon,
-  fjernInjeksjon, vurderInjeksjon, KI_FEILKODER, oppsummer, fordeling, likhet, MIN_LIKHET, USD_TIL_NOK, MELDING_UTEN_NOKKEL,
+  fjernInjeksjon, vurderInjeksjon, KI_FEILKODER, oppsummer, fordeling, likhet, MIN_LIKHET, USD_TIL_NOK, MELDING_UTEN_NOKKEL, maalDemo, lagDemoRapport,
 } from '../../scripts/evaluer.js';
 import { PROMPT } from '../../lib/ai/prompt.js';
 import { createStubClient, klientsvar, svarFraMock } from '../helpers/stub-klient.js';
@@ -441,3 +441,43 @@ test('bare KI-feil telles som feilet kjøring, andre feil stopper evalueringen',
   );
   assert.equal(klient.kall.length, 1);
 });
+
+// Demomodus i rapporten (Steg 21: «tall for alle fem testsettene, i begge moduser»).
+test('demomodus: analyze() med mock-klienten gir mock-svaret for hvert sett, med alle fasitkravene og riktig status', async () => {
+  const demo = await maalDemo(SETT);
+  assert.equal(demo.length, 5);
+  for (const d of demo) {
+    assert.equal(d.eksempelsvar, false, `${d.navn}: mock-svaret for settet, ikke eksempelsvaret`);
+    assert.equal(d.maal.funnet, d.maal.antallFasit, `${d.navn}: alle krav funnet`);
+    assert.equal(d.maal.riktig, d.maal.antallFasit, `${d.navn}: riktig status`);
+    assert.equal(d.maal.uparet.length, 0, `${d.navn}: ingen krav uten par`);
+  }
+});
+
+test('demomodus: rapporten fra Claude-modus har delen om demomodus når den er målt, og ellers ikke', async () => {
+  const { resultater } = await kjorMedFalskKlient();
+  assert.doesNotMatch(lagRapport(resultater, META), /## Demomodus/);
+  resultater.demo = await maalDemo(SETT);
+  const rapport = lagRapport(resultater, META);
+  assert.match(rapport, /## Demomodus \(uten nøkkel\)/);
+  assert.match(rapport, /\| Sett 1 \(utvikler\) \| mock-svaret for settet \| 8 av 8 \| 8 av 8 \|/);
+  assert.ok(rapport.indexOf('## Demomodus') < rapport.indexOf('## Per sett'));
+});
+
+test('demomodus: rapporten før Claude-modus sier at Claude-modus ikke er kjørt, og viser ingen CV-tekst eller sitater (NFR-3)', async () => {
+  const demo = await maalDemo(SETT);
+  const rapport = lagDemoRapport(demo, { dato: META.dato });
+  assert.match(rapport, /Claude-modus er ikke kjørt ennå/);
+  const alle = demo.reduce((sum, d) => sum + d.maal.antallFasit, 0);
+  assert.match(rapport, new RegExp(`Totalt: ${alle} av ${alle} krav funnet og ${alle} av ${alle} med riktig status\\.`));
+  for (const [i] of SETT.entries()) {
+    for (const k of lesMockSvar(`sett-${i + 1}`).krav) {
+      if (k.sitat) assert.ok(!rapport.includes(k.sitat), 'ingen sitater i rapporten');
+    }
+  }
+});
+
+test('docs/evaluering.md har delen om demomodus (npm run evaluer:demo eller npm run evaluer er kjørt)', () => {
+  assert.match(readFileSync(RAPPORT, 'utf8'), /## Demomodus \(uten nøkkel\)/);
+});
+

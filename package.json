@@ -13,7 +13,8 @@
     "test": "node --test \"test/unit/**/*.test.js\" \"test/api/**/*.test.js\"",
     "test:e2e": "playwright test",
     "skjermbilder": "playwright test test/e2e/skjermbilder.spec.js",
-    "evaluer": "node scripts/evaluer.js"
+    "evaluer": "node scripts/evaluer.js",
+    "evaluer:demo": "node scripts/evaluer.js --bare-demo"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.19.0",

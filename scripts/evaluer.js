@@ -8,17 +8,22 @@
 // - Rapporten og konsollen viser bare krav, statuser og tall, aldri CV-tekst, annonsetekst, sitater eller
 //   brevforslag (NFR-3).
 // - Ikke en del av npm test (NFR-17). Kjøres med `npm run evaluer` og koster penger.
+// - Rapporten har også en del for demomodus: analyze() med mock-klienten for sett 1–5, uten nøkkel og nett.
+//   `npm run evaluer:demo` skriver bare den delen, slik at rapporten har tall for demomodus før Claude-modus
+//   er kjørt (Steg 21 i guiden: «tall for alle fem testsettene, i begge moduser»).
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyze } from '../lib/analyze.js';
 import { loadConfig, loadDotEnv } from '../lib/config.js';
 import { PROMPT } from '../lib/ai/prompt.js';
+import { createMockClient } from '../lib/ai/mock-client.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TESTDATA_DIR = join(ROOT, 'testdata');
 const INJEKSJON_DIR = join(ROOT, 'test', 'fixtures', 'injection');
 const RAPPORT_FIL = join(ROOT, 'docs', 'evaluering.md');
+const MOCK_DIR = join(ROOT, 'mock-svar');
 
 export const KJORINGER_PER_SETT = 3;
 // Sett 5 er «ukjent»: prompten justeres aldri mot det, og det rapporteres for seg (PRD, R2).
@@ -380,6 +385,8 @@ export function lagRapport(resultater, meta) {
   }
   l.push('');
 
+  if (resultater.demo) l.push(...demoDel(resultater.demo));
+
   l.push('## Per sett');
   l.push('');
   l.push('| Sett | Funnet, snitt | Funnet, dårligste | Riktig av funnede, snitt | Riktig av funnede, dårligste | Riktig av fasit, snitt | Svartid, snitt | Svartid, verste | Kostnad, snitt | Feilet |');
@@ -516,6 +523,70 @@ export function lagRapport(resultater, meta) {
 }
 
 // ---------------------------------------------------------------------------------------------------------
+// Demomodus
+// ---------------------------------------------------------------------------------------------------------
+
+/** Mock-klienten som demomodus bruker i appen (samme mapper som server.js). */
+export function lagDemoKlient() {
+  return createMockClient({ testdataDir: TESTDATA_DIR, mockDir: MOCK_DIR });
+}
+
+/**
+ * Måler demomodus: analyze() med mock-klienten for hvert sett, én gang (svaret er det samme hver gang).
+ * Måles mot fasiten på samme måte som Claude-modus. Ingen nøkkel og ingen nett.
+ */
+export async function maalDemo(sett, client = lagDemoKlient()) {
+  const resultater = [];
+  for (const s of sett) {
+    const start = performance.now();
+    const svar = await analyze({ cvText: s.cv, adText: s.annonse, tone: 'noytral' }, { client });
+    resultater.push({
+      id: s.id,
+      navn: s.navn,
+      svartidMs: performance.now() - start,
+      eksempelsvar: svar.eksempelsvar === true,
+      maal: maalKjoring(svar.krav, s.fasit),
+    });
+  }
+  return resultater;
+}
+
+/** Delen om demomodus i rapporten. Bare krav-antall og tall, aldri tekst fra CV-en (NFR-3). */
+function demoDel(demo) {
+  const l = [];
+  l.push('## Demomodus (uten nøkkel)');
+  l.push('');
+  l.push('Demomodus viser ferdige svar fra `mock-svar/`, som er skrevet etter fasiten (FR-3). Tallene viser at demomodus gir riktig svar for alle fem settene. De sier ingenting om hvor god KI-en er: det er det Claude-modus måler. Det samme sjekkes i `npm test` (`test/unit/mock-svar.test.js`).');
+  l.push('');
+  l.push('| Sett | Svar | Krav funnet | Riktig status | Svartid (NFR-19: < 2 s) |');
+  l.push('|---|---|---|---|---|');
+  for (const d of demo) {
+    const svar = d.eksempelsvar ? '**eksempelsvaret (feil)**' : 'mock-svaret for settet';
+    l.push(`| ${d.navn} | ${svar} | ${d.maal.funnet} av ${d.maal.antallFasit} | ${d.maal.riktig} av ${d.maal.antallFasit} | ${desimal(d.svartidMs, 1)} ms |`);
+  }
+  const funnet = demo.reduce((sum, d) => sum + d.maal.funnet, 0);
+  const riktig = demo.reduce((sum, d) => sum + d.maal.riktig, 0);
+  const alle = demo.reduce((sum, d) => sum + d.maal.antallFasit, 0);
+  l.push('');
+  l.push(`Totalt: ${funnet} av ${alle} krav funnet og ${riktig} av ${alle} med riktig status.`);
+  l.push('');
+  return l;
+}
+
+/** Rapporten før Claude-modus er kjørt: bare demomodus (`npm run evaluer:demo`). */
+export function lagDemoRapport(demo, meta) {
+  const l = [];
+  l.push('# Evaluering av gap-analysen mot fasiten');
+  l.push('');
+  l.push('Laget av `npm run evaluer:demo` (`scripts/evaluer.js`). Ikke rediger for hånd: kjør skriptet på nytt.');
+  l.push('');
+  l.push(`> **Claude-modus er ikke kjørt ennå** (laget ${meta.dato}). \`npm run evaluer\` med nøkkel i \`.env\` skriver over denne fila med OKR-1 til OKR-4, NFR-10 og NFR-11 for Claude-modus, og tar med delen om demomodus. Se «Evaluering mot fasiten» i README.`);
+  l.push('');
+  l.push(...demoDel(demo));
+  return `${l.join('\n').trimEnd()}\n`;
+}
+
+// ---------------------------------------------------------------------------------------------------------
 // Kjøringen
 // ---------------------------------------------------------------------------------------------------------
 
@@ -619,7 +690,15 @@ export async function kjorEvaluering({ client, sett, injeksjon = null, kjoringer
 export const MELDING_UTEN_NOKKEL = 'Evalueringen krever ANTHROPIC_API_KEY i .env. Den gjør ekte kall til Claude og koster penger. '
   + 'Den bytter aldri til demomodus. Ingen rapport er skrevet.';
 
+const dato = () => new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+
 async function main() {
+  if (process.argv.includes('--bare-demo')) {
+    // Bare demomodus: mock-klienten, ingen nøkkel og ingen nett. Rører aldri Claude.
+    writeFileSync(RAPPORT_FIL, lagDemoRapport(await maalDemo(lesTestsett()), { dato: dato() }));
+    console.log(`Rapporten med bare demomodus er skrevet til ${RAPPORT_FIL}.`);
+    return;
+  }
   loadDotEnv(join(ROOT, '.env'));
   const config = loadConfig();
   if (!config.anthropicApiKey) {
@@ -645,8 +724,9 @@ async function main() {
   const resultater = await kjorEvaluering({
     client, sett, injeksjon: lesInjeksjon(), logg: (linje) => console.log(linje),
   });
+  resultater.demo = await maalDemo(sett);
   const rapport = lagRapport(resultater, {
-    dato: new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
+    dato: dato(),
     modell: config.anthropicModel,
     effort: config.anthropicEffort,
     promptVersjon: PROMPT.versjon,
