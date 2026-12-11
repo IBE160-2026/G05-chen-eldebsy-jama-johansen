@@ -120,3 +120,9 @@ context:
 - `npm run test:e2e` -- expected: alle grønne, også `uten-js.spec.js`
 - `npm test` -- expected: alle grønne
 - `npm run skjermbilder` -- expected: PNG-ene finnes i `docs/skjermbilder/` i 1280, 375 og 360 px
+
+## Code Review
+
+### 2026-12-11 (Mahad H Jama, bmad-code-review)
+
+Funnene står i `.docs/implementation-artifacts/code-review-6-1-og-7-1-2026-12-11.md`: 2 må avgjøres (A1 og A2, avgjort av Mahad), 14 skal rettes (R1–R9 gjelder 6-1, R10–R14 gjelder 7-1), 2 utsatt (U1 og U2, i `.logs/mahad-jama/issues.md`) og 28 avvist.

@@ -55,3 +55,9 @@ Testene ble skrevet først og sett røde: 3 av 7 API-tester (de som sletter) og 
 | Verify i storyen | `historikk.spec.js` og et eget skript mot en egen server | Testbrukeren åpner eksempelanalysen fra historikken (Playwright). Hele Verify, med sletting via D2, M17 og M14, ble kjørt med testbrukeren mot en egen server på port 3201, fordi de andre testfilene bruker testbrukerens analyse samtidig |
 
 `npm test`: 366 av 366 grønne. Playwright: 58 av 58 grønne (i sky-økten med den forhåndsinstallerte Chromium via en lokal innpakning av `playwright.config.js`, som ikke ligger i repoet). axe (WCAG 2.1 AA) fant ingen brudd i historikken på 1280 og 360 px, i D2 eller i tom historikk, og siden ruller ikke vannrett på 360 px. Storyen gjelder ikke Docker.
+
+## Code Review
+
+### 2026-12-11 (Mahad H Jama, bmad-code-review)
+
+Funnene står i `.docs/implementation-artifacts/code-review-6-1-og-7-1-2026-12-11.md`: 2 må avgjøres (A1 og A2, avgjort av Mahad), 14 skal rettes (R1–R9 gjelder 6-1, R10–R14 gjelder 7-1), 2 utsatt (U1 og U2, i `.logs/mahad-jama/issues.md`) og 28 avvist.
