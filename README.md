@@ -74,6 +74,13 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 - Et brevforslag som bare bygger på krav som mangler, fjernes av koden (`ryddBrevforslag()` i `lib/analyze.js`). Det skjer etter sitatsjekken, så et krav som settes ned til «mangler», tar med seg forslaget sitt.
 - Huk av forslagene du vil bruke. Utkastet under består bare av teksten i dem, i samme rekkefølge som i lista, og «Kopier utkast» legger det på utklippstavlen. Avhukingen lagres ikke, så den er borte neste gang du åpner analysen. Appen skriver ikke hele søknadsbrevet for deg.
 
+## Analysehistorikk og sletting
+
+- «Analysehistorikk» viser analysene dine med dato, stilling og match-score, nyeste først. Du ser aldri andres analyser. Trykk på stillingen for å åpne analysen igjen. Den vises som den ble lagret, uten nytt KI-kall.
+- «Slett» ved en analyse og «Slett alle analyser» spør først (dialog), og sletter så for godt. «Slett alle analyser» finnes også under «Personvern» → «Dine data». Kontoen blir værende.
+- API: `DELETE /api/analyser/:id` og `DELETE /api/analyser` (`lib/routes/analyser.js`). Begge sletter bare egne analyser. En annens analyse gir samme 404 som en id som ikke finnes.
+- Utløpte sesjoner (8 timer uten aktivitet) slettes automatisk hver time (`lib/sessions.js`).
+
 ## Analyse med Claude
 
 Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjennom `analyze()` i `lib/analyze.js`, og bare `lib/ai/claude-client.js` snakker med Anthropic.
