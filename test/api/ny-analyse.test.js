@@ -99,13 +99,15 @@ test('FR-17: annonse på 99 tegn gir M3 og 10 001 tegn gir M4, 100 og 10 000 god
   assert.equal((await send(app, { cv: CV_TXT, annonse: 'a'.repeat(10_000) }, { cookie })).status, 201);
 });
 
-// Code review E03, R1: FormData sender linjeskift som CRLF, slik nettleseren gjør. 10 000 tegn med LF skal godtas.
+// Code review E03, R1: nettleseren sender linjeskift som CRLF. Annonsen sendes med CRLF her, så testen ikke
+// er avhengig av hva fetch gjør. 10 000 tegn med LF skal godtas og analyseres med LF.
 test('FR-17: annonse på 10 000 tegn med linjeskift godtas selv om den sendes med CRLF, og analyseres med LF', async (t) => {
   const { app, spion, cookie } = await oppsett(t);
-  const annonse = `${'a'.repeat(99)}\n`.repeat(99) + 'a'.repeat(100); // 10 000 tegn, 99 linjeskift
+  const medLf = `${'a'.repeat(99)}\n`.repeat(99) + 'a'.repeat(100); // 10 000 tegn, 99 linjeskift
+  const annonse = medLf.replaceAll('\n', '\r\n'); // 10 099 tegn med CRLF
   const res = await send(app, { cv: CV_TXT, annonse }, { cookie });
   assert.equal(res.status, 201);
-  assert.equal(spion.kall[0].adText, annonse);
+  assert.equal(spion.kall[0].adText, medLf);
 });
 
 // Code review E03, R4: multers feltgrense er i byte. 10 000 tegn med 4 byte hver skal godtas, og et felt

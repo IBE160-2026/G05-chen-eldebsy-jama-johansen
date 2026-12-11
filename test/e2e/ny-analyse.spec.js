@@ -35,6 +35,14 @@ test('FR-19: avvist fil lar annonsen og tonen «formell» stå igjen, og fokus g
   await expect(page.getByLabel('Velg CV-fil')).toHaveAttribute('aria-invalid', 'true');
 });
 
+// Faste verdier, så testen ikke bare gjentar formelen i ny-analyse.js (gjennomgang av rettelsene, R3).
+test('R3: telleren viser 0 fra start og teller uten mellomrom rundt teksten', async ({ page }) => {
+  const teller = page.locator('#annonse-teller');
+  await expect(teller).toHaveText('0 / 10 000 tegn (minst 100)');
+  await page.getByLabel(/Stillingsannonsen/).fill(`  \n${'a'.repeat(1_284)}\n  `);
+  await expect(teller).toHaveText('1 284 / 10 000 tegn (minst 100)');
+});
+
 test('FR-17 og M12: for kort annonse gir M3 i nettleseren, og tomt skjema gir M12 på CV-feltet først', async ({ page }) => {
   await page.getByRole('button', { name: 'Analyser' }).click();
   await expect(page.getByText('Velg en CV-fil.')).toBeVisible();

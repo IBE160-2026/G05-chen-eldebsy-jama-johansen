@@ -1,6 +1,6 @@
 // «Ny analyse» uten JavaScript (code review E03, R2). Trykker brukeren «Analyser» før modulen er lastet,
-// eller feiler JavaScript, skal skjemaet sendes som POST til API-et. Ellers havner annonsen og
-// filnavnet i URL-en, og forespørselsloggen skriver URL-en (NFR-3).
+// eller feiler JavaScript, skal skjemaet sendes som POST til API-et. Ellers havner annonsen og filnavnet
+// i URL-en, i adresselinja og i nettleserhistorikken. App-loggen fjerner spørrestrengen (lib/log.js).
 import { test, expect } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false });
