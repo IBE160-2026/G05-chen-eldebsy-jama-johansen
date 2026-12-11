@@ -84,8 +84,8 @@ function aiBoks(...innhold) {
 /**
  * Kravkortet: tittel, statusmerke, «Ønskelig», ATS-relevans, sitat eller «Ingen dekning», begrunnelse,
  * og KI-forslaget når kravet er delvis (formuleringsforslag) eller mangler (neste steg, FR-32).
- * Har KI-en ikke gitt noe forslag (f.eks. et krav som sitatsjekken satte ned fra dekket), viser kortet
- * ingen KI-boks. Appen skriver ikke egen tekst i stedet (NFR-11).
+ * Har KI-en ikke gitt noe forslag (f.eks. et krav som sitatsjekken satte ned fra dekket), står M20 fra appen
+ * i stedet for KI-boksen. Appen lager aldri forslaget selv (NFR-11).
  */
 function kravkort(k) {
   const merker = el('div', { klasse: 'merker' }, statusmerke(k.status));
@@ -107,7 +107,9 @@ function kravkort(k) {
     kort.append(el('blockquote', {}, el('span', { klasse: 'ledetekst', tekst: 'Sitat fra CV-en:' }), `«${k.sitat}»`));
   }
   kort.append(el('p', { klasse: 'begrunnelse', tekst: k.begrunnelse }));
-  if (k.status !== 'dekket' && k.forslag) kort.append(aiBoks(el('p', { tekst: k.forslag })));
+  if (k.status !== 'dekket') {
+    kort.append(k.forslag ? aiBoks(el('p', { tekst: k.forslag })) : el('p', { klasse: 'meta', tekst: MELDINGER.M20 }));
+  }
   return kort;
 }
 

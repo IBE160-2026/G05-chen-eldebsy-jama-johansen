@@ -55,17 +55,27 @@ test('FR-32: KI-boks ved krav 6 (delvis) og ved krav 5 og 7 (mangler), og ingen 
   for (const nr of [1, 2, 3, 4, 8]) await expect(kravkort(page).nth(nr - 1).locator('.ai-boks')).toHaveCount(0);
 });
 
-test('FR-32: et krav som er satt ned til delvis uten forslag fra KI-en, får ingen KI-boks og ingen tekst fra appen', async ({ page }) => {
+const M20 = 'KI-en ga ikke noe forslag for dette kravet.';
+
+test('FR-32 (A2): et krav som er satt ned til delvis uten forslag fra KI-en, viser M20 fra appen og ingen KI-boks', async ({ page }) => {
   const id = await eksempelId(page);
   await page.route(`**/api/analyser/${id}`, async (route) => {
     const svar = await (await route.fetch()).json();
     Object.assign(svar.krav[1], { status: 'delvis', sitat: null, sitatIkkeBekreftet: true, forslag: null });
+    Object.assign(svar.krav[6], { forslag: null });
     await route.fulfill({ json: svar });
   });
   await page.goto(`/analyse/${id}`);
   const andre = kravkort(page).nth(1);
   await expect(andre.getByText('Sitatet kunne ikke bekreftes i CV-en')).toBeVisible();
   await expect(andre.locator('.ai-boks')).toHaveCount(0);
+  await expect(andre.getByText(M20, { exact: true })).toBeVisible();
+  // Det samme for et krav som mangler (krav 7) uten neste steg fra KI-en.
+  await expect(kravkort(page).nth(6).locator('.ai-boks')).toHaveCount(0);
+  await expect(kravkort(page).nth(6).getByText(M20, { exact: true })).toBeVisible();
+  // Dekkede krav får verken KI-boks eller M20.
+  await expect(kravkort(page).nth(0).getByText(M20)).toHaveCount(0);
+  await expect(page.getByText(M20, { exact: true })).toHaveCount(2);
 });
 
 test('UX-3: «Hopp til brevutkast ↓» flytter fokus til «Forslag til søknadsbrevet»', async ({ page }) => {

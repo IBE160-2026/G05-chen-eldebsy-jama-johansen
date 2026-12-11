@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { analyze, ryddBrevforslag } from '../../lib/analyze.js';
+import { MELDINGER } from '../../lib/messages.js';
 import { createMockClient } from '../../lib/ai/mock-client.js';
 import { createStubClient, klientsvar, svarFraMock } from '../helpers/stub-klient.js';
 import {
@@ -173,4 +174,8 @@ test('FR-33 (R4): kravnumre som går igjen, fjernes, og numrene sorteres, så si
   const krav = [{ nr: 1, status: 'dekket' }, { nr: 2, status: 'dekket' }, { nr: 3, status: 'delvis' }];
   const brevforslag = [{ nr: 1, tekst: 'A', kravNr: [3, 1, 3] }, { nr: 2, tekst: 'B', kravNr: [2, 2] }];
   assert.deepEqual(ryddBrevforslag(brevforslag, krav).map((b) => b.kravNr), [[1, 3], [2]]);
+});
+
+test('code review E05: meldingstekstene står ordrett som i EXPERIENCE.md', () => {
+  assert.equal(MELDINGER.M20, 'KI-en ga ikke noe forslag for dette kravet.');
 });
