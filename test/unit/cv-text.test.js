@@ -4,9 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { hentCvTekst, MAKS_FILSTORRELSE } from '../../lib/cv-text.js';
+import { hentCvTekst, MAKS_FILSTORRELSE, MAKS_PDF_SIDER } from '../../lib/cv-text.js';
 import { MELDINGER } from '../../lib/messages.js';
 import { avtrykk } from '../../lib/testset.js';
+import { pdfMedSider } from '../helpers/pdf.js';
 import { analyze } from '../../lib/analyze.js';
 import { createMockClient } from '../../lib/ai/mock-client.js';
 import {
@@ -150,4 +151,33 @@ test('AD-11: filnavn som multer leser som latin1, gjøres om til UTF-8 (story 3-
   assert.equal(filnavnUtf8(Buffer.from(sendt, 'utf8').toString('latin1')), sendt);
   assert.equal(filnavnUtf8('cv.txt'), 'cv.txt');
   assert.equal(filnavnUtf8(undefined), '');
+});
+
+// S1 i docs/sikkerhet.md: en PDF med mange sider skal ikke låse serveren. Bare de første 15 000 tegnene brukes (FR-18),
+// så lesingen stopper der, og høyst MAKS_PDF_SIDER sider leses.
+
+test('S1: en PDF med 22 000 sider leses på under 3 s, og teksten er merket som avkortet', async () => {
+  const pdf = pdfMedSider(22_000);
+  assert.ok(pdf.length < MAKS_FILSTORRELSE);
+  const start = performance.now();
+  const svar = await hentCvTekst(pdf);
+  const ms = performance.now() - start;
+  assert.ok(ms < 3000, `tok ${Math.round(ms)} ms`);
+  assert.equal(svar.ok, true);
+  assert.equal(svar.avkortet, true);
+  assert.ok(svar.tekst.split('\n').filter((l) => l.includes('Python')).length <= MAKS_PDF_SIDER);
+});
+
+test('S1: lesingen stopper når teksten er lengre enn 15 000 tegn (FR-18)', async () => {
+  const svar = await hentCvTekst(pdfMedSider(MAKS_PDF_SIDER, 'A'.repeat(50), 10));
+  assert.equal(svar.ok, true);
+  assert.equal(svar.avkortet, true);
+  const tegn = [...svar.tekst].length;
+  assert.ok(tegn > 15_000 && tegn < 15_000 + 600, `${tegn} tegn`);
+});
+
+test('S1: en vanlig PDF (testsett 1) er ikke avkortet', async () => {
+  const svar = await hentCvTekst(lesFil(1, 'cv.pdf'));
+  assert.equal(svar.ok, true);
+  assert.equal(svar.avkortet, false);
 });

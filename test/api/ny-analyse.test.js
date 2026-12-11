@@ -8,6 +8,8 @@ import { startApp } from '../helpers/start-app.js';
 import { ROOT } from '../helpers/testdata.js';
 import { createMockClient } from '../../lib/ai/mock-client.js';
 import { MELDINGER } from '../../lib/messages.js';
+import { MAKS_PDF_SIDER } from '../../lib/cv-text.js';
+import { pdfMedSider } from '../helpers/pdf.js';
 
 const SETT_1 = join(ROOT, 'testdata', 'sett-1-utvikler');
 const CV_TXT = readFileSync(join(SETT_1, 'cv.txt'));
@@ -128,6 +130,16 @@ test('FR-18: CV på 15 001 tegn gir 15 000 tegn til analysen og cvAvkortet: true
   const res = await send(app, { cv: Buffer.from('a'.repeat(15_001)), annonse: ANNONSE }, { cookie });
   assert.equal(res.status, 201);
   assert.equal(spion.kall[0].cvText.length, 15_000);
+  const { id } = await res.json();
+  const analyse = await (await app.get(`/api/analyser/${id}`, { cookie })).json();
+  assert.equal(analyse.merknader.cvAvkortet, true);
+});
+
+test('S1: en PDF med flere sider enn MAKS_PDF_SIDER gir cvAvkortet: true, selv om teksten er kort (FR-18, M5)', async (t) => {
+  const { app, spion, cookie } = await oppsett(t);
+  const res = await send(app, { cv: pdfMedSider(MAKS_PDF_SIDER + 10), annonse: ANNONSE }, { cookie });
+  assert.equal(res.status, 201);
+  assert.ok(spion.kall[0].cvText.length < 15_000);
   const { id } = await res.json();
   const analyse = await (await app.get(`/api/analyser/${id}`, { cookie })).json();
   assert.equal(analyse.merknader.cvAvkortet, true);
