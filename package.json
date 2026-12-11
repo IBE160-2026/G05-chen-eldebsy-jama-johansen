@@ -12,6 +12,7 @@
     "start": "node server.js",
     "test": "node --test \"test/unit/**/*.test.js\" \"test/api/**/*.test.js\"",
     "test:e2e": "playwright test",
+    "skjermbilder": "playwright test test/e2e/skjermbilder.spec.js",
     "evaluer": "node scripts/evaluer.js"
   },
   "dependencies": {
