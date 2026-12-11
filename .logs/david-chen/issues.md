@@ -41,7 +41,7 @@
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — A2: prompt v2 (regel for mer enn 20 krav og ATS «middels») venter til evalueringen i 4-3
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — R4–R8 fra code review E04 er ikke rettet: test for «Ønskelig», «Prøv igjen» ved M7/M8, test av modellvalget, to tester med feil navn, «Fant ikke analysen» for /analyse/<id>/
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — U1: sjekk at ligaturer og myk bindestrek i PDF ikke gir avviste sitater (i 4-3)
-- [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — 4-3 (evalueringen) er ledig og trenger API-nøkkel med beløpsgrense (bygget 2026-12-11, venter på kjøring)
+- [x] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — 4-3 (evalueringen) er ledig og trenger API-nøkkel med beløpsgrense (bygget 2026-12-11, venter på kjøring) (løst 2026-12-11)
 - [ ] 2026-12-11 [code-review-e06-6-2](985-2026-12-11-12-47-40-code-review-e06-6-2.md) — H5 av 6-1 gjenstår (Mahad), så kan E06 lukkes
 - [x] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Kjør npm run evaluer med egen nøkkel (beløpsgrense), les rapporten og parene, sammendrag inn i README, så 4-3 til review (løst 2026-12-11)
 - [ ] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Sjekk kursen USD til kroner (11) i scripts/evaluer.js
