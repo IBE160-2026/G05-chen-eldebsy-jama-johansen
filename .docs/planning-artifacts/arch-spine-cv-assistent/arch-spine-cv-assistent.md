@@ -714,7 +714,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-11 | 1.2.3 | AD-11 rettet etter koden: feil fra en skadet PDF logges ikke, og filnavnet vises, lagres og logges ikke, fordi det kan inneholde brukerens navn (NFR-3). Avgjort av Mahad i code review E03 (A2) |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 | 2026-12-11 | 1.2.4 | AD-14: fristen på 60 s gjelder hele analysen, også det nye forsøket i FR-28, slik FR-29 sier. Avgjort av David (A1, code review E04) |
-| 2026-12-11 | 1.2.5 | AD-12: KI-feil logges også med årsaken til M8 og tokens, uten innhold. Funnet i code review E04 (R2, R3) |
+| 2026-12-11 | 1.2.5 | AD-12: KI-feil logges også med årsaken til M8 og tokens, uten innhold. Funnet i code review E04 (R2, R3), godkjent av David |
 
 ## Godkjent av
 
