@@ -49,6 +49,8 @@ test('Verify, FR-34, FR-35: forslag 1 og 3 huket av, «Kopier utkast», og utkli
 test('FR-34: utkastet følger avkrysningen med en gang, og uten avkrysning står teksten og knappen er aria-disabled', async ({ page }) => {
   await apneEksempel(page);
   await expect(page.getByRole('heading', { level: 2, name: 'Utkast' })).toBeVisible();
+  // A5: utkastet er merket som KI-tekst.
+  await expect(page.getByText('Bare teksten i forslagene fra KI som du har huket av.', { exact: true })).toBeVisible();
   await expect(utkast(page)).toHaveText(INGEN_VALGT);
   await expect(kopier(page)).toHaveAttribute('aria-disabled', 'true');
 
