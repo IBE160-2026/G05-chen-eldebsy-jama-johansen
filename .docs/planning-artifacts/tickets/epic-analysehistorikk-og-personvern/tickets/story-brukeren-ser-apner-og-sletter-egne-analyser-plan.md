@@ -4,3 +4,34 @@ ticket: 1
 status: in-progress
 assignee: "David Chen"
 ---
+
+# Plan og gjennomgang: 6-1
+
+Bygget etter guidens steg 18 («Historikk og personvern»). David Chen godkjente planen i chatten 2026-12-11 («ja») før testene ble skrevet. Storyen ble bygget i en sky-økt. Akseptkriteriene er klare og testbare, så storyen får `refined: true`.
+
+## Filer
+
+- `lib/analyses.js`: `slett(brukerId, id)` gir om en rad ble slettet, og `slettAlle(brukerId)` gir antallet. Begge filtrerer på `bruker_id` (NFR-7, AD-8). `secure_delete` er allerede på (AD-15)
+- `lib/routes/analyser.js`: `DELETE /api/analyser/:id` gir `204`, eller `404 ikke_funnet` for ukjent id og for andres analyser. `DELETE /api/analyser` gir `204` og beholder kontoen. Sesjon og Origin-sjekk ligger allerede foran rutene i `app.js` (AD-7)
+- `lib/messages.js`: M14, M16, M17, D1 og D2 ordrett fra EXPERIENCE.md
+- `public/historikk.html` og `public/js/historikk.js` (ny):
+  - tabell med Dato, Stilling (lenke til `/analyse/:id`), Match og «Slett», nyeste først
+  - M14 med lenken «Start en ny analyse» når lista er tom, og da vises ikke «Slett alle analyser»
+  - D1 og D2 med `bekreft()` fra `public/js/felles/dialog.js`, og M16 og M17 i en statusregion
+- `public/personvern.html` og `public/js/personvern.js`: «Slett alle analyser» med D2 i «Dine data», ved siden av «Slett konto» (UX-4)
+- `public/css/app.css`: tabellen blir blokker under 600 px
+- Tester (skrives først):
+  - `test/api/historikk.test.js`: to brukere ser bare egne analyser, nyeste først. Å åpne en analyse gir 0 KI-kall (spion på klienten). Slett én gjelder bare egne, og en annen brukers id gir 404 og analysen står igjen. Slett alle beholder kontoen og rører ikke andres. Uten innlogging 401, og uten Origin 403
+  - `test/e2e/historikk.spec.js`: lista og åpne fra den. D1 med «Avbryt» og med Esc sletter ingenting. Bekreftet D1 gir M16. D2 fra historikken og fra «Dine data» gir M17 og M14. Verify-flyten i storyen. Testene som sletter, bruker en ny bruker, så testbrukerens eksempelanalyse står igjen for de andre testene
+
+Ingen nye pakker. Ingen endring i PRD eller stakk.
+
+## Valg
+
+- **Steg 18 i guiden:** «gamle sesjoner ryddes bort automatisk» er allerede bygget i 2-1 (`ryddUtlopte()` hver time i `lib/sessions.js`), og personvernsiden er 6-2 (in-review). Ingenting av det bygges på nytt
+- **D2 viser antallet** analyser, slik teksten i EXPERIENCE.md krever («Alle {antall} analyser …»)
+- **Etter sletting** står M16 eller M17 i en statusregion (`role="status"`), og fokus går til overskriften «Analysehistorikk», fordi knappen som åpnet dialogen er borte
+
+## Akseptkriteriene
+
+Fylles ut etter at testene er kjørt.
