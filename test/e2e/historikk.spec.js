@@ -206,6 +206,25 @@ test('R3: nettverksfeil ved «Slett alle analyser» i historikken gir den norske
   await expect(rader(page)).toHaveCount(1);
 });
 
+test('R4: en ny sletting tømmer M16 fra forrige sletting, så gammel status ikke står ved en ny feil', async ({ page }) => {
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await nyAnalyse(page, SETT_3);
+  await page.goto('/historikk');
+
+  await rader(page).first().getByRole('button').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett for godt' }).click();
+  await expect(status(page, M16)).toBeVisible();
+
+  await page.route('**/api/analyser/*', (route) => (route.request().method() === 'DELETE'
+    ? route.fulfill({ status: 500, json: { feil: { kode: 'intern_feil', melding: 'Testfeil fra serveren.' } } })
+    : route.continue()));
+  await rader(page).first().getByRole('button').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett for godt' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Testfeil fra serveren.');
+  await expect(page.locator('#slettestatus')).toHaveText('');
+});
+
 test('Verify, FR-37: testbrukeren åpner eksempelanalysen fra historikken uten at noe slettes', async ({ page }) => {
   // Slettingen i Verify er testet med en ny bruker over, og med testbrukeren mot en egen server i planfila,
   // fordi de andre testfilene bruker testbrukerens eksempelanalyse samtidig.

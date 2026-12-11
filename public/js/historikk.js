@@ -33,6 +33,14 @@ function visFeil(tekst) {
   boks.textContent = tekst;
 }
 
+/** Tømmer statusregionen før en ny handling, så gammel M16 eller M17 ikke står ved en ny feil, og så samme
+ * tekst blir lest opp på nytt neste gang (R4, code review 6-1 og 7-1). */
+function tomStatus() {
+  const status = $('slettestatus');
+  status.className = '';
+  status.textContent = '';
+}
+
 /** M16 eller M17 i statusregionen. Fokus til overskriften, fordi knappen som ble trykket, er borte. */
 function visStatus(tekst) {
   const status = $('slettestatus');
@@ -64,6 +72,7 @@ async function slettEn(analyse, knapp) {
   const tittel = analyse.stillingstittel || MELDINGER.utenTittel;
   const d1 = { ...MELDINGER.D1, tittel: MELDINGER.D1.tittel.replace('{tittel}', tittel) };
   if (!(await bekreft(d1, knapp))) return;
+  tomStatus();
   try {
     const res = await fetch(`/api/analyser/${encodeURIComponent(analyse.id)}`, { method: 'DELETE' });
     // 404: analysen er allerede borte (slettet i en annen fane). Lista lastes på nytt uansett.
@@ -108,6 +117,7 @@ function visListe(analyser) {
   const slettAlle = el('button', { klasse: 'btn btn-secondary', tekst: MELDINGER.slettAlleAnalyser });
   slettAlle.type = 'button';
   slettAlle.addEventListener('click', async () => {
+    tomStatus();
     try {
       const svar = await slettAlleAnalyser(slettAlle, analyser.length);
       if (svar === 'utlogget') window.location.assign('/logg-inn');
