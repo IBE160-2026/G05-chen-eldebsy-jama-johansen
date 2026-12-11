@@ -1,7 +1,7 @@
 ---
 title: "Appen er åpen om Anthropic og personvern"
 ticket: 2
-status: in-review
+status: done
 assignee: "Mahad H Jama"
 ---
 
