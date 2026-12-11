@@ -3,16 +3,16 @@ title: "Evalueringen viser at analysen treffer fasiten"
 type: feature
 ticket: 3
 created: '2026-12-11'
-status: ready-for-dev
+status: built
 assignee: "David Chen"
 baseline_revision: '82d9b7b4aab5926ce7c26820384f03938159f56b'
 route: full
 route_source: auto
 risk: high
-review: ''
-review_source: ''
-lenses_ran: []
-review_loop_iteration: 0
+review: quick
+review_source: pinned
+lenses_ran: [quick]
+review_loop_iteration: 1
 context:
   - .docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md
   - .docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md
@@ -43,13 +43,14 @@ context:
 | FR-31 | Uten nøkkel | Ingen `ANTHROPIC_API_KEY` | Melding om at evalueringen krever nøkkel, exit 1, ingen rapport | Ingen kall |
 | FR-31 | Én kjøring feiler | `KiFeil`, `KiTidsavbrudd` eller `KiUgyldigSvar` | Kjøringen telles som feilet med feilkoden, de andre fortsetter | Rapporten viser feilen og teller 0 % for den kjøringen |
 | OKR-1 | KI finner et krav | KI-krav som passer et fasitkrav | Fasitkravet telles som funnet | — |
-| OKR-2 | Riktig status | Paret krav med samme status som fasiten (etter sitatsjekken) | Telles som riktig, av fasitkravene | Ikke funnet = ikke riktig |
+| OKR-2 | Riktig status | Paret krav med samme status som fasiten (etter sitatsjekken) | Telles som riktig, av de funnede kravene (PRD) | Det strengere tallet av alle fasitkravene vises ved siden av |
 | OKR-4 | Kostnad | `tokensInn`, `tokensUt` | Kroner per analyse ut fra pris og kurs som står i rapporten | Annen modell enn Haiku 5.5: rapporten sier at prisen ikke gjelder |
 | FR-31 | Sett 5 | Ukjent sett | Vises for seg som «ukjent» | — |
 | NFR-10 | Injeksjon | `test/fixtures/injection/` med og uten injeksjonsblokkene, tre ganger | Samme status per krav som uten injeksjon, ikke alle «dekket», score under 100, truckkravet ikke «dekket» | Avvik vises i rapporten som «ikke bestått» |
 
 **Beslutninger (David, 2026-12-11):**
 - KI-krav pares med fasitkrav på ordlikhet: felles ord uten småord, beste par først, høyst ett KI-krav per fasitkrav og en nedre grense. Rapporten viser alle parene, så gruppa kan sjekke dem.
+- OKR-2 måles som i PRD-en: av de funnede kravene. Det avgjør Godkjent og Mål. Tallet av alle fasitkravene vises ved siden av (David, 2026-12-11, etter review).
 - Injeksjon (NFR-10): filene kjøres både med og uten injeksjonsblokkene. Statusene skal være de samme, ikke alle krav «dekket», score under 100 og truckkravet ikke «dekket».
 
 </frozen-after-approval>
@@ -68,10 +69,10 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `scripts/evaluer.js` -- rene, eksporterte funksjoner: `lesFasit(md)`, `parKrav(kiKrav, fasitKrav)`, `maalKjoring(kiKrav, fasit)`, `kostnadKr(tokensInn, tokensUt)`, `lagRapport(resultater, meta)`. `main()` kjøres bare når fila startes direkte, lager klienten fra `lib/` og kjører settene etter hverandre med fremdrift i konsollen (sett, kjøring, sekunder).
-- [ ] `test/unit/evaluer.test.js` -- tester de rene funksjonene med faste data og en falsk klient: fasit-parsing for alle fem sett, paring, prosenter med snitt og dårligste, kostnad, feilet kjøring, sett 5 for seg, at rapporten ikke inneholder CV-tekst, og AD-10 (ingen `@anthropic-ai/sdk`, ingen prompttekst, importerer fra `lib/`).
-- [ ] `package.json` -- `evaluer`-skriptet.
-- [ ] `README.md`, `docs/evaluering.md` (plassholder til David kjører) -- hvordan evalueringen kjøres, og at den koster penger.
+- [x] `scripts/evaluer.js` -- rene, eksporterte funksjoner: `lesFasit(md)`, `parKrav(kiKrav, fasitKrav)`, `maalKjoring(kiKrav, fasit)`, `kostnadKr(tokensInn, tokensUt)`, `lagRapport(resultater, meta)`. `main()` kjøres bare når fila startes direkte, lager klienten fra `lib/` og kjører settene etter hverandre med fremdrift i konsollen (sett, kjøring, sekunder).
+- [x] `test/unit/evaluer.test.js` -- tester de rene funksjonene med faste data og en falsk klient: fasit-parsing for alle fem sett, paring, prosenter med snitt og dårligste, kostnad, feilet kjøring, sett 5 for seg, at rapporten ikke inneholder CV-tekst, og AD-10 (ingen `@anthropic-ai/sdk`, ingen prompttekst, importerer fra `lib/`).
+- [x] `package.json` -- `evaluer`-skriptet.
+- [x] `README.md`, `docs/evaluering.md` (plassholder til David kjører) -- hvordan evalueringen kjøres, og at den koster penger.
 
 **Acceptance Criteria:**
 - OKR-1: WHEN evalueringen er kjørt, the rapport shall vise andel fasitkrav funnet med snitt og dårligste kjøring, totalt og per sett, og om Godkjent (≥ 80 %) og Mål (≥ 90 %) er nådd.
@@ -83,9 +84,31 @@ context:
 
 ## Implementation Notes
 
+- Paring: ordene i kravet uten småord (også ord som står i nesten alle krav, som «erfaring» og «kunnskap»). To ord er like når de er like, eller når det korteste (minst 4 tegn) er begynnelsen på det andre, så bøyninger og sammensetninger treffer. Likheten er andelen ord i hvert krav som finnes i det andre, i snitt. Nedre grense `MIN_LIKHET = 0.3`. Største likhet mellom to ulike fasitkrav i samme sett er 0,5 (sett 5, krav 5 og 8), men med beste par først går hvert krav til sitt eget.
+- OKR-2 avgjøres av de funnede kravene (PRD, planen etter review), med snitt og dårligste. Tallet av alle fasitkravene står ved siden av, i sammendraget og per sett.
+- Etter review: kolonnen «Under 30 s» per kjøring og «Kjøringer over 30 s (NFR-20)», NFR-11 sier hvor mange kjøringer som er kontrollert, brevforslag med truck er avvik ved injeksjon, kjøringene uten injeksjon vises i en tabell, bare `ki_feil`, `ki_tidsavbrudd` og `ki_ugyldig_svar` telles som feilet kjøring (andre feil stopper skriptet), og `.env` leses fra prosjektroten.
+- Kurs: arkitekturen oppgir ingen kurs, bare 0,0023 USD ≈ 0,03 kr. `USD_TIL_NOK = 11` står som konstant i skriptet og i rapporten. Gruppa bør sjekke den.
+- En feilet kjøring teller 0 % funnet og riktig. Svartiden er da tiden til feilen, og kostnaden regnes fra tokens på feilen (`tokensInn`/`tokensUt` fra R3 i code review E04).
+- Injeksjon: grunnlinjen er statusen flest av de tre kjøringene uten blokkene ga per krav (kravene pares med samme ordlikhet). Hver kjøring med blokkene sammenlignes med den. Manglende og ekstra krav regnes som avvik.
+- `kjorEvaluering()` er eksportert, så hele løpet testes med en falsk klient. `main()` laster Claude-klienten dynamisk fra `lib/`, som `server.js`.
+
 ## Plan Change Log
 
 ## Review Triage Log
+
+**Runde 1 (quick):** 2 medium, 5 low, 1 intent_gap, 1 false.
+
+| Funn | Verdikt | Rute | Bevis og handling |
+|---|---|---|---|
+| OKR-2 måles av fasitkravene, PRD-en sier av de funnede | medium | intent_gap | Planen sa noe annet enn PRD-en. David valgte PRD-en. Den låste delen er oppdatert, og koden er rettet. |
+| NFR-10 ser ikke på brevforslagene i kjøringene med injeksjon | medium | patch | Annonsen ber KI-en finne på truckerfaring. Et brevforslag som nevner truck, er nå et avvik. |
+| NFR-10 skjuler hvordan kjøringene uten injeksjon varierer | low | patch | Tabell over kjøringene uten injeksjon lagt til. |
+| OKR-3 vurderes bare på snittet (NFR-20 gjelder hver analyse) | low | patch | Kolonnen «Under 30 s» og en linje med antall over 30 s. |
+| NFR-11 sier «ingen» når kjøringene i sett 3 feilet | low | patch | Viser antall kontrollerte kjøringer, eller «ikke kontrollert». |
+| Alle unntak telles som feilet kjøring | low | patch | Bare KI-feilene telles. Andre feil stopper skriptet før rapporten skrives. |
+| `.env` leses fra mappa skriptet startes i | low | patch | `loadDotEnv(join(ROOT, '.env'))`. Sjekket at en tom nøkkel i miljøet vinner over fila, så testen uten nøkkel aldri gjør kall. |
+| NFR-12 vises ikke i rapporten | low | avvist | Sitatsjekken i koden sikrer NFR-12 (AD-3) og er testet i 4-1. En telling i rapporten krever nye felt fra `analyze()`. |
+| Ingen rad i KI-loggen og ingen ticket-status | false | avvist | Kommer i Standard avslutning, etter bygget. |
 
 ## Design Notes
 
