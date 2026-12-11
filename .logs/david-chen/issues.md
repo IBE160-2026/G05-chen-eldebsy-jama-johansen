@@ -43,7 +43,7 @@
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — U1: sjekk at ligaturer og myk bindestrek i PDF ikke gir avviste sitater (i 4-3)
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — 4-3 (evalueringen) er ledig og trenger API-nøkkel med beløpsgrense (bygget 2026-12-11, venter på kjøring)
 - [ ] 2026-12-11 [code-review-e06-6-2](985-2026-12-11-12-47-40-code-review-e06-6-2.md) — H5 av 6-1 gjenstår (Mahad), så kan E06 lukkes
-- [ ] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Kjør npm run evaluer med egen nøkkel (beløpsgrense), les rapporten og parene, sammendrag inn i README, så 4-3 til review
+- [x] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Kjør npm run evaluer med egen nøkkel (beløpsgrense), les rapporten og parene, sammendrag inn i README, så 4-3 til review (løst 2026-12-11)
 - [ ] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Sjekk kursen USD til kroner (11) i scripts/evaluer.js
 - [ ] 2026-12-11 [story-7-1-axe-og-360-px](983-2026-12-11-15-12-28-story-7-1-axe-og-360-px.md) — H5 av 7-1 (Mahad)
 - [ ] 2026-12-11 [story-7-1-axe-og-360-px](983-2026-12-11-15-12-28-story-7-1-axe-og-360-px.md) — 7-2: tastaturtest, VoiceOver og Lighthouse, og sammenligning av skjermbildene med mockupen
@@ -51,3 +51,4 @@
 - [ ] 2026-12-11 [code-review-7-2](981-2026-12-11-22-32-47-code-review-7-2.md) — Utsatt fra reviewen av 7-2: N1 visKiFeil tåler ikke manglende melding, N2 mulig dobbel opplesning av statusregionen i NVDA og VoiceOver
 - [ ] 2026-12-11 [sikkerhetsgjennomgang](979-2026-12-11-23-05-31-sikkerhetsgjennomgang.md) — S3 utsatt: ingen grense på antall analyser per bruker i Claude-modus (beløpsgrensen på nøkkelen beskytter)
 - [ ] 2026-12-11 [sikkerhetsgjennomgang](979-2026-12-11-23-05-31-sikkerhetsgjennomgang.md) — S2: et annet vertsnavn enn localhost/127.0.0.1/[::1] må legges til i sjekkOrigin før appen kjøres bak det
+- [ ] 2026-12-11 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — NFR-10 ikke bestått i 2 av 3: avgjør prompt v2 og ny måling, eller dokumenter. 4-3 står som in-progress
