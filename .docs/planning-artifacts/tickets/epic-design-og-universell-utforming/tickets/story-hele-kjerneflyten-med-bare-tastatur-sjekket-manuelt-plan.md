@@ -4,7 +4,7 @@ type: feature
 ticket: 2
 created: '2026-12-11'
 status: in-progress
-assignee: "David Chen"
+assignee: "Mahad H Jama"
 baseline_revision: 'fb7da9aad67e79801a8dea1690ef122beb7be884'
 route: full
 route_source: auto
