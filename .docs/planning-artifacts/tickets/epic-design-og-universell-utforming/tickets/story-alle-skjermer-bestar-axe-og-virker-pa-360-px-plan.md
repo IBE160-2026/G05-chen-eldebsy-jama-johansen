@@ -3,15 +3,15 @@ title: "Alle skjermer består axe og virker på 360 px"
 type: feature
 ticket: 1
 created: '2026-12-11'
-status: ready-for-dev
+status: built
 assignee: "David Chen"
 baseline_revision: '25e57ee9ef168e1b27140406f77e66f48b5d3c7e'
 route: full
 route_source: auto
 risk: medium
-review: ''
-review_source: ''
-lenses_ran: []
+review: quick
+review_source: pinned
+lenses_ran: [quick]
 review_loop_iteration: 0
 context:
   - .docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md
@@ -67,14 +67,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `test/e2e/hjelpere.js` -- felles hjelpere for 7-1: innlogging som testbruker, ny bruker, åpne eksempelanalysen, en liste over sider og tilstander (navn + hvordan man kommer dit), og `sjekkAxe(page)` med reglene over.
-- [ ] `test/e2e/tilgjengelighet.spec.js` -- én test per side og tilstand for axe og én `h1`, testene for etiketter, feil i felt, statusregioner, 360 px, trykkflater og mobilmenyen. Skriv testene først og se dem røde.
-- [ ] `public/js/felles/meny.js`, `public/*.html`, `public/css/app.css` -- mobilmenyen: JS setter inn knappen «☰ Meny» og en klasse på nav. Under 600 px skjules lista til knappen åpner den. Uten JS endres ingenting.
-- [ ] `public/css/app.css` og eventuelt `public/*.html` / `public/js/*.js` -- rett bruddene testene finner (trykkflater, rulling, roller), med minst mulig endring.
-- [ ] `test/e2e/skjermbilder.spec.js` -- lagrer PNG for hver side og tilstand i 1280, 375 og 360 px i `docs/skjermbilder/` med navn som `ny-analyse-360.png`. Kjøres bare med `SKJERMBILDER=1`, så vanlige testkjøringer ikke endrer filer i repoet.
-- [ ] `package.json` -- `"skjermbilder": "SKJERMBILDER=1 playwright test test/e2e/skjermbilder.spec.js"`.
-- [ ] `docs/skjermbilder/README.md` -- hvordan bildene lages, og en tom del for sammenligningen i 7-2.
-- [ ] `README.md` -- tilgjengelighetstestene og `npm run skjermbilder`.
+- [x] `test/e2e/hjelpere.js` -- felles hjelpere for 7-1: innlogging som testbruker, ny bruker, åpne eksempelanalysen, en liste over sider og tilstander (navn + hvordan man kommer dit), og `sjekkAxe(page)` med reglene over.
+- [x] `test/e2e/tilgjengelighet.spec.js` -- én test per side og tilstand for axe og én `h1`, testene for etiketter, feil i felt, statusregioner, 360 px, trykkflater og mobilmenyen. Skriv testene først og se dem røde.
+- [x] `public/js/felles/meny.js`, `public/*.html`, `public/css/app.css` -- mobilmenyen: JS setter inn knappen «☰ Meny» og en klasse på nav. Under 600 px skjules lista til knappen åpner den. Uten JS endres ingenting.
+- [x] `public/css/app.css` og eventuelt `public/*.html` / `public/js/*.js` -- rett bruddene testene finner (trykkflater, rulling, roller), med minst mulig endring.
+- [x] `test/e2e/skjermbilder.spec.js` -- lagrer PNG for hver side og tilstand i 1280, 375 og 360 px i `docs/skjermbilder/` med navn som `ny-analyse-360.png`. Kjøres bare med `SKJERMBILDER=1`, så vanlige testkjøringer ikke endrer filer i repoet.
+- [x] `package.json` -- `"skjermbilder": "SKJERMBILDER=1 playwright test test/e2e/skjermbilder.spec.js"`.
+- [x] `docs/skjermbilder/README.md` -- hvordan bildene lages, og en tom del for sammenligningen i 7-2.
+- [x] `README.md` -- tilgjengelighetstestene og `npm run skjermbilder`.
 
 **Acceptance Criteria:**
 - NFR-21: WHEN `npm run test:e2e` kjøres, the system shall bestå axe uten brudd på alle sider og tilstander i matrisen.
@@ -83,9 +83,29 @@ context:
 
 ## Implementation Notes
 
+- Testene var røde før rettingene: på 360 px var appnavnet «CV-assistenten» bare 24 px høyt (trykkflate), og menyknappen fantes ikke. axe fant ingen brudd på 1280 eller 360 px i noen tilstand, og ingen side rullet vannrett på 360 px (heller ikke `.score-detaljer`).
+- Rettet: `.appnavn` og `.lenkeknapp` fikk minst 44 px (høyde/bredde), og mobilmenyen (`public/js/felles/meny.js`, lastet av alle seks sider) med CSS under 600 px. Ikonet ☰ er `aria-hidden`, så knappens navn er «Meny».
+- Ventetilstanden lages med `page.route` som holder POST-svaret tilbake. M6 kommer fra stubben på 3101, M7 og M8 fra `page.route`. Eksempelsvaret (M11) lages ved å sette `merknader.eksempelsvar` i svaret med `page.route`.
+- Skjermbildene: 21 tilstander × 3 bredder = 63 PNG, rundt 7 MB.
+
 ## Plan Change Log
 
+- 2026-12-11 (review): `npm run skjermbilder` er nå `playwright test test/e2e/skjermbilder.spec.js` uten `SKJERMBILDER=1`, fordi den formen ikke virker i Windows cmd og PowerShell. Specen kjører når `npm_lifecycle_event` er `skjermbilder` eller `SKJERMBILDER` er satt. Esc-lytteren i `meny.js` ligger på `document`, og den åpne menyen måles også utlogget (logg-inn, registrer, personvern).
+
 ## Review Triage Log
+
+**Runde 1 (quick):** 1 medium, 2 low, 1 maybe-false, 3 false eller avvist.
+
+| Funn | Verdikt | Rute | Bevis og handling |
+|---|---|---|---|
+| `npm run skjermbilder` virker ikke i Windows (`SKJERMBILDER=1`) | medium | patch | Specen kjører nå når `npm_lifecycle_event` er `skjermbilder`. Scriptet har ingen variabel. |
+| Den åpne menyen måles bare på én side | low | patch | Lagt til logg-inn, registrer og personvern utlogget med åpen meny. |
+| Escape lukker bare når fokus er i nav | low | patch | Lytteren ligger på `document`. Ny test som går ut av menyen med Tab. |
+| Kopiering og sletting sjekkes bare som attributter | false | avvist | Meldingene i `role="status"` er testet i `utkast.spec.js:45`, `historikk.spec.js:41` og `slett-konto.spec.js:69`. |
+| Menyen kan vises åpen et øyeblikk før JS lastes | maybe-false | avvist | Ville bare vært lavt. Krever måling av første maling på en treg maskin. |
+| Storyen og `tickets.toml` sier 1280 og 360 px | low | rettet | Oppdatert til 1280, 375 og 360 px, med Davids beslutning i storyen. |
+| Ingen rad i KI-loggen | false | avvist | Kommer i Standard avslutning. |
+| 7 MB PNG i git som endres ved hver kjøring | false | avvist | Storyen og guiden (steg 19) vil ha bildene i `docs/skjermbilder/`. De lages bare med `npm run skjermbilder`, ikke i vanlige testkjøringer. |
 
 ## Design Notes
 

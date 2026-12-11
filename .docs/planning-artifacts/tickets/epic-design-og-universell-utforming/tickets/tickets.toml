@@ -4,7 +4,7 @@
 id = 1
 type = "story"
 title = "Alle skjermer består axe og virker på 360 px"
-description = "Playwright kjører axe på alle seks sider og tilstandene deres, sjekker 360 px, etiketter, feil i felt, statusmeldinger og trykkflater, og tar skjermbilder i 1280 og 360 px. Avvik fra DESIGN.md rettes."
+description = "Playwright kjører axe på alle seks sider og tilstandene deres, sjekker 360 px, etiketter, feil i felt, statusmeldinger og trykkflater, og tar skjermbilder i 1280, 375 og 360 px. Avvik fra DESIGN.md rettes."
 verify = "Kjør `npm run test:e2e`: axe-testene og 360 px-testene er grønne for alle skjermer og tilstander."
 covers = ["NFR-21", "NFR-22"]
 invariants = ["NFR-21", "NFR-22"]
