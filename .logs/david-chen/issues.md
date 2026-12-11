@@ -47,3 +47,4 @@
 - [ ] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Sjekk kursen USD til kroner (11) i scripts/evaluer.js
 - [ ] 2026-12-11 [story-7-1-axe-og-360-px](983-2026-12-11-15-12-28-story-7-1-axe-og-360-px.md) — H5 av 7-1 (Mahad)
 - [ ] 2026-12-11 [story-7-1-axe-og-360-px](983-2026-12-11-15-12-28-story-7-1-axe-og-360-px.md) — 7-2: tastaturtest, VoiceOver og Lighthouse, og sammenligning av skjermbildene med mockupen
+- [ ] 2026-12-11 [story-7-2-tastatur](982-2026-12-11-15-28-42-story-7-2-tastatur.md) — Gruppemedlem: VoiceOver og Lighthouse i docs/tilgjengelighet.md, og sammenligning av skjermbildene i docs/skjermbilder/README.md, så 7-2 til review
