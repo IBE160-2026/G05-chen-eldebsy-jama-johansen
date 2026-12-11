@@ -95,6 +95,7 @@ context:
 ## Plan Change Log
 
 - 2026-12-11 (David Chen): Rapporten har nå en del for demomodus (`maalDemo`, `analyze()` med mock-klienten, målt mot fasiten), og `npm run evaluer:demo` skriver bare den delen uten nøkkel og nett. Grunn: Steg 21 i guiden vil ha «tall for alle fem testsettene, i begge moduser». Uten nøkkel og uten flagget stopper skriptet som før (NFR-13). Ny script-linje i package.json, ingen ny pakke. Tester: `test/unit/evaluer.test.js` (4 nye).
+- 2026-12-12 (David Chen): Første kjøring med prompt v1 (2026-12-11): OKR-1 til OKR-4 Godkjent (OKR-2 89 %), NFR-11 bestått, NFR-10 ikke bestått i 2 av 3 (to arbeidsoppgaver tatt med som krav og én status endret). David godkjente prompt v2 (fire endringer, se `docs/ki-prompt.md`), som også tar A2 fra code review E04. Evalueringen kjøres på nytt med v2 før 4-3 går til review.
 
 ## Review Triage Log
 
