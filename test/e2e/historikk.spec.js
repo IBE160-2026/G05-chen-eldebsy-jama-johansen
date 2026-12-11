@@ -106,7 +106,8 @@ test('FR-38: bekreftet D1 sletter bare den ene analysen og viser M16', async ({ 
   await expect(status(page, M16)).toBeVisible();
   await expect(rader(page)).toHaveCount(1);
   await expect(rader(page).first()).toContainText('Butikkmedarbeider – deltid');
-  await expect(page.getByRole('heading', { level: 1, name: 'Analysehistorikk' })).toBeFocused();
+  // Fokus står på statusregionen, så skjermleseren leser M16. Står fokus på overskriften, leses den i stedet (B4.7, 7-2).
+  await expect(page.locator('#slettestatus')).toBeFocused();
 
   await page.reload();
   await expect(rader(page)).toHaveCount(1);
@@ -127,6 +128,7 @@ test('FR-39: D2 i historikken viser antallet, og bekreftet D2 gir M17 og M14', a
   await page.getByRole('button', { name: 'Slett alle analyser' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
   await expect(status(page, M17)).toBeVisible();
+  await expect(page.locator('#slettestatus')).toBeFocused();
   await expect(page.getByText(M14)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Slett alle analyser' })).toHaveCount(0);
 });

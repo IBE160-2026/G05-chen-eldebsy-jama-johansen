@@ -41,12 +41,15 @@ function tomStatus() {
   status.textContent = '';
 }
 
-/** M16 eller M17 i statusregionen. Fokus til overskriften, fordi knappen som ble trykket, er borte. */
+/**
+ * M16 eller M17 i statusregionen. Fokus til selve regionen, fordi knappen som ble trykket, er borte. Fokus på
+ * overskriften fikk Windows Skjermleser til å lese «Analysehistorikk» i stedet for meldingen (B4.7, 7-2).
+ */
 function visStatus(tekst) {
   const status = $('slettestatus');
   status.className = 'note';
   status.textContent = tekst;
-  $('tittel').focus();
+  status.focus();
 }
 
 /** Svar fra API-et: 401 sender til «Logg inn», annen feil vises. Gir true når svaret var i orden. */
