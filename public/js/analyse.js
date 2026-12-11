@@ -210,9 +210,12 @@ function lagUtkastOgKopier(brevforslag) {
   const feil = $('kopifeil');
   let utkast = '';
   let tidtaker;
+  // Øker ved hvert klikk og hver endring i avkrysningen. En kopiering som blir ferdig etter det, skriver ingenting.
+  let kopiering = 0;
 
   /** Fjerner «Kopiert!» og M13b, så knappen aldri sier noe om en kopiering som ikke gjelder lenger. */
   function nullstillKopiering() {
+    kopiering += 1;
     clearTimeout(tidtaker);
     knapp.textContent = MELDINGER.kopierUtkast;
     status.textContent = '';
@@ -235,12 +238,15 @@ function lagUtkastOgKopier(brevforslag) {
       status.textContent = MELDINGER.ingenForslagValgt;
       return;
     }
+    const denne = kopiering;
     try {
       await navigator.clipboard.writeText(utkast);
+      if (denne !== kopiering) return;
       knapp.textContent = MELDINGER.M13a;
       status.textContent = MELDINGER.M13a;
       tidtaker = setTimeout(() => { knapp.textContent = MELDINGER.kopierUtkast; }, KOPIERT_MS);
     } catch {
+      if (denne !== kopiering) return;
       // Uten tilgang til utklippstavlen (eller uten navigator.clipboard): M13b, og teksten markeres (FR-35).
       feil.textContent = MELDINGER.M13b;
       merk(utkastBoks);

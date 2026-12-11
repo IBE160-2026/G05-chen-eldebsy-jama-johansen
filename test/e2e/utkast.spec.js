@@ -186,3 +186,47 @@ test('FR-34 (A4): uten brevforslag står M21 i stedet for KI-boksen og lista, og
   await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeHidden();
   await expect(page.getByText(INGEN_VALGT)).toBeHidden();
 });
+
+/** Utklippstavle der hver kopiering venter til testen slipper den (window.slippKopi()), eller feiler med kopiFeiler. */
+async function tregUtklippstavle(page) {
+  await page.addInitScript(() => {
+    window.kopiFeiler = false;
+    window.ventende = [];
+    window.slippKopi = () => window.ventende.shift()();
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: () => (window.kopiFeiler
+          ? Promise.reject(new Error('nektet'))
+          : new Promise((ferdig) => { window.ventende.push(ferdig); })),
+      },
+      configurable: true,
+    });
+  });
+}
+
+test('G2: en kopiering som blir ferdig etter at avkrysningen er endret, viser ikke «Kopiert!»', async ({ page }) => {
+  await tregUtklippstavle(page);
+  await apneEksempel(page);
+  await avkrysning(page, 1).check();
+  await kopier(page).click();
+  await avkrysning(page, 2).check();
+  await page.evaluate(() => window.slippKopi());
+
+  await expect(page.locator('#kopistatus')).toHaveText('');
+  await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeVisible();
+});
+
+test('G2: en treg første kopiering skriver ikke «Kopiert!» over M13b fra et nytt klikk', async ({ page }) => {
+  await tregUtklippstavle(page);
+  await apneEksempel(page);
+  await avkrysning(page, 1).check();
+  await kopier(page).click();
+  await page.evaluate(() => { window.kopiFeiler = true; });
+  await kopier(page).click();
+  await expect(page.getByText('Kunne ikke kopiere. Merk teksten og trykk Ctrl+C.')).toBeVisible();
+  await page.evaluate(() => window.slippKopi());
+
+  await expect(page.locator('#kopistatus')).toHaveText('');
+  await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeVisible();
+  await expect(page.getByText('Kunne ikke kopiere. Merk teksten og trykk Ctrl+C.')).toBeVisible();
+});
