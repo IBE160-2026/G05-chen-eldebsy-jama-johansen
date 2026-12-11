@@ -62,3 +62,14 @@ test('NFR-3 og AD-12 (story 4-2): KI-feil logges med feilkode, type og HTTP-stat
   assert.deepEqual(JSON.parse(linjer[2]), { tid: '2026-12-10T12:00:00.000Z' });
   assert.ok(!linjer.join('\n').includes('Sara'));
 });
+
+test('R2 og R3 (code review E04): KI-feil logges med årsak og tokens, men bare kjente årsaker og hele tall', () => {
+  const { log, linjer } = nyLogg();
+  log.kiFeil({ feilkode: 'ki_ugyldig_svar', arsak: 'skjema', tokensInn: 1800, tokensUt: 100 });
+  log.kiFeil({ feilkode: 'ki_ugyldig_svar', arsak: 'Sara Nguyen Lie', tokensInn: '12 Sara', tokensUt: -1 });
+  assert.deepEqual(JSON.parse(linjer[0]), {
+    tid: '2026-12-10T12:00:00.000Z', feilkode: 'ki_ugyldig_svar', arsak: 'skjema', tokensInn: 1800, tokensUt: 100,
+  });
+  assert.deepEqual(JSON.parse(linjer[1]), { tid: '2026-12-10T12:00:00.000Z', feilkode: 'ki_ugyldig_svar' });
+  assert.ok(!linjer.join('\n').includes('Sara'));
+});

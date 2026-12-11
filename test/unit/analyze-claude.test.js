@@ -62,6 +62,31 @@ test('FR-28: feil struktur to ganger gir 2 kall og KiUgyldigSvar (M8)', async ()
   assert.equal(client.kall.length, 2);
 });
 
+test('R2 og R3 (code review E04): M8 sier hvorfor svaret ble avvist og hvor mange tokens som ble brukt', async () => {
+  const tilfeller = [
+    [[FEIL_STRUKTUR, FEIL_STRUKTUR], 'skjema', 1800, 100],
+    [[FEIL_STRUKTUR, klientsvar('Her er analysen din: …', { tokensInn: 800, tokensUt: 20 })], 'json', 1700, 70],
+    [[FEIL_STRUKTUR, klientsvar(svarFraMock('sett-1'), { stopReason: 'max_tokens', tokensInn: 1000, tokensUt: 8000 })],
+      'max_tokens', 1900, 8050],
+  ];
+  for (const [svar, arsak, inn, ut] of tilfeller) {
+    await assert.rejects(analyze(input, { client: createStubClient(svar) }), (err) => {
+      assert.ok(err instanceof KiUgyldigSvar);
+      assert.deepEqual({ arsak: err.arsak, tokensInn: err.tokensInn, tokensUt: err.tokensUt }, { arsak, tokensInn: inn, tokensUt: ut });
+      return true;
+    });
+  }
+});
+
+test('R3 (code review E04): en KI-feil i det nye forsøket tar med tokens fra det første kallet', async () => {
+  const feil = Object.assign(new Error('overloaded'), { status: 529, type: 'overloaded_error' });
+  await assert.rejects(analyze(input, { client: createStubClient([FEIL_STRUKTUR, feil]) }), (err) => {
+    assert.ok(err instanceof KiFeil);
+    assert.deepEqual({ tokensInn: err.tokensInn, tokensUt: err.tokensUt }, { tokensInn: 900, tokensUt: 50 });
+    return true;
+  });
+});
+
 test('FR-28: feil struktur først og gyldig svar etterpå gir analysen etter 2 kall, med tokens fra begge', async () => {
   const client = createStubClient([FEIL_STRUKTUR, GYLDIG]);
   const svar = await analyze(input, { client });
