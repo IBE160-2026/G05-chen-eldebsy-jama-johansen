@@ -195,6 +195,17 @@ test('R2: feiler slettingen i «Dine data», vises feilen, og fokus går tilbake
   await expect(slettAlle).toBeFocused();
 });
 
+test('R3: nettverksfeil ved «Slett alle analyser» i historikken gir den norske feilmeldingen', async ({ page }) => {
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await page.goto('/historikk');
+  await page.route('**/api/analyser', (route) => (route.request().method() === 'DELETE' ? route.abort() : route.continue()));
+  await page.getByRole('button', { name: 'Slett alle analyser' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Noe gikk galt. Prøv igjen.');
+  await expect(rader(page)).toHaveCount(1);
+});
+
 test('Verify, FR-37: testbrukeren åpner eksempelanalysen fra historikken uten at noe slettes', async ({ page }) => {
   // Slettingen i Verify er testet med en ny bruker over, og med testbrukeren mot en egen server i planfila,
   // fordi de andre testfilene bruker testbrukerens eksempelanalyse samtidig.

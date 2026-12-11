@@ -115,7 +115,8 @@ function visListe(analyser) {
       visTom();
       visStatus(MELDINGER.M17);
     } catch (err) {
-      visFeil(err.message);
+      // fetch kaster TypeError ved nettverksfeil, med nettleserens engelske tekst (R3, code review 6-1 og 7-1).
+      visFeil(err instanceof TypeError ? NETTVERKSFEIL : err.message);
     }
   });
   $('historikk').replaceChildren(tabell, el('div', { klasse: 'actions' }, slettAlle));
