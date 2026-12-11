@@ -117,14 +117,15 @@ function visListe(analyser) {
   const slettAlle = el('button', { klasse: 'btn btn-secondary', tekst: MELDINGER.slettAlleAnalyser });
   slettAlle.type = 'button';
   slettAlle.addEventListener('click', async () => {
-    tomStatus();
     try {
       const svar = await slettAlleAnalyser(slettAlle, analyser.length);
       if (svar === 'utlogget') window.location.assign('/logg-inn');
+      // Ved avbryt står M16 fra forrige sletting igjen (G3, gjennomgang av rettelsene).
       if (svar !== 'slettet') return;
       visTom();
       visStatus(MELDINGER.M17);
     } catch (err) {
+      tomStatus();
       // fetch kaster TypeError ved nettverksfeil, med nettleserens engelske tekst (R3, code review 6-1 og 7-1).
       visFeil(err instanceof TypeError ? NETTVERKSFEIL : err.message);
     }
