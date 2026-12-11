@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.3
+version: 1.2.4
 status: final
 created: "2026-12-10"
 updated: "2026-12-11"
@@ -146,7 +146,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 - **Modell:** fra `ANTHROPIC_MODEL`, med standard `claude-haiku-5-5` (decisions.md punkt 4). Reserven `claude-sonnet-5-5` settes bare i `.env`, ikke i koden.
 - **Strukturert svar:** `output_config.format` med JSON-skjemaet fra `lib/ai/schema.js`. Appen validerer likevel selv (punkt 2 over), fordi skjemaet ikke sjekker regler som «sitat ved dekket».
 - **Effort:** fra `ANTHROPIC_EFFORT`. `[ASSUMPTION: start med low for å treffe OKR-3, og mål OKR-1/2 på nytt hvis den endres]`. Haiku 5.5 har adaptiv tenking som standard. Vi bruker ikke `temperature` eller `budget_tokens`, fordi API-et avviser dem.
-- **Tidsgrense:** 60 s med `AbortSignal` og `maxRetries: 0`, så tiden aldri overstiger FR-29. Det ene nye forsøket i FR-28 styres av `analyze.js`.
+- **Tidsgrense:** 60 s for hele analysen, med `AbortSignal` og `maxRetries: 0`, så tiden aldri overstiger FR-29. Det ene nye forsøket i FR-28 styres av `analyze.js` og får bare tiden som er igjen.
 - **Avslag:** `stop_reason: "refusal"` blir behandlet som KI-feil (M6). `stop_reason: "max_tokens"` blir behandlet som ugyldig svar og går til det nye forsøket i FR-28.
 - Returnerer tekst, tokenbruk og svartid. Klienten logger aldri prompt eller svar.
 
@@ -298,7 +298,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 ### AD-14 — Tidsgrense og nye forsøk
 - **Binds:** E04
 - **Prevents:** at en analyse henger lenger enn 60 s, eller at SDK-ens egne nye forsøk og vårt eget ganges sammen.
-- **Rule:** hvert KI-kall har en `AbortSignal` på 60 s og `maxRetries: 0`. Bare `analyze.js` prøver på nytt, og bare ved ugyldig struktur (FR-28). Feil nøkkel, nådd beløpsgrense, manglende nett og tidsavbrudd gir ingen nye forsøk (FR-29).
+- **Rule:** analysen har én frist på 60 s. Hvert KI-kall har en `AbortSignal` med tiden som er igjen av fristen, og `maxRetries: 0`. Bare `analyze.js` prøver på nytt, og bare ved ugyldig struktur (FR-28). Feil nøkkel, nådd beløpsgrense, manglende nett og tidsavbrudd gir ingen nye forsøk (FR-29).
 - **Why:** Sjekket mot OKR-3: ett kall på Haiku 5.5 er forventet godt under 30 s. 60 s er bare grensen for feil.
 
 ### AD-15 — Endelig sletting i SQLite
@@ -713,6 +713,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-11 | 1.2.2 | API-tabellen: `POST /api/analyser` har også `400 ugyldig_tone` og `400 ugyldig_foresporsel` fra story 3-3 og fra multer, og M4 når annonsen er over multers grense. Funnet i code review E03 (R7) |
 | 2026-12-11 | 1.2.3 | AD-11 rettet etter koden: feil fra en skadet PDF logges ikke, og filnavnet vises, lagres og logges ikke, fordi det kan inneholde brukerens navn (NFR-3). Avgjort av Mahad i code review E03 (A2) |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
+| 2026-12-11 | 1.2.4 | AD-14: fristen på 60 s gjelder hele analysen, også det nye forsøket i FR-28, slik FR-29 sier. Avgjort av David (A1, code review E04) |
 
 ## Godkjent av
 

@@ -136,6 +136,34 @@ test('FR-29 og AD-14: et kall som tar over 60 s, blir avbrutt og gir KiTidsavbru
   assert.equal(client.kall.length, 1);
 });
 
+test('FR-29 (A1, code review E04): 60 s gjelder hele analysen, så det nye forsøket får bare tiden som er igjen', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  let andreStartet;
+  const andre = new Promise((resolve) => { andreStartet = resolve; });
+  let andreSignal;
+  const client = createStubClient([
+    // Første kall bruker 40 s og har feil struktur.
+    () => new Promise((resolve) => { setTimeout(() => resolve(FEIL_STRUKTUR), 40_000); }),
+    // Det nye forsøket svarer aldri av seg selv.
+    ({ signal }) => { andreSignal = signal; andreStartet(); return new Promise(() => {}); },
+  ]);
+
+  const resultat = analyze(input, { client });
+  t.mock.timers.tick(40_000);
+  await andre;
+  t.mock.timers.tick(19_999);
+  assert.equal(andreSignal.aborted, false);
+  t.mock.timers.tick(1);
+  // setImmediate er ikke falsk, så testen venter ikke for alltid hvis grensen gjelder per kall.
+  const utfall = await Promise.race([
+    resultat.then(() => 'svar', (err) => err),
+    new Promise((resolve) => { setImmediate(() => resolve('venter fortsatt')); }),
+  ]);
+  assert.ok(utfall instanceof KiTidsavbrudd, `ventet KiTidsavbrudd, fikk ${utfall}`);
+  assert.equal(andreSignal.aborted, true, 'det nye forsøket avbrytes 60 s etter at analysen startet');
+  assert.equal(client.kall.length, 2);
+});
+
 test('AD-14: tidtakeren stoppes når svaret kommer, så ingenting avbrytes etterpå', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   let signalet;

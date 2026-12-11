@@ -92,7 +92,7 @@ Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjenn
 - Feil gir en melding øverst i skjemaet med «Prøv igjen», og alt du fylte inn, står igjen. Ingen analyse lagres, og appen viser aldri et eksempelsvar i stedet.
   - Passer svaret ikke til skjemaet, prøver appen én gang til. Feiler det igjen, vises «Svaret fra KI-en kunne ikke leses …».
   - Feil nøkkel, nådd beløpsgrense eller manglende nett gir «Analysen kunne ikke gjøres nå …», uten nytt forsøk.
-  - Etter 60 sekunder avbrytes kallet, og appen viser «Analysen tok for lang tid …».
+  - Etter 60 sekunder avbrytes analysen, også om det nye forsøket pågår. Appen viser da «Analysen tok for lang tid …».
 - Hver analyse lagrer modell, promptversjon, svartid og tokens, uten innhold. Loggen får bare feilkode, feiltype og HTTP-status, aldri prompt, svar eller feilmeldingen fra Anthropic.
 
 ## Kryptering og nøkkel
