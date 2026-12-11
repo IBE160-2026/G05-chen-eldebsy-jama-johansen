@@ -108,6 +108,19 @@ test('FR-17: annonse på 10 000 tegn med linjeskift godtas selv om den sendes me
   assert.equal(spion.kall[0].adText, annonse);
 });
 
+// Code review E03, R4: multers feltgrense er i byte. 10 000 tegn med 4 byte hver skal godtas, og et felt
+// over grensen (200 kB) skal gi M4 ved annonsen uten KI-kall.
+test('FR-17: annonse på 10 000 emoji (40 kB) godtas, og over 200 kB gir M4 uten KI-kall', async (t) => {
+  const { app, spion, cookie } = await oppsett(t);
+  assert.equal((await send(app, { cv: CV_TXT, annonse: '😀'.repeat(10_000) }, { cookie })).status, 201);
+  assert.equal(spion.kall.length, 1);
+
+  const forStor = await send(app, { cv: CV_TXT, annonse: 'a'.repeat(200 * 1024 + 1) }, { cookie });
+  assert.equal(forStor.status, 400);
+  assert.deepEqual((await forStor.json()).feil, { kode: 'annonse_for_lang', melding: MELDINGER.M4, felt: 'annonse' });
+  assert.equal(spion.kall.length, 1, 'analyze() ble ikke kalt for den for store annonsen (FR-20)');
+});
+
 test('FR-18: CV på 15 001 tegn gir 15 000 tegn til analysen og cvAvkortet: true', async (t) => {
   const { app, spion, cookie } = await oppsett(t);
   const res = await send(app, { cv: Buffer.from('a'.repeat(15_001)), annonse: ANNONSE }, { cookie });
