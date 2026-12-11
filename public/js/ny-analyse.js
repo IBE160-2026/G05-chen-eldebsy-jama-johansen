@@ -138,8 +138,13 @@ function lasSkjema(last) {
 
 /** Feilboksen øverst i skjemaet med meldingen og «Prøv igjen», som sender skjemaet på nytt (FR-29). */
 function visKiFeil(melding) {
+  // Første setning er overskriften (DESIGN.md, «Feilboks»). Ordlyden fra EXPERIENCE.md (M6–M8) er uendret.
+  const [, overskrift, resten] = melding.match(/^(.+?[.!?])(?:\s+(.*))?$/s) ?? [null, melding, ''];
   const tekst = document.createElement('p');
-  tekst.textContent = melding;
+  const fet = document.createElement('strong');
+  fet.textContent = overskrift;
+  tekst.append(fet);
+  if (resten) tekst.append(` ${resten}`);
   const provIgjen = document.createElement('button');
   provIgjen.type = 'button';
   provIgjen.className = 'btn btn-secondary';

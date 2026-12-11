@@ -73,3 +73,25 @@ test('FR-29: KI-feil viser M6 øverst i skjemaet med «Prøv igjen», og annonse
   await expect(page).toHaveURL(/\/analyse\/[A-Za-z0-9_-]{22}$/);
   await expect(page.getByText('Tone: personlig')).toBeVisible();
 });
+
+// DESIGN.md, «Feilboks»: overskrift og tekst. Første setning i M6, M7 og M8 er overskriften (D3, manuell sjekk 7-2).
+const KI_FEIL = [
+  [502, 'ki_feil', 'M6', M6, 'Analysen kunne ikke gjøres nå.'],
+  [504, 'ki_tidsavbrudd', 'M7', 'Analysen tok for lang tid. CV-en og annonsen står fortsatt i skjemaet. Prøv igjen.', 'Analysen tok for lang tid.'],
+  [502, 'ki_ugyldig_svar', 'M8', 'Svaret fra KI-en kunne ikke leses. CV-en og annonsen står fortsatt i skjemaet. Prøv igjen.', 'Svaret fra KI-en kunne ikke leses.'],
+];
+for (const [status, kode, id, melding, overskrift] of KI_FEIL) {
+  test(`DESIGN.md: feilboksen for ${id} har første setning som fet overskrift og resten som tekst`, async ({ page }) => {
+    await page.route('**/api/analyser', (route) =>
+      route.request().method() === 'POST'
+        ? route.fulfill({ status, json: { feil: { kode, melding } } })
+        : route.continue());
+    await page.getByRole('button', { name: 'Analyser' }).click();
+
+    const feilboks = page.locator('#skjemafeil');
+    await expect(feilboks.locator('strong')).toHaveText(overskrift);
+    // Hele ordlyden fra EXPERIENCE.md er uendret, og «Prøv igjen» står igjen.
+    await expect(feilboks.locator('p')).toHaveText(melding);
+    await expect(feilboks.getByRole('button', { name: 'Prøv igjen' })).toBeVisible();
+  });
+}

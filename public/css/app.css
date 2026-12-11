@@ -828,6 +828,11 @@ dialog h2 {
   margin: 0 0 var(--space-3);
 }
 
+/* Overskriften i feilboksen står på egen linje, som i DESIGN.md og mockupen. */
+#skjemafeil.alert strong {
+  display: block;
+}
+
 /* Låste felt mens analysen pågår: annonsen er readonly og skal se låst ut. */
 textarea[readonly] {
   background: var(--color-surface-subtle);
