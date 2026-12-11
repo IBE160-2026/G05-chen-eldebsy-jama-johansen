@@ -225,6 +225,52 @@ test('R4: en ny sletting tømmer M16 fra forrige sletting, så gammel status ikk
   await expect(page.locator('#slettestatus')).toHaveText('');
 });
 
+test('R5: er analysen allerede slettet (404), gir D1 likevel M16, raden forsvinner, og ingen feil vises', async ({ page }) => {
+  await nyBruker(page);
+  const id = await nyAnalyse(page, SETT_1);
+  await nyAnalyse(page, SETT_3);
+  await page.goto('/historikk');
+  await expect(rader(page)).toHaveCount(2);
+
+  // Slettet i «en annen fane» før brukeren bekrefter D1 i den gamle lista.
+  const slettet = await page.request.delete(`/api/analyser/${id}`, { headers: { Origin: new URL(page.url()).origin } });
+  expect(slettet.status()).toBe(204);
+  await rader(page).filter({ hasText: 'Sommerutvikler – web' }).getByRole('button').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett for godt' }).click();
+  await expect(status(page, M16)).toBeVisible();
+  await expect(rader(page)).toHaveCount(1);
+  await expect(page.locator('#lastefeil')).toHaveText('');
+});
+
+test('R6, FR-38: «Avbryt» i D2 i «Dine data» sletter ingenting, og fokus går tilbake til knappen', async ({ page }) => {
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await page.goto('/personvern');
+  const slettAlle = page.getByRole('region', { name: 'Dine data' }).getByRole('button', { name: 'Slett alle analyser' });
+  await slettAlle.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Avbryt' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(slettAlle).toBeFocused();
+
+  await page.goto('/historikk');
+  await expect(rader(page)).toHaveCount(1);
+});
+
+test('R7: under 600 px blir hver rad i historikken en blokk med «Dato:» og «Match:»', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await page.goto('/historikk');
+  // Tabellhodet er skjult for øyet (1 × 1 px), men står igjen for skjermlesere.
+  const hode = await page.locator('.historikk-tabell thead').boundingBox();
+  expect(hode.width).toBeLessThanOrEqual(1);
+  const celler = rader(page).first().locator('td');
+  await expect(celler.nth(0)).toHaveCSS('display', 'block');
+  const ledetekst = (n) => celler.nth(n).evaluate((td) => getComputedStyle(td, '::before').content);
+  expect(await ledetekst(0)).toContain('Dato');
+  expect(await ledetekst(2)).toContain('Match');
+});
+
 test('Verify, FR-37: testbrukeren åpner eksempelanalysen fra historikken uten at noe slettes', async ({ page }) => {
   // Slettingen i Verify er testet med en ny bruker over, og med testbrukeren mot en egen server i planfila,
   // fordi de andre testfilene bruker testbrukerens eksempelanalyse samtidig.
