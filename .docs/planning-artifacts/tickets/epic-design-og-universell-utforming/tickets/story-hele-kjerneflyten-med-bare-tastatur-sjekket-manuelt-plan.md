@@ -3,15 +3,15 @@ title: "Hele kjerneflyten med bare tastatur, sjekket manuelt"
 type: feature
 ticket: 2
 created: '2026-12-11'
-status: ready-for-dev
+status: in-progress
 assignee: "David Chen"
 baseline_revision: 'fb7da9aad67e79801a8dea1690ef122beb7be884'
 route: full
 route_source: auto
 risk: low
-review: ''
-review_source: ''
-lenses_ran: []
+review: quick
+review_source: pinned
+lenses_ran: [quick]
 review_loop_iteration: 0
 context:
   - .docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md
@@ -60,11 +60,11 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `test/e2e/tastatur.spec.js` -- kjerneflyten med bare tastatur, synlig fokus og rekkefølge per side, og D1 og D2 med Escape. Skriv testen først og se om den er rød.
-- [ ] `public/*` -- rett det testen finner (fokusmarkering, rekkefølge, dialogfokus), med minst mulig endring.
-- [ ] `docs/tilgjengelighet.md` -- mal: hvordan VoiceOver og Lighthouse kjøres, en tabell per side (VoiceOver: funn, retting; Lighthouse: tilgjengelighetsscore, funn, retting), hvem og dato. Merket «Ikke utfylt».
-- [ ] `docs/skjermbilder/README.md` -- tabellen for sammenligningen: skjerm, bilde, mockup/wireframe, avvik, rettet. Merket «Ikke utfylt».
-- [ ] `README.md` -- tastaturtesten og lenke til `docs/tilgjengelighet.md`.
+- [x] `test/e2e/tastatur.spec.js` -- kjerneflyten med bare tastatur, synlig fokus og rekkefølge per side, og D1 og D2 med Escape. Skriv testen først og se om den er rød.
+- [x] `public/*` -- rett det testen finner (fokusmarkering, rekkefølge, dialogfokus), med minst mulig endring.
+- [x] `docs/tilgjengelighet.md` -- mal: hvordan VoiceOver og Lighthouse kjøres, en tabell per side (VoiceOver: funn, retting; Lighthouse: tilgjengelighetsscore, funn, retting), hvem og dato. Merket «Ikke utfylt».
+- [x] `docs/skjermbilder/README.md` -- tabellen for sammenligningen: skjerm, bilde, mockup/wireframe, avvik, rettet. Merket «Ikke utfylt».
+- [x] `README.md` -- tastaturtesten og lenke til `docs/tilgjengelighet.md`.
 
 **Acceptance Criteria:**
 - FR-42: WHEN `npm run test:e2e` kjøres, the system shall gjennomføre kjerneflyten fra innlogging til «Kopiert!» med bare tastatur.
@@ -72,9 +72,31 @@ context:
 
 ## Implementation Notes
 
+- Testen var rød de første kjøringene, men bare på grunn av feil i selve testen (feil søk etter avkrysningsboksene, to Shift+Tab i stedet for ett, og `blur()` som ikke flytter startpunktet for Tab i Chromium). Appen besto alle sjekkene: synlig fokus, rekkefølge, filvelger med Mellomrom, «Kopiert!», og D1/D2 med Escape. Derfor ingen endringer i `public/*`.
+- Kontroll av at testen faktisk fanger feil: med `input[type="checkbox"]:focus-visible { outline: none; }` lagt til midlertidig i `app.css` feilet testen med «input#brevforslag-1[checkbox] … har ingen synlig fokusmarkering». Endringen ble fjernet igjen.
+- Rekkefølgen sjekkes med `compareDocumentPosition` mot det forrige fokuserte elementet, og «Hopp til hovedinnhold» må være første stopp. Shift+Tab sjekkes ett steg tilbake på hver side.
+- Testbrukeren får én ny analyse av sett 1 per kjøring (som i flere eldre specer). D1/D2-testen bruker en ny bruker, registrert med tastatur, med to analyser lagt inn gjennom API-et, og sammenligner id-ene før og etter Escape. Andre specer som lager analyser for testbrukeren samtidig, påvirker den derfor ikke.
+- Taket for Tab-løkkene regnes ut fra antallet elementer som kan få fokus på siden, pluss 10. En box-shadow teller bare som fokusmarkering hvis den er annerledes enn på en kopi av elementet uten fokus.
+- Malene `docs/tilgjengelighet.md` og sammenligningen i `docs/skjermbilder/README.md` er merket «Ikke utfylt» og fylles ut av et gruppemedlem.
+
 ## Plan Change Log
 
+- 2026-12-11: Tastaturtesten bruker også `ArrowRight` og `ArrowLeft` i radiogruppen for tone. Nøkkellista i Boundaries nevner ikke piltastene, men det er slik en radiogruppe brukes med tastatur (EXPERIENCE.md, «Interaction Primitives»). Tonen settes tilbake til Nøytral før «Analyser».
+
 ## Review Triage Log
+
+**Runde 1 (quick):** 2 medium, 5 low, 1 false.
+
+| Funn | Verdikt | Rute | Bevis og handling |
+|---|---|---|---|
+| D1/D2 teller analysene til den delte testbrukeren, mens andre specer legger til analyser samtidig | medium | patch | Egen bruker med to analyser, og id-ene sammenlignes. Grønn 20 av 20 med `--repeat-each=10 --workers=4`. |
+| Fast tak på 60 og 40 Tab-trykk sprekker når testbrukeren har mange analyser | medium | patch | Taket regnes ut fra antall elementer som kan få fokus. |
+| Utklippstavlen sammenlignes bare med `#utkast` | low | patch | Sjekker nå at det er nøyaktig forslag 1 og 3 fra mock-svaret. |
+| Løkkene stopper stille og trykker Space der fokus er | low | patch | `tabTil` med tydelig melding om målet. |
+| All box-shadow telles som fokusmarkering | low | patch | Skyggen må være annerledes enn uten fokus. Prøvd med midlertidig CSS. |
+| Sammenligningstabellen mangler tilstander og bredder | low | patch | Én rad per tilstand med 1280, 375 og 360 px. |
+| Piltaster brukes på radioknappene | low | patch | Beholdt og ført i Plan Change Log: piltaster er slik en radiogruppe brukes. |
+| Ingen rad i KI-loggen | false | avvist | Kommer i Standard avslutning. |
 
 ## Design Notes
 
