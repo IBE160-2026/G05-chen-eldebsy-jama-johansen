@@ -56,8 +56,8 @@ Du kan også lage din egen konto under «Opprett konto» med en e-postadresse og
 ## Ny analyse
 
 - CV-en lastes opp som PDF eller TXT, maks 5 MB. Filtypen avgjøres av innholdet, og filen holdes i minnet og lagres aldri (`lib/cv-text.js`). Bare teksten lagres, kryptert.
-- Annonsen limes inn og må ha 100–10 000 tegn. En CV med mer enn 15 000 tegn kuttes, og resultatet sier fra (M5).
-- Avvises noe, står annonsen og tonen igjen, og ingen KI-kall blir gjort (`lib/routes/analyser.js`).
+- Annonsen limes inn og må ha 100–10 000 tegn. Mellomrom rundt teksten telles ikke, og et linjeskift telles som ett tegn, både i telleren og på serveren. En CV med mer enn 15 000 tegn kuttes, og resultatet sier fra (M5).
+- Avvises noe, står annonsen og tonen igjen, og ingen KI-kall blir gjort (`lib/routes/analyser.js`). Har sesjonen gått ut, sendes du til «Logg inn», som på de andre sidene.
 - «Prøv med eksempel» fyller inn CV-en og annonsen fra testsett 1, så du kan prøve appen uten egne filer. Tonen for brevforslagene er formell, nøytral eller personlig, og nøytral er valgt fra før.
 
 ## Resultatet
@@ -124,4 +124,4 @@ npx playwright install chromium     # én gang, laster ned nettleseren
 npm run test:e2e                    # Playwright: appen i nettleseren, i demomodus
 ```
 
-Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel og `KI_KLIENT=stub`: en treg stub i stedet for Claude, som også kan gi en KI-feil. Stubben godtas bare med `NODE_ENV=test`, så ingen KI-kall går ut på nettet. Node-testene bruker stubber som svarer feil, kaster feil eller er for trege (falske tidtakere). GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`).
+Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel og `KI_KLIENT=stub`: en treg stub i stedet for Claude, som også kan gi en KI-feil. Stubben godtas bare med `NODE_ENV=test`, så ingen KI-kall går ut på nettet. Node-testene bruker stubber som svarer feil, kaster feil eller er for trege (falske tidtakere). GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`). `testdata/` sjekkes alltid ut med LF (`.gitattributes`), også på Windows med `core.autocrlf=true`.

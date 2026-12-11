@@ -1,7 +1,7 @@
 ---
 title: "Prøv med eksempel og valg av tone"
 ticket: 3
-status: in-review
+status: done
 assignee: "David Chen"
 ---
 

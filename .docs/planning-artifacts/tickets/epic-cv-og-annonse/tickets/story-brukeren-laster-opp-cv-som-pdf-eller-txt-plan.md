@@ -1,7 +1,7 @@
 ---
 title: "Brukeren laster opp CV som PDF eller TXT"
 ticket: 1
-status: in-review
+status: done
 assignee: "Mahad H Jama"
 ---
 
