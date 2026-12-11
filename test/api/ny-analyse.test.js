@@ -99,6 +99,15 @@ test('FR-17: annonse på 99 tegn gir M3 og 10 001 tegn gir M4, 100 og 10 000 god
   assert.equal((await send(app, { cv: CV_TXT, annonse: 'a'.repeat(10_000) }, { cookie })).status, 201);
 });
 
+// Code review E03, R1: FormData sender linjeskift som CRLF, slik nettleseren gjør. 10 000 tegn med LF skal godtas.
+test('FR-17: annonse på 10 000 tegn med linjeskift godtas selv om den sendes med CRLF, og analyseres med LF', async (t) => {
+  const { app, spion, cookie } = await oppsett(t);
+  const annonse = `${'a'.repeat(99)}\n`.repeat(99) + 'a'.repeat(100); // 10 000 tegn, 99 linjeskift
+  const res = await send(app, { cv: CV_TXT, annonse }, { cookie });
+  assert.equal(res.status, 201);
+  assert.equal(spion.kall[0].adText, annonse);
+});
+
 test('FR-18: CV på 15 001 tegn gir 15 000 tegn til analysen og cvAvkortet: true', async (t) => {
   const { app, spion, cookie } = await oppsett(t);
   const res = await send(app, { cv: Buffer.from('a'.repeat(15_001)), annonse: ANNONSE }, { cookie });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validerKonto, validerAnnonse, avkortCv, MIN_ANNONSE, MAKS_ANNONSE, MAKS_CV_TEGN } from '../../lib/validate.js';
+import { validerKonto, validerAnnonse, normaliserAnnonse, avkortCv, MIN_ANNONSE, MAKS_ANNONSE, MAKS_CV_TEGN } from '../../lib/validate.js';
 import { MELDINGER } from '../../lib/messages.js';
 
 test('FR-6: passord på 7 tegn gir M10, 8 tegn er gyldig', () => {
@@ -54,6 +54,20 @@ test('FR-17: 99 tegn gir M3, 100 og 10 000 godtas, 10 001 gir M4', () => {
 test('FR-17: tegnene telles som tegn, ikke byte, og mellomrom rundt teksten telles ikke', () => {
   assert.equal(validerAnnonse('æ'.repeat(100)), null);
   assert.equal(validerAnnonse(`  ${'a'.repeat(99)}  \n`).kode, 'annonse_for_kort');
+});
+
+// Code review E03, R1: nettleseren sender linjeskift i tekstfeltet som CRLF, men teller dem som ett tegn.
+test('FR-17: CRLF og CR telles som ett linjeskift, så serveren teller som nettleseren', () => {
+  const linjer = (skift) => `${'a'.repeat(99)}${skift}`.repeat(100); // 9 999 tegn med LF etter trim
+  assert.equal(validerAnnonse(linjer('\n')), null);
+  assert.equal(validerAnnonse(linjer('\r\n')), null);
+  assert.equal(validerAnnonse(linjer('\r')), null);
+  assert.equal(validerAnnonse(`${linjer('\r\n')}a`).kode, 'annonse_for_lang'); // 10 001 tegn med LF
+});
+
+test('FR-17: normaliserAnnonse gir teksten med LF og uten mellomrom rundt, slik den telles og lagres', () => {
+  assert.equal(normaliserAnnonse('  a\r\nb\rc\n  '), 'a\nb\nc');
+  assert.equal(normaliserAnnonse(undefined), '');
 });
 
 test('M12: tom eller manglende annonse gir «Lim inn annonsen.»', () => {
