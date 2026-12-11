@@ -112,12 +112,25 @@ test('FR-33: et brevforslag som bare bygger på krav som mangler, fjernes, og re
   assert.deepEqual(svar.brevforslag.map((b) => b.tekst), lesMockSvar('sett-1').brevforslag.noytral.map((b) => b.tekst));
 });
 
-test('FR-33: et brevforslag som bygger på både et dekket og et manglende krav, blir stående', async () => {
+test('FR-33 (A3): et brevforslag som bygger på både et dekket og et manglende krav, fjernes (NFR-11)', async () => {
   const mock = structuredClone(lesMockSvar('sett-1'));
+  const tekst = mock.brevforslag.noytral[1].tekst;
   mock.brevforslag.noytral[1].kravNr = [2, 5];
   const svar = await analyser(1, 'noytral', stub(mock));
-  assert.equal(svar.brevforslag.length, 6);
-  assert.deepEqual(svar.brevforslag[1].kravNr, [2, 5]);
+  assert.equal(svar.brevforslag.length, 5);
+  assert.ok(svar.brevforslag.every((b) => b.tekst !== tekst));
+  assert.deepEqual(svar.brevforslag.map((b) => b.nr), [1, 2, 3, 4, 5]);
+  sjekkBrevforslag(svar);
+});
+
+test('FR-33 (A3): ryddBrevforslag() fjerner et forslag med ett kravnummer som mangler eller ikke finnes', () => {
+  const krav = [{ nr: 1, status: 'dekket' }, { nr: 2, status: 'mangler' }, { nr: 3, status: 'delvis' }];
+  const brevforslag = [
+    { nr: 1, tekst: 'A', kravNr: [1, 2] },
+    { nr: 2, tekst: 'B', kravNr: [1, 3] },
+    { nr: 3, tekst: 'C', kravNr: [3, 9] },
+  ];
+  assert.deepEqual(ryddBrevforslag(brevforslag, krav), [{ nr: 1, tekst: 'B', kravNr: [1, 3] }]);
 });
 
 test('FR-33, AD-3: ryddingen skjer etter sitatsjekken, så et krav som settes ned til mangler, tar med seg brevforslaget sitt', async () => {
