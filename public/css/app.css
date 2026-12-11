@@ -98,7 +98,7 @@ a {
   font-weight: 600;
 }
 
-/* Toppmeny (nav). Mobilmenyen «☰ Meny» kommer i E07. */
+/* Toppmeny (nav). Under 600 px blir lenkene til «☰ Meny» (story 7-1, public/js/felles/meny.js). */
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -112,6 +112,9 @@ nav {
 }
 
 .appnavn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
   font-weight: 700;
   color: var(--color-ink);
   text-decoration: none;
@@ -140,12 +143,53 @@ nav {
 }
 
 .lenkeknapp {
+  min-width: var(--touch-min);
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* Mobilmenyen. Knappen og klassen har-menyknapp settes bare av meny.js, så uten JavaScript vises lenkene som før. */
+.menyknapp {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 599px) {
+  .har-menyknapp .menyknapp {
+    display: inline-flex;
+  }
+
+  .har-menyknapp .meny {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: var(--space-2);
+  }
+
+  .har-menyknapp .meny.apen {
+    display: flex;
+  }
+
+  .har-menyknapp .meny a,
+  .har-menyknapp .meny .lenkeknapp {
+    display: flex;
+    width: 100%;
+  }
 }
 
 main {
