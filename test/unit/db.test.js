@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, existsSync, statSync, writeFileSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openDb } from '../../lib/db.js';
@@ -68,3 +68,22 @@ test('AD-15: sletting av bruker sletter sesjoner og analyser (ON DELETE CASCADE)
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM analyser').get().n, 0);
   db.close();
 });
+
+// S6 i docs/sikkerhet.md: utenfor Docker skal ikke andre brukere på maskinen kunne lese databasefila.
+test('S6: app.db får tilgang 0600, både en ny fil og en som fantes fra før', { skip: process.platform === 'win32' }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cv-db-'));
+  try {
+    const ny = join(dir, 'app.db');
+    openDb(ny).close();
+    assert.equal(statSync(ny).mode & 0o777, 0o600);
+
+    const gammel = join(dir, 'gammel.db');
+    writeFileSync(gammel, '');
+    chmodSync(gammel, 0o644);
+    openDb(gammel).close();
+    assert.equal(statSync(gammel).mode & 0o777, 0o600);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
