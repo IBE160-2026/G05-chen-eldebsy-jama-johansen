@@ -27,3 +27,10 @@
 - [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Utsatt: konfigurasjonen valideres ikke, f.eks. PORT=abc gir NaN (E01 U5)
 - [ ] 2026-12-10 [code-review-e01-e02](990-2026-12-10-14-52-33-code-review-e01-e02.md) — Utsatt til 4-1/6-1: lesSikkert må bli async når handlerne blir async (E02 U1)
 - [ ] 2026-12-10 [story-3-2-og-3-3](989-2026-12-10-16-22-58-story-3-2-og-3-3.md) — H5-gjennomgang av E03 (3-1, 3-2, 3-3) gjenstår, og Mahad skal ta den etter sprintplanen
+- [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Push og PR for 5-1 og 5-2 ble avvist (403, Claude har ikke GitHub-tilgang til repoet). Koble til GitHub på nytt og be økten pushe og lage PR
+- [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Må avgjøres (gruppa, guide steg 17): skal brevet bygge på egne nøkkelord? PRD-en har ingen nøkkelordliste
+- [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Må avgjøres (gruppa, guide steg 17): skal utkastet kunne redigeres? EXPERIENCE.md og FR-34 sier nei i dag
+- [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Må avgjøres (gruppa, guide steg 17): nedlasting av utkastet som .txt? Ingen FR har det
+- [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Må avgjøres (gruppa, guide steg 17): malbrev merket «Demomodus»? PRD-en bruker brevforslagene i mock-svarene
+- [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — Må avgjøres (gruppa): fast tekst ved delvis-krav uten KI-forslag (dekket satt ned av sitatsjekken)? Trenger ny meldingstekst i EXPERIENCE.md
+- [ ] 2026-12-10 [story-5-1-og-5-2](988-2026-12-10-22-05-02-story-5-1-og-5-2.md) — H5-gjennomgang av E05 (5-1 og 5-2) gjenstår
