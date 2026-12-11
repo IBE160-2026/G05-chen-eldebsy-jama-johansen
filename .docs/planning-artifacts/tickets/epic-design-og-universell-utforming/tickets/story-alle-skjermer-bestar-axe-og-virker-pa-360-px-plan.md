@@ -94,7 +94,7 @@ context:
 
 ## Review Triage Log
 
-**Runde 1 (quick):** 1 medium, 2 low, 1 maybe-false, 3 false eller avvist.
+**Runde 1 (quick):** 1 medium, 3 low, 1 maybe-false, 3 false eller avvist.
 
 | Funn | Verdikt | Rute | Bevis og handling |
 |---|---|---|---|
