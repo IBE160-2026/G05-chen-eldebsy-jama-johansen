@@ -96,6 +96,10 @@ Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjenn
   - Etter 60 sekunder avbrytes analysen, også om det nye forsøket pågår. Appen viser da «Analysen tok for lang tid …».
 - Hver analyse lagrer modell, promptversjon, svartid og tokens, uten innhold. Ved KI-feil får loggen bare feilkode, feiltype, HTTP-status, årsaken til M8 og tokens, aldri prompt, svar eller feilmeldingen fra Anthropic.
 
+## Sikkerhet
+
+Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md): hemmeligheter i git, innlogging og sesjoner, tilgang til andres data, CSRF, opplasting, prompt injection, kryptering i databasen, logger, headere, `npm audit` og Docker. Ingen høye funn. Tre funn er rettet med test først: en PDF leses høyst 50 sider og til 15 000 tegn, så en PDF med mange sider ikke låser serveren (S1); POST og DELETE godtas bare med `localhost`, `127.0.0.1` eller `[::1]` som vertsnavn (S2); og databasefila får tilgang 0600 (S6).
+
 ## Evaluering mot fasiten
 
 `npm run evaluer` (`scripts/evaluer.js`) måler gap-analysen med Claude mot fasitene i `testdata/` og skriver resultatet til [docs/evaluering.md](docs/evaluering.md). **Den gjør ekte kall til Anthropic og koster penger**: 21 analyser, anslått rundt 0,5 kr i alt med Haiku 5.5. Bruk en nøkkel med beløpsgrense.
