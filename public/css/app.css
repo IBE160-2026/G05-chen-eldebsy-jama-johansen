@@ -788,3 +788,80 @@ dialog h2 {
 textarea[readonly] {
   background: var(--color-surface-subtle);
 }
+
+/* Analysehistorikken (story 6-1, DESIGN.md «Historikktabell»). Under 600 px blir hver rad en blokk. */
+.historikk-tabell {
+  width: 100%;
+  margin-top: var(--space-4);
+  border-collapse: collapse;
+}
+
+.historikk-tabell th,
+.historikk-tabell td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border-decor);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.historikk-tabell th {
+  background: var(--color-surface-subtle);
+  font-size: 0.875rem;
+}
+
+.historikk-tabell + .actions {
+  margin-top: var(--space-6);
+}
+
+.tom-historikk {
+  margin-top: var(--space-6);
+}
+
+#tittel:focus {
+  outline: none;
+}
+
+#tittel:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 599px) {
+  .historikk-tabell,
+  .historikk-tabell thead,
+  .historikk-tabell tbody,
+  .historikk-tabell tr,
+  .historikk-tabell th,
+  .historikk-tabell td {
+    display: block;
+  }
+
+  .historikk-tabell thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .historikk-tabell tr {
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-decor);
+    border-radius: 8px;
+  }
+
+  .historikk-tabell td {
+    padding: var(--space-1) 0;
+    border: 0;
+  }
+
+  .historikk-tabell td[data-ledetekst]::before {
+    content: attr(data-ledetekst) ': ';
+    font-weight: 600;
+  }
+
+  .historikk-tabell .btn {
+    width: 100%;
+  }
+}

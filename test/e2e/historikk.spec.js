@@ -76,7 +76,7 @@ test('FR-38: «Avbryt» og Esc i D1 sletter ingenting, og fokus går tilbake til
   await nyBruker(page);
   await nyAnalyse(page, SETT_1);
   await page.goto('/historikk');
-  const slett = page.getByRole('button', { name: 'Slett analysen «Sommerutvikler – web»' });
+  const slett = page.getByRole('button', { name: 'Slett Sommerutvikler – web' });
 
   await slett.click();
   const dialog = page.getByRole('dialog', { name: 'Slette analysen «Sommerutvikler – web»?' });
@@ -101,7 +101,7 @@ test('FR-38: bekreftet D1 sletter bare den ene analysen og viser M16', async ({ 
   await nyAnalyse(page, SETT_3);
   await page.goto('/historikk');
 
-  await page.getByRole('button', { name: 'Slett analysen «Sommerutvikler – web»' }).click();
+  await page.getByRole('button', { name: 'Slett Sommerutvikler – web' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Slett for godt' }).click();
   await expect(status(page, M16)).toBeVisible();
   await expect(rader(page)).toHaveCount(1);
