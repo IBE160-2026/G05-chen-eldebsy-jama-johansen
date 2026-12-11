@@ -155,3 +155,9 @@ test('FR-33: ryddBrevforslag() endrer ikke lista den får, og tåler kravnumre s
   assert.deepEqual(brevforslag, kopi);
   assert.deepEqual(ryddBrevforslag(undefined, krav), []);
 });
+
+test('FR-33 (R4): kravnumre som går igjen, fjernes, og numrene sorteres, så siden viser «Bygger på krav 1, 3»', () => {
+  const krav = [{ nr: 1, status: 'dekket' }, { nr: 2, status: 'dekket' }, { nr: 3, status: 'delvis' }];
+  const brevforslag = [{ nr: 1, tekst: 'A', kravNr: [3, 1, 3] }, { nr: 2, tekst: 'B', kravNr: [2, 2] }];
+  assert.deepEqual(ryddBrevforslag(brevforslag, krav).map((b) => b.kravNr), [[1, 3], [2]]);
+});
