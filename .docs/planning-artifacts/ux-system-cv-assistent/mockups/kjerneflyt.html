@@ -277,7 +277,7 @@ const R = {
       <h2 id="brev" tabindex="-1">Forslag til søknadsbrevet (${BREV.length})</h2>
       <div class="ai"><span class="ai-label">Forslag fra KI</span>Huk av det du vil bruke. Utkastet består bare av teksten du velger. Appen skriver ikke noe nytt.</div>
       <div style="margin-top:12px">${BREV.map((b,i)=>`<label class="sugg"><input type="checkbox" data-b="${i}"><span>${esc(b.t)}<br><span class="meta">Bygger på krav ${b.k}</span></span></label>`).join('')}</div>
-      <h2>Utkast</h2><p class="meta">Bare teksten i forslagene du har huket av.</p>
+      <h2>Utkast</h2><p class="meta">Bare teksten i forslagene fra KI som du har huket av.</p>
       <div class="draft" id="draft" aria-live="off">Huk av minst ett forslag for å lage et utkast.</div>
       <div class="actions"><button class="btn btn-primary btn-wide-m" id="copy" aria-disabled="true">Kopier utkast</button></div>`);
   },

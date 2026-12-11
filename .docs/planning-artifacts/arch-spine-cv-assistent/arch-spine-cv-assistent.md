@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.3
+version: 1.2.4
 status: final
 created: "2026-12-10"
 updated: "2026-12-11"
@@ -120,7 +120,7 @@ flowchart TD
 
 **Det KI-en gjør:** finner kravene i annonsen, setter status, finner sitat, skriver begrunnelse, ATS-relevans, forslag per krav, brevforslag og stillingstittel. Alt kommer i **ett** kall per analyse.
 
-**Det koden gjør, alltid:** innlogging, validering av input, sitatsjekk og nedjustering av status (FR-25), match-score (FR-26), «Uten tittel» (FR-27), fjerning av brevforslag som bare bygger på krav som mangler, lagring, kryptering og sletting. KI-svaret inneholder ingen score som appen bruker.
+**Det koden gjør, alltid:** innlogging, validering av input, sitatsjekk og nedjustering av status (FR-25), match-score (FR-26), «Uten tittel» (FR-27), fjerning av brevforslag som bygger på minst ett krav som mangler, lagring, kryptering og sletting. KI-svaret inneholder ingen score som appen bruker.
 
 **Ett inngangspunkt: `lib/analyze.js`**
 
@@ -137,7 +137,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
    - `stillingstittel` (kan være tom).
    - Passer ikke svaret, prøver den én gang til. Feiler det igjen, kaster den `KiUgyldigSvar` (FR-28).
 3. **Sjekker sitatene** (`lib/quotes.js`), men ikke for eksempelsvaret (NFR-12): normaliserer mellomrom og linjeskift i både sitat og CV-tekst og sjekker at sitatet finnes. Finnes det ikke, fjernes sitatet, meldingen settes og statusen går ett nivå ned (FR-25, NFR-12).
-4. **Rydder brevforslagene:** et brevforslag som bare bygger på krav som nå mangler, fjernes (FR-33).
+4. **Rydder brevforslagene:** et brevforslag som bygger på minst ett krav som nå mangler, fjernes (FR-33). Kravnumrene blir unike og sortert.
 5. **Regner score** (`lib/score.js`, FR-26) og setter «Uten tittel» når tittelen er tom (FR-27).
 
 **Claude-klienten (`lib/ai/claude-client.js`):**
@@ -192,7 +192,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
 ### AD-3 — Deterministisk kode har siste ord
 - **Binds:** E04, E05
 - **Prevents:** at KI-en avgjør score, slipper gjennom oppdiktede sitater eller lager brevforslag på krav som mangler.
-- **Rule:** KI-svaret er et forslag som valideres. Koden regner score, sjekker sitater, nedjusterer status, setter «Uten tittel» og fjerner brevforslag som bare bygger på manglende krav, alltid i denne rekkefølgen. Unntak: det faste eksempelsvaret (FR-4) går ikke gjennom sitatsjekken og har alltid `eksempelsvar: true` (NFR-12 etter PRD 1.6).
+- **Rule:** KI-svaret er et forslag som valideres. Koden regner score, sjekker sitater, nedjusterer status, setter «Uten tittel» og fjerner brevforslag som bygger på minst ett manglende krav, alltid i denne rekkefølgen. Unntak: det faste eksempelsvaret (FR-4) går ikke gjennom sitatsjekken og har alltid `eksempelsvar: true` (NFR-12 etter PRD 1.6).
 - **Why:** FR-25, FR-26, NFR-12. Sjekket mot OKR-2: nedjustering kan senke treffet hvis sitatsjekken er for streng, derfor normaliseres mellomrom (R3).
 
 ### AD-4 — Modus ved oppstart, aldri stille bytte
@@ -711,6 +711,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-10 | 1.2.0 | Krav fra faglærers guide, steg 13–20 (PRD 1.10). Endret: AD-10 (`docs/ki-prompt.md` og KI-kode bare i `lib/`), AD-6 (ugyldig nøkkel stopper oppstarten med en tydelig melding, og et felt som ikke kan dekrypteres gir ikke krasj), AD-7 (utløpte sesjoner slettes automatisk og innloggingssperre for FR-8 i stedet for «ikke i v1»), AD-11 (skadet PDF og filnavn med æøå), API-tabellen (`429`), mappelista (`docs/ki-prompt.md`, `docs/tilgjengelighet.md`, `docs/skjermbilder/`) og testtabellen |
 | 2026-12-10 | 1.2.1 | AD-12: unntak for linjen om feil ved dekryptering (analyse-id og feltnavn), så AD-12 og AD-6 sier det samme. Godkjent av Mahad i story 2-2 |
 | 2026-12-11 | 1.2.2 | API-tabellen: `POST /api/analyser` har også `400 ugyldig_tone` og `400 ugyldig_foresporsel` fra story 3-3 og fra multer, og M4 når annonsen er over multers grense. Funnet i code review E03 (R7) |
+| 2026-12-11 | 1.2.4 | AD-3: et brevforslag som bygger på minst ett krav som mangler, fjernes (før: bare når alle kravene manglet), og kravnumrene blir unike og sortert. PRD 1.11.0 (FR-33). Avgjort av Mahad i code review E05 (A3, R4) |
 | 2026-12-11 | 1.2.3 | AD-11 rettet etter koden: feil fra en skadet PDF logges ikke, og filnavnet vises, lagres og logges ikke, fordi det kan inneholde brukerens navn (NFR-3). Avgjort av Mahad i code review E03 (A2) |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 

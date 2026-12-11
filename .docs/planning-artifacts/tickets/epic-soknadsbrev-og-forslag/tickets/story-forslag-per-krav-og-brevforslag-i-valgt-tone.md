@@ -29,10 +29,11 @@ Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og br
 
 - **FR-32 — Delvis:** Ved hvert delvis krav skal appen vise et formuleringsforslag ved kravet.
 - **FR-32 — Mangler:** Ved hvert krav som mangler, skal appen vise et neste steg ved kravet.
+- **FR-32 — Uten KI-forslag:** HVIS KI-en ikke har gitt noe forslag ved et krav som er delvis eller mangler, SÅ skal appen vise M20 «KI-en ga ikke noe forslag for dette kravet.» i stedet for KI-boksen (code review E05, A2).
 - **FR-33 — Brevforslag:** Appen skal vise ett brevforslag per dekket eller delvis krav, i tonen som ble valgt.
 - **FR-33 — Demomodus (OQ-6):** I demomodus har bare sett 1 alle tre tonene. For sett 2–5 og eksempelsvaret skal resultatet vise nøytrale brevforslag og «Tone: nøytral», uansett valgt tone.
 - **FR-33 — Kravnumre:** Hvert brevforslag skal vise hvilke krav det bygger på.
-- **FR-33 — Rydding:** HVIS et brevforslag bare bygger på krav som mangler, SÅ skal `analyze()` fjerne det.
+- **FR-33 — Rydding:** HVIS et brevforslag bygger på minst ett krav som mangler, SÅ skal `analyze()` fjerne det (PRD 1.11.0, code review E05, A3).
 - **UX — Hopp:** Resultatsiden skal ha lenken «Hopp til brevutkast».
 - **FR-33 — To testsett:** Brevforslagene skal testes med minst to testsett, sett 1 og sett 3.
 
@@ -46,7 +47,8 @@ Resultatsiden viser formuleringsforslag ved delvis, neste steg ved mangler og br
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
 | FR-33 | Sett 1 i demomodus | 6 brevforslag med kravnumre | node:test, Playwright |
-| FR-33 | Stub med brevforslag på bare krav som mangler | Forslaget er fjernet | node:test |
+| FR-33 | Stub med brevforslag på bare krav som mangler, eller på et dekket og et manglende krav | Forslaget er fjernet | node:test |
+| FR-32 | Krav satt ned fra dekket til delvis, uten KI-forslag | M20 i stedet for KI-boksen | Playwright |
 | FR-32 | Sett 1 | Forslag ved delvis, neste steg ved de 2 som mangler, ingen ved dekket | node:test |
 | FR-33 | Sett 3 i demomodus | Nøytrale brevforslag med kravnumre, bare på dekkede eller delvise krav, og ingen nevner truckførerbevis (NFR-11) | node:test |
 

@@ -2,10 +2,10 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.10.0
+version: 1.11.0
 status: final
 created: "2026-12-09"
-updated: "2026-12-10"
+updated: "2026-12-11"
 sources:
   - ../briefs/brief-IBE160-2026-09-26/brief.md
   - ../briefs/brief-IBE160-2026-09-26/tilbakemelding-product-brief.md
@@ -309,6 +309,7 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
   - Mock-svaret for sett 1 har brevforslag i alle tre tonene. Sett 2–5 har bare nøytral: da viser resultatet nøytrale brevforslag og «Tone: nøytral», uansett hvilken tone brukeren valgte (OQ-6).
 - **FR-4 — Eksempelsvar for annen tekst:** *(Må)* Når CV eller annonse ikke er fra et testsett, skal appen i demomodus vise ett fast eksempelsvar, merket med at det ikke gjelder den opplastede CV-en.
   - Gitt en CV som ikke er fra testdata, så vises eksempelsvaret med merket synlig over gap-analysen.
+  - Merket (M11) står også over brevforslagene, så den som huker av forslag til et utkast, ser at de ikke gjelder CV-en (NFR-11).
   - Eksempelsvaret går ikke gjennom sitatsjekken i FR-25 (unntaket i NFR-12), så ingen sitater fjernes og ingen statuser nedjusteres.
   - Eksempelsvaret har bare brevforslag i nøytral tone, og resultatet viser «Tone: nøytral», uansett hvilken tone brukeren valgte (OQ-6).
 ### E02 Innlogging og kryptert lagring
@@ -387,14 +388,17 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
 - **FR-32 — Formuleringsforslag og neste steg:** *(Må)* Appen skal vise et formuleringsforslag ved hvert krav som er delvis dekket, og et neste steg ved hvert krav som mangler.
   - Forslagene står ved kravet i gap-analysen.
   - Ingen forslag påstår erfaring eller kompetanse som ikke står i CV-en (NFR-11).
+  - Har KI-en ikke gitt noe forslag ved et krav som er delvis eller mangler (for eksempel når sitatsjekken har satt kravet ned fra dekket), viser appen en fast tekst om at forslaget mangler. Appen lager aldri forslaget selv (NFR-11).
 - **FR-33 — Brevforslag:** *(Må)* Når gap-analysen er ferdig, skal appen vise ett brevforslag per krav som er dekket eller delvis dekket, i valgt tone.
   - Sett 1 gir 6 brevforslag (5 dekket + 1 delvis).
   - Hvert brevforslag viser hvilke krav det bygger på.
+  - Et brevforslag som bygger på minst ett krav som mangler, også etter sitatsjekken, fjernes (NFR-11).
   - Ingen brevforslag påstår noe som ikke står i CV-en (NFR-11). For sett 3 nevner ingen forslag truckførerbevis.
   - I demomodus følger tonen mock-svaret: bare sett 1 har alle tre tonene. Sett 2–5 og eksempelsvaret gir nøytral tone (FR-3, FR-4, OQ-6).
 - **FR-34 — Utkast av valgte forslag:** *(Må)* Når brukeren huker av brevforslag, skal appen sette de valgte forslagene sammen til ett utkast uten å legge til ny tekst.
   - Utkastet består bare av teksten i de avhukede forslagene, i den rekkefølgen de står.
   - Avhukingen lagres ikke. Når analysen åpnes på nytt, er ingen forslag huket av.
+  - Har analysen ingen brevforslag, står en fast tekst i stedet for lista, og utkastet vises ikke.
 - **FR-35 — Kopier utkastet:** *(Bør)* Appen skal la brukeren kopiere utkastet med en «Kopier»-knapp.
 
 ### E06 Analysehistorikk og personvern
@@ -610,6 +614,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 
 | Dato | Versjon | Endring | Hvem |
 |---|---|---|---|
+| 2026-12-11 | 1.11.0 | Code review E05: FR-4, M11 står også over brevforslagene. FR-32, fast tekst når KI-en ikke ga forslag ved et delvis krav eller et krav som mangler. FR-33, et brevforslag som bygger på minst ett krav som mangler, fjernes (før: bare når alle kravene manglet). FR-34, fast tekst og ingen utkast når det ikke er noen brevforslag | Avgjort av Mahad Jama i code review E05 (A1–A4), skrevet inn av Claude |
 | 2026-12-10 | 1.10.0 | FR-8: 5 feilede innlogginger på 15 minutter per e-post gir en egen melding (sperre mot gjetting av passord), også for ukjente e-poster. FR-16: en skadet PDF gir samme melding som en PDF uten tekst. Begge kommer fra faglærers guide, steg 14 og 15 | Avgjort av Mahad Jama, skrevet inn av Claude |
 | 2026-12-10 | 1.9.0 | Epic-kart og R7: epicene bygges parallelt etter avhengighetene, ikke som én rekke. «Trenger» er oppdatert for E03–E06, og E06 trenger ikke lenger E05. R7: Må-stories i E01–E04 går foran når flere stories er klare. Ingen krav er endret | Bestilt av Mahad Jama i sprintplanen, skrevet inn av Claude |
 | 2026-12-10 | 1.8.0 | OQ-6, tonene: mock-svaret for sett 1 har brevforslag i alle tre tonene. Sett 2–5 og eksempelsvaret har bare nøytral, og resultatet viser «Tone: nøytral». Nye akseptkriterier i FR-3, FR-4 og FR-33 | Meldt av Mahad Jama i sprintplanen, skrevet inn av Claude |

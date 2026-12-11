@@ -1,7 +1,7 @@
 ---
 name: CV-assistenten
 status: final
-updated: 2026-12-10
+updated: 2026-12-11
 sources:
   - ../prd-cv-assistent/prd-cv-assistent.md
   - ../decisions.md
@@ -80,13 +80,16 @@ Se også [DESIGN.md#components](DESIGN.md#components).
   - **Dekket:** sitat og begrunnelse.
   - **Delvis:** sitat, begrunnelse og KI-boks med formuleringsforslag.
   - **Mangler:** «Ingen dekning i CV-en» og KI-boks med neste steg (FR-24, FR-32).
+  - **Uten KI-forslag:** har KI-en ikke gitt noe forslag ved et delvis krav eller et krav som mangler (for eksempel når sitatsjekken har satt kravet ned fra dekket), står M20 i `meta` i stedet for KI-boksen. Teksten er fra appen og er ikke merket «Forslag fra KI» (FR-32).
   - **Ønskelige krav:** merket «Ønskelig» ved siden av statusen (FR-23).
 - **Sitatet ble ikke bekreftet (FR-25):** sitatet er borte. I stedet står «Sitatet kunne ikke bekreftes i CV-en» i `meta` med «ⓘ», og statusmerket viser den nedjusterte statusen.
 - **Brevforslag (FR-33, FR-34):**
   - Over lista står én KI-boks: «Forslag fra KI. Huk av det du vil bruke. Utkastet består bare av teksten du velger. Appen skriver ikke noe nytt.»
   - Hvert forslag er en avkrysningsboks der etiketten er hele forslagsteksten, med «Bygger på krav …» under.
   - Ingen forslag er huket av når siden åpnes.
-- **Utkast (FR-34, FR-35):** teksten i de avhukede forslagene, i samme rekkefølge som i lista. Forslagene skilles med mellomrom og er ikke redigerbare. Utkastet oppdateres med en gang brukeren huker av eller fjerner et kryss. Uten avkrysning står «Huk av minst ett forslag for å lage et utkast.», og «Kopier utkast» har `aria-disabled="true"`.
+  - Er analysen et eksempelsvar, står M11 også over KI-boksen (FR-4).
+  - Er det ingen brevforslag, står M21 i stedet for KI-boksen og lista, og seksjonen «Utkast» vises ikke (FR-34).
+- **Utkast (FR-34, FR-35):** under overskriften står «Bare teksten i forslagene fra KI som du har huket av.», så utkastet er merket som KI-tekst. Utkastet er teksten i de avhukede forslagene, i samme rekkefølge som i lista. Forslagene skilles med mellomrom og er ikke redigerbare. Utkastet oppdateres med en gang brukeren huker av eller fjerner et kryss. Uten avkrysning står «Huk av minst ett forslag for å lage et utkast.», og «Kopier utkast» har `aria-disabled="true"`.
 - **Kopier:** kopierer utkastet til utklippstavlen. Knappen viser «Kopiert!» i 3 sekunder, og en skjult statusregion sier det samme. Feiler kopieringen, vises M13b, og utkastteksten blir markert.
 - **Bekreftelse før sletting:** en `<dialog>` med `showModal()`.
   - Fokus starter på «Avbryt», og Esc betyr avbryt.
@@ -100,7 +103,7 @@ Se også [DESIGN.md#components](DESIGN.md#components).
 | Tilstand | Hvor | Hva brukeren ser | PRD |
 |---|---|---|---|
 | **Demomodus** | Alle sider | Banneret øverst. Infoboksen på «Ny analyse» har demoteksten | FR-1, FR-2, FR-40 |
-| **Eksempelsvar** | Resultat | Boks over scoren: M11. Vises også når analysen åpnes fra historikken | FR-4 |
+| **Eksempelsvar** | Resultat | Boks over scoren og over brevforslagene: M11. Vises også når analysen åpnes fra historikken | FR-4 |
 | **Laster (analyse pågår)** | Ny analyse | «Analyser» blir deaktivert og viser en spinner og «Analyserer …». Under knappen står «Analyserer … dette kan ta opptil 30 sekunder» i en statusregion (`role="status"`). Feltene er låst (`readonly`/`disabled`) til svaret kommer | FR-30 |
 | **Feil i input** | Ny analyse | Feilmelding under feltet (M1–M4, M12, FR-13, FR-16). Fokus flyttes til første felt med feil. Annonsen og tonen står igjen. CV-feltet må velges på nytt, fordi nettleseren ikke beholder filen | FR-13–FR-20 |
 | **KI-feil** | Ny analyse | Feilboks øverst i skjemaet: M6 eller M8, med knappen «Prøv igjen». Alt brukeren fylte inn, står igjen. Ingen analyse er lagret | FR-28, FR-29, NFR-13 |
@@ -109,6 +112,8 @@ Se også [DESIGN.md#components](DESIGN.md#components).
 | **Tom historikk** | Analysehistorikk | M14 i stedet for tabellen. «Slett alle analyser» vises ikke | FR-36 |
 | **Ingen treff i filteret** | Resultat | M19 | UX-2 |
 | **Ingen forslag valgt** | Resultat, utkast | «Huk av minst ett forslag for å lage et utkast.» | FR-34 |
+| **Ingen KI-forslag ved kravet** | Resultat, kravkort | M20 i `meta` i stedet for KI-boksen | FR-32 |
+| **Ingen brevforslag** | Resultat | M21 i stedet for KI-boksen og brevforslagene. «Utkast» vises ikke | FR-34 |
 | **Ikke funnet** | Resultat | `h1` «Fant ikke analysen» og lenken «Til analysehistorikken» | NFR-7 |
 | **Utløpt sesjon** | Alle beskyttede sider | Brukeren sendes til «Logg inn», og M15 står over skjemaet | NFR-6 |
 | **Etter sletting** | Historikk, Logg inn | Bekreftelse i en statusregion: M16, M17 eller M18 | FR-11, FR-38, FR-39 |
@@ -237,3 +242,5 @@ Godkjent i [UX-8](decisions.md#ux-8--meldingstekster-og-tone) og [UX-9](decision
 | D2 | Dialog: slett alle | Tittel «Slette alle analysene dine?» · «Alle `{antall}` analyser med CV-tekst, annonser og resultater slettes for godt. Kontoen din blir værende.» · Avbryt / Slett alle for godt | UX-9, FR-39 |
 | D3 | Dialog: slett konto | Tittel «Slette kontoen din?» · «Kontoen og alle analysene dine slettes for godt, og du blir logget ut. Det kan ikke angres.» · Avbryt / Slett konto for godt | UX-9, FR-11 |
 | M19 | Ingen treff i filteret | Ingen krav har status `{status}`. | UX-9, UX-2 |
+| M20 | Ingen KI-forslag ved kravet | KI-en ga ikke noe forslag for dette kravet. | Code review E05, FR-32 |
+| M21 | Ingen brevforslag | Ingen brevforslag. Ingen av kravene i annonsen er dekket i CV-en. | Code review E05, FR-34 |
