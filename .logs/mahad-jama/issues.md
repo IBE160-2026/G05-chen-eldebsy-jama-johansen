@@ -63,4 +63,7 @@
 - [ ] 2026-12-11 [code-review-e05](980-2026-12-11-16-12-42-code-review-e05.md) — David kan lukke de åpne spørsmålene 1–5 og «H5-gjennomgang av E05» i sin issues.md: avgjort i PRD-en, EXPERIENCE.md og code review E05
 - [ ] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): U1, teksten «Noe gikk galt. Prøv igjen.» er kopiert i `historikk.js`, `personvern.js` og `felles/slett-alle.js`, og bør ligge i `MELDINGER`
 - [ ] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): U2, de gamle e2e-specene har egne kopier av hjelperne i `test/e2e/hjelpere.js`. Rydd etter 7-2
-- [ ] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): et gruppemedlem sammenligner skjermbildene med mockupen i 7-2 (observasjonene står i planen for 7-2)
+- [x] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): et gruppemedlem sammenligner skjermbildene med mockupen i 7-2 (observasjonene står i planen for 7-2) (løst 2026-12-11 i 7-2, se story-7-2-manuell-sjekk)
+- [ ] 2026-12-11 [story-7-2-manuell-sjekk](978-2026-12-11-20-05-00-story-7-2-manuell-sjekk.md) — B4.7 er rettet (`da6ffba`) men ikke sjekket på nytt med Windows Skjermleser: slett to analyser på rad og hør at «Analysen er slettet.» leses begge ganger
+- [ ] 2026-12-11 [story-7-2-manuell-sjekk](978-2026-12-11-20-05-00-story-7-2-manuell-sjekk.md) — ikke sjekket med skjermleser: M15, M6–M8, M11, «Prøv med eksempel» og D3 bekreftet (står i `docs/tilgjengelighet.md`)
+- [ ] 2026-12-11 [story-7-2-manuell-sjekk](978-2026-12-11-20-05-00-story-7-2-manuell-sjekk.md) — gi David beskjed om at Mahad tok over 7-2, og kjør code review før 7-2 settes til done
