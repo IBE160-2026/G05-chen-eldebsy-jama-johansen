@@ -43,12 +43,12 @@
 - [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): «Slik sletter du» nevner sletting i analysehistorikken, som 6-1 må bygge
 - [ ] 2026-12-10 [story-6-2-anthropic-og-personvern](984-2026-12-10-14-57-51-story-6-2-anthropic-og-personvern.md): utlogget bruker får «Dine data nedenfor» i teksten, men ser ikke boksen. Vurderes i 7-1
 - [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): 4-1 står i review og trenger gjennomgang før den settes til done
-- [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): 5-1 må bestemme hva kortet viser når sitatsjekken senker et krav fra dekket til delvis (`forslag: null`, FR-32)
+- [x] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): 5-1 må bestemme hva kortet viser når sitatsjekken senker et krav fra dekket til delvis (`forslag: null`, FR-32) (løst 2026-12-11, code review E05)
 - [x] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): to Playwright-tester i `ny-analyse.spec.js` (3-2, 3-3) feiler på Windows med `core.autocrlf=true`, fordi `annonse.txt` får CRLF (løst 2026-12-11, code review E03)
 - [ ] 2026-12-10 [story-4-1-resultatsiden](983-2026-12-10-16-43-02-story-4-1-resultatsiden.md): «Ønskelig»-merket er ikke sett i nettleseren, fordi sett 1 ikke har ønskelige krav
 - [ ] 2026-12-10 [story-4-2-gap-analyse-med-claude](982-2026-12-10-17-06-25-story-4-2-gap-analyse-med-claude.md): 4-2 står i review og trenger gjennomgang før den settes til done
 - [ ] 2026-12-10 [story-4-2-gap-analyse-med-claude](982-2026-12-10-17-06-25-story-4-2-gap-analyse-med-claude.md): prompten er ikke prøvd med ekte nøkkel. 4-3 kjører evalueringen, med `test/fixtures/injection/` og sett 3 for NFR-11
-- [ ] 2026-12-10 [story-4-2-gap-analyse-med-claude](982-2026-12-10-17-06-25-story-4-2-gap-analyse-med-claude.md): 5-1 bygger visningen av `forslag` og brevforslagene fra Claude-svaret og ryddingen i FR-33
+- [x] 2026-12-10 [story-4-2-gap-analyse-med-claude](982-2026-12-10-17-06-25-story-4-2-gap-analyse-med-claude.md): 5-1 bygger visningen av `forslag` og brevforslagene fra Claude-svaret og ryddingen i FR-33 (løst 2026-12-11, code review E05)
 - [ ] 2026-12-11 [code-review-e03](981-2026-12-11-12-03-57-code-review-e03.md): U1 – PDF-uttrekket har ingen grense for antall sider eller tid (bare 127.0.0.1, AD-13)
 - [ ] 2026-12-11 [code-review-e03](981-2026-12-11-12-03-57-code-review-e03.md): U2 – en «TXT» med NUL og andre kontrolltegn godtas som gyldig UTF-8
 - [ ] 2026-12-11 [code-review-e03](981-2026-12-11-12-03-57-code-review-e03.md): U3 – en PDF med byte foran `%PDF-` får FR-13-teksten i stedet for å bli lest
@@ -59,3 +59,5 @@
 - [ ] 2026-12-11 [code-review-e03](981-2026-12-11-12-03-57-code-review-e03.md): U8 – uverifisert om et låst skjema kommer tilbake med «Tilbake» (bfcache) eller etter omlasting i Firefox. Sjekkes i 7-2
 - [ ] 2026-12-11 [code-review-e03](981-2026-12-11-12-03-57-code-review-e03.md): U9 – M15 vises aldri når et API-kall får 401, fordi API-et ikke skiller mellom utløpt og manglende sesjon (alle sidene)
 - [ ] 2026-12-11 [code-review-e03](981-2026-12-11-12-03-57-code-review-e03.md): U10 – en CV i TXT med CRLF får `\r` talt med i grensen på 15 000 tegn, så M5 kan komme litt for tidlig
+- [ ] 2026-12-11 [code-review-e05](980-2026-12-11-16-12-42-code-review-e05.md) — U1: David må selv skrive «Vår vurdering» i KI-loggen for 5-1 og 5-2 (KI fylte den ut i sky-økten)
+- [ ] 2026-12-11 [code-review-e05](980-2026-12-11-16-12-42-code-review-e05.md) — David kan lukke de åpne spørsmålene 1–5 og «H5-gjennomgang av E05» i sin issues.md: avgjort i PRD-en, EXPERIENCE.md og code review E05
