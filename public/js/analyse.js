@@ -189,21 +189,26 @@ function lagUtkastOgKopier(brevforslag) {
   let utkast = '';
   let tidtaker;
 
+  /** Fjerner «Kopiert!» og M13b, så knappen aldri sier noe om en kopiering som ikke gjelder lenger. */
+  function nullstillKopiering() {
+    clearTimeout(tidtaker);
+    knapp.textContent = MELDINGER.kopierUtkast;
+    status.textContent = '';
+    feil.textContent = '';
+  }
+
   function oppdater() {
     utkast = lagUtkast(brevforslag, boksene.filter((b) => b.checked).map((b) => Number(b.value)));
     utkastBoks.textContent = utkast || MELDINGER.ingenForslagValgt;
     utkastBoks.classList.toggle('tomt', !utkast);
     knapp.setAttribute('aria-disabled', String(!utkast));
-    feil.textContent = '';
+    nullstillKopiering();
   }
 
   for (const boks of boksene) boks.addEventListener('change', oppdater);
 
-  knapp.textContent = MELDINGER.kopierUtkast;
   knapp.addEventListener('click', async () => {
-    clearTimeout(tidtaker);
-    feil.textContent = '';
-    status.textContent = '';
+    nullstillKopiering();
     if (!utkast) {
       status.textContent = MELDINGER.ingenForslagValgt;
       return;

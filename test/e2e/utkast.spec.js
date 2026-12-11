@@ -94,6 +94,56 @@ test('FR-35, M13b: kopiering som feiler gir M13b, og utkastteksten blir markert'
   await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeVisible();
 });
 
+/** Utklippstavle som lykkes til testen setter window.kopiFeiler = true. */
+async function styrtUtklippstavle(page) {
+  await page.addInitScript(() => {
+    window.kopiFeiler = false;
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: () => (window.kopiFeiler ? Promise.reject(new Error('nektet')) : Promise.resolve()) },
+      configurable: true,
+    });
+  });
+}
+
+test('R1: et nytt klikk som feiler innen 3 s, gir M13b og «Kopier utkast», ikke «Kopiert!»', async ({ page }) => {
+  await styrtUtklippstavle(page);
+  await apneEksempel(page);
+  await avkrysning(page, 1).check();
+  await kopier(page).click();
+  await expect(page.getByRole('button', { name: 'Kopiert!' })).toBeVisible();
+
+  await page.evaluate(() => { window.kopiFeiler = true; });
+  await kopier(page).click();
+  await expect(page.getByText('Kunne ikke kopiere. Merk teksten og trykk Ctrl+C.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeVisible({ timeout: 500 });
+  await expect(page.locator('#kopistatus')).toHaveText('');
+});
+
+test('R1: et nytt klikk uten avkrysning innen 3 s, gir «Kopier utkast» og teksten for ingen valgt', async ({ page }) => {
+  await styrtUtklippstavle(page);
+  await apneEksempel(page);
+  await avkrysning(page, 1).check();
+  await kopier(page).click();
+  await expect(page.getByRole('button', { name: 'Kopiert!' })).toBeVisible();
+
+  await avkrysning(page, 1).uncheck();
+  await kopier(page).click({ force: true });
+  await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeVisible({ timeout: 500 });
+  await expect(page.locator('#kopistatus')).toHaveText(INGEN_VALGT);
+});
+
+test('R1: endres avkrysningen etter kopiering, står «Kopier utkast» med en gang, og statusen er tom', async ({ page }) => {
+  await styrtUtklippstavle(page);
+  await apneEksempel(page);
+  await avkrysning(page, 1).check();
+  await kopier(page).click();
+  await expect(page.getByRole('button', { name: 'Kopiert!' })).toBeVisible();
+
+  await avkrysning(page, 2).check();
+  await expect(page.getByRole('button', { name: 'Kopier utkast' })).toBeVisible({ timeout: 500 });
+  await expect(page.locator('#kopistatus')).toHaveText('');
+});
+
 test('FR-34: avkrysningsboksene virker med tastaturet (Mellomrom)', async ({ page }) => {
   await apneEksempel(page);
   await avkrysning(page, 5).focus();
