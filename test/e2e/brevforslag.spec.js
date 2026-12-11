@@ -97,3 +97,21 @@ test('FR-33, OQ-6, NFR-11: sett 3 med tone formell viser «Tone: nøytral» og b
   for (const meta of await brevforslag(page).locator('.meta').allTextContents()) expect(meta).not.toMatch(/\b[78]\b/);
   await expect(kravkort(page).nth(7).locator('.ai-boks')).toContainText('Truckførerbevis T1 kan tas som kurs');
 });
+
+test('R5: KI-tekst med HTML i et forslag og et brevforslag vises som tekst og blir aldri HTML', async ({ page }) => {
+  const id = await eksempelId(page);
+  const ondHtml = '<img src="x" onerror="window.angrepet = true">';
+  await page.route(`**/api/analyser/${id}`, async (route) => {
+    const svar = await route.fetch();
+    const analyse = await svar.json();
+    analyse.krav[5].forslag = `Forslag ${ondHtml}`;
+    analyse.brevforslag[0].tekst = `Brev ${ondHtml}`;
+    await route.fulfill({ response: svar, json: analyse });
+  });
+  await page.goto(`/analyse/${id}`);
+
+  await expect(kravkort(page).nth(5).locator('.ai-boks')).toContainText(`Forslag ${ondHtml}`);
+  await expect(page.getByRole('checkbox', { name: `Brev ${ondHtml}` })).toBeAttached();
+  await expect(page.locator('#resultat img')).toHaveCount(0);
+  expect(await page.evaluate(() => window.angrepet)).toBeUndefined();
+});
