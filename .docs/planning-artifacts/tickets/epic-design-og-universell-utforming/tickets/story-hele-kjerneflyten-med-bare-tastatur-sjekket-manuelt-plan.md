@@ -32,7 +32,7 @@ context:
 
 **Always:** NFR-21. Testene trenger ikke nøkkel eller nett (NFR-17). Ingen klikk med mus i tastaturtesten: bare `page.keyboard` og `page.keyboard.type`, og filvelgeren for CV-en.
 
-**Never:** Ingen nye pakker og ingen nye funksjoner. KI-en fyller aldri ut resultatet av VoiceOver, Lighthouse eller sammenligningen av skjermbildene (storyen: «gjøres av et gruppemedlem, ikke av KI-en»). Malene sier tydelig at de ikke er utfylt.
+**Never:** Ingen nye pakker og ingen nye funksjoner. KI-en fyller aldri ut resultatet av skjermleseren, Lighthouse eller sammenligningen av skjermbildene (storyen: «gjøres av et gruppemedlem, ikke av KI-en»). Malene sier tydelig at de ikke er utfylt.
 
 ## I/O & Edge-Case Matrix
 
@@ -42,7 +42,7 @@ context:
 | FR-42 | Synlig fokus | Hvert element `Tab` stopper på i flyten | Elementet er synlig og har en synlig fokusmarkering (outline eller box-shadow) | — |
 | FR-42 | Logisk rekkefølge | `Tab` gjennom hver side i flyten | Fokus går i samme rekkefølge som elementene står på siden, og «Hopp til hovedinnhold» er først | — |
 | FR-42 | Dialoger | D1 (slette én) og D2 (slette alle) åpnet med tastatur | Fokus går inn i dialogen, `Escape` lukker den, fokus går tilbake til knappen som åpnet den, ingenting slettes | — |
-| NFR-21 | Manuell sjekk | `docs/tilgjengelighet.md` | Mal for VoiceOver og Lighthouse per side, med plass til funn og rettinger | Merket «Ikke utfylt» |
+| NFR-21 | Manuell sjekk | `docs/tilgjengelighet.md` | Mal for skjermleser og Lighthouse per side, med plass til funn og rettinger | Merket «Ikke utfylt» |
 | UX | Sammenligning | `docs/skjermbilder/README.md` | Tabell per skjerm mot `kjerneflyt.html` og wireframen, med plass til avvik og rettinger | Merket «Ikke utfylt» |
 
 </frozen-after-approval>
@@ -62,13 +62,13 @@ context:
 **Execution:**
 - [x] `test/e2e/tastatur.spec.js` -- kjerneflyten med bare tastatur, synlig fokus og rekkefølge per side, og D1 og D2 med Escape. Skriv testen først og se om den er rød.
 - [x] `public/*` -- rett det testen finner (fokusmarkering, rekkefølge, dialogfokus), med minst mulig endring.
-- [x] `docs/tilgjengelighet.md` -- mal: hvordan VoiceOver og Lighthouse kjøres, en tabell per side (VoiceOver: funn, retting; Lighthouse: tilgjengelighetsscore, funn, retting), hvem og dato. Merket «Ikke utfylt».
+- [x] `docs/tilgjengelighet.md` -- mal: hvordan skjermleseren og Lighthouse kjøres, en tabell per side (skjermleser: funn, retting; Lighthouse: tilgjengelighetsscore, funn, retting), hvem og dato. Merket «Ikke utfylt».
 - [x] `docs/skjermbilder/README.md` -- tabellen for sammenligningen: skjerm, bilde, mockup/wireframe, avvik, rettet. Merket «Ikke utfylt».
 - [x] `README.md` -- tastaturtesten og lenke til `docs/tilgjengelighet.md`.
 
 **Acceptance Criteria:**
 - FR-42: WHEN `npm run test:e2e` kjøres, the system shall gjennomføre kjerneflyten fra innlogging til «Kopiert!» med bare tastatur.
-- NFR-21: WHEN et gruppemedlem har sjekket med VoiceOver og Lighthouse, the `docs/tilgjengelighet.md` shall ha plass til funn og rettinger per side.
+- NFR-21: WHEN et gruppemedlem har sjekket med skjermleser og Lighthouse, the `docs/tilgjengelighet.md` shall ha plass til funn og rettinger per side.
 
 ## Implementation Notes
 
@@ -82,6 +82,7 @@ context:
 ## Plan Change Log
 
 - 2026-12-11: Tastaturtesten bruker også `ArrowRight` og `ArrowLeft` i radiogruppen for tone. Nøkkellista i Boundaries nevner ikke piltastene, men det er slik en radiogruppe brukes med tastatur (EXPERIENCE.md, «Interaction Primitives»). Tonen settes tilbake til Nøytral før «Analyser».
+- 2026-12-11: Den manuelle sjekken gjøres med Windows Skjermleser (Narrator) og Lighthouse i Chrome på Windows, ikke med VoiceOver. Mahad endret dette (storyen, Notes). Intent er endret fra «VoiceOver» til «skjermleser», og malen i `docs/tilgjengelighet.md` er skrevet om for Windows.
 
 ## Review Triage Log
 

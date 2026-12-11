@@ -9,19 +9,19 @@ Målet er WCAG 2.1 nivå AA på alle skjermer i kjerneflyten (NFR-21, EXPERIENCE
 | Sjekket av | – |
 | Dato | – |
 | Nettleser og versjon | – |
-| macOS-versjon | – |
+| Operativsystem og skjermleser | – |
 | Commit (`git rev-parse --short HEAD`) | – |
 
 ## Slik gjør du det
 
 Start appen i demomodus (`docker compose up --build`, eller `npm start` uten nøkkel) og logg inn med testbrukeren `sensor@eksempel.no` / `Testbruker123`. Bruk bare fiktive data fra `testdata/`.
 
-### VoiceOver (macOS)
+### Windows Skjermleser (Narrator)
 
-1. Slå på VoiceOver med `Cmd + F5`. Bruk Safari eller Chrome.
-2. Gå gjennom hver side ovenfra og ned med `Ctrl + Option + pil høyre`, og med `Tab` for skjemaelementer og knapper.
-3. Åpne rotoren med `Ctrl + Option + U` og sjekk overskrifter, landemerker (`header`, `nav`, `main`, `footer`) og skjemakontroller.
-4. Sjekk at VoiceOver leser:
+1. Slå på Skjermleser med `Ctrl + Windows + Enter`. Bruk Chrome. Skjermleser-tasten er `Caps Lock` eller `Insert`.
+2. Gå gjennom hver side ovenfra og ned i skannemodus (`Skjermleser + Mellomrom` slår den av og på) med `pil ned`, og med `Tab` for skjemaelementer og knapper.
+3. Sjekk overskrifter (`H` i skannemodus), landemerker (`D` i skannemodus: `header`, `nav`, `main`, `footer`) og skjemakontroller.
+4. Sjekk at Skjermleser leser:
    - sidetittelen «{Side} – CV-assistenten» og språket norsk,
    - etiketten, hjelpeteksten og feilmeldingen for hvert felt,
    - statusmeldingene (venting, «Kopiert!», filteret «Viser 2 av 8 krav», sletting) uten at fokus flyttes,
@@ -34,12 +34,12 @@ Start appen i demomodus (`docker compose up --build`, eller `npm start` uten nø
 
 ### Lighthouse (Chrome DevTools)
 
-1. Åpne siden i Chrome, åpne DevTools (`Cmd + Option + I`) og velg fanen «Lighthouse».
+1. Åpne siden i Chrome, åpne DevTools (`F12` eller `Ctrl + Shift + I`) og velg fanen «Lighthouse».
 2. Kryss av bare for «Accessibility», velg «Desktop» og trykk «Analyze page load». Kjør også én gang med «Mobile».
 3. Skriv tilgjengelighetsscoren (0–100) og hver feil Lighthouse viser under «Accessibility». «Additional items to manually check» trenger ikke stå her.
 4. Sider bak innlogging: logg inn først i samme fane, så kjør Lighthouse på siden.
 
-## VoiceOver per side
+## Skjermleser per side
 
 | Side | Tilstand | Funn | Retting (commit eller «ikke rettet, fordi …») |
 |---|---|---|---|

@@ -134,7 +134,7 @@ Feltene på «Ny analyse» blir sjekket i nettleseren før innsending (annonsens
 
 ## Accessibility Floor
 
-Mål: WCAG 2.1 nivå AA på alle skjermer i kjerneflyten (NFR-21). Det sjekkes med `@axe-core/playwright` og manuelt med bare tastatur, skjermleser (NVDA eller VoiceOver) og Lighthouse.
+Mål: WCAG 2.1 nivå AA på alle skjermer i kjerneflyten (NFR-21). Det sjekkes med `@axe-core/playwright` og manuelt med bare tastatur, skjermleser (NVDA, Windows Skjermleser eller VoiceOver) og Lighthouse.
 
 - **Struktur:** én `h1` per side, overskrifter i rekkefølge uten hopp, og landemerker `header`, `nav`, `main` og `footer`. `<title>` følger mønsteret «{Side} – CV-assistenten».
 - **Skjema:** hvert felt har en synlig `<label>`. Hjelpetekst og feil er koblet til feltet med `aria-describedby`, og feil felt har `aria-invalid="true"`. Radioknappene for tone ligger i `<fieldset>` med `<legend>`.
