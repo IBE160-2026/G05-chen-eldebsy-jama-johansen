@@ -189,6 +189,21 @@ test('FR-29 (A1, code review E04): 60 s gjelder hele analysen, så det nye fors�
   assert.equal(client.kall.length, 2);
 });
 
+test('FR-29 (A1, gjennomgang av rettelsene): er fristen brukt opp av første kall, blir det ikke noe nytt forsøk', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const client = createStubClient([
+    // Første kall bruker nøyaktig 60 s og har feil struktur. Tidtakeren for kallet er ennå ikke gått.
+    () => { t.mock.timers.setTime(Date.now() + KI_TIDSGRENSE_MS); return FEIL_STRUKTUR; },
+    GYLDIG,
+  ]);
+  await assert.rejects(analyze(input, { client }), (err) => {
+    assert.ok(err instanceof KiTidsavbrudd, 'tidsavbrudd, ikke feil struktur eller et svar');
+    assert.deepEqual({ tokensInn: err.tokensInn, tokensUt: err.tokensUt }, { tokensInn: 900, tokensUt: 50 });
+    return true;
+  });
+  assert.equal(client.kall.length, 1);
+});
+
 test('AD-14: tidtakeren stoppes når svaret kommer, så ingenting avbrytes etterpå', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   let signalet;
