@@ -1,9 +1,11 @@
 // Story 7-1: alle skjermer består axe og virker på 360 px (NFR-21, NFR-22, DESIGN.md og EXPERIENCE.md,
 // «Accessibility Floor» og «Responsive & Platform»). Sidene og tilstandene står i hjelpere.js.
 // Tastaturgjennomgangen og den manuelle sjekken med skjermleser og Lighthouse hører til 7-2.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { MELDINGER } from '../../lib/messages.js';
-import { TILSTANDER, sjekkAxe, dokumentbredde, forSmaTrykkflater, loggInn, aapneEksempelanalysen } from './hjelpere.js';
+import { TILSTANDER, BREDDER, sjekkAxe, dokumentbredde, forSmaTrykkflater, loggInn, aapneEksempelanalysen } from './hjelpere.js';
 
 const MOBIL = { width: 360, height: 800 };
 
@@ -29,6 +31,15 @@ for (const { navn, oppsett } of TILSTANDER) {
     expect(await forSmaTrykkflater(page)).toEqual([]);
   });
 }
+
+// Skjermbildespecen kjører bare med `npm run skjermbilder`. Denne testen kjører alltid og ser at det finnes
+// et bilde for hver tilstand og bredde, så en ny tilstand ikke blir stående uten bilder (R10, code review 6-1 og 7-1).
+test('UX: docs/skjermbilder/ har et bilde for hver tilstand i hver bredde', () => {
+  const mappe = join(import.meta.dirname, '..', '..', 'docs', 'skjermbilder');
+  const mangler = TILSTANDER.flatMap(({ navn }) => BREDDER.map((b) => `${navn}-${b}.png`))
+    .filter((fil) => !existsSync(join(mappe, fil)));
+  expect(mangler, 'kjør npm run skjermbilder').toEqual([]);
+});
 
 test.describe('Skjemaene', () => {
   /** Felt uten en synlig <label>. */

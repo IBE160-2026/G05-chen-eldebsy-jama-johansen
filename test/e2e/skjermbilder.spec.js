@@ -3,10 +3,9 @@
 // så `npm run test:e2e` ikke endrer filer i repoet. npm setter npm_lifecycle_event, så scriptet virker også på Windows. Sammenligningen med mockupen hører til 7-2.
 import { join } from 'node:path';
 import { test } from '@playwright/test';
-import { TILSTANDER } from './hjelpere.js';
+import { TILSTANDER, BREDDER } from './hjelpere.js';
 
 const MAPPE = join(import.meta.dirname, '..', '..', 'docs', 'skjermbilder');
-const BREDDER = [1280, 375, 360];
 
 const KJOR = process.env.npm_lifecycle_event === 'skjermbilder' || Boolean(process.env.SKJERMBILDER);
 test.skip(!KJOR, 'Skjermbildene lages bare med npm run skjermbilder.');

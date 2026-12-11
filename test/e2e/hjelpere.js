@@ -14,6 +14,9 @@ const SETT_1_ANNONSE = readFileSync(join(ROOT, 'testdata', 'sett-1-utvikler', 'a
 /** Serveren i Claude-modus med den trege stubben (playwright.config.js). */
 export const CLAUDE = 'http://127.0.0.1:3101';
 
+/** Breddene skjermbildene tas i (7-1): skrivebord, guidens 375 px og PRD-ens 360 px. */
+export const BREDDER = [1280, 375, 360];
+
 export const TESTBRUKER = Object.freeze({ epost: 'sensor@eksempel.no', passord: 'Testbruker123' });
 
 // WCAG 2.1 A og AA, og overskrifter i rekkefølge (EXPERIENCE.md, «Accessibility Floor»).
