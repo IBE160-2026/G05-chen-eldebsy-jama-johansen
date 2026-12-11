@@ -58,6 +58,17 @@ test('FR-33, OQ-6, NFR-11: sett 3 med tone formell gir nøytrale brevforslag bar
   for (const b of svar.brevforslag) assert.doesNotMatch(b.tekst, /truck|T1/i, `brevforslag ${b.nr}`);
 });
 
+for (const nr of [2, 3, 4, 5]) {
+  for (const tone of ['formell', 'personlig']) {
+    test(`OQ-6 (R3): sett ${nr} med tone ${tone} gir tone nøytral og bare de nøytrale brevforslagene`, async () => {
+      const svar = await analyser(nr, tone);
+      assert.equal(svar.tone, 'noytral', 'resultatet viser «Tone: nøytral»');
+      assert.deepEqual(svar.brevforslag.map((b) => b.tekst), lesMockSvar(`sett-${nr}`).brevforslag.noytral.map((b) => b.tekst));
+      sjekkBrevforslag(svar);
+    });
+  }
+}
+
 test('FR-33, OQ-6: eksempelsvaret gir nøytrale brevforslag med kravnumre, uansett tone', async () => {
   const svar = await analyze(
     { cvText: lesFixture('ikke-testsett-cv.txt'), adText: lesSett(1).annonse, tone: 'personlig' },
