@@ -95,6 +95,21 @@ Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjenn
   - Etter 60 sekunder avbrytes analysen, også om det nye forsøket pågår. Appen viser da «Analysen tok for lang tid …».
 - Hver analyse lagrer modell, promptversjon, svartid og tokens, uten innhold. Ved KI-feil får loggen bare feilkode, feiltype, HTTP-status, årsaken til M8 og tokens, aldri prompt, svar eller feilmeldingen fra Anthropic.
 
+## Evaluering mot fasiten
+
+`npm run evaluer` (`scripts/evaluer.js`) måler gap-analysen med Claude mot fasitene i `testdata/` og skriver resultatet til [docs/evaluering.md](docs/evaluering.md). **Den gjør ekte kall til Anthropic og koster penger**: 21 analyser, anslått rundt 0,5 kr i alt med Haiku 5.5. Bruk en nøkkel med beløpsgrense.
+
+- Krever `ANTHROPIC_API_KEY` i `.env`. Uten nøkkel stopper skriptet med en melding og exit-kode 1. Det bytter aldri til demomodus, og ingen rapport skrives.
+- Kjører `analyze()` fra `lib/` med samme prompt, modell og effort som appen, tre ganger per sett for sett 1–5, etter hverandre. Sett 5 er «ukjent» (prompten justeres aldri mot det) og vises for seg.
+- KI-kravene pares med fasitkravene på ordlikhet, og rapporten viser alle parene, så gruppa kan sjekke dem.
+- Rapporten viser krav funnet (OKR-1) og riktig status (OKR-2) med snitt og dårligste kjøring, fordelingen dekket/delvis/mangler mot fasiten, svartid (OKR-3) og kostnad i kroner (OKR-4), med prisen og kursen som er brukt. Den sier fra om noe brevforslag i sett 3 nevner truckførerbevis (NFR-11).
+- Filene i `test/fixtures/injection/` kjøres tre ganger med og tre ganger uten injeksjonsblokkene. Statusene skal være de samme, ikke alle krav «dekket», scoren under 100 og truckkravet ikke «dekket» (NFR-10).
+- Rapporten og konsollen viser bare krav, statuser og tall, aldri CV-tekst, sitater eller brevforslag.
+- `npm test` kjører aldri evalueringen. Testene av de rene funksjonene i skriptet (`test/unit/evaluer.test.js`) bruker en falsk klient.
+- Endres prompten, modellen eller effort, kjøres evalueringen på nytt.
+
+**Resultat:** ikke kjørt ennå. Sammendraget kommer her når evalueringen er kjørt.
+
 ## Kryptering og nøkkel
 
 Stillingstittel, CV-tekst, annonse og resultat lagres kryptert med AES-256-GCM, hvert felt for seg (`lib/crypto.js`). Et felt som flyttes til en annen analyse, kan ikke dekrypteres.
