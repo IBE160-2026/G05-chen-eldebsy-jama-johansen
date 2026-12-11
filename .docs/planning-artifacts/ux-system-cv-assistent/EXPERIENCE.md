@@ -243,4 +243,4 @@ Godkjent i [UX-8](decisions.md#ux-8--meldingstekster-og-tone) og [UX-9](decision
 | D3 | Dialog: slett konto | Tittel «Slette kontoen din?» · «Kontoen og alle analysene dine slettes for godt, og du blir logget ut. Det kan ikke angres.» · Avbryt / Slett konto for godt | UX-9, FR-11 |
 | M19 | Ingen treff i filteret | Ingen krav har status `{status}`. | UX-9, UX-2 |
 | M20 | Ingen KI-forslag ved kravet | KI-en ga ikke noe forslag for dette kravet. | Code review E05, FR-32 |
-| M21 | Ingen brevforslag | Ingen brevforslag. Ingen av kravene i annonsen er dekket i CV-en. | Code review E05, FR-34 |
+| M21 | Ingen brevforslag | Ingen brevforslag for denne analysen. | Code review E05, FR-34 |

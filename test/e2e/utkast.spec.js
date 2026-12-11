@@ -179,7 +179,7 @@ test('FR-34 (A4): uten brevforslag står M21 i stedet for KI-boksen og lista, og
 
   const seksjon = page.locator('section[aria-labelledby="brev"]');
   await expect(seksjon.getByRole('heading', { level: 2 })).toHaveText('Forslag til søknadsbrevet (0)');
-  await expect(seksjon.getByText('Ingen brevforslag. Ingen av kravene i annonsen er dekket i CV-en.', { exact: true })).toBeVisible();
+  await expect(seksjon.getByText('Ingen brevforslag for denne analysen.', { exact: true })).toBeVisible();
   await expect(seksjon.locator('.ai-boks')).toBeHidden();
   await expect(page.locator('#brevforslag')).toBeHidden();
   await expect(page.getByRole('heading', { level: 2, name: 'Utkast' })).toBeHidden();
