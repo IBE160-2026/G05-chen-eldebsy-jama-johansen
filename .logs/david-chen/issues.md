@@ -37,7 +37,7 @@
 - [x] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Commitene for 6-1 må pushes fra Davids Mac med bundle-fila (eller fra skyen når Claude-appen er godkjent for IBE160-2026), og så PR mot main (løst 2026-12-11, PR #2 er merget)
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Si fra til Mahad at David har tatt 6-1 (in-progress kunne ikke pushes før start)
 - [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — H5-gjennomgang av E06 (6-1 og 6-2) gjenstår (6-2 er gjennomgått 2026-12-11, 6-1 gjenstår for Mahad)
-- [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Steg 19 og 20 (E07: 7-1, og 7-2 som er manuell) gjenstår. Må avgjøres: guiden sier skjermbilder på 375 px, PRD og UX sier 360 px
+- [ ] 2026-12-11 [story-6-1-historikk](987-2026-12-11-09-32-46-story-6-1-historikk.md) — Steg 19 og 20 (E07: 7-1, og 7-2 som er manuell) gjenstår. Må avgjøres: guiden sier skjermbilder på 375 px, PRD og UX sier 360 px (avgjort 2026-12-11: bilder i 1280, 375 og 360 px)
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — A2: prompt v2 (regel for mer enn 20 krav og ATS «middels») venter til evalueringen i 4-3
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — R4–R8 fra code review E04 er ikke rettet: test for «Ønskelig», «Prøv igjen» ved M7/M8, test av modellvalget, to tester med feil navn, «Fant ikke analysen» for /analyse/<id>/
 - [ ] 2026-12-11 [code-review-e04](986-2026-12-11-12-32-16-code-review-e04.md) — U1: sjekk at ligaturer og myk bindestrek i PDF ikke gir avviste sitater (i 4-3)
@@ -45,3 +45,5 @@
 - [ ] 2026-12-11 [code-review-e06-6-2](985-2026-12-11-12-47-40-code-review-e06-6-2.md) — H5 av 6-1 gjenstår (Mahad), så kan E06 lukkes
 - [ ] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Kjør npm run evaluer med egen nøkkel (beløpsgrense), les rapporten og parene, sammendrag inn i README, så 4-3 til review
 - [ ] 2026-12-11 [story-4-3-evaluering](984-2026-12-11-14-03-48-story-4-3-evaluering.md) — Sjekk kursen USD til kroner (11) i scripts/evaluer.js
+- [ ] 2026-12-11 [story-7-1-axe-og-360-px](983-2026-12-11-15-12-28-story-7-1-axe-og-360-px.md) — H5 av 7-1 (Mahad)
+- [ ] 2026-12-11 [story-7-1-axe-og-360-px](983-2026-12-11-15-12-28-story-7-1-axe-og-360-px.md) — 7-2: tastaturtest, VoiceOver og Lighthouse, og sammenligning av skjermbildene med mockupen
