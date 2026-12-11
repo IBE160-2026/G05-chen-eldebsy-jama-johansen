@@ -96,7 +96,7 @@ Se også [DESIGN.md#components](DESIGN.md#components).
   - Etterpå går fokus tilbake til knappen som åpnet dialogen.
   - Tekstene står under [Meldingstekster](#meldingstekster) (D1–D3).
 - **Analysehistorikk:** tabell med Dato, Stilling, Match og «Slett», med nyeste analyse først (FR-36). Stillingen er en lenke til analysen. Under tabellen står «Slett alle analyser» (UX-4).
-- **Personvernsiden:** seks avsnitt med `h2`: Hva vi lagrer, Kryptert lagring, Hvem som ser teksten, Hvor lenge, Slik sletter du, og Hvis nøkkelen går tapt (FR-41). Til slutt kommer boksen «Dine data» med «Slett alle analyser» og «Slett konto» (UX-4). Boksen vises bare når brukeren er logget inn.
+- **Personvernsiden:** seks avsnitt med `h2`: Hva vi lagrer, Kryptert lagring, Hvem som ser teksten, Hvor lenge, Slik sletter du, og Hvis nøkkelen går tapt (FR-41). Til slutt kommer boksen «Dine data» med «Slett alle analyser» og «Slett konto» (UX-4). Boksen vises bare når brukeren er logget inn. «Slett alle analyser» vises bare når brukeren har minst én analyse, som i historikken.
 
 ## State Patterns
 
@@ -110,6 +110,7 @@ Se også [DESIGN.md#components](DESIGN.md#components).
 | **Tidsavbrudd (60 s)** | Ny analyse | Samme feilboks med M7 og «Prøv igjen» | FR-29 |
 | **Lang CV** | Resultat | Infoboks over scoren: M5 | FR-18 |
 | **Tom historikk** | Analysehistorikk | M14 i stedet for tabellen. «Slett alle analyser» vises ikke | FR-36 |
+| **Ingen analyser i «Dine data»** | Personvern | «Slett alle analyser» vises ikke, heller ikke etter M17. «Slett konto» vises som før | FR-39 |
 | **Ingen treff i filteret** | Resultat | M19 | UX-2 |
 | **Ingen forslag valgt** | Resultat, utkast | «Huk av minst ett forslag for å lage et utkast.» | FR-34 |
 | **Ingen KI-forslag ved kravet** | Resultat, kravkort | M20 i `meta` i stedet for KI-boksen | FR-32 |

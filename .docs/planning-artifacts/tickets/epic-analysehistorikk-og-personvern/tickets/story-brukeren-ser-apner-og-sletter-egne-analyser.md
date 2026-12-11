@@ -32,6 +32,7 @@ Analysehistorikken viser egne analyser nyeste først, åpner dem uten nytt KI-ka
 - **FR-37 — Åpne:** NÅR brukeren åpner en analyse, skal appen vise den lagrede gap-analysen og brevforslagene uten KI-kall.
 - **FR-38 — Slett én:** NÅR brukeren bekrefter D1, skal `DELETE /api/analyser/:id` slette analysen og appen vise M16.
 - **FR-39 — Dine data:** NÅR brukeren velger «Slett alle analyser» i «Dine data» på personvernsiden, skal appen åpne dialog D2.
+- **FR-39 — Dine data uten analyser:** HVIS brukeren ikke har analyser, SÅ skal «Slett alle analyser» ikke vises i «Dine data», heller ikke etter M17.
 - **FR-39 — Slett alle:** NÅR brukeren bekrefter D2, skal `DELETE /api/analyser` slette alle analysene, beholde kontoen og vise M17.
 - **FR-38 — Avbryt:** HVIS brukeren avbryter D1 eller D2, SÅ skal appen ikke slette noe.
 - **NFR-7 — Egne:** Historikken skal aldri vise en annen brukers analyser.
@@ -64,3 +65,4 @@ Verify: Logg inn som testbrukeren, åpne eksempelanalysen fra historikken, slett
 ## Notes
 
 - Decision: 2026-12-10 — Trenger ikke 5-1. En åpnet analyse vises på resultatsiden, og brevforslagene kommer der når 5-1 er ferdig. «Slett alle analyser» i «Dine data» er flyttet hit fra 6-2, og derfor trengs 2-3, som lager «Dine data» (parallell sprintplan).
+- Decision: 2026-12-11 — «Slett alle analyser» i «Dine data» vises bare når brukeren har analyser (code review 6-1 og 7-1, A1). EXPERIENCE.md ble oppdatert først.
