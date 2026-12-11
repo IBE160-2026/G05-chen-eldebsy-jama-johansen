@@ -141,4 +141,9 @@ test('FR-26: en analyse lagret uten score (seedet før 4-1) får scoren regnet u
   assert.equal(analyse.matchScore, 69);
   assert.deepEqual(analyse.antall, { dekket: 5, delvis: 1, mangler: 2 });
   assert.ok(analyse.krav.every((k) => k.sitatIkkeBekreftet === false));
+
+  // Historikken viser samme score som resultatsiden, ikke «null %» (R1, code review E04).
+  const [iLista] = await (await app.get('/api/analyser', { cookie })).json();
+  assert.equal(iLista.id, id);
+  assert.equal(iLista.matchScore, 69);
 });
