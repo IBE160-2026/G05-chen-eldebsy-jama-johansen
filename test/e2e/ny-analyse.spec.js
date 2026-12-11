@@ -90,3 +90,13 @@ test('FR-21: «Bruk egen fil» viser filvalget igjen, og da kreves en fil', asyn
   await page.getByRole('button', { name: 'Analyser' }).click();
   await expect(page.getByText('Velg en CV-fil.')).toBeVisible();
 });
+
+// Code review E03, A1: når sesjonen er borte, sender «Ny analyse» brukeren til «Logg inn», som de andre
+// sidene gjør (EXPERIENCE.md, «Utløpt sesjon»). Gruppa valgte dette 2026-12-11.
+test('A1: «Analyser» uten gyldig sesjon sender brukeren til «Logg inn»', async ({ page, context }) => {
+  await page.getByRole('button', { name: 'Prøv med eksempel' }).click();
+  await expect(page.getByText('Eksempel-CV: Sara Nguyen Lie (testsett 1)')).toBeVisible();
+  await context.clearCookies();
+  await page.getByRole('button', { name: 'Analyser' }).click();
+  await expect(page).toHaveURL(/\/logg-inn$/);
+});

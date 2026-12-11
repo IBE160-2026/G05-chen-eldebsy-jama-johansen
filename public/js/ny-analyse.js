@@ -2,7 +2,7 @@
 // «Prøv med eksempel» henter annonsen fra testsett 1 og sender eksempel=sett-1 i stedet for en fil (UX-5).
 // Nettleseren sjekker først, med de samme tekstene og grensene som serveren (lib/messages.js,
 // lib/validate.js). Serveren sjekker alt på nytt, og filtypen avgjøres av innholdet der (AD-11).
-// Skjemaet sendes med fetch, så annonsen og tonen står igjen ved feil (FR-19).
+// Skjemaet sendes med fetch, så annonsen og tonen står igjen ved feil (FR-19). Ved 401 går brukeren til «Logg inn».
 // Story 4-2: mens analysen pågår, vises spinner og ventetekst, og feltene er låst (FR-30). Feiler KI-kallet,
 // vises M6, M7 eller M8 øverst i skjemaet med «Prøv igjen», og alt brukeren fylte inn, står igjen (FR-29).
 import { MELDINGER } from './messages.js';
@@ -171,6 +171,11 @@ form.addEventListener('submit', async (event) => {
   if (svar.status === 201 && svar.body.id) {
     // Skjemaet står låst til neste side er lastet.
     window.location.assign(`/analyse/${encodeURIComponent(svar.body.id)}`);
+    return;
+  }
+  if (svar.status === 401) {
+    // Sesjonen er borte: til «Logg inn», som de andre sidene (EXPERIENCE.md, «Utløpt sesjon», code review E03 A1).
+    window.location.assign('/logg-inn');
     return;
   }
   lasSkjema(false);
