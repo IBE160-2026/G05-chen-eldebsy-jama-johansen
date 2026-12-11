@@ -2,7 +2,7 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.2
+version: 1.2.3
 status: final
 created: "2026-12-10"
 updated: "2026-12-11"
@@ -270,8 +270,8 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
   - `multer` med `memoryStorage`, `fileSize` 5 MB og `files: 1`.
   - Filtypen avgjøres av innholdet: PDF begynner med `%PDF-`, og TXT må være gyldig UTF-8 (BOM fjernes). Endelsen og MIME-typen avgjør ikke.
   - Tekst hentes fra PDF med `pdfjs-dist` (legacy-bygget for Node, `isEvalSupported: false`).
-  - En skadet PDF (begynner med `%PDF-`, men `pdfjs-dist` kaster feil) gir samme svar som en PDF uten tekst: `pdf_uten_tekst` med FR-16-teksten. Feilen fanges i `lib/cv-text.js` og logges uten filinnhold.
-  - Filnavnet brukes ikke til noe annet enn visning, og navn med æøå skal virke. multer leser navnet som latin1, så det gjøres om til UTF-8 før det brukes.
+  - En skadet PDF (begynner med `%PDF-`, men `pdfjs-dist` kaster feil) gir samme svar som en PDF uten tekst: `pdf_uten_tekst` med FR-16-teksten. Feilen fanges i `lib/cv-text.js` og logges ikke, fordi feilen fra `pdfjs-dist` kan inneholde filinnhold (NFR-3).
+  - Filnavnet vises ikke, lagres ikke og logges ikke, fordi det kan inneholde brukerens navn (NFR-3). Navn med æøå skal likevel virke: multer leser navnet som latin1, og ruten gjør det om til UTF-8.
   - Filen lagres aldri. Bare teksten går videre (FR-12).
   - Versjonene låses eksakt i `package.json` (`multer` 2.5.0, `pdfjs-dist` 6.5.438). `npm audit` kjøres etter installasjonen og skal gi 0 funn.
 - **Why:** `pdfjs-dist` er Mozillas eget bibliotek og vedlikeholdes aktivt. `pdf-parse` og `unpdf` er innpakninger rundt det samme.
@@ -711,6 +711,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-10 | 1.2.0 | Krav fra faglærers guide, steg 13–20 (PRD 1.10). Endret: AD-10 (`docs/ki-prompt.md` og KI-kode bare i `lib/`), AD-6 (ugyldig nøkkel stopper oppstarten med en tydelig melding, og et felt som ikke kan dekrypteres gir ikke krasj), AD-7 (utløpte sesjoner slettes automatisk og innloggingssperre for FR-8 i stedet for «ikke i v1»), AD-11 (skadet PDF og filnavn med æøå), API-tabellen (`429`), mappelista (`docs/ki-prompt.md`, `docs/tilgjengelighet.md`, `docs/skjermbilder/`) og testtabellen |
 | 2026-12-10 | 1.2.1 | AD-12: unntak for linjen om feil ved dekryptering (analyse-id og feltnavn), så AD-12 og AD-6 sier det samme. Godkjent av Mahad i story 2-2 |
 | 2026-12-11 | 1.2.2 | API-tabellen: `POST /api/analyser` har også `400 ugyldig_tone` og `400 ugyldig_foresporsel` fra story 3-3, og M4 når annonsen er over multers grense. Funnet i code review E03 (R7) |
+| 2026-12-11 | 1.2.3 | AD-11 rettet etter koden: feil fra en skadet PDF logges ikke, og filnavnet vises, lagres og logges ikke, fordi det kan inneholde brukerens navn (NFR-3). Avgjort av Mahad i code review E03 (A2) |
 | 2026-12-10 | 1.1.1 | Capability map: `seed.js` og `analyses.js` (lagre og hente) ligger i E02, fordi FR-5 er flyttet dit i PRD 1.7 og E03 lagrer analyser før E04 |
 
 ## Godkjent av
