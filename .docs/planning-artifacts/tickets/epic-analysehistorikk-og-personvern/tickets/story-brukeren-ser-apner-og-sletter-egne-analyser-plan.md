@@ -1,7 +1,7 @@
 ---
 title: "Brukeren ser, åpner og sletter egne analyser"
 ticket: 1
-status: in-progress
+status: in-review
 assignee: "David Chen"
 ---
 
@@ -14,6 +14,7 @@ Bygget etter guidens steg 18 («Historikk og personvern»). David Chen godkjente
 - `lib/analyses.js`: `slett(brukerId, id)` gir om en rad ble slettet, og `slettAlle(brukerId)` gir antallet. Begge filtrerer på `bruker_id` (NFR-7, AD-8). `secure_delete` er allerede på (AD-15)
 - `lib/routes/analyser.js`: `DELETE /api/analyser/:id` gir `204`, eller `404 ikke_funnet` for ukjent id og for andres analyser. `DELETE /api/analyser` gir `204` og beholder kontoen. Sesjon og Origin-sjekk ligger allerede foran rutene i `app.js` (AD-7)
 - `lib/messages.js`: M14, M16, M17, D1 og D2 ordrett fra EXPERIENCE.md
+- `public/js/felles/slett-alle.js` (ny): D2 og `DELETE /api/analyser`, brukt av både historikken og personvernsiden, så koden ikke kopieres
 - `public/historikk.html` og `public/js/historikk.js` (ny):
   - tabell med Dato, Stilling (lenke til `/analyse/:id`), Match og «Slett», nyeste først
   - M14 med lenken «Start en ny analyse» når lista er tom, og da vises ikke «Slett alle analyser»
@@ -30,8 +31,27 @@ Ingen nye pakker. Ingen endring i PRD eller stakk.
 
 - **Steg 18 i guiden:** «gamle sesjoner ryddes bort automatisk» er allerede bygget i 2-1 (`ryddUtlopte()` hver time i `lib/sessions.js`), og personvernsiden er 6-2 (in-review). Ingenting av det bygges på nytt
 - **D2 viser antallet** analyser, slik teksten i EXPERIENCE.md krever («Alle {antall} analyser …»)
+- **Knappen «Slett»** heter «Slett {tittel}» for skjermlesere, med tittelen skjult for øyet, slik som i mockupen
 - **Etter sletting** står M16 eller M17 i en statusregion (`role="status"`), og fokus går til overskriften «Analysehistorikk», fordi knappen som åpnet dialogen er borte
 
 ## Akseptkriteriene
 
-Fylles ut etter at testene er kjørt.
+Testene ble skrevet først og sett røde: 3 av 7 API-tester (de som sletter) og alle 7 Playwright-testene. De fire andre API-testene var grønne fra start, fordi lista, åpning, 401 og 403 fantes fra før. Testene sikrer at det fortsatt er slik.
+
+| Krav | Sjekket med | Resultat |
+|---|---|---|
+| FR-36 Liste | `historikk.test.js`, `historikk.spec.js` | Dato, stilling (lenke) og match-score, nyeste først: sett 3 (63 %) over sett 1 (69 %) |
+| FR-36 Tom | `historikk.spec.js` | M14 med lenken «Start en ny analyse», ingen tabell og ingen «Slett alle analyser» |
+| FR-37 Åpne | `historikk.test.js`, `historikk.spec.js` | Spionen på mock-klienten teller 1 kall (da analysen ble laget) etter tre åpninger og lista. Lenken åpner analysen med 6 brevforslag |
+| FR-38 Slett én | `historikk.test.js`, `historikk.spec.js` | `204`, og raden er borte fra databasen. D1 sletter bare den ene og viser M16. Slettet to ganger gir 404 |
+| FR-38 Avbryt | `historikk.spec.js` | «Avbryt» og Esc i D1 og «Avbryt» i D2 sletter ingenting, og fokus går tilbake til knappen |
+| FR-39 Dine data | `historikk.spec.js` | «Slett alle analyser» i «Dine data» åpner D2 med antallet |
+| FR-39 Slett alle | `historikk.test.js`, `historikk.spec.js` | `204`, alle egne er borte, andres står igjen, og kontoen og innloggingen virker. M17 og M14 i historikken, M17 i «Dine data» |
+| NFR-7 Egne | `historikk.test.js` | B ser bare egne. B som sletter As analyse, får 404 «Fant ikke analysen», og analysen står igjen |
+| NFR-4, AD-15 | `historikk.test.js` | Raden er borte. `secure_delete` er på fra før (`lib/db.js`) |
+| AD-7 | `historikk.test.js` | Uten innlogging 401, uten eller med feil Origin 403, og ingenting slettes |
+| NFR-3 | `historikk.test.js` | Loggen har verken stillingstittel eller CV-tekst etter sletting |
+| UX Under 600 px | Skjermbilde på 360 px | Hver rad er en blokk med «Dato:» og «Match:», og «Slett» går over hele bredden |
+| Verify i storyen | `historikk.spec.js` og et eget skript mot en egen server | Testbrukeren åpner eksempelanalysen fra historikken (Playwright). Hele Verify, med sletting via D2, M17 og M14, ble kjørt med testbrukeren mot en egen server på port 3201, fordi de andre testfilene bruker testbrukerens analyse samtidig |
+
+`npm test`: 366 av 366 grønne. Playwright: 58 av 58 grønne (i sky-økten med den forhåndsinstallerte Chromium via en lokal innpakning av `playwright.config.js`, som ikke ligger i repoet). axe (WCAG 2.1 AA) fant ingen brudd i historikken på 1280 og 360 px, i D2 eller i tom historikk, og siden ruller ikke vannrett på 360 px. Storyen gjelder ikke Docker.
