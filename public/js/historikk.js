@@ -123,6 +123,7 @@ function visListe(analyser) {
       // Ved avbryt står M16 fra forrige sletting igjen (G3, gjennomgang av rettelsene).
       if (svar !== 'slettet') return;
       visTom();
+      visFeil(''); // En feil fra et tidligere forsøk står ikke ved M17 (G4, gjennomgang av rettelsene).
       visStatus(MELDINGER.M17);
     } catch (err) {
       tomStatus();

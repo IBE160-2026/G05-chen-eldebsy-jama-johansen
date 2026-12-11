@@ -64,6 +64,8 @@ slettAlleKnapp?.addEventListener('click', async () => {
     const svar = await slettAlleAnalyser(slettAlleKnapp, (await liste.json()).length);
     if (svar === 'utlogget') window.location.assign('/logg-inn');
     if (svar !== 'slettet') return;
+    // En feil fra et tidligere forsøk står ikke ved M17 (G4, gjennomgang av rettelsene).
+    document.getElementById('dine-data-feil')?.remove();
     status.className = 'note';
     status.textContent = MELDINGER.M17;
     // Knappen skjules, så fokus går til «Slett konto», neste knapp i boksen.
