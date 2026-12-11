@@ -144,8 +144,9 @@ test('AD-7: sletting uten innlogging gir 401, og uten riktig Origin 403, og inge
 test('NFR-3: slettingen logger verken stillingstittel eller CV-tekst', async (t) => {
   const { app, a } = await oppsett(t);
   const id = await nyAnalyse(app, a, 1);
-  await slett(app, `/analyser/${id}`, { cookie: a });
-  await slett(app, '/analyser', { cookie: a });
+  // Slettingen må ha lyktes, ellers sier testen ingenting om loggen ved sletting (R8, code review 6-1 og 7-1).
+  assert.equal((await slett(app, `/analyser/${id}`, { cookie: a })).status, 204);
+  assert.equal((await slett(app, '/analyser', { cookie: a })).status, 204);
   const logg = app.logLines.join('\n');
   assert.ok(!logg.includes('Sommerutvikler'));
   assert.ok(!logg.includes('SARA NGUYEN LIE'));
