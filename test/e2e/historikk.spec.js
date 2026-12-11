@@ -271,6 +271,64 @@ test('R7: under 600 px blir hver rad i historikken en blokk med «Dato:» og «M
   expect(await ledetekst(2)).toContain('Match');
 });
 
+test('G3: «Avbryt» i D2 i historikken fjerner ikke M16 fra forrige sletting', async ({ page }) => {
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await nyAnalyse(page, SETT_3);
+  await page.goto('/historikk');
+  await rader(page).first().getByRole('button').click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett for godt' }).click();
+  await expect(status(page, M16)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Slett alle analyser' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Avbryt' }).click();
+  await expect(status(page, M16)).toBeVisible();
+});
+
+test('G4: en vellykket «Slett alle analyser» fjerner feilen fra et forsøk som feilet, i historikken og i «Dine data»', async ({ page }) => {
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await page.goto('/historikk');
+  await page.route('**/api/analyser', (route) => (route.request().method() === 'DELETE' ? route.abort() : route.continue()));
+  await page.getByRole('button', { name: 'Slett alle analyser' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
+  await expect(page.locator('#lastefeil')).toHaveText('Noe gikk galt. Prøv igjen.');
+  await page.unrouteAll();
+  await page.getByRole('button', { name: 'Slett alle analyser' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
+  await expect(status(page, M17)).toBeVisible();
+  await expect(page.locator('#lastefeil')).toHaveText('');
+
+  await nyAnalyse(page, SETT_1);
+  await page.goto('/personvern');
+  const slettAlle = page.getByRole('region', { name: 'Dine data' }).getByRole('button', { name: 'Slett alle analyser' });
+  await expect(slettAlle).toBeVisible();
+  await page.route('**/api/analyser', (route) => (route.request().method() === 'DELETE' ? route.abort() : route.continue()));
+  await slettAlle.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Noe gikk galt. Prøv igjen.');
+  await page.unrouteAll();
+  await slettAlle.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Slett alle for godt' }).click();
+  await expect(status(page, M17)).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('G5: er analysene slettet i en annen fane, åpner ikke «Dine data» D2 med 0, men skjuler knappen', async ({ page }) => {
+  await nyBruker(page);
+  await nyAnalyse(page, SETT_1);
+  await page.goto('/personvern');
+  const slettAlle = page.getByRole('region', { name: 'Dine data' }).getByRole('button', { name: 'Slett alle analyser' });
+  await expect(slettAlle).toBeVisible();
+  const res = await page.request.delete('/api/analyser', { headers: { Origin: new URL(page.url()).origin } });
+  expect(res.status()).toBe(204);
+
+  await slettAlle.click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(slettAlle).toBeHidden();
+  await expect(page.getByRole('region', { name: 'Dine data' }).getByRole('button', { name: 'Slett konto' })).toBeFocused();
+});
+
 test('Verify, FR-37: testbrukeren åpner eksempelanalysen fra historikken uten at noe slettes', async ({ page }) => {
   // Slettingen i Verify er testet med en ny bruker over, og med testbrukeren mot en egen server i planfila,
   // fordi de andre testfilene bruker testbrukerens eksempelanalyse samtidig.

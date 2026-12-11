@@ -61,7 +61,14 @@ slettAlleKnapp?.addEventListener('click', async () => {
       visFeil(body.feil?.melding ?? NETTVERKSFEIL);
       return;
     }
-    const svar = await slettAlleAnalyser(slettAlleKnapp, (await liste.json()).length);
+    // Er analysene slettet i en annen fane, åpnes ikke D2 med 0, og knappen skjules (G5, gjennomgang av rettelsene).
+    const antall = (await liste.json()).length;
+    if (antall === 0) {
+      slettAlleKnapp.hidden = true;
+      knapp.focus();
+      return;
+    }
+    const svar = await slettAlleAnalyser(slettAlleKnapp, antall);
     if (svar === 'utlogget') window.location.assign('/logg-inn');
     if (svar !== 'slettet') return;
     // En feil fra et tidligere forsøk står ikke ved M17 (G4, gjennomgang av rettelsene).
