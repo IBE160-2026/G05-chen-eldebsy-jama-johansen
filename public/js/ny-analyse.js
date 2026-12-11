@@ -55,6 +55,10 @@ document.getElementById('prov-eksempel').addEventListener('click', async () => {
   nullstillFeil(form, feilboks);
   try {
     const res = await fetch('/api/eksempel');
+    if (res.status === 401) {
+      window.location.assign('/logg-inn'); // Sesjonen er borte (code review E03, A1).
+      return;
+    }
     if (!res.ok) throw new Error(String(res.status));
     const { annonse: tekst, cvNavn } = await res.json();
     annonse.value = tekst;
