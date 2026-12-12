@@ -64,6 +64,7 @@ Fra brukertesten med egen CV ([docs/brukertest.md](docs/brukertest.md#mahad-h-ja
 - Et brevforslag kan vise til feil krav. Ett forslag sto som «Bygger på krav 4 og 5», men handlet om krav 4 og 6. Appen sjekker at kravene finnes og fjerner forslag som bygger på et krav som mangler, men ikke at teksten handler om de kravene.
 - Statusen kan variere mellom to analyser av samme CV og annonse. Et krav var «delvis» første gang og «dekket» andre gang, og appen forklarer ikke hvorfor. Evalueringen viser også at statusene varierer mellom kjøringene.
 - Et krav om et antall års erfaring ble ikke regnet som dekket, selv om jobbperiodene i CV-en til sammen viser det. Det står ikke i én setning, og KI-en regner ikke sammen periodene. Prompten krever et ordrett sitat fra ett sted i CV-en, og det kan være noe av årsaken, men det er ikke undersøkt.
+- Et sitat kan være ufullstendig. KI-en velger av og til én linje fra PDF-en som slutter midt i en setning. Sitatet er ordrett, så sitatsjekken godtar det, men det er ufullstendig. Vi lager ikke en ny prompt (v3) under funksjonsfrysen, fordi forrige promptendring gjorde sett 5 dårligere (fra 100 % til 75 % riktig status, se [Evaluering mot fasiten](#evaluering-mot-fasiten)).
 
 ## Kjøre appen med Docker (for sensor)
 
