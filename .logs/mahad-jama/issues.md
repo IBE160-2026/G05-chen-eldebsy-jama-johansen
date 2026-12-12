@@ -82,4 +82,4 @@
 - [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — OKR-2 når ikke Mål (85 % mot ≥ 90 %). Kjent avvik, står i README og docs/evaluering.md
 - [ ] 2026-12-12 [review-steg-22](975-2026-12-12-13-08-58-review-steg-22.md) — Utsatt: Playwright sletter ikke de midlertidige datamappene etter testkjøringen (`playwright.config.js`)
 - [ ] 2026-12-12 [review-steg-22](975-2026-12-12-13-08-58-review-steg-22.md) — Utsatt: CI prøver en feilet e2e-test én gang til (`retries: 1`), så ustabile tester kan gå grønt
-- [ ] 2026-12-12 [review-steg-22](975-2026-12-12-13-08-58-review-steg-22.md) — Mahad fyller ut «Vår vurdering» for reviewen av steg 22 i docs/ki-bruk-og-kvalitetssikring.md
+- [x] 2026-12-12 [review-steg-22](975-2026-12-12-13-08-58-review-steg-22.md) — Mahad fyller ut «Vår vurdering» for reviewen av steg 22 i docs/ki-bruk-og-kvalitetssikring.md (løst 2026-12-12)
