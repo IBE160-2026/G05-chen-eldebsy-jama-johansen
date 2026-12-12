@@ -93,3 +93,4 @@
 - [x] 2026-12-12 [forklaring-okr-2](973-2026-12-12-13-46-48-forklaring-okr-2.md) — Mahad fyller ut «Vår vurdering» for OKR-2-forklaringen i docs/ki-bruk-og-kvalitetssikring.md (løst 2026-12-12)
 - [ ] 2026-12-12 [readme-for-sensor](972-2026-12-12-14-12-22-readme-for-sensor.md) — README, «Docker Desktop er ikke startet»: meldingen «Cannot connect to the Docker daemon» (eldre Docker) er ikke sett i en ekte kjøring
 - [ ] 2026-12-12 [review-steg-25 (David Chen)](../david-chen/975-2026-12-12-14-02-27-review-steg-25.md) — Utsatt fra Davids gjennomgang av steg 25: Docker-jobben i CI sjekker bare at appen kjører (healthy), ikke at den står i demomodus.
+- [ ] 2026-12-12 [readme-for-sensor](972-2026-12-12-14-12-22-readme-for-sensor.md) — Steg 26 er ferdig når David har fulgt README-en på sin maskin
