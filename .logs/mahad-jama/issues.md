@@ -90,3 +90,4 @@
 - [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Feil fra brukertest: ett av sitatene fra CV-en var kuttet midt i (ikke undersøkt om KI-en eller appen kuttet det)
 - [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Fra brukertest: et krav gikk fra Delvis til Dekket mellom to analyser, og appen forklarer ikke hvorfor svaret varierer
 - [x] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — «Vår vurdering» for brukertesten sier «uten at jeg ba om det», men oppgaven ba om det. Venter på Mahads svar (løst 2026-12-12)
+- [ ] 2026-12-12 [forklaring-okr-2](973-2026-12-12-13-46-48-forklaring-okr-2.md) — Mahad fyller ut «Vår vurdering» for OKR-2-forklaringen i docs/ki-bruk-og-kvalitetssikring.md
