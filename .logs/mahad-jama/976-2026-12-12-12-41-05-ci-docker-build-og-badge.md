@@ -21,3 +21,19 @@ Prompten ordrett:
 
 ### Åpne punkter
 Ingen.
+
+## 2026-12-12 kl. 12:46 — Mahad Jama
+
+### Oppgave
+Prompten ordrett:
+
+> Bytt «Vår vurdering» i raden du la til i docs/ki-bruk-og-kvalitetssikring.md med: «Claude la til mer enn jeg ba om (venter på healthy), men det var i tråd med E01 A3, så jeg godtok det. CI var grønn.» Commit «Dok: egen vurdering steg 25» og push.
+
+### Plan
+- Bytte cellen ordrett, kjøre testene, committe og pushe.
+
+### Resultat
+- Mahad sin egen vurdering står nå i raden for steg 25 (commit `d3748e2`). `npm test` var grønn.
+
+### Åpne punkter
+Ingen.
