@@ -56,3 +56,5 @@
 - [ ] 2026-12-12 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — NFR-10: injeksjonsteksten dytter «Erfaring fra lager eller butikk» fra delvis til dekket i 2 av 3 kjøringer (dokumentert, ikke rettet)
 - [ ] 2026-12-12 [brukertest-david](976-2026-12-12-13-12-27-brukertest-david.md) — Resten av gruppa legger svarene sine fra brukertesten inn i docs/brukertest.md
 - [ ] 2026-12-12 [brukertest-david](976-2026-12-12-13-12-27-brukertest-david.md) — Ønske etter v1: flere brevforslag og et lengre utkast (full søknad er utenfor v1)
+- [ ] 2026-12-12 [review-steg-25](975-2026-12-12-14-02-27-review-steg-25.md) — Steg 26: test README fra en helt ny klon når Mahad har pushet den
+- [ ] 2026-12-12 [review-steg-25](975-2026-12-12-14-02-27-review-steg-25.md) — Steg 27: skriv «Vår vurdering» med egne ord i Davids rader i KI-loggen, og fyll ut del 4 «Gruppens egen gjennomgang»
