@@ -69,10 +69,11 @@ docker compose up --build
 
 Åpne http://localhost:3000. Uten `.env` kjører appen i demomodus med lagrede eksempelsvar, og ingenting sendes ut. Et banner øverst på hver side viser det.
 
-Logg inn med testbrukeren `sensor@eksempel.no` og passordet `Testbruker123` (se [Konto og innlogging](#konto-og-innlogging)). Trykk «Prøv med eksempel» under «Ny analyse» for å kjøre en analyse uten egne filer.
+Logg inn med testbrukeren `sensor@eksempel.no` og passordet `Testbruker123` (se [Konto og innlogging](#konto-og-innlogging)). Vil du prøve uten egne filer, trykker du «Prøv med eksempel» under «Ny analyse». Knappen fyller ut skjemaet med testsett 1, og så trykker du «Analyser».
 
 - Porten er bare åpen på maskinen selv (`127.0.0.1`), ikke på lokalnettet.
-- Databasen ligger i Docker-volumet `cv-data`, så dataene er der fortsatt etter `docker compose down` og `up`.
+- Loggen viser `ExperimentalWarning: SQLite is an experimental feature` ved oppstart. Advarselen er ufarlig: den kommer fra den innebygde SQLite-modulen i Node 22, og appen virker som den skal.
+- Databasen ligger i Docker-volumet `<mappenavn>_cv-data` (for eksempel `g05-chen-eldebsy-jama-johansen_cv-data`), så dataene er der fortsatt etter `docker compose down` og `up`. Docker setter navnet på mappa med prosjektet foran.
 - `docker compose down -v` sletter volumet og nullstiller appen.
 - `docker compose ps` viser `healthy` når appen svarer. Helsesjekken spør `/api/meta` hvert 30. sekund.
 
@@ -127,7 +128,7 @@ I Docker settes `PORT`, `HOST` og `DATA_DIR` i `docker-compose.yml`, og verdiene
 - Med `npm start` kan du velge en annen port: sett `PORT=3001` i `.env`.
 - I Docker endrer du tallet til venstre i `"127.0.0.1:3000:3000"` i `docker-compose.yml` og åpner den porten i stedet.
 
-**Node er for gammel.** Appen trenger Node.js 22.13 eller nyere i 22-serien (`.nvmrc`, `engines` i `package.json`). `npm ci` advarer med `EBADENGINE`, og med Node 20 stopper `npm start` med `No such built-in module: node:sqlite`. Sjekk med `node --version`, og installer Node 22 fra [nodejs.org](https://nodejs.org) eller med `nvm install 22` og `nvm use 22`. Docker trenger ikke Node på maskinen.
+**Node er for gammel.** Appen trenger Node.js 22.13 eller nyere i 22-serien (`.nvmrc`, `engines` i `package.json`). Med en versjon utenfor dette advarer `npm ci` med `EBADENGINE`. Med Node 24 er det bare en advarsel: appen og testene går. Med Node 20 stopper `npm start` med `No such built-in module: node:sqlite`. Sjekk med `node --version`, og installer Node 22 fra [nodejs.org](https://nodejs.org) eller med `nvm install 22` og `nvm use 22`. Docker trenger ikke Node på maskinen.
 
 **Docker Desktop er ikke startet.** `docker compose up --build` stopper med `failed to connect to the docker API` (på Windows med `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`) eller, i eldre versjoner, `Cannot connect to the Docker daemon`. Start Docker Desktop, vent til det står at Docker kjører, og prøv igjen. `docker info` skal svare uten feil.
 
@@ -264,7 +265,7 @@ Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md)
 
 Stillingstittel, CV-tekst, annonse og resultat lagres kryptert med AES-256-GCM, hvert felt for seg (`lib/crypto.js`). Et felt som flyttes til en annen analyse, kan ikke dekrypteres.
 
-- Nøkkelen er 32 byte i base64 i `ENCRYPTION_KEY` i `.env`. Uten den lager appen `data/encryption.key` med tilgang 0600 ved første oppstart. I Docker ligger fila i volumet `cv-data`.
+- Nøkkelen er 32 byte i base64 i `ENCRYPTION_KEY` i `.env`. Uten den lager appen `data/encryption.key` med tilgang 0600 ved første oppstart. I Docker ligger fila i volumet `<mappenavn>_cv-data`.
 - Er nøkkelen ugyldig, stopper appen med én linje som sier hva som er feil, og exit-kode 1. Lag en ny nøkkel med `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
 - Byttes nøkkelen, kan gamle analyser ikke leses. Appen kjører videre, og API-et svarer `500 kan_ikke_lese_data` for dem.
 
@@ -277,9 +278,9 @@ npm run test:e2e                    # Playwright: appen i nettleseren, i demomod
 npm run skjermbilder                # skjermbilder av alle sider i docs/skjermbilder/ (ikke en del av test:e2e)
 ```
 
-Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel og `KI_KLIENT=stub`: en treg stub i stedet for Claude, som også kan gi en KI-feil. Stubben godtas bare med `NODE_ENV=test`, så ingen KI-kall går ut på nettet. Node-testene bruker stubber som svarer feil, kaster feil eller er for trege (falske tidtakere). GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`).
+Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server.js` på port 3100 med en midlertidig datamappe og uten nøkkel. I tillegg startes en server på port 3101 i Claude-modus med en falsk nøkkel og `KI_KLIENT=stub`: en treg stub i stedet for Claude, som også kan gi en KI-feil. Stubben godtas bare med `NODE_ENV=test`, så ingen KI-kall går ut på nettet. Node-testene bruker stubber som svarer feil, kaster feil eller er for trege (falske tidtakere). GitHub Actions kjører begge på hver push (`.github/workflows/test.yml`). `testdata/` sjekkes alltid ut med LF (`.gitattributes`), også på Windows med `core.autocrlf=true`.
 
-**Hele flyten (Steg 22):** `test/e2e/hele-flyten.spec.js` går gjennom kjerneflyten som én bruker i 1280, 375 og 360 px (NFR-22), med axe på hver skjerm: testbrukeren logger inn, får feilmelding for en PNG, laster opp CV-en fra testsett 1 som PDF, ser score, krav, status og begrunnelse, huker av to brevforslag og kopierer utkastet, finner analysen i historikken, sletter den med D1 og logger ut. Redigering og nedlasting av brevet er ikke med, fordi PRD-en ikke har fileksport i v1: utkastet kopieres (FR-34, FR-35). Etter code review 2026-12-12 er hele Playwright-pakken kjørt tre ganger på rad uten feil (149 grønne hver gang). Reviewen fant at en test kunne feile når en annen spec hadde laget en nyere analyse på testbrukeren; det er rettet. De 66 som hoppes over, er skjermbildene, som bare tas med `npm run skjermbilder`. `testdata/` sjekkes alltid ut med LF (`.gitattributes`), også på Windows med `core.autocrlf=true`.
+**Hele flyten (Steg 22):** `test/e2e/hele-flyten.spec.js` går gjennom kjerneflyten som én bruker i 1280, 375 og 360 px (NFR-22), med axe på hver skjerm: testbrukeren logger inn, får feilmelding for en PNG, laster opp CV-en fra testsett 1 som PDF, ser score, krav, status og begrunnelse, huker av to brevforslag og kopierer utkastet, finner analysen i historikken, sletter den med D1 og logger ut. Redigering og nedlasting av brevet er ikke med, fordi PRD-en ikke har fileksport i v1: utkastet kopieres (FR-34, FR-35). Etter code review 2026-12-12 er hele Playwright-pakken kjørt tre ganger på rad uten feil (149 grønne hver gang). Reviewen fant at en test kunne feile når en annen spec hadde laget en nyere analyse på testbrukeren; det er rettet. De 66 som hoppes over, er skjermbildene, som bare tas med `npm run skjermbilder`.
 
 **Tilgjengelighet (story 7-1, NFR-21, NFR-22):** `test/e2e/tilgjengelighet.spec.js` kjører axe (`@axe-core/playwright`, WCAG 2.1 A og AA og `heading-order`) på alle seks sider og tilstandene deres i 1280 og 360 px: venting, feil i felt, feil innlogging, M6, M7, M8, eksempelsvar, «Fant ikke analysen», tom historikk og dialogene D1–D3. Testene sjekker også at hver side har én `h1`, at ingenting ruller vannrett på 360 px, at knapper, menylenker og avkrysningsbokser er minst 44 × 44 px, at feltene har synlige etiketter og koblede feilmeldinger, at statusmeldinger står i `role="status"`, og at menyen blir «☰ Meny» under 600 px (uten JavaScript vises lenkene). Sidene og tilstandene står i `test/e2e/hjelpere.js`. `npm run skjermbilder` bruker den samme lista og lagrer PNG i 1280, 375 og 360 px i `docs/skjermbilder/` (se [docs/skjermbilder/README.md](docs/skjermbilder/README.md)). En test som alltid kjører, sjekker at det finnes et bilde for hver tilstand og bredde, og en annen at axe-sjekken faktisk finner brudd.
 
