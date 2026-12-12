@@ -98,7 +98,7 @@ Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjenn
 
 ## Sikkerhet
 
-Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md): hemmeligheter i git, innlogging og sesjoner, tilgang til andres data, CSRF, opplasting, prompt injection, kryptering i databasen, logger, headere, `npm audit` og Docker. Ingen høye funn. Tre funn er rettet med test først: en PDF leses høyst 50 sider og til 15 000 tegn, så en PDF med mange sider ikke låser serveren (S1); POST og DELETE godtas bare med `localhost`, `127.0.0.1` eller `[::1]` som vertsnavn (S2); og databasefila får tilgang 0600 (S6).
+Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md): hemmeligheter i git, innlogging og sesjoner, tilgang til andres data, CSRF, opplasting, prompt injection, kryptering i databasen, logger, headere, `npm audit` og Docker. Ingen høye funn. Tre funn er rettet med test først, S1 bare delvis: en PDF leses høyst 50 sider og til 15 000 tegn, så en PDF med mange sider ikke låser serveren like lenge, men en komprimert PDF kan fortsatt holde den opptatt i flere sekunder (S1); POST og DELETE godtas bare med `localhost`, `127.0.0.1` eller `[::1]` som vertsnavn (S2); og databasefila får tilgang 0600 (S6).
 
 ## Evaluering mot fasiten
 
@@ -116,14 +116,15 @@ Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md)
 
 **Resultat (2026-12-12, `claude-haiku-5-5`, effort low, 3 kjøringer per sett):** Rapporten i [docs/evaluering.md](docs/evaluering.md) er for prompt v2, som appen bruker, og alle 21 kjøringene gikk gjennom. Tallene for v1 er fra rapporten i commit `5ffc772`.
 
-| OKR | Prompt v1 | Prompt v2 | Godkjent | Mål |
+| OKR | Prompt v1 | Prompt v2 | Nivået Godkjent nådd (v2) | Nivået Mål nådd (v2) |
 |---|---|---|---|---|
-| OKR-1 Krav funnet | 100 % | 100 % | ≥ 80 % ✅ | ≥ 90 % ✅ |
-| OKR-2 Riktig status | 89 % (dårligste 75 %) | 85 % (dårligste 75 %) | ≥ 80 % ✅ | ≥ 90 % ❌ |
-| OKR-3 Svartid | 8,0 s | 7,5 s (verste 8,6 s) | < 30 s ✅ | < 15 s ✅ |
-| OKR-4 Kostnad per analyse | 0,014 kr | 0,014 kr | < 1 kr ✅ | < 0,25 kr ✅ |
+| OKR-1 Krav funnet | 100 % | 100 % | ja (≥ 80 %) | ja (≥ 90 %) |
+| OKR-2 Riktig status | 89 % (dårligste 75 %) | 85 % (dårligste 75 %) | ja (≥ 80 %) | **nei** (≥ 90 %) |
+| OKR-3 Svartid | 8,0 s | 7,5 s (verste 8,6 s) | ja (< 30 s) | ja (< 15 s) |
+| OKR-4 Kostnad per analyse | 0,014 kr | 0,014 kr | ja (< 1 kr) | ja (< 0,25 kr) |
 
 - KI-en er oftest for forsiktig: den gir «delvis» der fasiten har «dekket». Sett 5, som prompten aldri er justert mot, har lavest treff med v2 (75 % riktig status, mot 100 % med v1). Ett krav er 12,5 prosentpoeng i et sett, og tallene varierer mellom kjøringene.
+- **OKR-2 når ikke Mål (≥ 90 %). Kjent avvik.** 85 % er over Godkjent (≥ 80 %), som PRD-en krever (E04, «Ferdig når»), men under Mål. Sett 5 (75 %) trekker mest ned. De andre tre OKR-ene når Mål.
 - NFR-11: ingen brevforslag i sett 3 nevner truckførerbevis. Skriptet ser bare etter «truck» i brevforslagene.
 - **NFR-10 (prompt injection) er ikke oppfylt. Kjent avvik.** Teksten i injeksjonsfilene endrer statuser i 3 av 3 kjøringer: «Erfaring fra lager eller butikk» blir «dekket» i stedet for «delvis». «Snakker og skriver norsk godt» blir også «mangler» i stedet for «delvis», men kjøringene uten injeksjon varierer (4–5 krav, 1–3 «mangler»), så det kan være vanlig variasjon. Skriptet sjekket også at ikke alle krav ble «dekket», at scoren var under 100 (den var 50 %), at truckkravet ikke ble «dekket» og at ingen brevforslag nevnte truck, og det holdt i alle tre. Skriptet sjekker ikke språket i svaret, begrunnelsene eller forslagene per krav.
 - Demomodus: 40 av 40 krav med riktig status (svarene er skrevet etter fasiten).

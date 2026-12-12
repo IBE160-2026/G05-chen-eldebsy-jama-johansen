@@ -2,10 +2,10 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.11.0
+version: 1.12.0
 status: final
 created: "2026-12-09"
-updated: "2026-12-11"
+updated: "2026-12-12"
 sources:
   - ../briefs/brief-IBE160-2026-09-26/brief.md
   - ../briefs/brief-IBE160-2026-09-26/tilbakemelding-product-brief.md
@@ -237,6 +237,7 @@ Kravene gjelder for alle epics og er bestått eller ikke bestått. Tall som kan 
 **Kjøring og drift**
 
 - **NFR-15 — Starter fra ny klon:** Appen skal starte med `docker compose up --build` fra en ny klon uten `.env`, og den skal da kjøre i demomodus.
+  - Appen brukes på `localhost`, `127.0.0.1` eller `[::1]`. Forespørsler som endrer noe (POST og DELETE) med et annet vertsnavn, blir avvist.
 - **NFR-16 — SQLite:** Appen skal lagre alle data i én SQLite-fil i et Docker-volum, uten egen databaseserver.
 - **NFR-17 — Tester uten nøkkel og nett:** Hele testpakken skal kjøre grønt uten API-nøkkel og uten nettilgang.
 - **NFR-18 — Én modul for KI-kall:** Appen skal sende alle kall til språkmodellen gjennom én modul som kan byttes ut med mock. Promptene skal ligge som egne filer i repoet.
@@ -349,6 +350,8 @@ Hvert krav har én «skal» og akseptkriterier som kan bli tester. **Må** er kr
 - **FR-17 — Lengde på annonsen:** *(Må)* HVIS annonseteksten har færre enn 100 eller flere enn 10 000 tegn, SÅ skal appen avvise den med en melding på norsk om grensene.
   - 99 og 10 001 tegn blir avvist. 100 og 10 000 tegn blir godtatt.
 - **FR-18 — Lang CV:** *(Må)* HVIS CV-teksten har mer enn 15 000 tegn, SÅ skal appen analysere de første 15 000 tegnene og si fra om det.
+  - Av en PDF leses høyst 50 sider, og lesingen stopper når teksten er lengre enn 15 000 tegn. Blir sider stående ulest, gir appen samme beskjed, også når teksten er kortere.
+  - Grensen begrenser ikke arbeidet for å lese én side. En komprimert PDF kan derfor holde serveren opptatt i flere sekunder (kjent begrensning i v1, `docs/sikkerhet.md` S1).
 - **FR-19 — Input står igjen:** *(Må)* HVIS appen avviser CV-filen eller annonsen, SÅ skal annonseteksten og valgene i skjemaet stå igjen.
 - **FR-20 — Ingen KI-kall ved ugyldig input:** *(Må)* HVIS noe av input er ugyldig, SÅ skal appen ikke kalle språkmodellen.
   - For hvert avvisningstilfelle i FR-13 til FR-17 blir KI-modulen ikke kalt.
@@ -614,6 +617,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 
 | Dato | Versjon | Endring | Hvem |
 |---|---|---|---|
+| 2026-12-12 | 1.12.0 | Sikkerhetsgjennomgangen (S1 og S2): FR-18, høyst 50 sider av en PDF og samme beskjed når sider blir ulest, med kjent begrensning. NFR-15, POST og DELETE godtas bare med et lokalt vertsnavn | Avgjort av Mahad Jama, skrevet inn av Claude |
 | 2026-12-11 | 1.11.0 | Code review E05: FR-4, M11 står også over brevforslagene. FR-32, fast tekst når KI-en ikke ga forslag ved et delvis krav eller et krav som mangler. FR-33, et brevforslag som bygger på minst ett krav som mangler, fjernes (før: bare når alle kravene manglet). FR-34, fast tekst og ingen utkast når det ikke er noen brevforslag | Avgjort av Mahad Jama i code review E05 (A1–A4), skrevet inn av Claude |
 | 2026-12-10 | 1.10.0 | FR-8: 5 feilede innlogginger på 15 minutter per e-post gir en egen melding (sperre mot gjetting av passord), også for ukjente e-poster. FR-16: en skadet PDF gir samme melding som en PDF uten tekst. Begge kommer fra faglærers guide, steg 14 og 15 | Avgjort av Mahad Jama, skrevet inn av Claude |
 | 2026-12-10 | 1.9.0 | Epic-kart og R7: epicene bygges parallelt etter avhengighetene, ikke som én rekke. «Trenger» er oppdatert for E03–E06, og E06 trenger ikke lenger E05. R7: Må-stories i E01–E04 går foran når flere stories er klare. Ingen krav er endret | Bestilt av Mahad Jama i sprintplanen, skrevet inn av Claude |

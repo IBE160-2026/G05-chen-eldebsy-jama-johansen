@@ -81,3 +81,16 @@ status: godkjent, 4-3 er satt til done. B1–B6 er rettet, A1 og A2 avgjort (a),
 - **B6:** rettet i a7cfa9b.
 - **Gjennomgang av rettelsene** (egen reviewer): ingen kodefeil. To upresise setninger i README (norskkravet og kilden til 0,27 kr) er rettet.
 - Testene etter rettelsene: `npm test` 436 grønne og 1 hoppet over.
+
+## Sikkerhetsrettelsene S1, S2 og S6 (kort gjennomgang, 2026-12-12)
+
+Commitene c3bd9be, fa10a24 og 11aa6ea hadde ikke hatt code review. S6 er i orden.
+
+| # | Klasse | Funn | Utfall |
+|---|---|---|---|
+| SF1 | må avgjøres | S1 begrenser antall sider, ikke arbeidet per side. 0,07 MB komprimert PDF med én side blokkerte serveren i 4,8 s, og 50 sider uten tekst (0,02 MB) tok 24,6 s | **a** (Mahad): dokumentert som begrensning. S1 står som delvis rettet |
+| SF2 | skal rettes | Oppstartslinjen skrev `http://0.0.0.0:3000`, som gir 403 ved innlogging etter S2 | Rettet med test først: linjen viser `localhost` |
+| SF3 | skal rettes | 50-sidersgrensen og kravet om lokalt vertsnavn sto ikke i PRD-en og arkitekturen | PRD 1.12.0 og arkitektur 1.3.0 |
+| SF4 | utsatt | `chmod` i `openDb` kan stoppe oppstarten på filsystemer uten `chmod` (ikke prøvd) | `issues.md` |
+
+**OKR-2 og Mål:** PRD-en har tre nivåer (Godkjent, Mål, Utmerket), og E04 krever minst Godkjent. OKR-2 (85 %) når Godkjent, men ikke Mål. Rapporten og README sier nå «nei» for Mål og fører det som kjent avvik, på samme måte som NFR-10.
