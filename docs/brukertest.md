@@ -38,3 +38,9 @@ Briefen sier at et gruppemedlem skal kunne bruke sin egen CV og finne minst ett 
 3. **Var noe feil eller oppdiktet?** «Ikke som jeg så, nei.»
 4. **Var noe vanskelig å forstå?** «Nei.»
 5. **Hva ville du endret?** «Småpirk, men analysen mente at det ikke sto tydelig at jeg har [det antallet års erfaring annonsen ba om]. Om man leser jobberfaringen, har jeg det, selv om det ikke står en setning om det.»
+
+**Tilleggsspørsmål**
+
+1. **Hvilken match-score fikk du, og hvor mange krav var Dekket, Delvis og Mangler? Virket scoren rimelig?** «68 %, 5 dekket, 5 delvis, 1 mangler. Rimelig. Men et krav som sto som Delvis første gang, ble Dekket nå, så svaret varierer litt.»
+2. **Hvilken tone valgte du, og ble brevutkastet brukbart?** «Nøytral. Det kom bare tre forslag, men de var brukbare og bygget på det som faktisk står i CV-en. Ett forslag pekte på feil krav (sa krav 4 og 5, men handlet om 4 og 6). Utkastet består bare av forslagene jeg huker av, så jeg ville måttet skrive resten av brevet selv.»
+3. **Hvor lang tid tok analysen, og var det noe du savnet i appen?** «Analysen tok rundt 10 sekunder. Jeg savnet at appen kunne forklare hvorfor et krav endret status fra gang til gang, og ett av sitatene var kuttet midt i.»
