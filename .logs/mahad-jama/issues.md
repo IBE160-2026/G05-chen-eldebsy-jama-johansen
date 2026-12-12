@@ -85,7 +85,7 @@
 - [x] 2026-12-12 [review-steg-22](975-2026-12-12-13-08-58-review-steg-22.md) — Mahad fyller ut «Vår vurdering» for reviewen av steg 22 i docs/ki-bruk-og-kvalitetssikring.md (løst 2026-12-12)
 - [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Feil fra brukertest: et krav om antall års erfaring ble ikke regnet som dekket, selv om jobbperiodene i CV-en samlet viser det (det står ikke i en egen setning). Se docs/brukertest.md
 - [x] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Mahad fyller ut «Vår vurdering» for brukertesten i docs/ki-bruk-og-kvalitetssikring.md (løst 2026-12-12)
-- [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Mahad sletter kontoen sin i appen (CV-en ligger i volumet cv-data), og appen stoppes etterpå
+- [x] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Mahad sletter kontoen sin i appen (CV-en ligger i volumet cv-data), og appen stoppes etterpå (løst 2026-12-12)
 - [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Feil fra brukertest: et brevforslag viste til feil kravnummer (sto 4 og 5, handlet om 4 og 6)
 - [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Feil fra brukertest: ett av sitatene fra CV-en var kuttet midt i (ikke undersøkt om KI-en eller appen kuttet det)
 - [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Fra brukertest: et krav gikk fra Delvis til Dekket mellom to analyser, og appen forklarer ikke hvorfor svaret varierer
