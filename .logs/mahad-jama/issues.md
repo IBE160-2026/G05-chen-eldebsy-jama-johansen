@@ -80,3 +80,6 @@
 - [x] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF3 (skal rettes, venter på ja): grensen på 50 sider og kravet om lokalt vertsnavn står ikke i PRD-en og arkitekturen (løst 2026-12-12)
 - [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF4 (utsatt): chmod i openDb kan stoppe oppstarten på filsystemer uten chmod (ikke prøvd)
 - [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — OKR-2 når ikke Mål (85 % mot ≥ 90 %). Kjent avvik, står i README og docs/evaluering.md
+- [ ] 2026-12-12 [review-steg-22](975-2026-12-12-13-15-00-review-steg-22.md) — Utsatt: Playwright sletter ikke de midlertidige datamappene etter testkjøringen (`playwright.config.js`)
+- [ ] 2026-12-12 [review-steg-22](975-2026-12-12-13-15-00-review-steg-22.md) — Utsatt: CI prøver en feilet e2e-test én gang til (`retries: 1`), så ustabile tester kan gå grønt
+- [ ] 2026-12-12 [review-steg-22](975-2026-12-12-13-15-00-review-steg-22.md) — Mahad fyller ut «Vår vurdering» for reviewen av steg 22 i docs/ki-bruk-og-kvalitetssikring.md
