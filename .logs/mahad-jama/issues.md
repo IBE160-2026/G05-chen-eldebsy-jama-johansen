@@ -66,4 +66,16 @@
 - [x] 2026-12-11 [code-review-6-1-og-7-1](979-2026-12-11-17-05-04-code-review-6-1-og-7-1.md): et gruppemedlem sammenligner skjermbildene med mockupen i 7-2 (observasjonene står i planen for 7-2) (løst 2026-12-11 i 7-2, se story-7-2-manuell-sjekk)
 - [x] 2026-12-11 [story-7-2-manuell-sjekk](978-2026-12-11-20-05-00-story-7-2-manuell-sjekk.md) — B4.7 er rettet (`da6ffba`) men ikke sjekket på nytt med Windows Skjermleser: slett to analyser på rad og hør at «Analysen er slettet.» leses begge ganger (løst 2026-12-11: bekreftet med Windows Skjermleser, begge slettingene leses)
 - [ ] 2026-12-11 [story-7-2-manuell-sjekk](978-2026-12-11-20-05-00-story-7-2-manuell-sjekk.md) — ikke sjekket med skjermleser: M15, M6–M8, M11, «Prøv med eksempel» og D3 bekreftet (står i `docs/tilgjengelighet.md`)
-- [ ] 2026-12-11 [story-7-2-manuell-sjekk](978-2026-12-11-20-05-00-story-7-2-manuell-sjekk.md) — gi David beskjed om at Mahad tok over 7-2, og kjør code review før 7-2 settes til done
+- [x] 2026-12-11 [story-7-2-manuell-sjekk](978-2026-12-11-20-05-00-story-7-2-manuell-sjekk.md) — gi David beskjed om at Mahad tok over 7-2, og kjør code review før 7-2 settes til done (løst 2026-12-11, code review E07 av David)
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — NFR-10 (prompt injection) er ikke oppfylt: statuser endres i 3 av 3 kjøringer med injeksjon. Kjent avvik, står i README (A1)
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U1: OKR-2 er snittet av andelen per kjøring, PRD-en sier andel av funnede krav totalt. Like tall nå
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U2: de 6 injeksjonskjøringene er ikke med i svartid og kostnad i rapporten
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U3: prompt v2, regelen for mer enn 20 krav og de nye ATS-nivåene er ikke prøvd
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U4: uavklart om en annonse med bare arbeidsoppgaver gir 0 krav og M8 med prompt v2 (krever ekte kall)
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U5: NFR-10-referansen bygger på kravlista i første kjøring uten injeksjon og godtar at bare én lyktes
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U6: ingen rå resultatfiler (krav, statuser og tall), så rapporten kan bare kontrolleres mot seg selv
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U7: krav med bare småord eller ett tegn (C#, C++) pares aldri i evalueringen
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF1 (må avgjøres): S1 begrenser antall PDF-sider, ikke arbeidet per side. 0,07 MB komprimert PDF blokkerte serveren i 4,8 s
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF2 (skal rettes, venter på ja): etter S2 gir http://0.0.0.0:3000, som serverloggen skriver ut, 403 ved innlogging
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF3 (skal rettes, venter på ja): grensen på 50 sider og kravet om lokalt vertsnavn står ikke i PRD-en og arkitekturen
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF4 (utsatt): chmod i openDb kan stoppe oppstarten på filsystemer uten chmod (ikke prøvd)
