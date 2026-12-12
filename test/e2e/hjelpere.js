@@ -83,7 +83,8 @@ export async function nyBruker(page) {
 /** Id-en til testbrukerens eksempelanalyse av sett 1 (lib/seed.js). */
 export async function eksempelId(page) {
   const analyser = await (await page.request.get('/api/analyser')).json();
-  return analyser.find((a) => a.stillingstittel === 'Sommerutvikler – web').id;
+  // Den eldste med tittelen er den fra oppstarten. Andre specer lager nyere på testbrukeren, og noen slettes igjen.
+  return analyser.findLast((a) => a.stillingstittel === 'Sommerutvikler – web').id;
 }
 
 export async function aapneEksempelanalysen(page) {

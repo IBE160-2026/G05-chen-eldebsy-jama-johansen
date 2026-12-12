@@ -1,4 +1,4 @@
-// Steg 22 i guiden: hele kjerneflyten som én bruker, i 1280 og 375 px, med axe på hver skjerm.
+// Steg 22 i guiden: hele kjerneflyten som én bruker, i 1280, 375 og 360 px (NFR-22), med axe på hver skjerm.
 // Testbrukeren logger inn, laster opp CV-en fra testsett 1 som PDF, ser resultatet, huker av brevforslag og
 // kopierer utkastet, får feilmelding for feil filtype, finner analysen i historikken, sletter den og logger ut.
 // PRD-en har ingen redigering eller nedlasting av brevet i v1 («PDF-eksport eller annen fileksport» er ikke med):
@@ -31,7 +31,7 @@ async function sjekkSkjerm(page, bredde) {
   if (bredde < 600) expect(await dokumentbredde(page)).toBeLessThanOrEqual(bredde);
 }
 
-for (const bredde of [1280, 375]) {
+for (const bredde of [1280, 375, 360]) {
   test(`Steg 22: hele flyten med testbrukeren og testsett 1 som PDF i ${bredde} px`, async ({ page }) => {
     await page.setViewportSize({ width: bredde, height: 900 });
 

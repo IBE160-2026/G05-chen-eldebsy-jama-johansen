@@ -19,7 +19,8 @@ test.beforeEach(async ({ page }) => {
 /** Id-en til testbrukerens eksempelanalyse av sett 1. */
 async function eksempelId(page) {
   const analyser = await (await page.request.get('/api/analyser')).json();
-  return analyser.find((a) => a.stillingstittel === 'Sommerutvikler – web').id;
+  // Den eldste med tittelen er den fra oppstarten. Andre specer lager nyere på testbrukeren, og noen slettes igjen.
+  return analyser.findLast((a) => a.stillingstittel === 'Sommerutvikler – web').id;
 }
 
 const kort = (page) => page.locator('#kravkort article');
