@@ -1,5 +1,7 @@
 # G05 — HDEM
 
+[![Tester](https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen/actions/workflows/test.yml)
+
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
