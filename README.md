@@ -1,17 +1,63 @@
-# G05 — HDEM
+# CV-assistenten
 
 [![Tester](https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen/actions/workflows/test.yml)
 
-Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
+CV-assistenten hjelper studenter med å se hvor godt CV-en deres passer til en stillingsannonse. Du laster opp CV-en som PDF eller TXT og limer inn annonsen, og appen viser hvert krav i annonsen med status, ordrett sitat fra CV-en, begrunnelse og ATS-relevans. Til slutt får du forslag til søknadsbrevet som du selv velger fra og kopierer, og alt er på norsk.
+
+<img src="docs/skjermbilder/analyse-1280.png" alt="Resultatsiden for testsett 1: match-score 69 %, åtte krav med status, sitat og begrunnelse, og forslag til søknadsbrevet" width="640">
+
+*Resultatsiden i demomodus med testsett 1. Alle sidene og tilstandene står i [docs/skjermbilder/](docs/skjermbilder/README.md).*
+
+Gruppeprosjekt (G05) i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
 
+## Innhold
+
+- [Medlemmer](#medlemmer)
+- [Hva er med i v1](#hva-er-med-i-v1)
+- [Kjøre appen med Docker (for sensor)](#kjøre-appen-med-docker-for-sensor)
+- [Kjøre appen uten Docker](#kjøre-appen-uten-docker)
+- [Variablene i .env](#variablene-i-env)
+- [Feilsøking](#feilsøking)
+- [Slik virker appen](#demomodus-og-testsettene) (demomodus, konto, analyse, resultat, brevforslag, historikk, Claude, kryptering)
+- [Tester](#tester)
+- [Evaluering mot fasiten](#evaluering-mot-fasiten), med de kjente avvikene
+- [Brukertest](#brukertest) og [Sikkerhet](#sikkerhet)
+- [Prosess og KI-bruk](#prosess-og-ki-bruk)
+- [Filoversikt](#filoversikt)
+
 ## Medlemmer
 
+Aktive i prosjektet:
+
 - David Chen
-- Hatem M Eldebsy
 - Mahad H Jama
-- Emelie Klingstrøm Johansen
+
+Hatem M Eldebsy og Emelie Klingstrøm Johansen står i gruppa, men har ikke vært med på PRD, UX, arkitektur, koden eller testingen. Hvem som har gjort hva, står i git-loggen og i [.logs/](.logs/).
+
+## Hva er med i v1
+
+v1 er kjerneflyten fra faglærers tilbakemelding på briefen. Kravene står i [briefen](.docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/brief.md), [PRD-en](.docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md) («Omfang og ikke-mål») og [arkitekturen](.docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md).
+
+**Med i v1:**
+
+- Registrering, innlogging, utlogging og sletting av konto, og en testbruker for sensor.
+- CV som PDF eller TXT, og annonsen som innlimt tekst.
+- Gap-analyse: krav, status (dekket, delvis, mangler), ordrett sitat fra CV-en, begrunnelse, ATS-relevans, forslag per krav og match-score regnet ut av appen.
+- Søknadsbrev i forslagsmodus: brevforslag per krav i valgt tone, og et utkast av forslagene du huker av, som du kopierer.
+- Analysehistorikk med åpning og sletting, og en personvernside.
+- Kryptert lagring av CV-tekst og resultater.
+- Demomodus uten API-nøkkel, og kjøring med `docker compose up --build`.
+- Norsk i grensesnittet og i KI-svarene.
+
+**Ikke med i v1** (PRD-en, «Senere trinn»): CV som DOC/DOCX, annonse som lenke, tidligere søknader som input, full omskriving av brev eller CV, PDF-eksport eller annen fileksport, engelsk og andre språk, nøkkelord som input, e-post fra appen, automatisk sletting og endring av analysen.
+
+**Kjente avvik:**
+
+- OKR-2 (riktig status) er 85 %. Det er over Godkjent (≥ 80 %), som PRD-en krever, men under Mål (≥ 90 %). Se [Evaluering mot fasiten](#evaluering-mot-fasiten).
+- NFR-10 (prompt injection) er ikke oppfylt: teksten i injeksjonsfilene endrer statuser. Se [Evaluering mot fasiten](#evaluering-mot-fasiten).
+- S1 er bare delvis rettet: en komprimert PDF kan holde serveren opptatt i flere sekunder. Se [Sikkerhet](#sikkerhet).
 
 ## Kjøre appen med Docker (for sensor)
 
@@ -22,6 +68,8 @@ docker compose up --build
 ```
 
 Åpne http://localhost:3000. Uten `.env` kjører appen i demomodus med lagrede eksempelsvar, og ingenting sendes ut. Et banner øverst på hver side viser det.
+
+Logg inn med testbrukeren `sensor@eksempel.no` og passordet `Testbruker123` (se [Konto og innlogging](#konto-og-innlogging)). Trykk «Prøv med eksempel» under «Ny analyse» for å kjøre en analyse uten egne filer.
 
 - Porten er bare åpen på maskinen selv (`127.0.0.1`), ikke på lokalnettet.
 - Databasen ligger i Docker-volumet `cv-data`, så dataene er der fortsatt etter `docker compose down` og `up`.
@@ -41,6 +89,52 @@ Uten nøkkel kjører appen i demomodus. Vil du at Claude skal analysere din egen
 4. Start appen på nytt med `docker compose up --build`.
 
 Oppstartsloggen viser da `(modus: claude)` i stedet for `(modus: demo)`, og banneret om demomodus er borte. CV-en og annonsen sendes til Anthropic. `.env` er i `.gitignore` og skal aldri committes. Vil du tilbake til demomodus, tømmer du `ANTHROPIC_API_KEY` og starter på nytt.
+
+## Kjøre appen uten Docker
+
+Krever Node.js 22 (se `.nvmrc`). Også her starter appen i demomodus uten `.env`.
+
+```
+npm ci
+npm start
+```
+
+Åpne http://127.0.0.1:3000. Databasen lages i `data/app.db`, som aldri committes.
+
+Vil du bruke Claude, følger du [Med egen API-nøkkel](#med-egen-api-nøkkel-claude-modus) og starter med `npm start` i steg 4. Alle variablene er forklart i `.env.example`.
+
+## Variablene i .env
+
+Alle variablene står i `.env.example`, og alle kan stå tomme. Uten `.env` gjelder standardverdiene.
+
+| Variabel | Hva den gjør | Standard (tom) |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Nøkkelen fra Anthropic. Finnes den, kjører appen i Claude-modus. | Tom gir demomodus |
+| `ANTHROPIC_MODEL` | Modellen i Claude-modus. Reserve: `claude-sonnet-5-5`. | `claude-haiku-5-5` |
+| `ANTHROPIC_EFFORT` | Effort for Claude-kallet. | `low` |
+| `ENCRYPTION_KEY` | Nøkkelen for krypteringen i databasen, 32 byte i base64 (se [Kryptering og nøkkel](#kryptering-og-nøkkel)). | Appen lager `data/encryption.key` |
+| `PORT` | Porten appen lytter på. Bare for `npm start`. | `3000` |
+| `HOST` | Adressen appen lytter på. Bare for `npm start`. | `127.0.0.1` |
+| `DATA_DIR` | Mappa for `app.db` og nøkkelfila. Bare for `npm start`. | `./data` |
+
+I Docker settes `PORT`, `HOST` og `DATA_DIR` i `docker-compose.yml`, og verdiene i `.env` brukes ikke. Det gjør at en kopi av `.env.example` ikke kan stenge appen ute.
+
+## Feilsøking
+
+**Porten er opptatt.** Docker sier `port is already allocated` (en annen container) eller `ports are not available` (et annet program), og `npm start` stopper med `Appen kan ikke lytte på 127.0.0.1:3000 (EADDRINUSE). Er porten opptatt?`.
+
+- Stopp programmet som bruker port 3000. Se hva det er med `netstat -ano | findstr :3000` (Windows) eller `lsof -i :3000` (macOS og Linux).
+- Med `npm start` kan du velge en annen port: sett `PORT=3001` i `.env`.
+- I Docker endrer du tallet til venstre i `"127.0.0.1:3000:3000"` i `docker-compose.yml` og åpner den porten i stedet.
+
+**Node er for gammel.** Appen trenger Node.js 22.13 eller nyere i 22-serien (`.nvmrc`, `engines` i `package.json`). `npm ci` advarer med `EBADENGINE`, og med Node 20 stopper `npm start` med `No such built-in module: node:sqlite`. Sjekk med `node --version`, og installer Node 22 fra [nodejs.org](https://nodejs.org) eller med `nvm install 22` og `nvm use 22`. Docker trenger ikke Node på maskinen.
+
+**Docker Desktop er ikke startet.** `docker compose up --build` stopper med `failed to connect to the docker API` (på Windows med `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified`) eller, i eldre versjoner, `Cannot connect to the Docker daemon`. Start Docker Desktop, vent til det står at Docker kjører, og prøv igjen. `docker info` skal svare uten feil.
+
+**Feil `ENCRYPTION_KEY`.** Appen stopper med `Kan ikke starte: ENCRYPTION_KEY er ikke 32 byte i base64.` og exit-kode 1.
+
+- Lag en ny nøkkel med `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"` og lim den inn etter `ENCRYPTION_KEY=` uten mellomrom og anførselstegn. Eller la feltet stå tomt, så bruker appen nøkkelfila.
+- Har du byttet nøkkel, kan gamle analyser ikke leses, og API-et svarer `500 kan_ikke_lese_data` for dem. Sett tilbake den gamle nøkkelen, eller nullstill med `docker compose down -v` (Docker) eller ved å slette `data/` (`npm start`).
 
 ## Demomodus og testsettene
 
@@ -114,7 +208,7 @@ Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjenn
 
 ## Brukertest
 
-Hver av oss har testet appen med sin egen CV og en ekte annonse (Steg 24). Svarene står i [docs/brukertest.md](docs/brukertest.md), uten noe fra CV-ene eller annonsene.
+David og Mahad har hver testet appen med sin egen CV og en ekte annonse (Steg 24). Svarene står i [docs/brukertest.md](docs/brukertest.md), uten noe fra CV-ene eller annonsene.
 
 ## Sikkerhet
 
@@ -174,19 +268,6 @@ Stillingstittel, CV-tekst, annonse og resultat lagres kryptert med AES-256-GCM, 
 - Er nøkkelen ugyldig, stopper appen med én linje som sier hva som er feil, og exit-kode 1. Lag en ny nøkkel med `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
 - Byttes nøkkelen, kan gamle analyser ikke leses. Appen kjører videre, og API-et svarer `500 kan_ikke_lese_data` for dem.
 
-## Kjøre appen uten Docker
-
-Krever Node.js 22 (se `.nvmrc`). Også her starter appen i demomodus uten `.env`.
-
-```
-npm ci
-npm start
-```
-
-Åpne http://127.0.0.1:3000. Databasen lages i `data/app.db`, som aldri committes.
-
-Vil du bruke Claude, følger du [Med egen API-nøkkel](#med-egen-api-nøkkel-claude-modus) og starter med `npm start` i steg 4. Alle variablene er forklart i `.env.example`.
-
 ## Tester
 
 ```
@@ -203,3 +284,57 @@ Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server
 **Tilgjengelighet (story 7-1, NFR-21, NFR-22):** `test/e2e/tilgjengelighet.spec.js` kjører axe (`@axe-core/playwright`, WCAG 2.1 A og AA og `heading-order`) på alle seks sider og tilstandene deres i 1280 og 360 px: venting, feil i felt, feil innlogging, M6, M7, M8, eksempelsvar, «Fant ikke analysen», tom historikk og dialogene D1–D3. Testene sjekker også at hver side har én `h1`, at ingenting ruller vannrett på 360 px, at knapper, menylenker og avkrysningsbokser er minst 44 × 44 px, at feltene har synlige etiketter og koblede feilmeldinger, at statusmeldinger står i `role="status"`, og at menyen blir «☰ Meny» under 600 px (uten JavaScript vises lenkene). Sidene og tilstandene står i `test/e2e/hjelpere.js`. `npm run skjermbilder` bruker den samme lista og lagrer PNG i 1280, 375 og 360 px i `docs/skjermbilder/` (se [docs/skjermbilder/README.md](docs/skjermbilder/README.md)). En test som alltid kjører, sjekker at det finnes et bilde for hver tilstand og bredde, og en annen at axe-sjekken faktisk finner brudd.
 
 **Bare tastatur (story 7-2, FR-42):** `test/e2e/tastatur.spec.js` går gjennom kjerneflyten i 1280 px uten mus: logger inn testbrukeren, åpner filvelgeren med Mellomrom og velger CV-en fra testsett 1, skriver inn annonsen, trykker «Analyser», bruker filterknappene og «Hopp til brevutkast», huker av to brevforslag med Mellomrom og trykker «Kopier utkast» til knappen viser «Kopiert!». På «Logg inn», «Ny analyse», resultatet og historikken går testen med Tab gjennom hele siden og sjekker at «Hopp til hovedinnhold» er først, at rekkefølgen følger siden, at elementet er synlig og at fokusringen syns. D1 og D2 åpnes med Enter og Mellomrom: fokus går inn i dialogen, Escape lukker den, fokus går tilbake til knappen, og ingenting slettes. Den manuelle sjekken med skjermleser (Windows Skjermleser) og Lighthouse står i [docs/tilgjengelighet.md](docs/tilgjengelighet.md), og sammenligningen av skjermbildene med mockupen i [docs/skjermbilder/README.md](docs/skjermbilder/README.md). Begge er utfylt av Mahad H Jama (2026-12-11): ett funn med skjermleseren (statusmeldingen etter sletting) og ett avvik fra DESIGN.md (fet overskrift i feilboksen for M6–M8) er rettet, og Lighthouse ga 100 på alle sider.
+
+## Prosess og KI-bruk
+
+Vi har fulgt BMAD (v7) i denne rekkefølgen: brief → PRD → UX → arkitektur → epics og stories → sprintplan → kode. Ingen appkode ble skrevet før sprintplanen var godkjent. Reglene for hvordan Claude Code jobber i repoet, står i [CLAUDE.md](CLAUDE.md).
+
+**BMAD-dokumentene** (i `.docs/planning-artifacts/`):
+
+| Steg | Dokument |
+|---|---|
+| Brief | [brief.md](.docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/brief.md) og [faglærers tilbakemelding](.docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/tilbakemelding-product-brief.md) |
+| Tekniske valg | [decisions.md](.docs/planning-artifacts/decisions.md) (stakk, database, Docker, KI-modell) |
+| PRD | [prd-cv-assistent.md](.docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md) |
+| UX | [ux-system-cv-assistent.md](.docs/planning-artifacts/ux-system-cv-assistent/ux-system-cv-assistent.md), [DESIGN.md](.docs/planning-artifacts/ux-system-cv-assistent/DESIGN.md), [EXPERIENCE.md](.docs/planning-artifacts/ux-system-cv-assistent/EXPERIENCE.md) og en klikkbar [mockup](.docs/planning-artifacts/ux-system-cv-assistent/mockups/kjerneflyt.html) |
+| Arkitektur | [arch-spine-cv-assistent.md](.docs/planning-artifacts/arch-spine-cv-assistent/arch-spine-cv-assistent.md) |
+| Epics og stories | [tickets/](.docs/planning-artifacts/tickets/) (7 epics, 18 stories) og [fr-til-stories.md](.docs/planning-artifacts/fr-til-stories.md) |
+| Sprintplan | [sprintplan.md](.docs/planning-artifacts/sprintplan/sprintplan.md) og [godkjenning.md](.docs/planning-artifacts/godkjenning.md) |
+
+Status på epics og stories vises med `uv run _bmad/method/scripts/tickets.py status` (krever [uv](https://docs.astral.sh/uv/)).
+
+**Dokumentasjon av KI-bruken:**
+
+- [.logs/](.logs/): én mappe per medlem ([david-chen](.logs/david-chen/), [mahad-jama](.logs/mahad-jama/)) med en sesjonslogg per økt. Hver logg har prompten ordrett, planen, resultatet og åpne punkter, og åpne punkter samles i `issues.md` i samme mappe.
+- [docs/ki-bruk-og-kvalitetssikring.md](docs/ki-bruk-og-kvalitetssikring.md): én rad per steg med dato, hvem, hva vi ba om, hva KI leverte og vår vurdering.
+- [docs/ki-prompt.md](docs/ki-prompt.md): hver versjon av systemprompten (`prompts/gap-analyse.md`), med hva den gjør, hvorfor og hva den skal hindre.
+- [docs/brukertest.md](docs/brukertest.md): brukertesten med egen CV.
+- I tillegg: [docs/evaluering.md](docs/evaluering.md), [docs/sikkerhet.md](docs/sikkerhet.md) og [docs/tilgjengelighet.md](docs/tilgjengelighet.md).
+
+Commitene er små og har formen «<story-ID>: <hva>», «Dok: …», «Test: …», «Fiks: …», «Review: …», «Plan: …» eller «Prosess: …».
+
+## Filoversikt
+
+```
+server.js                   oppstart: konfig, nøkkel, database, testbruker, KI-klient
+lib/                        appen: ruter (routes/), database, kryptering, innlogging, sesjoner, validering
+lib/ai/                     Claude-klienten, mock-klienten for demomodus, prompt og svarskjema
+lib/analyze.js              all KI går gjennom analyze()
+prompts/gap-analyse.md      systemprompten, med versjon
+mock-svar/                  lagrede svar for demomodus (sett 1–5 og eksempelsvaret)
+public/                     sidene (HTML), css/ og js/
+testdata/                   fem fiktive testsett med CV, annonse og fasit
+test/unit/, test/api/       node:test (npm test)
+test/e2e/                   Playwright og axe (npm run test:e2e)
+test/fixtures/              skadet PDF, filer for prompt injection og annet testmateriale
+scripts/evaluer.js          evaluering mot fasiten (npm run evaluer)
+docs/                       KI-logg, prompt, evaluering, sikkerhet, brukertest, tilgjengelighet, skjermbilder
+.docs/planning-artifacts/   BMAD-dokumentene: brief, PRD, UX, arkitektur, stories, sprintplan
+.logs/                      sesjonslogger per medlem
+_bmad/, .claude/            BMAD-oppsettet og skills for Claude Code
+Dockerfile, docker-compose.yml   Docker-kjøringen
+.github/workflows/test.yml  GitHub Actions: npm test, Playwright og docker build
+.env.example                alle variablene, uten verdier
+```
+
+`node_modules/`, `data/`, `.env`, `test-results/` og `playwright-report/` er i `.gitignore` og ligger aldri i git.
