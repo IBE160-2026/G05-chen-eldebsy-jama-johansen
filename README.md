@@ -59,6 +59,12 @@ v1 er kjerneflyten fra faglærers tilbakemelding på briefen. Kravene står i [b
 - NFR-10 (prompt injection) er ikke oppfylt: teksten i injeksjonsfilene endrer statuser. Se [Evaluering mot fasiten](#evaluering-mot-fasiten).
 - S1 er bare delvis rettet: en komprimert PDF kan holde serveren opptatt i flere sekunder. Se [Sikkerhet](#sikkerhet).
 
+Fra brukertesten med egen CV ([docs/brukertest.md](docs/brukertest.md#mahad-h-jama)):
+
+- Et brevforslag kan vise til feil krav. Ett forslag sto som «Bygger på krav 4 og 5», men handlet om krav 4 og 6. Appen sjekker at kravene finnes og fjerner forslag som bygger på et krav som mangler, men ikke at teksten handler om de kravene.
+- Statusen kan variere mellom to analyser av samme CV og annonse. Et krav var «delvis» første gang og «dekket» andre gang, og appen forklarer ikke hvorfor. Evalueringen viser også at statusene varierer mellom kjøringene.
+- Et krav om et antall års erfaring ble ikke regnet som dekket, selv om jobbperiodene i CV-en til sammen viser det. Det står ikke i én setning, og KI-en regner ikke sammen periodene. Prompten krever et ordrett sitat fra ett sted i CV-en, og det kan være noe av årsaken, men det er ikke undersøkt.
+
 ## Kjøre appen med Docker (for sensor)
 
 Krever Docker. Du trenger ingen konto og ingen API-nøkkel.
