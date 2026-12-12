@@ -26,6 +26,20 @@ docker compose up --build
 - `docker compose down -v` sletter volumet og nullstiller appen.
 - `docker compose ps` viser `healthy` når appen svarer. Helsesjekken spør `/api/meta` hvert 30. sekund.
 
+### Med egen API-nøkkel (Claude-modus)
+
+Uten nøkkel kjører appen i demomodus. Vil du at Claude skal analysere din egen CV og annonse, gjør du dette:
+
+1. Lag en nøkkel på [console.anthropic.com](https://console.anthropic.com) under «API Keys». Kontoen må ha kreditt, og kallene koster penger (rundt 0,014 kr per analyse med standardmodellen). Sett gjerne en beløpsgrense.
+2. Kopier `.env.example` til `.env` i rotmappa til prosjektet:
+   ```
+   cp .env.example .env
+   ```
+3. Åpne `.env` og lim inn nøkkelen etter `ANTHROPIC_API_KEY=`, uten mellomrom og anførselstegn. Resten kan stå tomt.
+4. Start appen på nytt med `docker compose up --build`.
+
+Oppstartsloggen viser da `(modus: claude)` i stedet for `(modus: demo)`, og banneret om demomodus er borte. CV-en og annonsen sendes til Anthropic. `.env` er i `.gitignore` og skal aldri committes. Vil du tilbake til demomodus, tømmer du `ANTHROPIC_API_KEY` og starter på nytt.
+
 ## Demomodus og testsettene
 
 I demomodus kaller appen aldri Claude. Den gir et lagret svar fra `mock-svar/`:
@@ -148,7 +162,7 @@ npm start
 
 Åpne http://127.0.0.1:3000. Databasen lages i `data/app.db`, som aldri committes.
 
-Vil du bruke Claude, kopierer du `.env.example` til `.env` og fyller inn `ANTHROPIC_API_KEY`. Alle variablene er forklart i `.env.example`. `.env` brukes også av Docker.
+Vil du bruke Claude, følger du [Med egen API-nøkkel](#med-egen-api-nøkkel-claude-modus) og starter med `npm start` i steg 4. Alle variablene er forklart i `.env.example`.
 
 ## Tester
 
