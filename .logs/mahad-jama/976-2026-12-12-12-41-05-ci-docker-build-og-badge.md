@@ -37,3 +37,20 @@ Prompten ordrett:
 
 ### Åpne punkter
 Ingen.
+
+## 2026-12-12 kl. 12:47 — Mahad Jama
+
+### Oppgave
+Prompten ordrett:
+
+> Ja, løs konflikten slik du foreslo: behold steg 25-raden med min vurdering, og legg Davids steg 22-rad under, uendret. Kjør testene, fullfør mergen og push.
+
+### Plan
+- `git pull` ga konflikt i `docs/ki-bruk-og-kvalitetssikring.md` etter Davids push av steg 22. Stoppet og spurte før den ble løst.
+
+### Resultat
+- Steg 25-raden har Mahads vurdering, og Davids steg 22-rad står under, uendret. Merge-commit `2f06a7f`.
+- `npm test`: 439 bestått, 0 feilet, 1 hoppet over.
+
+### Åpne punkter
+Ingen.
