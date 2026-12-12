@@ -54,3 +54,5 @@
 - [x] 2026-12-11 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — NFR-10 ikke bestått i 2 av 3: avgjør prompt v2 og ny måling, eller dokumenter. 4-3 står som in-progress (løst 2026-12-12, v2 beholdt)
 - [ ] 2026-12-12 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — Mahad går gjennom 4-3 (evalueringen og prompt v2)
 - [ ] 2026-12-12 [evaluering-claude](978-2026-12-12-00-00-10-evaluering-claude.md) — NFR-10: injeksjonsteksten dytter «Erfaring fra lager eller butikk» fra delvis til dekket i 2 av 3 kjøringer (dokumentert, ikke rettet)
+- [ ] 2026-12-12 [brukertest-david](976-2026-12-12-13-12-27-brukertest-david.md) — Resten av gruppa legger svarene sine fra brukertesten inn i docs/brukertest.md
+- [ ] 2026-12-12 [brukertest-david](976-2026-12-12-13-12-27-brukertest-david.md) — Ønske etter v1: flere brevforslag og et lengre utkast (full søknad er utenfor v1)
