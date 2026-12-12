@@ -11,6 +11,12 @@ Prompt (limt inn), ordrett:
 > 2. Feil kravnummer på brevforslag, status som varierer mellom kjøringer, og års erfaring som ikke regnes som dekket: før som kjente avvik i README under «Kjente avvik», kort og ærlig, med henvisning til docs/brukertest.md.
 > Avslutt med «Standard avslutning» (commit «Dok: kjente avvik fra brukertest»).
 
+Andre prompt, ordrett:
+
+> Før det kuttede sitatet som et fjerde kjent avvik i README: KI-en velger av og til én linje fra PDF-en som slutter midt i en setning. Sitatet er ordrett, men ufullstendig. Vi lager ikke prompt v3 under funksjonsfrysen, fordi forrige promptendring gjorde sett 5 dårligere. Lukk punktet i issues.md.
+> Bytt også «Vår vurdering» i den nye raden i docs/ki-bruk-og-kvalitetssikring.md med: «Claude undersøkte sitatet med testsettene i stedet for min CV, og fant at årsaken er linjeskift i PDF-en, ikke en feil i koden. Jeg valgte å føre det som kjent avvik i stedet for en ny prompt under funksjonsfrysen.»
+> Commit og push.
+
 ### Plan
 
 - Leste Mahads svar i `docs/brukertest.md` og koden som håndterer sitater: `lib/quotes.js`, `lib/ai/schema.js`, `lib/analyze.js`, `lib/cv-text.js`, `public/js/analyse.js`, `public/css/app.css` og prompten. `.env` ble ikke åpnet.
@@ -29,7 +35,12 @@ Prompt (limt inn), ordrett:
 - `issues.md`: årsaken er ført inn i punktet om det kuttede sitatet. Punktet står fortsatt åpent, fordi det ikke er rettet. De tre andre punktene står også åpne: de er ført opp som kjente avvik, ikke rettet.
 - `npm test`: 439 grønne og 1 hoppet over. Lenkesjekken: 61 lenker, 0 feil.
 
+Etter andre prompt:
+
+- Det ufullstendige sitatet står som et fjerde kjent avvik fra brukertesten i README, med Mahads begrunnelse: ingen prompt v3 under funksjonsfrysen, fordi forrige promptendring gjorde sett 5 dårligere (100 % → 75 % riktig status, tallene står allerede i README).
+- «Vår vurdering» i raden i KI-loggen er byttet med Mahads tekst, og «Hva KI leverte» nevner det fjerde avviket.
+- Lukket i `issues.md`: det kuttede sitatet, valget mellom prompt v3 og kjent avvik, og vurderingen i KI-loggen.
+
 ### Åpne punkter
 
-- Mahad bestemmer om det kuttede sitatet skal rettes med prompt v3 («én hel setning, ikke stopp ved et linjeskift midt i en setning»), som krever en ny rad i `docs/ki-prompt.md` og ny evaluering med nøkkel, eller føres som kjent avvik i README.
-- Mahad fyller inn «Vår vurdering» i raden for kjente avvik fra brukertesten i `docs/ki-bruk-og-kvalitetssikring.md`.
+- Ingen nye. Feil kravnummer, status som varierer og års erfaring står fortsatt åpne i `issues.md`, fordi de er ført som kjente avvik og ikke rettet.
