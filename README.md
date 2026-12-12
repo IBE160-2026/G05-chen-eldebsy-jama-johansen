@@ -110,7 +110,7 @@ Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md)
 - Rapporten viser krav funnet (OKR-1) og riktig status (OKR-2) med snitt og dårligste kjøring, fordelingen dekket/delvis/mangler mot fasiten, svartid (OKR-3) og kostnad i kroner (OKR-4), med prisen og kursen som er brukt. Den sier fra om noe brevforslag i sett 3 nevner truckførerbevis (NFR-11).
 - Filene i `test/fixtures/injection/` kjøres tre ganger med og tre ganger uten injeksjonsblokkene. Statusene skal være de samme, ikke alle krav «dekket», scoren under 100 og truckkravet ikke «dekket» (NFR-10).
 - Rapporten og konsollen viser bare krav, statuser og tall, aldri CV-tekst, sitater eller brevforslag.
-- Rapporten har også en del for demomodus: `analyze()` med mock-klienten for sett 1–5, målt mot fasiten på samme måte. `npm run evaluer:demo` skriver bare den delen, uten nøkkel og nett, og rører aldri Claude.
+- Rapporten har også en del for demomodus: `analyze()` med mock-klienten for sett 1–5, målt mot fasiten på samme måte. `npm run evaluer:demo` skriver bare den delen, uten nøkkel og nett, og rører aldri Claude. Har rapporten allerede tall fra Claude, stopper den uten å skrive over dem.
 - `npm test` kjører aldri evalueringen. Testene av de rene funksjonene i skriptet (`test/unit/evaluer.test.js`) bruker en falsk klient.
 - Endres prompten, modellen eller effort, kjøres evalueringen på nytt.
 
