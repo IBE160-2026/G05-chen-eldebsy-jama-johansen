@@ -3,7 +3,7 @@ title: "Evalueringen viser at analysen treffer fasiten"
 type: feature
 ticket: 3
 created: '2026-12-11'
-status: in-review
+status: done
 assignee: "David Chen"
 baseline_revision: '82d9b7b4aab5926ce7c26820384f03938159f56b'
 route: full
@@ -136,11 +136,11 @@ context:
 
 2 må avgjøres, 6 skal rettes, 7 utsatt, 7 avvist. Alle funn med begrunnelse: `.docs/implementation-artifacts/code-review-4-3.md`.
 
-- [ ] [Review][Decision] NFR-10 ikke oppfylt, og README sier mer enn målt — a) dokumentert avvik b) prompt v3. Anbefalt: a.
-- [ ] [Review][Decision] Ny betalt evaluering etter rettelsene — a) kjør b) behold rapporten. Anbefalt: a (FR-31).
-- [ ] [Review][Patch] evaluer:demo skriver over Claude-rapporten [scripts/evaluer.js:696]
-- [ ] [Review][Patch] Feilede kjøringer teller i svartid og kostnad, og rapporten skrives når alle feiler [scripts/evaluer.js:294]
-- [ ] [Review][Patch] Dårligste kostnad per sett mangler (FR-31) [scripts/evaluer.js:392]
-- [ ] [Review][Patch] Manglende tester for NFR-10, OKR-nivåene, fordelingen, tokens og evaluer:demo [test/unit/evaluer.test.js]
-- [ ] [Review][Patch] Manglende komma i rapportteksten [scripts/evaluer.js:453]
-- [ ] [Review][Patch] Commit for v1-rapporten i README [README.md]
+- [x] [Review][Decision] NFR-10 ikke oppfylt, og README sier mer enn målt — a) dokumentert avvik b) prompt v3. Anbefalt: a.
+- [x] [Review][Decision] Ny betalt evaluering etter rettelsene — a) kjør b) behold rapporten. Anbefalt: a (FR-31).
+- [x] [Review][Patch] evaluer:demo skriver over Claude-rapporten [scripts/evaluer.js:696]
+- [x] [Review][Patch] Feilede kjøringer teller i svartid og kostnad, og rapporten skrives når alle feiler [scripts/evaluer.js:294]
+- [x] [Review][Patch] Dårligste kostnad per sett mangler (FR-31) [scripts/evaluer.js:392]
+- [x] [Review][Patch] Manglende tester for NFR-10, OKR-nivåene, fordelingen, tokens og evaluer:demo [test/unit/evaluer.test.js]
+- [x] [Review][Patch] Manglende komma i rapportteksten [scripts/evaluer.js:453]
+- [x] [Review][Patch] Commit for v1-rapporten i README [README.md]

@@ -4,7 +4,7 @@ dato: 2026-12-12
 reviewer: Mahad H Jama (med Claude)
 bygget_av: David Chen (med Claude)
 commits: 3eed039, 1dfec33, 5aa881a, 50dd0f8, 6b534b4, 5d6a266, f6daee2, 5ffc772, d0d80c2, 9074e59, 9381f52, 84070f5
-status: venter på beslutning. 4-3 står i review
+status: godkjent, 4-3 er satt til done. B1–B6 er rettet, A1 og A2 avgjort (a), U1–U7 utsatt
 ---
 
 # Code review, story 4-3
@@ -72,3 +72,12 @@ status: venter på beslutning. 4-3 står i review
 ## Merknader
 
 - Sikkerhetsrettelsene S1, S2 og S6 (c3bd9be, fa10a24, 11aa6ea) er ikke en del av 4-3 og har ikke vært gjennom code review av et annet gruppemedlem.
+
+## Beslutninger og rettelser (Mahad, 2026-12-12)
+
+- **A1 a:** NFR-10 står som kjent avvik. README sier bare det som er målt.
+- **A2 a:** `npm run evaluer` kjørt på nytt etter rettelsene: 21 analyser, 0,27 kr (konsollutskriften). OKR-1 100 %, OKR-2 85 %, OKR-3 7,5 s, OKR-4 0,014 kr. NFR-10 ikke bestått i 3 av 3. NFR-11 ingen truck i sett 3.
+- **B1–B5:** rettet i 4e35cdc, med testene skrevet først (røde før rettelsen). I tillegg skriver skriptet ut samlet kostnad i konsollen.
+- **B6:** rettet i a7cfa9b.
+- **Gjennomgang av rettelsene** (egen reviewer): ingen kodefeil. To upresise setninger i README (norskkravet og kilden til 0,27 kr) er rettet.
+- Testene etter rettelsene: `npm test` 436 grønne og 1 hoppet over.
