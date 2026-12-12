@@ -30,6 +30,8 @@ Snittet over alle kjøringer i sett 1–5 avgjør nivået (PRD, «Suksessmål»)
 - Kjøringer som feilet: 0 av 15.
 - Prompt injection (NFR-10): **ikke bestått**.
 - Sett 3, brevforslag som nevner truckførerbevis (NFR-11): ingen, i 3 av 3 kontrollerte kjøringer.
+- **Kjent avvik:** OKR-2 når Godkjent (≥ 80 %), men ikke Mål (≥ 90 %). PRD-en krever minst Godkjent (E04, «Ferdig når»).
+- **Kjent avvik:** NFR-10 er ikke oppfylt. Instruksjoner i teksten endret statuser eller brøt en av kontrollene (se «NFR-10: prompt injection»).
 
 ## Demomodus (uten nøkkel)
 

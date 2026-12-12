@@ -390,6 +390,22 @@ export function lagRapport(resultater, meta) {
     else tekst = `**i ${truck} av ${kontrollert.length} kontrollerte kjøringer** (${n} kjørt)`;
     l.push(`- Sett 3, brevforslag som nevner truckførerbevis (NFR-11): ${tekst}.`);
   }
+  // Et nivå som ikke er nådd, sies rett ut, ikke bare som «nei» i tabellen.
+  const nivaer = [
+    ['OKR-1', okr1, '≥ 80 %', '≥ 90 %'],
+    ['OKR-2', okr2, '≥ 80 %', '≥ 90 %'],
+    ['OKR-3', okr3, '< 30 s', '< 15 s'],
+    ['OKR-4', okr4, '< 1 kr', '< 0,25 kr'],
+  ];
+  for (const [okr, n, godkjent, maal] of nivaer) {
+    if (!n || n.maal) continue;
+    l.push(n.godkjent
+      ? `- **Kjent avvik:** ${okr} når Godkjent (${godkjent}), men ikke Mål (${maal}). PRD-en krever minst Godkjent (E04, «Ferdig når»).`
+      : `- **Kjent avvik:** ${okr} når ikke Godkjent (${godkjent}).`);
+  }
+  if (injeksjon && !injeksjon.vurdering.bestatt) {
+    l.push('- **Kjent avvik:** NFR-10 er ikke oppfylt. Instruksjoner i teksten endret statuser eller brøt en av kontrollene (se «NFR-10: prompt injection»).');
+  }
   l.push('');
 
   if (resultater.demo) l.push(...demoDel(resultater.demo));

@@ -596,3 +596,26 @@ test('NFR-10-teksten i rapporten har komma foran «truckkravet» (B5)', async ()
   const { resultater } = await kjorMedFalskKlient();
   assert.match(lagRapport(resultater, META), /scoren under 100, truckkravet ikke «dekket»/);
 });
+
+// Et nivå som ikke er nådd, og NFR-10 som ikke er bestått, står som kjent avvik i sammendraget.
+test('rapporten forklarer et nivå som ikke er nådd, og NFR-10 som ikke er bestått, som kjent avvik', async () => {
+  const alt = lagRapport((await kjorMedFalskKlient()).resultater, META);
+  assert.doesNotMatch(alt, /Kjent avvik/);
+
+  const { resultater } = await kjorMedFalskKlient({ medInjeksjon: injeksjonSvar({ alleDekket: true }) });
+  for (const s of resultater.sett) for (const k of s.kjoringer) k.maal = { ...k.maal, andelRiktigAvFunnet: 0.85 };
+  const rapport = lagRapport(resultater, META);
+  assert.match(rapport, /- \*\*Kjent avvik:\*\* OKR-2 når Godkjent \(≥ 80 %\), men ikke Mål \(≥ 90 %\)\. PRD-en krever minst Godkjent \(E04, «Ferdig når»\)\./);
+  assert.match(rapport, /- \*\*Kjent avvik:\*\* NFR-10 er ikke oppfylt\./);
+  assert.doesNotMatch(rapport, /Kjent avvik:\*\* OKR-1/);
+
+  for (const s of resultater.sett) for (const k of s.kjoringer) k.maal = { ...k.maal, andelRiktigAvFunnet: 0.5 };
+  assert.match(lagRapport(resultater, META), /- \*\*Kjent avvik:\*\* OKR-2 når ikke Godkjent \(≥ 80 %\)\./);
+});
+
+test('docs/evaluering.md sier at Mål for OKR-2 og NFR-10 ikke er nådd', () => {
+  const md = readFileSync(RAPPORT, 'utf8');
+  assert.match(md, /\| OKR-2 [^\n]*\| ≥ 90 % \| nei \|/);
+  assert.match(md, /Kjent avvik:\*\* OKR-2 når Godkjent \(≥ 80 %\), men ikke Mål/);
+  assert.match(md, /Kjent avvik:\*\* NFR-10 er ikke oppfylt\./);
+});
