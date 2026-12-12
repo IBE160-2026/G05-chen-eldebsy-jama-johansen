@@ -84,4 +84,5 @@
 - [ ] 2026-12-12 [review-steg-22](975-2026-12-12-13-08-58-review-steg-22.md) — Utsatt: CI prøver en feilet e2e-test én gang til (`retries: 1`), så ustabile tester kan gå grønt
 - [x] 2026-12-12 [review-steg-22](975-2026-12-12-13-08-58-review-steg-22.md) — Mahad fyller ut «Vår vurdering» for reviewen av steg 22 i docs/ki-bruk-og-kvalitetssikring.md (løst 2026-12-12)
 - [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Feil fra brukertest: et krav om antall års erfaring ble ikke regnet som dekket, selv om jobbperiodene i CV-en samlet viser det (det står ikke i en egen setning). Se docs/brukertest.md
-- [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Mahad fyller ut «Vår vurdering» for brukertesten i docs/ki-bruk-og-kvalitetssikring.md
+- [x] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Mahad fyller ut «Vår vurdering» for brukertesten i docs/ki-bruk-og-kvalitetssikring.md (løst 2026-12-12)
+- [ ] 2026-12-12 [brukertest-mahad](974-2026-12-12-13-26-54-brukertest-mahad.md) — Mahad sletter kontoen sin i appen (CV-en ligger i volumet cv-data), og appen stoppes etterpå
