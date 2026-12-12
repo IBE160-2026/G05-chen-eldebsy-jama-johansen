@@ -75,7 +75,8 @@
 - [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U5: NFR-10-referansen bygger på kravlista i første kjøring uten injeksjon og godtar at bare én lyktes
 - [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U6: ingen rå resultatfiler (krav, statuser og tall), så rapporten kan bare kontrolleres mot seg selv
 - [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — U7: krav med bare småord eller ett tegn (C#, C++) pares aldri i evalueringen
-- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF1 (må avgjøres): S1 begrenser antall PDF-sider, ikke arbeidet per side. 0,07 MB komprimert PDF blokkerte serveren i 4,8 s
-- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF2 (skal rettes, venter på ja): etter S2 gir http://0.0.0.0:3000, som serverloggen skriver ut, 403 ved innlogging
-- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF3 (skal rettes, venter på ja): grensen på 50 sider og kravet om lokalt vertsnavn står ikke i PRD-en og arkitekturen
+- [x] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF1 (må avgjøres): S1 begrenser antall PDF-sider, ikke arbeidet per side. 0,07 MB komprimert PDF blokkerte serveren i 4,8 s (løst 2026-12-12: dokumentert som begrensning, S1 delvis rettet)
+- [x] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF2 (skal rettes, venter på ja): etter S2 gir http://0.0.0.0:3000, som serverloggen skriver ut, 403 ved innlogging (løst 2026-12-12)
+- [x] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF3 (skal rettes, venter på ja): grensen på 50 sider og kravet om lokalt vertsnavn står ikke i PRD-en og arkitekturen (løst 2026-12-12)
 - [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — SF4 (utsatt): chmod i openDb kan stoppe oppstarten på filsystemer uten chmod (ikke prøvd)
+- [ ] 2026-12-12 [code-review-4-3](977-2026-12-12-12-00-00-code-review-4-3.md) — OKR-2 når ikke Mål (85 % mot ≥ 90 %). Kjent avvik, står i README og docs/evaluering.md
