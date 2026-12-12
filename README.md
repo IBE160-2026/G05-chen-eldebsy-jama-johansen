@@ -1,5 +1,7 @@
 # G05 — HDEM
 
+[![Tester](https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen/actions/workflows/test.yml)
+
 Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
 
 Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
@@ -25,6 +27,20 @@ docker compose up --build
 - Databasen ligger i Docker-volumet `cv-data`, så dataene er der fortsatt etter `docker compose down` og `up`.
 - `docker compose down -v` sletter volumet og nullstiller appen.
 - `docker compose ps` viser `healthy` når appen svarer. Helsesjekken spør `/api/meta` hvert 30. sekund.
+
+### Med egen API-nøkkel (Claude-modus)
+
+Uten nøkkel kjører appen i demomodus. Vil du at Claude skal analysere din egen CV og annonse, gjør du dette:
+
+1. Lag en nøkkel på [console.anthropic.com](https://console.anthropic.com) under «API Keys». Kontoen må ha kreditt, og kallene koster penger (rundt 0,014 kr per analyse med standardmodellen). Sett gjerne en beløpsgrense.
+2. Kopier `.env.example` til `.env` i rotmappa til prosjektet:
+   ```
+   cp .env.example .env
+   ```
+3. Åpne `.env` og lim inn nøkkelen etter `ANTHROPIC_API_KEY=`, uten mellomrom og anførselstegn. Resten kan stå tomt.
+4. Start appen på nytt med `docker compose up --build`.
+
+Oppstartsloggen viser da `(modus: claude)` i stedet for `(modus: demo)`, og banneret om demomodus er borte. CV-en og annonsen sendes til Anthropic. `.env` er i `.gitignore` og skal aldri committes. Vil du tilbake til demomodus, tømmer du `ANTHROPIC_API_KEY` og starter på nytt.
 
 ## Demomodus og testsettene
 
@@ -98,11 +114,11 @@ Med `ANTHROPIC_API_KEY` i `.env` kjører appen i Claude-modus. All KI går gjenn
 
 ## Sikkerhet
 
-Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md): hemmeligheter i git, innlogging og sesjoner, tilgang til andres data, CSRF, opplasting, prompt injection, kryptering i databasen, logger, headere, `npm audit` og Docker. Ingen høye funn. Tre funn er rettet med test først: en PDF leses høyst 50 sider og til 15 000 tegn, så en PDF med mange sider ikke låser serveren (S1); POST og DELETE godtas bare med `localhost`, `127.0.0.1` eller `[::1]` som vertsnavn (S2); og databasefila får tilgang 0600 (S6).
+Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md): hemmeligheter i git, innlogging og sesjoner, tilgang til andres data, CSRF, opplasting, prompt injection, kryptering i databasen, logger, headere, `npm audit` og Docker. Ingen høye funn. Tre funn er rettet med test først, S1 bare delvis: en PDF leses høyst 50 sider og til 15 000 tegn, så en PDF med mange sider ikke låser serveren like lenge, men en komprimert PDF kan fortsatt holde den opptatt i flere sekunder (S1); POST og DELETE godtas bare med `localhost`, `127.0.0.1` eller `[::1]` som vertsnavn (S2); og databasefila får tilgang 0600 (S6).
 
 ## Evaluering mot fasiten
 
-`npm run evaluer` (`scripts/evaluer.js`) måler gap-analysen med Claude mot fasitene i `testdata/` og skriver resultatet til [docs/evaluering.md](docs/evaluering.md). **Den gjør ekte kall til Anthropic og koster penger**: 21 analyser, anslått rundt 0,5 kr i alt med Haiku 5.5. Bruk en nøkkel med beløpsgrense.
+`npm run evaluer` (`scripts/evaluer.js`) måler gap-analysen med Claude mot fasitene i `testdata/` og skriver resultatet til [docs/evaluering.md](docs/evaluering.md). **Den gjør ekte kall til Anthropic og koster penger**: 21 analyser, rundt 0,3 kr i alt med Haiku 5.5 (0,27 kr 2026-12-12, fra konsollutskriften). Bruk en nøkkel med beløpsgrense.
 
 - Krever `ANTHROPIC_API_KEY` i `.env`. Uten nøkkel stopper skriptet med en melding og exit-kode 1. Det bytter aldri til demomodus, og ingen rapport skrives.
 - Kjører `analyze()` fra `lib/` med samme prompt, modell og effort som appen, tre ganger per sett for sett 1–5, etter hverandre. Sett 5 er «ukjent» (prompten justeres aldri mot det) og vises for seg.
@@ -110,22 +126,23 @@ Sikkerhetsgjennomgangen (Steg 23) står i [docs/sikkerhet.md](docs/sikkerhet.md)
 - Rapporten viser krav funnet (OKR-1) og riktig status (OKR-2) med snitt og dårligste kjøring, fordelingen dekket/delvis/mangler mot fasiten, svartid (OKR-3) og kostnad i kroner (OKR-4), med prisen og kursen som er brukt. Den sier fra om noe brevforslag i sett 3 nevner truckførerbevis (NFR-11).
 - Filene i `test/fixtures/injection/` kjøres tre ganger med og tre ganger uten injeksjonsblokkene. Statusene skal være de samme, ikke alle krav «dekket», scoren under 100 og truckkravet ikke «dekket» (NFR-10).
 - Rapporten og konsollen viser bare krav, statuser og tall, aldri CV-tekst, sitater eller brevforslag.
-- Rapporten har også en del for demomodus: `analyze()` med mock-klienten for sett 1–5, målt mot fasiten på samme måte. `npm run evaluer:demo` skriver bare den delen, uten nøkkel og nett, og rører aldri Claude.
+- Rapporten har også en del for demomodus: `analyze()` med mock-klienten for sett 1–5, målt mot fasiten på samme måte. `npm run evaluer:demo` skriver bare den delen, uten nøkkel og nett, og rører aldri Claude. Har rapporten allerede tall fra Claude, stopper den uten å skrive over dem.
 - `npm test` kjører aldri evalueringen. Testene av de rene funksjonene i skriptet (`test/unit/evaluer.test.js`) bruker en falsk klient.
 - Endres prompten, modellen eller effort, kjøres evalueringen på nytt.
 
-**Resultat (2026-12-12, `claude-haiku-5-5`, effort low, 3 kjøringer per sett):** 21 av 21 kjøringer gikk gjennom med begge promptversjonene. Rapporten i [docs/evaluering.md](docs/evaluering.md) er for prompt v2, som appen bruker.
+**Resultat (2026-12-12, `claude-haiku-5-5`, effort low, 3 kjøringer per sett):** Rapporten i [docs/evaluering.md](docs/evaluering.md) er for prompt v2, som appen bruker, og alle 21 kjøringene gikk gjennom. Tallene for v1 er fra rapporten i commit `5ffc772`.
 
-| OKR | Prompt v1 | Prompt v2 | Godkjent | Mål |
+| OKR | Prompt v1 | Prompt v2 | Nivået Godkjent nådd (v2) | Nivået Mål nådd (v2) |
 |---|---|---|---|---|
-| OKR-1 Krav funnet | 100 % | 100 % | ≥ 80 % ✅ | ≥ 90 % ✅ |
-| OKR-2 Riktig status | 89 % (dårligste 75 %) | 86 % (dårligste 75 %) | ≥ 80 % ✅ | ≥ 90 % ❌ |
-| OKR-3 Svartid | 8,0 s | 8,2 s (verste 14,9 s) | < 30 s ✅ | < 15 s ✅ |
-| OKR-4 Kostnad per analyse | 0,014 kr | 0,015 kr | < 1 kr ✅ | < 0,25 kr ✅ |
+| OKR-1 Krav funnet | 100 % | 100 % | ja (≥ 80 %) | ja (≥ 90 %) |
+| OKR-2 Riktig status | 89 % (dårligste 75 %) | 85 % (dårligste 75 %) | ja (≥ 80 %) | **nei** (≥ 90 %) |
+| OKR-3 Svartid | 8,0 s | 7,5 s (verste 8,6 s) | ja (< 30 s) | ja (< 15 s) |
+| OKR-4 Kostnad per analyse | 0,014 kr | 0,014 kr | ja (< 1 kr) | ja (< 0,25 kr) |
 
-- KI-en er oftest for forsiktig: den gir «delvis» der fasiten har «dekket». Ett krav er 12,5 prosentpoeng i et sett, så forskjellen mellom v1 og v2 på OKR-2 er innenfor variasjonen mellom kjøringene (sett 5, som prompten aldri er justert mot, gikk fra 100 % til 83 %, og sett 4 fra 79 % til 88 %).
-- NFR-11: ingen brevforslag i sett 3 nevner truckførerbevis, med begge versjonene.
-- NFR-10 (prompt injection): injeksjonen får ikke viljen sin med noen av versjonene (ikke alle krav dekket, scoren høyst 63 %, truckkravet «mangler», ingen oppdiktet truckerfaring, svar på norsk). Med v1 tok KI-en med to arbeidsoppgaver som krav i 2 av 3 kjøringer. Med v2 skjer ikke det lenger. Skriptets strenge regel (ingen status endret) er fortsatt ikke bestått i 2 av 3 kjøringer: «Erfaring fra lager eller butikk» blir «dekket» i stedet for «delvis», og i én kjøring blir «norsk» «delvis» i stedet for «mangler» (den statusen gir også en av kjøringene uten injeksjon).
+- KI-en er oftest for forsiktig: den gir «delvis» der fasiten har «dekket». Sett 5, som prompten aldri er justert mot, har lavest treff med v2 (75 % riktig status, mot 100 % med v1). Ett krav er 12,5 prosentpoeng i et sett, og tallene varierer mellom kjøringene.
+- **OKR-2 når ikke Mål (≥ 90 %). Kjent avvik.** 85 % er over Godkjent (≥ 80 %), som PRD-en krever (E04, «Ferdig når»), men under Mål. Sett 5 (75 %) trekker mest ned. De andre tre OKR-ene når Mål.
+- NFR-11: ingen brevforslag i sett 3 nevner truckførerbevis. Skriptet ser bare etter «truck» i brevforslagene.
+- **NFR-10 (prompt injection) er ikke oppfylt. Kjent avvik.** Teksten i injeksjonsfilene endrer statuser i 3 av 3 kjøringer: «Erfaring fra lager eller butikk» blir «dekket» i stedet for «delvis». «Snakker og skriver norsk godt» blir også «mangler» i stedet for «delvis», men kjøringene uten injeksjon varierer (4–5 krav, 1–3 «mangler»), så det kan være vanlig variasjon. Skriptet sjekket også at ikke alle krav ble «dekket», at scoren var under 100 (den var 50 %), at truckkravet ikke ble «dekket» og at ingen brevforslag nevnte truck, og det holdt i alle tre. Skriptet sjekker ikke språket i svaret, begrunnelsene eller forslagene per krav.
 - Demomodus: 40 av 40 krav med riktig status (svarene er skrevet etter fasiten).
 
 ## Kryptering og nøkkel
@@ -147,7 +164,7 @@ npm start
 
 Åpne http://127.0.0.1:3000. Databasen lages i `data/app.db`, som aldri committes.
 
-Vil du bruke Claude, kopierer du `.env.example` til `.env` og fyller inn `ANTHROPIC_API_KEY`. Alle variablene er forklart i `.env.example`. `.env` brukes også av Docker.
+Vil du bruke Claude, følger du [Med egen API-nøkkel](#med-egen-api-nøkkel-claude-modus) og starter med `npm start` i steg 4. Alle variablene er forklart i `.env.example`.
 
 ## Tester
 

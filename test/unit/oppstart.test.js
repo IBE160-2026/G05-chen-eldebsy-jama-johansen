@@ -134,3 +134,10 @@ test('NFR-6, AD-7: oppstarten rydder sesjoner som har vært uten aktivitet i mer
   }
   assert.equal(antall, 0);
 });
+
+// SF2 (sikkerhetsgjennomgang av S2): POST og DELETE godtas bare med et lokalt vertsnavn, så adressen i loggen må virke.
+test('SF2: med HOST=0.0.0.0 (Docker) skriver oppstarten http://localhost, ikke 0.0.0.0', async (t) => {
+  const { utdata } = await kjorServer(t, () => ({ HOST: '0.0.0.0' }), { stoppNar: /kjører på/ });
+  assert.match(utdata, /CV-assistenten kjører på http:\/\/localhost:\d+ \(modus: demo\)/);
+  assert.doesNotMatch(utdata, /0\.0\.0\.0/);
+});

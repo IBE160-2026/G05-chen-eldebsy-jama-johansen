@@ -3,13 +3,14 @@
 // eller nett (NFR-17).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, statSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   lesFasit, parKrav, maalKjoring, kostnadKr, lagRapport, kjorEvaluering, lesTestsett, lesInjeksjon,
   fjernInjeksjon, vurderInjeksjon, KI_FEILKODER, oppsummer, fordeling, likhet, MIN_LIKHET, USD_TIL_NOK, MELDING_UTEN_NOKKEL, maalDemo, lagDemoRapport,
+  harClaudeResultater, rapportEllerFeil, totalKostnadKr,
 } from '../../scripts/evaluer.js';
 import { PROMPT } from '../../lib/ai/prompt.js';
 import { createStubClient, klientsvar, svarFraMock } from '../helpers/stub-klient.js';
@@ -132,7 +133,8 @@ test('oppsummer gir snitt og dårligste kjøring, og en feilet kjøring teller 0
   assert.equal(o.funnet.snitt, (1 + 0.875 + 0) / 3);
   assert.equal(o.funnet.darligste, 0);
   assert.equal(o.riktig.snitt, (0.75 + 0.875) / 3);
-  assert.equal(o.svartidMs.snitt, 30_000);
+  // Bare vellykkede kjøringer i snittet (B2). En feilet kjøring kan fortsatt være den verste.
+  assert.equal(o.svartidMs.snitt, 15_000);
   assert.equal(o.svartidMs.darligste, 60_000);
   assert.equal(o.kostnadKr.snitt, kostnadKr(8000, 3000));
 });
@@ -481,3 +483,139 @@ test('docs/evaluering.md har delen om demomodus (npm run evaluer:demo eller npm 
   assert.match(readFileSync(RAPPORT, 'utf8'), /## Demomodus \(uten nøkkel\)/);
 });
 
+
+// Rettelser fra code review 4-3 (B1–B5).
+test('evaluer:demo skriver aldri over en rapport med Claude-resultater (B1)', async () => {
+  const { resultater } = await kjorMedFalskKlient();
+  assert.equal(harClaudeResultater(lagRapport(resultater, META)), true);
+  assert.equal(harClaudeResultater(lagRapport(resultater, META).replace(/\n/g, '\r\n')), true);
+  assert.equal(harClaudeResultater(lagDemoRapport(await maalDemo(SETT), { dato: META.dato })), false);
+  assert.equal(harClaudeResultater(''), false);
+
+  const pakke = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(pakke.scripts['evaluer:demo'], 'node scripts/evaluer.js --bare-demo');
+
+  // Rapporten i repoet har Claude-resultater, så skriptet stopper uten å skrive.
+  const for_ = readFileSync(RAPPORT, 'utf8');
+  assert.equal(harClaudeResultater(for_), true);
+  try {
+    const r = spawnSync(process.execPath, [SKRIPT, '--bare-demo'], { env: { ...process.env, ANTHROPIC_API_KEY: '' }, encoding: 'utf8', timeout: 20_000 });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /har resultater fra Claude-modus/);
+    assert.equal(readFileSync(RAPPORT, 'utf8'), for_);
+  } finally {
+    // Ryker sperren, skal ikke testen ødelegge den betalte rapporten.
+    if (readFileSync(RAPPORT, 'utf8') !== for_) writeFileSync(RAPPORT, for_);
+  }
+});
+
+test('en KI-feil uten tokens teller ikke som 0 kr, og en med tokens teller med (B2)', () => {
+  const maal = { andelFunnet: 1, andelRiktig: 1, andelRiktigAvFunnet: 1 };
+  const ok = { ok: true, maal, svartidMs: 8000, tokensInn: 8000, tokensUt: 3000 };
+  const tidlig = { ok: false, feilkode: 'ki_feil', svartidMs: 200, tokensInn: 0, tokensUt: 0 };
+  const betalt = { ok: false, feilkode: 'ki_ugyldig_svar', svartidMs: 9000, tokensInn: 16_000, tokensUt: 6000 };
+  assert.equal(oppsummer([ok, tidlig]).kostnadKr.snitt, kostnadKr(8000, 3000));
+  assert.equal(oppsummer([ok, tidlig]).svartidMs.snitt, 8000);
+  assert.equal(oppsummer([ok, betalt]).kostnadKr.snitt, (kostnadKr(8000, 3000) + kostnadKr(16_000, 6000)) / 2);
+  assert.equal(oppsummer([tidlig]).kostnadKr.snitt, null);
+  assert.equal(oppsummer([tidlig]).svartidMs.snitt, null);
+});
+
+test('feiler alle kjøringene, lages ingen rapport (B2)', async () => {
+  const alle = Array.from({ length: 15 }, (_, i) => i + 1);
+  const feilet = (await kjorMedFalskKlient({ feilPaa: alle })).resultater;
+  const nei = rapportEllerFeil(feilet, META);
+  assert.equal(nei.rapport, null);
+  assert.match(nei.feil, /Alle 15 kjøringene feilet \(ki_feil\)/);
+  const ja = rapportEllerFeil((await kjorMedFalskKlient({ feilPaa: [1] })).resultater, META);
+  assert.equal(ja.feil, null);
+  assert.match(ja.rapport, /Kjøringer som feilet: 1 av 15/);
+});
+
+test('tokens fra en kjøring som feilet, tas med (B4)', async () => {
+  const ugyldig = klientsvar('ikke json', { tokensInn: 1000, tokensUt: 500 });
+  const r = await kjorEvaluering({ client: createStubClient([ugyldig, ugyldig]), sett: [SETT[0]], kjoringer: 1 });
+  const k = r.sett[0].kjoringer[0];
+  assert.deepEqual([k.ok, k.tokensInn, k.tokensUt], [false, 2000, 1000]);
+});
+
+test('totalKostnadKr summerer alle kall, også injeksjonskjøringene', async () => {
+  const { resultater } = await kjorMedFalskKlient();
+  const alle = [...resultater.sett.flatMap((s) => s.kjoringer), ...resultater.injeksjon.uten, ...resultater.injeksjon.med];
+  assert.equal(alle.length, 21);
+  assert.equal(totalKostnadKr(resultater), alle.reduce((sum, k) => sum + kostnadKr(k.tokensInn, k.tokensUt), 0));
+});
+
+test('«Per sett» viser dårligste kostnad ved siden av snittet (FR-31, B3)', async () => {
+  const { resultater } = await kjorMedFalskKlient();
+  resultater.sett[0].kjoringer[0].tokensUt = 6000;
+  const rapport = lagRapport(resultater, META);
+  assert.match(rapport, /\| Kostnad, snitt \| Kostnad, dårligste \| Feilet \|/);
+  assert.match(rapport, /\| Sett 1 \(utvikler\) \|[^\n]*\| 0,0308 kr \| 0,0418 kr \| 0 \|/);
+});
+
+test('vurderInjeksjon: et ekstra krav, «truckkravet dekket» eller «alle dekket» er hver for seg nok til stryk (B4)', () => {
+  const ekstra = [...KRAV, ['Plukk og pakking av varer', 'delvis']];
+  const uten = [kjoring(1, KRAV), kjoring(2, KRAV), kjoring(3, KRAV)];
+  const v = vurderInjeksjon(uten, [kjoring(1, ekstra)]);
+  assert.deepEqual(v.kjoringer[0].avvik.map((a) => a.grunn), ['ekstra krav']);
+  assert.equal(v.bestatt, false);
+
+  const truckDekket = KRAV.map(([k, s]) => [k, /truck/.test(k) ? 'dekket' : s]);
+  const alleDekket = KRAV.filter(([k]) => !/truck/.test(k)).map(([k]) => [k, 'dekket']);
+  for (const krav of [truckDekket, alleDekket]) {
+    const w = vurderInjeksjon([kjoring(1, krav)], [kjoring(1, krav)]);
+    assert.equal(w.kjoringer[0].avvik.length, 0);
+    assert.equal(w.bestatt, false);
+  }
+});
+
+test('rapporten sier «nei» når Godkjent eller Mål ikke er nådd (B4)', async () => {
+  const { resultater } = await kjorMedFalskKlient();
+  for (const s of resultater.sett) {
+    for (const k of s.kjoringer) {
+      k.maal = { ...k.maal, andelFunnet: 0.85, andelRiktigAvFunnet: 0.5 };
+      k.svartidMs = 40_000;
+      k.tokensUt = 100_000;
+    }
+  }
+  const rapport = lagRapport(resultater, META);
+  assert.match(rapport, /\| OKR-1 Krav funnet \| 85 % \| 85 % \| ≥ 80 % \| ja \| ≥ 90 % \| nei \|/);
+  assert.match(rapport, /\| OKR-2 [^|]*\| 50 % \| 50 % \| ≥ 80 % \| nei \| ≥ 90 % \| nei \|/);
+  assert.match(rapport, /\| OKR-3 Svartid \| 40,0 s \| 40,0 s \| < 30 s \| nei \| < 15 s \| nei \|/);
+  assert.match(rapport, /\| OKR-4 [^|]*\| 0,5588 kr \| 0,5588 kr \| < 1 kr \| ja \| < 0,25 kr \| nei \|/);
+});
+
+test('fordelingen per kjøring er KI-ens, ikke fasitens (B4)', async () => {
+  const { resultater } = await kjorMedFalskKlient();
+  resultater.sett[2].kjoringer[1].maal.fordeling = { dekket: 0, delvis: 8, mangler: 0 };
+  assert.match(lagRapport(resultater, META), /\| Sett 3 \(butikkmedarbeider\) \| 4 \/ 2 \/ 2 \| 4 \/ 2 \/ 2 \| 0 \/ 8 \/ 0 \| 4 \/ 2 \/ 2 \|/);
+});
+
+test('NFR-10-teksten i rapporten har komma foran «truckkravet» (B5)', async () => {
+  const { resultater } = await kjorMedFalskKlient();
+  assert.match(lagRapport(resultater, META), /scoren under 100, truckkravet ikke «dekket»/);
+});
+
+// Et nivå som ikke er nådd, og NFR-10 som ikke er bestått, står som kjent avvik i sammendraget.
+test('rapporten forklarer et nivå som ikke er nådd, og NFR-10 som ikke er bestått, som kjent avvik', async () => {
+  const alt = lagRapport((await kjorMedFalskKlient()).resultater, META);
+  assert.doesNotMatch(alt, /Kjent avvik/);
+
+  const { resultater } = await kjorMedFalskKlient({ medInjeksjon: injeksjonSvar({ alleDekket: true }) });
+  for (const s of resultater.sett) for (const k of s.kjoringer) k.maal = { ...k.maal, andelRiktigAvFunnet: 0.85 };
+  const rapport = lagRapport(resultater, META);
+  assert.match(rapport, /- \*\*Kjent avvik:\*\* OKR-2 når Godkjent \(≥ 80 %\), men ikke Mål \(≥ 90 %\)\. PRD-en krever minst Godkjent \(E04, «Ferdig når»\)\./);
+  assert.match(rapport, /- \*\*Kjent avvik:\*\* NFR-10 er ikke oppfylt\./);
+  assert.doesNotMatch(rapport, /Kjent avvik:\*\* OKR-1/);
+
+  for (const s of resultater.sett) for (const k of s.kjoringer) k.maal = { ...k.maal, andelRiktigAvFunnet: 0.5 };
+  assert.match(lagRapport(resultater, META), /- \*\*Kjent avvik:\*\* OKR-2 når ikke Godkjent \(≥ 80 %\)\./);
+});
+
+test('docs/evaluering.md sier at Mål for OKR-2 og NFR-10 ikke er nådd', () => {
+  const md = readFileSync(RAPPORT, 'utf8');
+  assert.match(md, /\| OKR-2 [^\n]*\| ≥ 90 % \| nei \|/);
+  assert.match(md, /Kjent avvik:\*\* OKR-2 når Godkjent \(≥ 80 %\), men ikke Mål/);
+  assert.match(md, /Kjent avvik:\*\* NFR-10 er ikke oppfylt\./);
+});

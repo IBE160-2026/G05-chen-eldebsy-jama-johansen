@@ -2,10 +2,10 @@
 title: "Arkitektur: AI CV- og søknadsassistent (v1)"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.6
+version: 1.3.0
 status: final
 created: "2026-12-10"
-updated: "2026-12-11"
+updated: "2026-12-12"
 view: offer
 mode: fast
 sources:
@@ -236,7 +236,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
   - Utløpte sesjoner slettes automatisk: `lib/sessions.js` sletter alle rader med `sist_aktiv` eldre enn 8 timer ved oppstart og deretter hver time (`setInterval` med `unref()`, så testene og prosessen ikke henger).
   - Passordet sammenlignes med `crypto.timingSafeEqual` (se Security and privacy).
   - Sperre mot gjetting (FR-8): `lib/sessions.js` teller feilede innlogginger per e-post (små bokstaver, uten mellomrom) i et `Map` i minnet. Ved 5 feil innen 15 minutter svarer `POST /api/logg-inn` `429 for_mange_forsok` med FR-8-teksten, uten å sjekke passordet, til 15 minutter etter første feil i vinduet. Ukjente e-poster telles likt. Vellykket innlogging nullstiller telleren. Telleren nullstilles ved omstart, og det godtas i v1, fordi appen kjører som én prosess (AD-1). Gamle oppføringer ryddes sammen med sesjonene.
-  - Alle forespørsler som endrer noe (POST og DELETE), må ha `Origin` lik appens egen.
+  - Alle forespørsler som endrer noe (POST og DELETE), må ha `Origin` lik appens egen, og `Host` må være `localhost`, `127.0.0.1` eller `[::1]`. Ellers kan en side på et fremmed domene som peker til 127.0.0.1 (DNS rebinding), sende samme navn i begge. Kjøres appen bak et annet vertsnavn, må det legges til i `lib/auth.js`. Oppstartslinjen viser `localhost` når serveren lytter på `0.0.0.0`.
 - **Why:** NFR-6 og decisions.md punkt 6. `Secure` settes ikke, fordi appen kjører på http://127.0.0.1 lokalt.
 
 ### AD-8 — Tilfeldige analyse-id-er og 404 for andres
@@ -270,6 +270,7 @@ analyze({ cvText, adText, tone }, { client, now }) → Analyse
   - `multer` med `memoryStorage`, `fileSize` 5 MB og `files: 1`.
   - Filtypen avgjøres av innholdet: PDF begynner med `%PDF-`, og TXT må være gyldig UTF-8 (BOM fjernes). Endelsen og MIME-typen avgjør ikke.
   - Tekst hentes fra PDF med `pdfjs-dist` (legacy-bygget for Node, `isEvalSupported: false`).
+  - Høyst 50 sider leses, og lesingen stopper når teksten er lengre enn 15 000 tegn (FR-18). Ulest innhold gir `cvAvkortet`. Arbeidet per side har ingen grense: en komprimert PDF kan blokkere serveren i flere sekunder. Godtatt i v1. En egen tråd med tidsgrense løser det uten ny pakke.
   - En skadet PDF (begynner med `%PDF-`, men `pdfjs-dist` kaster feil) gir samme svar som en PDF uten tekst: `pdf_uten_tekst` med FR-16-teksten. Feilen fanges i `lib/cv-text.js` og logges ikke, fordi feilen fra `pdfjs-dist` kan inneholde filinnhold (NFR-3).
   - Filnavnet vises ikke, lagres ikke og logges ikke, fordi det kan inneholde brukerens navn (NFR-3). Navn med æøå skal likevel virke: multer leser navnet som latin1, og ruten gjør det om til UTF-8.
   - Filen lagres aldri. Bare teksten går videre (FR-12).
@@ -716,6 +717,7 @@ Alle spørsmålene fra første utkast er avgjort 2026-12-10 av Mahad Jama og Dav
 | 2026-12-11 | 1.2.4 | AD-14: fristen på 60 s gjelder hele analysen, også det nye forsøket i FR-28, slik FR-29 sier. Avgjort av David (A1, code review E04) |
 | 2026-12-11 | 1.2.5 | AD-12: KI-feil logges også med årsaken til M8 og tokens, uten innhold. Funnet i code review E04 (R2, R3), godkjent av David |
 | 2026-12-11 | 1.2.6 | AD-3: et brevforslag som bygger på minst ett krav som mangler, fjernes (før: bare når alle kravene manglet), og kravnumrene blir unike og sortert. PRD 1.11.0 (FR-33). Avgjort av Mahad i code review E05 (A3, R4) |
+| 2026-12-12 | 1.3.0 | Sikkerhetsgjennomgangen (S1 og S2), PRD 1.12.0: AD-7 krever lokalt vertsnavn for POST og DELETE, og oppstartslinjen viser `localhost`. AD-11: høyst 50 sider, med kjent begrensning per side. Avgjort av Mahad |
 
 ## Godkjent av
 
