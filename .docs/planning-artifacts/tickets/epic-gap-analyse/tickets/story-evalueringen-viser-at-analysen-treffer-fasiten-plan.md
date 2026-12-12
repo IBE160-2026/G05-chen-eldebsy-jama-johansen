@@ -129,3 +129,18 @@ context:
 
 **Manual checks (if no CLI):**
 - David kjører `npm run evaluer` med egen nøkkel og leser `docs/evaluering.md`.
+
+## Code Review
+
+### 2026-12-12
+
+2 må avgjøres, 6 skal rettes, 7 utsatt, 7 avvist. Alle funn med begrunnelse: `.docs/implementation-artifacts/code-review-4-3.md`.
+
+- [ ] [Review][Decision] NFR-10 ikke oppfylt, og README sier mer enn målt — a) dokumentert avvik b) prompt v3. Anbefalt: a.
+- [ ] [Review][Decision] Ny betalt evaluering etter rettelsene — a) kjør b) behold rapporten. Anbefalt: a (FR-31).
+- [ ] [Review][Patch] evaluer:demo skriver over Claude-rapporten [scripts/evaluer.js:696]
+- [ ] [Review][Patch] Feilede kjøringer teller i svartid og kostnad, og rapporten skrives når alle feiler [scripts/evaluer.js:294]
+- [ ] [Review][Patch] Dårligste kostnad per sett mangler (FR-31) [scripts/evaluer.js:392]
+- [ ] [Review][Patch] Manglende tester for NFR-10, OKR-nivåene, fordelingen, tokens og evaluer:demo [test/unit/evaluer.test.js]
+- [ ] [Review][Patch] Manglende komma i rapportteksten [scripts/evaluer.js:453]
+- [ ] [Review][Patch] Commit for v1-rapporten i README [README.md]
