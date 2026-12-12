@@ -57,5 +57,6 @@
 - [ ] 2026-12-12 [brukertest-david](976-2026-12-12-13-12-27-brukertest-david.md) — Resten av gruppa legger svarene sine fra brukertesten inn i docs/brukertest.md
 - [ ] 2026-12-12 [brukertest-david](976-2026-12-12-13-12-27-brukertest-david.md) — Ønske etter v1: flere brevforslag og et lengre utkast (full søknad er utenfor v1)
 - [x] 2026-12-12 [review-steg-25](975-2026-12-12-14-02-27-review-steg-25.md) — Steg 26: test README fra en helt ny klon når Mahad har pushet den (løst 2026-12-12)
-- [ ] 2026-12-12 [review-steg-25](975-2026-12-12-14-02-27-review-steg-25.md) — Steg 27: skriv «Vår vurdering» med egne ord i Davids rader i KI-loggen, og fyll ut del 4 «Gruppens egen gjennomgang»
+- [x] 2026-12-12 [review-steg-25](975-2026-12-12-14-02-27-review-steg-25.md) — Steg 27: skriv «Vår vurdering» med egne ord i Davids rader i KI-loggen, og fyll ut del 4 «Gruppens egen gjennomgang» (delvis løst 2026-12-12: vurderingene er skrevet, del 4 gjenstår)
 - [ ] 2026-12-12 [readme-test-ny-klon](974-2026-12-12-14-21-51-readme-test-ny-klon.md) — Mahad avgjør hvilke av de fem småtingene i README som rettes
+- [ ] 2026-12-12 [egen-vurdering-ki-logg](973-2026-12-12-16-50-23-egen-vurdering-ki-logg.md) — Del 4 «Gruppens egen gjennomgang» i KI-loggen fylles ut av gruppa
