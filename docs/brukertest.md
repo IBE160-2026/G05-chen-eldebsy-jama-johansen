@@ -28,3 +28,13 @@ Briefen sier at et gruppemedlem skal kunne bruke sin egen CV og finne minst ett 
 5. **Hva ville du endret?** «Kanskje mer forslag til søknadsbrevet? Samt mer til utkast? F.eks. utkastet kunne vært en hel søknad til stillingen.»
 
 **Vår vurdering:** Briefens krav er oppfylt for David: han fant et forslag han ville brukt, og ingenting var oppdiktet. Ønsket om at utkastet skal bli en hel søknad, er med vilje ikke med i v1. Appen er i forslagsmodus og skriver aldri et helt brev (PRD-en: «Forslagsmodus», og «Full omskriving av søknadsbrev eller CV» under «Senere trinn (utenfor v1)»), slik at studenten skriver søknaden selv. Flere brevforslag og et lengre utkast kan vurderes etter v1.
+
+### Mahad H Jama
+
+*2026-12-12, Claude-modus, Docker på egen maskin.*
+
+1. **Var gap-analysen riktig?** «Riktig. Det var gode treff mellom CV og stilling. Delvis viste også hva jeg kunne forbedre eller formulere. Viste også hva jeg manglet. Kom også med gode forslag.»
+2. **Hvilket forslag ville du faktisk brukt?** «Ett krav jeg manglet, har jeg faktisk erfaring med fra [en tidligere jobb]. Jeg ville oppdatert CV-en med det.»
+3. **Var noe feil eller oppdiktet?** «Ikke som jeg så, nei.»
+4. **Var noe vanskelig å forstå?** «Nei.»
+5. **Hva ville du endret?** «Småpirk, men analysen mente at det ikke sto tydelig at jeg har [det antallet års erfaring annonsen ba om]. Om man leser jobberfaringen, har jeg det, selv om det ikke står en setning om det.»
