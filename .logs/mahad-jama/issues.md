@@ -105,8 +105,8 @@
 - [x] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — M3: avklar linjene til Hatem og Emelie i godkjenning.md (ca. 10 min) (løst 2026-12-13, `a7aef0a`)
 - [x] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — E04 (`epic-gap-analyse.md`) har ikke merknaden om at NFR-10 ikke er oppfylt (står i PRD-en, 4-2, 4-3 og README) (løst 2026-12-13, `f808fa5`)
 - [ ] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — David rydder sin egen issues.md (den andre halvdelen av M1)
-- [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad og David skriver feltene [SKRIVES AV …] i refleksjonsrapporten og oppdaterer ordantallet (frist 15.12)
-- [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — David bekrefter det forkortede sitatet i 7.2 i refleksjonsrapporten
-- [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Sammenligne overskriftene i refleksjonsrapporten med reflection-report-template.md før levering
-- [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad fyller ut «Vår vurdering» i KI-loggen for refleksjonsrapporten
-- [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad fyller ut «Vår vurdering» i KI-loggen for omarbeidingen av refleksjonsrapporten (mer refleksjon, mindre fakta)
+- [x] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad og David skriver feltene [SKRIVES AV …] i refleksjonsrapporten og oppdaterer ordantallet (frist 15.12): gjort i den endelige rapporten, som leveres på WISEflow (løst 2026-12-13)
+- [x] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — David bekrefter det forkortede sitatet i 7.2 i refleksjonsrapporten: gjort i den endelige rapporten, som leveres på WISEflow (løst 2026-12-13)
+- [x] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Sammenligne overskriftene i refleksjonsrapporten med reflection-report-template.md før levering: gjort i den endelige rapporten, som leveres på WISEflow (løst 2026-12-13)
+- [x] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad fyller ut «Vår vurdering» i KI-loggen for refleksjonsrapporten: fylt inn (løst 2026-12-13)
+- [x] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad fyller ut «Vår vurdering» i KI-loggen for omarbeidingen av refleksjonsrapporten (mer refleksjon, mindre fakta): fylt inn (løst 2026-12-13)
