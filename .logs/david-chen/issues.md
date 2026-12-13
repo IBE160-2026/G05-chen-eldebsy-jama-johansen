@@ -61,3 +61,4 @@
 - [x] 2026-12-12 [readme-test-ny-klon](974-2026-12-12-14-21-51-readme-test-ny-klon.md) — Mahad avgjør hvilke av de fem småtingene i README som rettes (løst 2026-12-13: `85b8275`: Mahad rettet alle fem småtingene i README)
 - [ ] 2026-12-12 [egen-vurdering-ki-logg](973-2026-12-12-16-50-23-egen-vurdering-ki-logg.md) — Del 4 «Gruppens egen gjennomgang» i KI-loggen fylles ut av gruppa
 - [x] 2026-12-13 [ki-gjennomgang-david](972-2026-12-13-17-36-48-ki-gjennomgang-david.md) — Mahad avgjør om innledningen i seksjon 2 av KI-loggen skal presiseres (Davids 27 rader har Davids egne ord) (løst 2026-12-13: `220606a`: Mahad presiserte innledningen. Den sier nå at Davids rader har hans egne ord)
+- [ ] 2026-12-13 [rett-faglaerers-guide](971-2026-12-13-21-11-51-rett-faglaerers-guide.md) — refleksjonsrapporten på WISEflow må beskrive guiden som «Vår steg-for-steg-guide, utarbeidet med utgangspunkt i faglærers krav og kursmateriale»
