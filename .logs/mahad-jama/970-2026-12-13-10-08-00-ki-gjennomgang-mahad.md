@@ -138,3 +138,32 @@ Brukerens melding, ordrett: «ja» (til forslaget om å rette den doble «men»-
 
 ### Åpne punkter
 - David bør få beskjed om den nye setningen under overskriften i seksjon 2, siden den sier «vi» og «oss».
+
+## 2026-12-13 kl. 17:43 — Mahad Jama
+
+### Oppgave
+Brukerens melding, ordrett:
+
+```text
+git pull --no-rebase først. Ikke åpne eller vis .env.
+Bytt setningen under «2. Logg over KI-bruk» til:
+«I mange av Mahads rader er «Vår vurdering» skrevet av Claude ut fra beslutningene han tok i
+økta, og godkjent av ham. Davids rader har hans egne ord. Der vi skrev vurderingen selv, står
+det i sesjonsloggen.»
+Lukk punktet «Gi David beskjed om setningen i seksjon 2» i issues.md.
+AVSLUTT med «Standard avslutning» (commit «Dok: presiser KI-logg»).
+```
+
+### Plan
+- Pull, bytte setningen, lukke punktet, kjøre testene, committe, logge og pushe.
+
+### Resultat
+- `git pull --no-rebase`: fast-forward til `1cd4682` (Davids KI-gjennomgang).
+- Setningen i seksjon 2 i `docs/ki-bruk-og-kvalitetssikring.md` er byttet ordrett. En kort merknad om det er lagt til i raden for «4. Gruppens egen gjennomgang», uten ny rad og uten endring i «Vår vurdering».
+- Punktet «Gi David beskjed om setningen …» er lukket i `issues.md`.
+- `npm test`: 440 tester, 439 grønne, 0 røde, 1 hoppet over.
+- Commit `220606a` («Dok: presiser KI-logg»).
+- Punktet «Mahad avgjør om innledningen i seksjon 2 … skal presiseres» i Davids `issues.md` er løst av denne endringen. Fila er ikke rørt, David kan lukke det.
+
+### Åpne punkter
+Ingen.
