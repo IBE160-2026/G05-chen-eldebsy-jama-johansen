@@ -74,4 +74,5 @@ Verify: Kjør `npm test`: stubbene for feil struktur, KI-feil og tidsavbrudd gir
 
 - Assumption: effort `low` som start. Endres den, måles OKR-1 og OKR-2 på nytt i story 4.3.
 - Decision: 2026-12-10 — Trenger ikke 4-1: klienten, skjemaet og feilhåndteringen bruker ikke score eller sitatsjekk. Trenger 3-2 for ruten, input som står igjen (FR-29) og ventetilstanden (FR-30). NFR-11-regelen i prompten er flyttet hit fra 5-1, fordi 4-2 eier prompten (parallell sprintplan).
+- Kjent avvik: 2026-12-13 — NFR-10 er ikke oppfylt i v1. Vernet i denne storyen (taggene og prompten) holdt ikke i evalueringen: 3 av 3 kjøringer med injeksjon feilet, fordi teksten i filene endret statusen på krav. Kravet er ikke endret. Se [PRD, NFR-10](../../../prd-cv-assistent/prd-cv-assistent.md#ikke-funksjonelle-krav-invarianter), [README, Evaluering mot fasiten](../../../../../README.md#evaluering-mot-fasiten) og [docs/evaluering.md](../../../../../docs/evaluering.md#nfr-10-prompt-injection).
 - Decision: 2026-12-10 — Krav fra faglærers guide, steg 16: `docs/ki-prompt.md` med versjon, hvorfor og hva prompten skal hindre (arkitektur 1.2, AD-10).

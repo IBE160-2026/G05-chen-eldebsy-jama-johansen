@@ -65,4 +65,5 @@ Verify: Kjør `npm run evaluer` med nøkkel og se at `docs/evaluering.md` viser 
 
 - Decision: 2026-12-10 — `hitl = true`, fordi et gruppemedlem må kjøre skriptet med egen nøkkel og betale for kallene.
 - Decision: 2026-12-10 — Trenger 4-1 direkte, fordi OKR-2 måles etter sitatsjekken. Før gikk den via 4-2 (parallell sprintplan).
+- Kjent avvik: 2026-12-13 — NFR-10 er ikke oppfylt i v1. Evalueringen kjørte injeksjonsfilene tre ganger, og 3 av 3 kjøringer feilet: teksten i filene endret statusen på krav. Kravet er ikke endret. Se [PRD, NFR-10](../../../prd-cv-assistent/prd-cv-assistent.md#ikke-funksjonelle-krav-invarianter), [README, Evaluering mot fasiten](../../../../../README.md#evaluering-mot-fasiten) og [docs/evaluering.md](../../../../../docs/evaluering.md#nfr-10-prompt-injection).
 - Decision: 2026-12-10 — Krav fra faglærers guide, steg 17: felles KI-kode ligger i `lib/` og kopieres ikke (arkitektur 1.2, AD-10).

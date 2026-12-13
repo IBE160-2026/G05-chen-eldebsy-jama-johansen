@@ -2,10 +2,10 @@
 title: "PRD: AI CV- og søknadsassistent (v1)"
 template: prd
 label: "Initiative PRD"
-version: 1.12.0
+version: 1.12.1
 status: final
 created: "2026-12-09"
-updated: "2026-12-12"
+updated: "2026-12-13"
 sources:
   - ../briefs/brief-IBE160-2026-09-26/brief.md
   - ../briefs/brief-IBE160-2026-09-26/tilbakemelding-product-brief.md
@@ -229,6 +229,7 @@ Kravene gjelder for alle epics og er bestått eller ikke bestått. Tall som kan 
 **KI-svar**
 
 - **NFR-10 — Vern mot prompt injection:** Appen skal behandle CV- og annonsetekst bare som data. Instruksjoner i teksten skal ikke endre analysen eller forslagene.
+  - **Kjent avvik i v1 (2026-12-13):** NFR-10 er ikke oppfylt. Evalueringen kjørte injeksjonsfilene tre ganger, og 3 av 3 kjøringer feilet: teksten i filene endret statusen på krav. Kravet over er ikke endret. Se [README, Evaluering mot fasiten](../../../README.md#evaluering-mot-fasiten) og [docs/evaluering.md](../../../docs/evaluering.md#nfr-10-prompt-injection).
 - **NFR-11 — Ingen oppdiktet erfaring:** Appen skal aldri foreslå tekst som påstår erfaring eller kompetanse som ikke står i CV-en.
 - **NFR-12 — Ordrette sitater:** Hvert sitat som appen viser i gap-analysen, skal stå ordrett i CV-teksten (100 %). Appen sjekker hvert sitat før det vises (FR-25). Unntak: det faste eksempelsvaret i demomodus (FR-4) sjekkes ikke, fordi sitatene er fra testsett 1 og ikke fra den opplastede CV-en. Det er alltid merket som eksempelsvar (M11).
 - **NFR-13 — Aldri stille bytte til demomodus:** HVIS et KI-kall feiler, SÅ skal appen ikke vise et mock-svar i stedet.
@@ -617,6 +618,7 @@ Alle 42 FR-er har akseptkriterier som kan sjekkes. 41 av dem kan testes automati
 
 | Dato | Versjon | Endring | Hvem |
 |---|---|---|---|
+| 2026-12-13 | 1.12.1 | Sluttkontrollen (M2): merknad ved NFR-10 om at kravet ikke er oppfylt i v1 (3 av 3 kjøringer med injeksjon feilet), med lenke til README og `docs/evaluering.md`. Kjent avvik. Selve kravet er ikke endret. Samme merknad i story 4-2 og 4-3 | Avgjort av Mahad Jama, skrevet inn av Claude |
 | 2026-12-12 | 1.12.0 | Sikkerhetsgjennomgangen (S1 og S2): FR-18, høyst 50 sider av en PDF og samme beskjed når sider blir ulest, med kjent begrensning. NFR-15, POST og DELETE godtas bare med et lokalt vertsnavn | Avgjort av Mahad Jama, skrevet inn av Claude |
 | 2026-12-11 | 1.11.0 | Code review E05: FR-4, M11 står også over brevforslagene. FR-32, fast tekst når KI-en ikke ga forslag ved et delvis krav eller et krav som mangler. FR-33, et brevforslag som bygger på minst ett krav som mangler, fjernes (før: bare når alle kravene manglet). FR-34, fast tekst og ingen utkast når det ikke er noen brevforslag | Avgjort av Mahad Jama i code review E05 (A1–A4), skrevet inn av Claude |
 | 2026-12-10 | 1.10.0 | FR-8: 5 feilede innlogginger på 15 minutter per e-post gir en egen melding (sperre mot gjetting av passord), også for ukjente e-poster. FR-16: en skadet PDF gir samme melding som en PDF uten tekst. Begge kommer fra faglærers guide, steg 14 og 15 | Avgjort av Mahad Jama, skrevet inn av Claude |
