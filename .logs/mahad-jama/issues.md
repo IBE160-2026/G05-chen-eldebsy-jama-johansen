@@ -109,3 +109,4 @@
 - [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — David bekrefter det forkortede sitatet i 7.2 i refleksjonsrapporten
 - [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Sammenligne overskriftene i refleksjonsrapporten med reflection-report-template.md før levering
 - [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad fyller ut «Vår vurdering» i KI-loggen for refleksjonsrapporten
+- [ ] 2026-12-13 [refleksjonsrapport-utkast](967-2026-12-13-18-02-23-refleksjonsrapport-utkast.md) — Mahad fyller ut «Vår vurdering» i KI-loggen for omarbeidingen av refleksjonsrapporten (mer refleksjon, mindre fakta)

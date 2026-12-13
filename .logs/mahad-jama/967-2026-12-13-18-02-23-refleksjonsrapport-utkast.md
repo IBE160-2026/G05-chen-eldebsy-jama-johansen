@@ -64,3 +64,45 @@ Skriv docs/refleksjonsrapport.md nå.
 - David bekrefter det forkortede sitatet i 7.2 ([DAVID BEKREFTER]).
 - Sammenligne overskriftene i rapporten med `reflection-report-template.md` før levering på WISEflow.
 - Mahad fyller ut «Vår vurdering» i KI-loggen for refleksjonsrapporten.
+
+## 2026-12-13 kl. 18:20 — Mahad Jama
+
+### Oppgave
+```text
+Ikke åpne eller vis .env. Rediger docs/refleksjonsrapport.md slik:
+1. Kort ned faktadelene til omtrent halvparten. Behold kilder. Personlige [SKRIVES AV]-felt og
+   sitater fra seksjon 4 skal stå urørt.
+2. Legg til «Context engineering» som eget underavsnitt i 2.2 (faglærer: rapporten skal vise
+   hvordan vi fulgte prinsippene): CLAUDE.md med regler og sensorveiledning, beslutninger skrevet
+   til fil (decisions.md, PRD-endringslogg), /clear mellom steg, sesjonslogger med prompten
+   ordrett, issues.md, review i ny økt av en annen person, små stories, testsett med fasit.
+   Kort, med kilder. Etter det: [SKRIVES AV MAHAD] / [SKRIVES AV DAVID] – «hva av dette virket
+   for deg, og hva ville du gjort annerledes?»
+3. 3.1: gjør NFR-10, PDF og linjeskift til 3–4 korte faktalinjer. Hovedteksten er
+   [SKRIVES AV …] om VÅRE utfordringer, ikke Claudes.
+4. 5 og 6: maks 2–3 faktasetninger per underpunkt. Resten er [SKRIVES AV …] med malens
+   spørsmål ordrett som hjelpespørsmål.
+5. 2.4: vis til at alle prompter står ordrett i .logs/ og steg-for-steg-guiden.
+6. Linje om Hatem: «la inn» i stedet for «skrev».
+7. Flytt utkastboksen til en kort merknad nederst: «Faktadelene er skrevet med hjelp av Claude
+   Code ut fra repoet; refleksjonene er våre egne.» (åpenhet om KI-bruk).
+8. Tell ord.
+AVSLUTT med «Standard avslutning» (commit «Dok: refleksjonsrapport mer refleksjon, mindre fakta»).
+```
+
+### Plan
+- Finne malen (`reflection-report-template.md` på skrivebordet) for å bruke spørsmålene ordrett.
+- Hente fakta til context engineering: `CLAUDE.md` (`0384616`), `decisions.md` (`0d9045e`), PRD-endringsloggen, antall logger og punkter i `issues.md`, guiden.
+- Skrive om rapporten, sjekke sitater og commit-hasher, telle ord, føre KI-logg, teste, committe og pushe.
+
+### Resultat
+- `docs/refleksjonsrapport.md` omarbeidet (`b10dc46`). Faktadelene gikk fra ca. 2100 til ca. 1250 ord (tabeller medregnet), og «Context engineering» (ca. 170 ord, med kilder) er nytt i 2.2. Totalt ca. 2600 ord før refleksjonene.
+- 3.1, 5 og 6 har korte fakta og [SKRIVES AV …] med malens spørsmål ordrett. 2.4 viser til `.logs/` og guiden. Utkastboksen er erstattet med en merknad om KI-bruk nederst.
+- Alle sju sitatene er identiske med forrige versjon (sjekket linje for linje). Alle 27 commit-hasher finnes.
+- Malen ble funnet denne gangen. Overskriftene avviker fortsatt fra den, f.eks. «2.3 Teknologi og verktøy», «2.4 Utviklingsfaser», «3. Utfordringer og løsninger», «4. Kritisk vurdering av KI sin påvirkning», «7. Konklusjon og læring». Ikke endret, siden det ikke var del av oppgaven.
+- Ny rad i KI-loggen. README trengte ingen endring. `.env` ble ikke åpnet.
+- `npm test`: 439 grønne, 1 hoppet over.
+
+### Åpne punkter
+- Mahad fyller ut «Vår vurdering» i KI-loggen for omarbeidingen av refleksjonsrapporten.
+- Rapporten er ca. 2600 ord. Den må opp i 3000–5000 når refleksjonene er skrevet (dekkes av punktet om [SKRIVES AV …]).
