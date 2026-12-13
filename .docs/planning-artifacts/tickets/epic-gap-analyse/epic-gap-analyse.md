@@ -86,3 +86,4 @@ Kravene er PRD-ens egne, med samme ID-er. Akseptkriteriene står i [PRD-en](../.
 
 - Decision: 2026-12-10 — Prompten justeres bare mot sett 1–4. Sett 5 er «ukjent» og brukes bare til måling (PRD, R2).
 - Decision: 2026-12-10 — Parallell sprintplan: 4-1 og 4-2 kan bygges samtidig. 4-1 trenger 1-3, 2-2 og 3-1, og 4-2 trenger 1-3 og 3-2. 4-3 trenger begge. NFR-11-regelen i prompten er flyttet hit (4-2) fra 5-1, fordi 4-2 eier prompten.
+- Kjent avvik: 2026-12-13 — NFR-10 er ikke oppfylt i v1. Evalueringen kjørte injeksjonsfilene tre ganger, og 3 av 3 kjøringer feilet: teksten i filene endret statusen på krav. Kravet er ikke endret. Samme merknad står i story 4-2 og 4-3. Se [PRD, NFR-10](../../prd-cv-assistent/prd-cv-assistent.md#ikke-funksjonelle-krav-invarianter), [README, Evaluering mot fasiten](../../../../README.md#evaluering-mot-fasiten) og [docs/evaluering.md](../../../../docs/evaluering.md#nfr-10-prompt-injection).

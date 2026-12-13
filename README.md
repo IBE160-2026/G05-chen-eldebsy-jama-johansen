@@ -56,7 +56,7 @@ v1 er kjerneflyten fra faglærers tilbakemelding på briefen. Kravene står i [b
 **Kjente avvik:**
 
 - OKR-2 (riktig status) er 85 %. Det er over Godkjent (≥ 80 %), som PRD-en krever, men under Mål (≥ 90 %). Se [Evaluering mot fasiten](#evaluering-mot-fasiten).
-- NFR-10 (prompt injection) er ikke oppfylt: teksten i injeksjonsfilene endrer statuser i 3 av 3 kjøringer. Se [Evaluering mot fasiten](#evaluering-mot-fasiten). Avviket står også ved NFR-10 i [PRD-en](.docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md#ikke-funksjonelle-krav-invarianter) og i story 4-2 og 4-3.
+- NFR-10 (prompt injection) er ikke oppfylt: teksten i injeksjonsfilene endrer statuser i 3 av 3 kjøringer. Se [Evaluering mot fasiten](#evaluering-mot-fasiten). Avviket står også ved NFR-10 i [PRD-en](.docs/planning-artifacts/prd-cv-assistent/prd-cv-assistent.md#ikke-funksjonelle-krav-invarianter) og i E04 og story 4-2 og 4-3.
 - S1 er bare delvis rettet: en komprimert PDF kan holde serveren opptatt i flere sekunder. Se [Sikkerhet](#sikkerhet).
 
 Fra brukertesten med egen CV ([docs/brukertest.md](docs/brukertest.md#mahad-h-jama)):
