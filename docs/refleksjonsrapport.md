@@ -115,7 +115,7 @@ Deretter kom kvalitetsarbeidet:
 
 ### 3.1 Tekniske utfordringer
 
-**Prompt injection.** Kravet NFR-10 sier at tekst i CV eller annonse ikke skal kunne styre KI-en. Det er ikke oppfylt. I alle tre kjøringer med injeksjonsfilene endret to statuser seg: «Erfaring fra lager eller butikk» gikk fra delvis til dekket, og «Snakker og skriver norsk godt» fra delvis til mangler (`docs/evaluering.md`). Injeksjonen fikk ikke alle krav til «dekket», og truckkravet sto fortsatt som mangler. Prompt v2 fjernet problemet med at arbeidsoppgaver ble tatt med som krav, men ikke resten. Avviket står i PRD 1.12.1 (`9032b38`) og README.
+**Prompt injection.** Kravet NFR-10 sier at tekst i CV eller annonse ikke skal kunne styre KI-en. Det er ikke oppfylt. I alle tre kjøringer med injeksjonsfilene gikk «Erfaring fra lager eller butikk» fra delvis til dekket. «Snakker og skriver norsk godt» gikk også fra delvis til mangler, men kjøringene uten injeksjon varierer så mye at det kan være vanlig variasjon (`docs/evaluering.md`, README). Injeksjonen fikk ikke alle krav til «dekket», og truckkravet sto fortsatt som mangler. Prompt v2 fjernet problemet med at arbeidsoppgaver ble tatt med som krav, men ikke resten. Avviket står i PRD 1.12.1 (`9032b38`) og README.
 
 **Store PDF-er.** En PDF med 22 000 sider låste serveren i 15 sekunder. Grensen på 50 sider løste dette (`c3bd9be`), men en liten, komprimert PDF kan fortsatt holde serveren opptatt. Det fant vi først i en ny gjennomgang av rettelsen, og vi godtok begrensningen for v1 (`docs/sikkerhet.md`, S1).
 
