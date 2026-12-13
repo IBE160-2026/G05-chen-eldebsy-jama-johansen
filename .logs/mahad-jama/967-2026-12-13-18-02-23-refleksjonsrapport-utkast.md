@@ -106,3 +106,41 @@ AVSLUTT med «Standard avslutning» (commit «Dok: refleksjonsrapport mer reflek
 ### Åpne punkter
 - Mahad fyller ut «Vår vurdering» i KI-loggen for omarbeidingen av refleksjonsrapporten.
 - Rapporten er ca. 2600 ord. Den må opp i 3000–5000 når refleksjonene er skrevet (dekkes av punktet om [SKRIVES AV …]).
+
+## 2026-12-13 kl. 20:57 — Mahad Jama
+
+### Oppgave
+```text
+Ikke åpne eller vis .env.
+1. git pull --no-rebase.
+2. Søk etter alle steder som lenker til eller nevner refleksjonsrapport.md (README, docs/, .docs/, issues.md). Vis meg listen og vent på mitt svar før du endrer noe.
+3. Etter mitt ja: slett docs/refleksjonsrapport.md med git rm, og fjern eller rett lenkene du fant, slik at ingen lenke peker på en fil som ikke finnes.
+4. AVSLUTT med «Standard avslutning» (commit «Dok: fjerner utkast til refleksjonsrapport, leveres på WISEflow»).
+```
+
+Svar etter listen:
+```text
+Ja:
+1: Bytt README-linjen med «Refleksjonsrapporten leveres på WISEflow».
+2–4: La stå. Legg til i dagens KI-loggrad at fila er fjernet.
+I tillegg: bytt bare «[FYLL INN SELV]» i de to radene for 13.12 (linje 75 og 76) med:
+Rad 75: Utkastet var for faktatungt og fulgte ikke malens overskrifter. Vi ba om kortere fakta og mer plass til egen refleksjon.
+Rad 76: Bedre balanse. Refleksjonene skrev vi deretter selv ut fra egne stikkord, med hjelp av KI til formuleringen. Den ferdige rapporten leveres på WISEflow, så utkastet er fjernet fra repoet.
+5: Lukk de fem punktene i issues.md med merknaden «Gjort i den endelige rapporten, som leveres på WISEflow». «Vår vurdering» ×2 lukkes fordi den er fylt inn nå.
+6: La stå.
+```
+
+### Plan
+- Pull, søke etter alle omtaler (uten `.env`), vise listen og vente på svar.
+- Etter ja: `git rm` av rapporten, rette README, fylle inn «Vår vurdering» i KI-loggen, lukke punktene i `issues.md`, teste, committe og pushe.
+
+### Resultat
+- `docs/refleksjonsrapport.md` slettet med `git rm` (`1a22c6d`). Den endelige rapporten leveres på WISEflow.
+- README: lenken er byttet med «Refleksjonsrapporten leveres på WISEflow.» Det var den eneste ekte lenken til fila.
+- KI-loggen: «Vår vurdering» er fylt inn i radene for 13.12. Rad 76 sier at utkastet er fjernet fra repoet, så det fikk ingen egen rad.
+- `issues.md`: de fem punktene om refleksjonsrapporten er lukket (løst 2026-12-13).
+- Sesjonsloggene og `team-app-guide.html` er urørt som historikk. Der står filnavnet bare som tekst. Etter endringen er det ingen lenker som peker på fila.
+- `npm test`: 439 grønne, 1 hoppet over. `.env` ble ikke åpnet.
+
+### Åpne punkter
+Ingen.
