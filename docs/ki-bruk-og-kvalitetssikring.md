@@ -67,6 +67,7 @@ Vi bruker Claude Code som utviklingsassistent gjennom hele BMAD-løpet (brief �
 | 2026-12-12 | Mahad Jama | Steg 26: gå gjennom README mot guiden og fylle inn det som manglet (tittel, tre setninger og skjermbilde, med og ikke med i v1, lenker til brief, PRD og arkitektur, tabell over `.env.example`, filoversikt, prosess og feilsøking), og beholde det som var riktig. Vise et forslag til hvordan Hatem og Emelie omtales før det ble skrevet. Kjøre hver kommando fra en ny klon, sjekke alle lenker og `git ls-files`. | Ny tittel og innledning, innholdsliste, medlemmer, «Hva er med i v1» med kjente avvik, `.env`-tabell, feilsøking (port, Node, Docker Desktop, `ENCRYPTION_KEY`), «Prosess og KI-bruk» og filoversikt. «Kjøre appen uten Docker» er flyttet opp ved Docker-oppstarten, og resten står som før. KI fant ikke guiden i repoet og brukte lista i prompten. Fra en ny klon: `npm ci`, `npm test`, `npm start`, Docker (`up --build`, `ps` healthy, `down`, `.env`-kopi, `down -v`), testbrukeren, evalueringsskriptene uten nøkkel, `tickets.py status` og Playwright (`npm test` 439 grønne og 1 hoppet over, `test:e2e` 149 grønne og 66 hoppet over, `skjermbilder` 66 grønne). Feilmeldingene i feilsøkingen er hentet fra ekte kjøringer: port opptatt i Docker og `npm start`, Node 20 i en container, ugyldig nøkkel og en Docker-pipe som ikke finnes. 60 lenker og 5 eksterne virker. `git ls-files` viser ikke `node_modules`, `data/`, `.env` eller `test-results/`. Etter Davids test fra en ny klon rettet KI de fem småtingene han fant: «Prøv med eksempel» fyller bare ut skjemaet, så man trykker «Analyser» etterpå; `ExperimentalWarning` om SQLite er ufarlig; `EBADENGINE` på Node 24 er bare en advarsel; volumet heter `<mappenavn>_cv-data`; setningen om `testdata/` og LF er flyttet til avsnittet over hele flyten. | Jeg leste hele README-en før commit. Teksten om Hatem og Emelie valgte jeg selv. Claude testet alle kommandoene fra en ny klon, men feilmeldingen for Docker Desktop er ikke sett i en ekte kjøring, og det står som åpent punkt. Steget er ferdig når David har fulgt README-en på sin maskin. |
 | 2026-12-12 | Mahad Jama | Se på de fire funnene fra brukertesten min. Det kuttede sitatet skulle undersøkes i koden med testsettene (ikke min CV), og var det en feil i koden, skulle KI vise rettelsen med test først og vente på ja. De tre andre skulle føres som kjente avvik i README, kort og ærlig, med henvisning til `docs/brukertest.md`. | Sitatet: ingen feil i koden. Ingenting forkorter sitater: skjemaet har ingen lengdegrense, visningen kutter ikke, og et svar som stopper på `max_tokens`, forkastes. KI-en kjørte PDF-uttrekket og sitatsjekken på testsett 1–5: i hver CV slutter 2–4 linjer midt i en setning (f.eks. «… webutvikling og databaser. Har»), og en slik linje godtas av sitatsjekken fordi den står ordrett i CV-en. Prompten ber om «helst én linje eller én setning», så den mest sannsynlige årsaken er at KI-en valgte én PDF-linje. Ingen kode er endret. De tre andre funnene står under «Kjente avvik» i README med lenke til brukertesten. Etter Mahads valg står også det ufullstendige sitatet der som et fjerde kjent avvik. | Claude undersøkte sitatet med testsettene i stedet for min CV, og fant at årsaken er linjeskift i PDF-en, ikke en feil i koden. Jeg valgte å føre det som kjent avvik i stedet for en ny prompt under funksjonsfrysen. |
 | 2026-12-12 | David Chen | Steg 26: teste Mahads README for sensor fra en helt ny klon, med Mahads prompt: følge README ordrett, ikke endre noe og vise en liste over det som er uklart, mangler eller feiler. | KI klonet repoet til en midlertidig mappe og kjørte `docker compose up --build` (demomodus, healthy), logget inn med testbrukeren, kjørte «Prøv med eksempel» (69 %, 8 krav), `docker compose down`, `npm ci` og `npm test` (440 av 440). Ingenting feilet. Fem småting: «Prøv med eksempel» fyller bare ut skjemaet, så man må også trykke «Analyser»; `ExperimentalWarning` om SQLite i loggen er ikke forklart; `npm ci` advarer med `EBADENGINE` på Node 24; volumet heter `<mappe>_cv-data`, ikke `cv-data`; setningen om `testdata/` og LF står i avsnittet om hele flyten. Den midlertidige mappen, volumet og imaget er slettet. | Ga beskjed videre til Mahad. |
+| 2026-12-13 | Mahad Jama | Hjelp til å skrive min del av «4. Gruppens egen gjennomgang»: KI skulle strukturere og finne fakta i loggene, commitene, brukertesten og reviewene mine, stille tre spørsmål ett om gangen og skrive svarene med mine ord. | Et utkast med punkter merket med logg eller commit, rettet etter mine tilbakemeldinger, og de tre svarene ordrett. Etter mitt ja kom Davids funn i det jeg bygget, med. KI sjekket at loggtabellen har rader for øktene mine (bare maskinoppsettet 05.12 mangler, og det trengs ikke). | Claude fant fakta i loggene mine og stilte spørsmålene, men vurderingene er mine. Jeg rettet at guiden var vår egen og ikke faglærers, og la til at en KI sammenlignet D4–D6 først, så det stemmer med loggen. |
 
 ## 3. Kvalitetssikring
 
@@ -78,4 +79,83 @@ Vi bruker Claude Code som utviklingsassistent gjennom hele BMAD-løpet (brief �
 
 ## 4. Gruppens egen gjennomgang
 
-*Gruppa fyller inn: hva fungerte med KI, hva måtte rettes, og hva vi gjør annerledes neste gang.*
+Hvert medlem skriver sin egen del: hva fungerte med KI, hva måtte rettes, og hva vi gjør annerledes neste gang. Punktene bygger på sesjonsloggene og commitene, og vurderingene er medlemmets egne.
+
+### Mahad H Jama
+
+#### Hva jeg planla og bygget (med Claude Code)
+
+- Reglene for KI i `CLAUDE.md` og oppsettet av BMAD v7. [fra logg claude-md-sensorveiledning-og-regler, bmad-oppsett]
+- Tekniske beslutninger, PRD v1, UX-spesifikasjonen og sprintplanen, som jeg senere ba om å gjøre parallell. [fra logg tekniske-beslutninger, prd-v1, ux-spesifikasjon, sprintplan]
+- Krav fra vår egen guide (steg 13–20) inn i PRD, arkitektur og stories. [fra logg krav-fra-guiden-steg-13-20]
+- Storyene 1-1, 1-2, 1-3, 2-1, 2-2, 2-3, 3-1, 4-1, 4-2 og 6-2. For hver så jeg en plan og sa ja før koden ble skrevet, og testene ble skrevet først. [fra logg story-1-1 til story-6-2]
+- Den manuelle sjekken i 7-2 med bare tastatur, Windows Skjermleser og Lighthouse. [fra logg story-7-2-manuell-sjekk]
+- Docker-bygg i CI med statusmerke, og README for sensor. [fra logg ci-docker-build-og-badge, readme-for-sensor]
+
+#### KI-forslag jeg godtok, endret eller forkastet
+
+- Godtok utkastet til tekniske beslutninger uten endringer, og valgte Haiku 5.5. [fra logg tekniske-beslutninger]
+- Valgte UX-konsept A av tre, hentet filteret fra C og tok med lenken «Hopp til brevutkast». B og C ble forkastet, fordi A virker best på mobil, med tastatur og skjermleser, og er raskest å bygge. [fra logg ux-spesifikasjon, fra commit 08227d1]
+- Endret forslag i PRD-en: sett 5 er det ukjente testsettet i stedet for et nytt, og registrering ble flyttet til Må. [fra commit ec7ca8e]
+- Claude stoppet tre av mine tekstendringer i UX fordi de avvek fra PRD-en, og jeg valgte PRD-teksten. [fra logg ux-spesifikasjon]
+- Tok story 6-2 selv om Claude sa at PRD-en satte 3-2 først. [fra logg story-6-2-anthropic-og-personvern]
+- Jeg ba Claude forklare OKR-2 med modell og effort. Claude holdt seg til dataene og skrev at det ikke var testet, og jeg godtok det. [fra logg forklaring-okr-2, fra commit 024ff25]
+- Valgte å føre et ufullstendig sitat som kjent avvik i stedet for å lage prompt v3 under funksjonsfrysen. [fra logg kjente-avvik-fra-brukertest]
+- I alle de 11 «må avgjøres»-funnene merket A1–A5 i reviewene av E03, E05, 6-1/7-1 og 4-3 valgte jeg alternativet Claude anbefalte. [fra logg code-review-e03, code-review-e05, code-review-6-1-og-7-1, code-review-4-3]
+- I reviewen av steg 22 avviste jeg kravet om at brevet skulle kunne redigeres og lastes ned, fordi det ikke er med i v1. [fra logg review-steg-22]
+- I 7-2 sammenlignet jeg appen med mockupen selv, fordi storyen krever at et gruppemedlem gjør det. For D4–D6 hadde en KI sammenlignet først. [fra logg story-7-2-manuell-sjekk]
+
+#### Feil i KI-laget kode og tekst som ble rettet
+
+- Linjeskift i annonsen ble talt dobbelt, så en gyldig annonse kunne avvises. [fra commit a46477e]
+- Skjemaet kunne sende annonsen i URL-en. Claude vurderte først funnet for alvorlig (mente det havnet i loggen) og rettet vurderingen i rapporten. [fra commit 6c57742, fra logg code-review-e03]
+- En bruker med egen CV kunne kopiere brevforslag om en annen person fra eksempelsvaret. [fra commit 682245c]
+- Et brevforslag kunne bygge på et krav som manglet i CV-en. [fra commit 4ea65ed]
+- En meldingstekst Claude selv foreslo (M21), kunne være usann. [fra commit d616352]
+- «Dine data» kunne vise «Alle undefined analyser» og så slette alt. [fra commit b391eae]
+- En test som kom med en av rettelsene, kunne sperre testbrukeren. [fra commit 4ffb6ac]
+- Demorapporten skrev over tallene fra den betalte evalueringen. [fra commit 4e35cdc]
+- Skjermleseren leste ikke «Analysen er slettet.» Jeg fant det i den manuelle sjekken. [fra commit da6ffba]
+
+#### Gjennomganger jeg gjorde
+
+Claude kjørte gjennomgangene. Jeg bestemte hva som skulle rettes.
+
+- E03 (3-1 til 3-3): 2 må avgjøres, 7 skal rettes, 8 utsatt, 13 avvist. 3-1 bygget jeg selv. [fra logg code-review-e03]
+- E05 (5-1, 5-2): 5 må avgjøres, 6 skal rettes, 1 utsatt, 13 avvist. [fra logg code-review-e05]
+- 6-1 og 7-1: 2 må avgjøres, 14 skal rettes, 2 utsatt, 28 avvist. [fra logg code-review-6-1-og-7-1]
+- 4-3 og sikkerhetsrettelsene: NFR-10 (prompt injection) er ikke oppfylt og står som kjent avvik, og PDF-rettelsen S1 var bare delvis. [fra logg code-review-4-3]
+- Steg 22 (Playwright): flyten manglet test på 360 px, og en test var ustabil. [fra logg review-steg-22, fra commit 4d85f9b]
+- Gjennomgangene av selve rettelsene i E03, E05 og 6-1/7-1 fant nye feil. [fra logg code-review-e03, code-review-e05, code-review-6-1-og-7-1]
+
+#### Feil Davids gjennomganger fant i det jeg bygget
+
+- En `.env` laget fra `.env.example` gjorde appen utilgjengelig i Docker. [fra commit 16f5ace]
+- Sperren etter fem feilede innlogginger kunne omgås med samtidige forsøk. [fra commit dee8435]
+- Sidene manglet vern mot clickjacking. [fra commit c048e8b]
+- Brevforslag i personlig tone i sett 1 påsto ting som ikke sto i CV-en. [fra commit 1f2c57d]
+- Tidsgrensen på 60 sekunder gjaldt hvert KI-kall, ikke hele analysen. [fra commit 0b3990a]
+- Historikken viste «null %» for analyser lagret før 4-1. [fra commit 84655ca]
+- Personvernsiden sa ikke alt som ble lagret. [fra commit 8c1ceb6, e61cd2b]
+- I 7-2 fant David ingen viktige feil, bare to småting som ble utsatt. [fra logg code-review-7-2 (David)]
+
+#### Brukertesten min
+
+- Egen CV og en ekte annonse i Claude-modus: 68 %, 5 dekket, 5 delvis, 1 mangler, rundt 10 sekunder. Jeg så ingenting oppdiktet. [fra logg brukertest-mahad]
+- Fant at antall års erfaring ikke ble regnet sammen, at et brevforslag viste til feil kravnummer, at et sitat var kuttet, og at status varierte mellom kjøringer. De står som kjente avvik i README. [fra logg brukertest-mahad, kjente-avvik-fra-brukertest]
+
+#### Mine vurderinger
+
+**Hvor gjorde KI mest nytte?**
+
+Jeg syns KI gjorde nytte for seg i både planleggingen, reviewene og omfanget. I forbindelse med planleggingen stilte KI spørsmål og fant motsetningen i PRD og UX som jeg selv ikke hadde fanget opp. Dette bidro til en kvalitetssikring som styrket arbeidet med app-utviklingen. I tillegg gjorde KI uavhengige reviews og oppdaget feil som muligens jeg ikke hadde klart å se. Begge disse gjorde KI mye kjappere enn det jeg hadde klart å gå igjennom, så det var gull verdt.
+
+**Hva måtte rettes eller passes på?**
+
+Da jeg sammenlignet appen med mockupen, manglet fet tittel i feilboksen. Under testingen med skjermleser ble ikke «Analysen er slettet» lest opp. Ved sikkerhetsrettelsene lå de nye grensene i koden uten at PRD-en var endret. Det er viktig at PRD-en samsvarer med det vi bygger. Alt dette viser at KI-arbeidet er grundig, men at det alltid kan være noe den misser eller ikke får med seg. Derfor er det viktig at et menneske alltid kvalitetssikrer.
+
+**Hva vil jeg gjøre annerledes neste gang?**
+
+Ikke undervurder tiden det tar å bygge en app. Selv om vi begge jobber fulltid, ønsker jeg at vi hadde kommet tidligere i gang med planleggingen. Det er viktig å oppdatere PRD-en først, og det må vi huske på neste gang, fordi den legger grunnlaget for alt arbeid fremover.
+
+Godkjent av Mahad H Jama, 13.12.2026
