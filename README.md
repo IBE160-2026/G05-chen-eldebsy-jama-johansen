@@ -319,6 +319,7 @@ Status på epics og stories vises med `uv run _bmad/method/scripts/tickets.py st
 - [docs/ki-bruk-og-kvalitetssikring.md](docs/ki-bruk-og-kvalitetssikring.md): én rad per steg med dato, hvem, hva vi ba om, hva KI leverte og vår vurdering.
 - [docs/ki-prompt.md](docs/ki-prompt.md): hver versjon av systemprompten (`prompts/gap-analyse.md`), med hva den gjør, hvorfor og hva den skal hindre.
 - [docs/brukertest.md](docs/brukertest.md): brukertesten med egen CV.
+- [docs/refleksjonsrapport.md](docs/refleksjonsrapport.md): refleksjonsrapporten (utkast til vi har skrevet våre egne deler).
 - I tillegg: [docs/evaluering.md](docs/evaluering.md), [docs/sikkerhet.md](docs/sikkerhet.md) og [docs/tilgjengelighet.md](docs/tilgjengelighet.md).
 
 Commitene er små og har formen «<story-ID>: <hva>», «Dok: …», «Test: …», «Fiks: …», «Review: …», «Plan: …» eller «Prosess: …».
