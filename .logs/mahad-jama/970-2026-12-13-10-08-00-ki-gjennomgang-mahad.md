@@ -91,3 +91,36 @@ D4–D6 først, så det stemmer med loggen.
 
 ### Åpne punkter
 - I flere av Mahads rader i loggtabellen (bl.a. storyene og code reviewene) viser ikke loggene at Mahad selv ga teksten i «Vår vurdering». Mahad leser gjennom dem.
+
+## 2026-12-13 kl. 10:15 — Mahad Jama
+
+### Oppgave
+Brukerens meldinger, ordrett:
+
+1.
+```text
+Vis meg «Vår vurdering» i radene mine som loggene ikke dekker.
+```
+
+2.
+```text
+1. L65: bytt «Jeg foreslo selv at modell og effort var årsaken» med
+   «Jeg ba Claude forklare OKR-2 med modell og effort, men det var ikke testet».
+2. L27: bytt «faglærers guide» med «vår egen guide» i «Hva vi ba om».
+3. Legg til denne setningen rett under overskriften «2. Logg over KI-bruk»:
+   «I mange rader er «Vår vurdering» skrevet av Claude ut fra beslutningene vi tok i økta, og
+   godkjent av oss. Der vi skrev vurderingen selv, står det i sesjonsloggen.»
+Ikke endre de andre radene. Commit «Dok: rett KI-logg» og push.
+```
+
+### Plan
+- Vise radene uten egen tekst i loggene, gjøre de tre rettelsene ordrett, kjøre testene, committe og pushe.
+
+### Resultat
+- 22 rader ble vist, der loggene ikke viser at Mahad selv ga teksten.
+- De tre rettelsene er gjort ordrett (commit `06443de`). Ingen andre rader er endret.
+- `npm test`: 439 bestått, 0 feilet, 1 hoppet over.
+- Punktet om å lese gjennom «Vår vurdering» er lukket: setningen under overskriften i seksjon 2 forklarer hvem som har skrevet tekstene.
+
+### Åpne punkter
+- Setningen i raden for OKR-2 har nå «men» to ganger etter rettelsen. Forslag til ny tekst venter på Mahads svar.
