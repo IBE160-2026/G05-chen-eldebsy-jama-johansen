@@ -297,6 +297,8 @@ Ingen av testene trenger API-nøkkel eller nett. Playwright starter `node server
 
 Vi har fulgt BMAD (v7) i denne rekkefølgen: brief → PRD → UX → arkitektur → epics og stories → sprintplan → kode. Ingen appkode ble skrevet før sprintplanen var godkjent. Reglene for hvordan Claude Code jobber i repoet, står i [CLAUDE.md](CLAUDE.md).
 
+Vi lagde en steg-for-steg-guide med prompter (docs/team-app-guide.html) som felles plan. Vi samlet alt fra repoet, faglærers krav og informasjonen fra skoleåret, satte et mål for sluttresultatet, lagde en røff guide, lot Claude finjustere den og justerte den selv etterpå. Guiden var et referansepunkt, ikke en fasit: vi tok egne valg der den ikke passet (f.eks. i PRD-en), og avvikene står i sesjonsloggene.
+
 **BMAD-dokumentene** (i `.docs/planning-artifacts/`):
 
 | Steg | Dokument |

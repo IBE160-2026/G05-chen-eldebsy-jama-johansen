@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team app – steg-for-steg-guide (G05, IBE160)</title>
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--muted:#57534e;--line:#e7e5e4;--acc:#1d4ed8;--card:#fff;--prompt:#0f172a;--ok:#15803d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
+nav{position:fixed;inset:0 auto 0 0;width:290px;overflow:auto;padding:20px 14px;border-right:1px solid var(--line);background:#f5f5f4;font-size:14px}
+nav h2{font-size:15px;margin:0 0 4px}nav .prog{color:var(--muted);margin-bottom:12px}
+nav .bar{height:6px;background:var(--line);border-radius:3px;margin:4px 0 14px}nav .bar i{display:block;height:100%;background:var(--ok);border-radius:3px;width:0}
+nav a{display:block;color:var(--fg);text-decoration:none;padding:2px 6px;border-radius:4px}
+nav a:hover{background:var(--line)}nav a.part{font-weight:600;margin-top:10px}nav a.step{padding-left:16px}nav a.done{color:var(--ok)}nav a.done::before{content:"✓ "}
+nav .sec{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+main{margin-left:290px;max-width:960px;padding:32px 40px 120px}
+section.doc{margin-bottom:64px}section.doc+section.doc{border-top:3px solid var(--line);padding-top:24px}
+h1{font-size:28px;margin:40px 0 12px}h2{font-size:21px;margin:36px 0 8px}
+section#guide h2{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:10px 14px;display:flex;gap:10px;align-items:center}
+h2 label{margin-left:auto;font-size:14px;font-weight:500;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+h2 input{width:18px;height:18px}h2.done{border-left-color:var(--ok)!important;opacity:.8}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f5f5f4}
+code{font:13px/1.5 ui-monospace,Consolas,monospace;background:#f1f5f9;padding:1px 4px;border-radius:4px}
+blockquote{margin:16px 0;padding:10px 16px;background:#fef9c3;border-left:4px solid #ca8a04;border-radius:6px}
+.prompt,.code{position:relative;margin:12px 0}
+.prompt pre{background:var(--prompt);color:#e2e8f0;padding:16px;border-radius:8px;overflow:auto;white-space:pre-wrap;max-height:520px}
+.code pre{background:#f1f5f9;padding:12px;border-radius:8px;overflow:auto}
+.prompt pre code{background:none;color:inherit;padding:0}.code pre code{background:none}
+.copy{position:absolute;top:8px;right:8px;font:600 14px system-ui;padding:6px 14px;border:0;border-radius:6px;background:var(--acc);color:#fff;cursor:pointer}
+.copy:hover{filter:brightness(1.15)}.copy.ok{background:var(--ok)}.copy:focus-visible{outline:3px solid #93c5fd}
+.top{position:fixed;right:20px;bottom:20px;background:var(--fg);color:#fff;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:14px}
+@media (max-width:900px){nav{position:static;width:auto;border:0;max-height:none}main{margin:0;padding:16px}}
+@media print{nav,.copy,.top{display:none}main{margin:0}.prompt pre{max-height:none;break-inside:avoid}}
+</style></head><body>
+<nav id="nav" aria-label="Innhold"><h2>Team app · G05</h2><div class="prog" id="prog"></div><div class="bar"><i id="bar"></i></div></nav>
+<main><section class="doc" id="guide" data-label="Steg-for-steg"><h1 id="guide-team-app-steg-for-steg-guide-med-prompter">Team app: steg-for-steg-guide med prompter</h1>
+<h1 id="guide-slik-bruker-du-guiden">Slik bruker du guiden</h1>
+<p>Guiden tar dere gjennom hele prosjektet, fra briefen dere har i dag til ferdig app og innlevering, steg for steg. Hvert steg har en kort forklaring på vanlig norsk og én prompt som du kopierer inn i Claude Code. <strong>Dere trenger ikke noe annet enn promptene i denne guiden.</strong> Dere starter med en helt ny klon av gruppens repo, <a href="https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen">https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen</a> (steg 1 og 3), og Claude gjør resten: planlegger med BMAD, koder, tester, lagrer (commit), skriver sesjonslogg og laster opp til GitHub (push).</p>
+<h2 id="guide-slik-kjører-du-ett-steg">Slik kjører du ett steg</h2>
+<ol>
+<li><strong>Åpne terminalen</strong> i prosjektmappa (<code>C:\kode\G05-chen-eldebsy-jama-johansen</code>). I steg 1 og 3 åpner du den i <code>C:\kode</code>.</li>
+<li>Skriv <strong><code>claude</code></strong> og trykk Enter. Er Claude allerede åpen fra et annet steg, skriv <strong><code>/clear</code></strong> først, slik at den starter med blanke ark.</li>
+<li>Velg modell med <strong><code>/model</code></strong>: <strong>Opus</strong> når steget sier det (planlegging, design, gjennomgang), ellers <strong>Sonnet</strong>.</li>
+<li>Trykk <strong>Kopier</strong> på prompten, lim den inn og trykk Enter. Fyll inn det som står i <code>[klammer]</code> først.</li>
+<li><strong>Svar Claude</strong> når den spør. BMAD stiller mange spørsmål underveis. Svar konkret («to uker», ikke «1–2 uker»). Les planen Claude viser, og skriv «ja» hvis den ser riktig ut.</li>
+<li>Til slutt tester Claude, lagrer, skriver logg og laster opp. Du får tre punkter: hva som er gjort, testresultatet og hva du eventuelt må gjøre selv.</li>
+<li>Kryss av for steget, og gå videre.</li>
+</ol>
+<h2 id="guide-viktig-å-vite">Viktig å vite</h2>
+<ul>
+<li><strong>Ett steg per økt.</strong> Skriv <code>/clear</code> mellom stegene. Lange økter gjør Claude dårligere.</li>
+<li><strong>Byggestegene (del 3) kjøres én gang per story.</strong> Prompten finner selv neste story som ikke er ferdig. Kjør den på nytt (etter <code>/clear</code>) til Claude sier at epicen er ferdig.</li>
+<li><strong>Hver person bruker sin egen maskin og sitt eget navn</strong> (steg 3). Sensor ser hvem som har gjort hva, og «Prosess og KI-styring» teller 30 %.</li>
+<li><strong>Del arbeidet.</strong> Hvert steg sier om det er Person A, B, C, D eller alle. Bestem hvem som er hvem før dere starter.</li>
+<li><strong>Hent de andres arbeid</strong> før du starter et steg: bruk H1, eller skriv «kjør git pull» til Claude.</li>
+<li><strong>Aldri lim inn API-nøkler eller ekte CV-er i chatten.</strong> Nøkkelen legges i fila <code>.env</code>, og Claude forklarer hvordan når det trengs.</li>
+<li><strong>Noe går galt?</strong> Bruk hjelpepromptene H1–H7 nederst.</li>
+</ul>
+<h2 id="guide-tidsplan-frist-15-desember-2026-sjekk-klokkeslettet-i-canvas">Tidsplan (frist 15. desember 2026, sjekk klokkeslettet i Canvas)</h2>
+<table>
+<thead>
+<tr>
+<th>Når</th>
+<th>Hva</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4.–5. des</td>
+<td>Del 1 (klargjøring) og del 2 (planlegging) til og med steg 7</td>
+</tr>
+<tr>
+<td>5.–7. des</td>
+<td>Steg 8–12: PRD, UX, arkitektur, stories og sprintplan. Alle godkjenner</td>
+</tr>
+<tr>
+<td>7.–10. des</td>
+<td>Del 3: bygge appen, én story om gangen, flere personer samtidig</td>
+</tr>
+<tr>
+<td>10.–12. des</td>
+<td>Del 4: testing og kvalitet. Funksjonsfrys 12. des</td>
+</tr>
+<tr>
+<td>12.–14. des</td>
+<td>Del 5: README, egen vurdering, refleksjonsrapport, sluttkontroll</td>
+</tr>
+<tr>
+<td>14.–15. des</td>
+<td>Innlevering (steg 30)</td>
+</tr>
+</tbody></table>
+<p>Det er kort tid. Hold v1 liten: bare kjerneflyten faglærer ba om.</p>
+<hr>
+<h1 id="guide-del-1-klargjøring">Del 1: Klargjøring</h1>
+<h2 id="guide-steg-1-klon-gruppens-repo-og-sjekk-hva-som-er-der">Steg 1 – Klon gruppens repo og sjekk hva som er der</h2>
+<p><strong>Hva og hvorfor:</strong> Gruppens repo er <a href="https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen">https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen</a>. Det er dette sensor ser. I dag har det briefen, faglærers tilbakemelding, sesjonslogg-skillen og <code>technology.md</code>, men ingen kode ennå. Claude kloner det utenfor OneDrive (OneDrive og Git krangler) og skriver en kort statusrapport.</p>
+<p><strong>Hvem:</strong> Person A · <strong>Tid:</strong> ca. 15 min · <strong>Før du starter:</strong> Lag en tom mappe utenfor OneDrive, f.eks. <code>C:\kode</code>, og start <code>claude</code> der.</p>
+<p><strong>Du må selv:</strong> si «ja» når Claude spør om lov til å kjøre git-kommandoer, og logge inn på GitHub hvis Claude ber om det.</p>
+<p><strong>Ferdig når:</strong> Repoet ligger i <code>C:\kode\G05-chen-eldebsy-jama-johansen</code>, og statusrapporten ligger på GitHub.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er Git-ansvarlig for gruppeprosjektet Team app (IBE160, G05).
+
+MÅL: En fersk klon av gruppens repo, og en ærlig status for hva som finnes og hva som mangler.
+
+GJØR DETTE:
+1. Klon repoet hit: git clone https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen.git
+   og gå inn i mappa. (Finnes mappa fra før: bruk den, og kjør git status og git pull.)
+2. Vis kort hva som finnes: mappene på toppnivå, .claude/skills/, .docs/ og de siste 10 commitene.
+3. Sjekk at ingen hemmeligheter er sporet: git ls-files | grep -E "^\.env$|^data/" skal gi null treff.
+4. Les tilbakemelding-product-brief.md og list de viktigste endringene faglærer ber om.
+5. Skriv en kort audit i .docs/implementation-artifacts/audit-[dagens dato].md: hva som finnes,
+   hva faglærer ba om, og hva som mangler mot kravene (BMAD-dokumentene etter briefen, kode,
+   database, Dockerfile, tester, .logs/, README, refleksjonsrapport).
+   Commit «Prosess: audit av repoet» og push.
+
+REGLER: Ingen rebase, ingen force push, ingen sletting.
+FERDIG NÅR: Klonen er oppdatert, og audit-fila ligger på GitHub.
+SLUTT med 3 punkter: hva er gjort, og hva jeg må gjøre.</code></pre></div>
+<h2 id="guide-steg-2-legg-inn-felles-regler-for-claude">Steg 2 – Legg inn felles regler for Claude</h2>
+<p><strong>Hva og hvorfor:</strong> <code>CLAUDE.md</code> er en fil som Claude leser automatisk hver gang. Her legger vi inn sensorveiledningen, hva som er med i v1, og reglene for hvordan Claude skal teste, committe, logge og pushe. Etter dette steget trenger dere ikke å gjenta reglene i hver prompt.</p>
+<p><strong>Hvem:</strong> Person A · <strong>Tid:</strong> 10 min · <strong>Før du starter:</strong> Steg 1 er ferdig. Start <code>claude</code> i prosjektmappa (<code>C:\kode\G05-chen-eldebsy-jama-johansen</code>).</p>
+<p><strong>Ferdig når:</strong> <code>CLAUDE.md</code> på GitHub har seksjonene «Sensorveiledning», «Regler» og «Standard avslutning».</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er context engineer for Team app. Oppdater CLAUDE.md i roten av repoet.
+
+1. Les CLAUDE.md som den er nå. Faglærers avsnitt «## Sesjonslogg» skal stå uendret.
+2. Legg OVER det avsnittet inn denne blokken ordrett (alt mellom START og SLUTT, uten de to
+   markørlinjene):
+----- START -----
+# Team app: AI CV- og søknadsassistent (IBE160, G05)
+
+## Kontekst (les bare det oppgaven trenger)
+- Brief: .docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/brief.md (gjelder foran addendum.md)
+- Faglærers tilbakemelding: samme mappe, tilbakemelding-product-brief.md
+- Gruppens beslutninger: .docs/planning-artifacts/decisions.md (stakk, database, Docker, KI-modell)
+- BMAD-dokumentene (PRD, UX, arkitektur, epics) lages i .docs/planning-artifacts/.
+  Sprintstatus: .docs/implementation-artifacts/sprint-status.yaml
+- Fiktive testsett med fasit: testdata/
+- architecture/technology.md er faglærers eksempel fra et annet prosjekt. Bare et forslag.
+
+## Sensorveiledning (dette gir karakter)
+Prosess og KI-styring 30 % (mange små commits, lagrede prompter, sesjonslogger fra alle) ·
+Funksjonalitet 20 % (appen måles mot brief og PRD, og avvik er kardinalfeil) · Design og UX 10 % ·
+Kodekvalitet 10 % · Ryddig repo 5 % (ingen hemmeligheter eller byggefiler) · Testing · README
+(sensor kjører appen med Docker).
+
+## Regler
+- Følg BMAD-rekkefølgen: brief → PRD → UX → arkitektur → epics/stories → sprintplan → kode.
+  Ingen appkode før sprintplanen er godkjent av gruppa.
+- Stakken står i decisions.md og arkitekturen. Ikke bytt den. Spør før nye pakker legges til.
+- Database: SQLite. Kjøring: `docker compose up --build` må alltid virke.
+- Appen må virke uten API-nøkkel (demomodus med mock-svar). Testene skal aldri trenge nøkkel eller nett.
+- v1 er kjerneflyten fra faglærers tilbakemelding: innlogging, CV som PDF/TXT, annonse som
+  innlimt tekst, gap-analyse med synlig begrunnelse (ATS-relevans er en del av den), søknadsbrev i
+  forslagsmodus, på norsk. Ikke med i v1: DOC/DOCX, annonse som lenke, tidligere søknader, full
+  omskriving, PDF-eksport, flere språk. Ikke legg dem til.
+- Personvern: aldri ekte CV-er, .env, data/ eller nøkler i git. Ikke logg CV-tekst.
+- Gjør bare oppgaven du får. Vis en kort plan før store endringer. Spør hvis noe er uklart.
+- Endres et krav: oppdater PRD først, så UX/arkitektur og stories, så koden.
+- Svar på norsk. Si kort hva du gjør og hva du trenger svar på.
+
+## Standard avslutning (gjør alltid når en oppgave er ferdig)
+1. Kjør testene (`npm test` når koden finnes). Er noe rødt: rett det, eller forklar hvorfor.
+   Push aldri med røde tester.
+2. Oppdater dokumentasjon som berøres: README.md, sprint-status.yaml og en ny rad i
+   docs/ki-bruk-og-kvalitetssikring.md (dato, hvem, hva vi ba om, hva KI leverte, vår vurdering).
+3. Commit i små, forståelige commits: «&lt;story-ID&gt;: &lt;hva&gt;» (f.eks. «1-2: Legg til SQLite»),
+   eller «Plan: …», «Dok: …», «Test: …», «Fiks: …», «Prosess: …». Sjekk at .env, data/, nøkler
+   og ekte CV-er IKKE er med.
+4. Skriv sesjonslogg med sesjonslogg-skillen. Brukerens prompt skal stå ordrett under «Oppgave».
+5. `git pull --no-rebase`. Kom det nye endringer, kjør testene igjen. Så `git push`.
+   Ved merge-konflikt: stopp, forklar konflikten og spør. Ikke løs den på egen hånd.
+6. Aldri: force push, rebase, reset --hard, sletting av grener, endring av gamle commits eller
+   falske datoer.
+7. Slutt med 3 korte punkter: hva er gjort, testresultat, og hva brukeren selv må gjøre (hvis noe).
+----- SLUTT -----
+3. Legg til én linje rett under faglærers avsnitt:
+   «Gruppens regel: Claude pusher selv som siste punkt i Standard avslutning.»
+4. Kontroll: les CLAUDE.md og svar meg med én setning om hva som er med i v1, og hva som IKKE er med.
+5. Lag docs/ki-bruk-og-kvalitetssikring.md med overskriftene «1. Slik bruker vi KI»,
+   «2. Logg over KI-bruk» (tabell: dato | hvem | hva vi ba om | hva KI leverte | vår vurdering),
+   «3. Kvalitetssikring» og «4. Gruppens egen gjennomgang». Fyll inn første rad for dette steget.
+6. Commit «Prosess: CLAUDE.md med sensorveiledning og regler». Skriv sesjonslogg med
+   sesjonslogg-skillen (denne prompten ordrett under Oppgave). Så git pull --no-rebase og git push.
+SLUTT med 3 punkter: hva er gjort, og hva jeg må gjøre.</code></pre></div>
+<h2 id="guide-steg-3-sett-opp-din-egen-maskin-alle-fire-gjør-dette">Steg 3 – Sett opp din egen maskin (ALLE fire gjør dette)</h2>
+<p><strong>Hva og hvorfor:</strong> Sensor ser hvem som har gjort hva, gjennom commits og sesjonslogger i <code>.logs/&lt;navnet ditt&gt;/</code>. Hver av dere må jobbe fra egen maskin med eget navn i Git. Ellers ser det ut som om én person har gjort alt.</p>
+<p><strong>Hvem:</strong> Alle, hver på sin maskin · <strong>Tid:</strong> 15–30 min · <strong>Før du starter:</strong> Claude Code er installert og innlogget, og du har skrivetilgang til gruppens repo. Lag <code>C:\kode</code> (ikke i OneDrive) og start <code>claude</code> der.</p>
+<p><strong>Ferdig når:</strong> GitHub har en mappe <code>.logs/&lt;ditt-navn&gt;/</code> med én logg.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du skal sette opp maskinen min for gruppeprosjektet Team app. Spør meg om det du trenger.
+
+1. Sjekk verktøyene: claude --version, git --version, node --version (må være 22 eller nyere),
+   npm --version og docker --version (Docker Desktop må være installert og startet).
+   Mangler noe: forklar meg steg for steg hvordan jeg installerer det på Windows, og vent.
+2. Klon gruppens repo hit (ikke i OneDrive):
+   git clone https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen.git
+   Finnes mappa: gå inn og kjør git pull.
+3. Spør meg om fullt navn (som i briefen: David Chen, Hatem M Eldebsy, Mahad H Jama eller
+   Emelie Klingstrøm Johansen) og e-posten jeg bruker på GitHub. Sett dem i repoet:
+   git config user.name "..." og git config user.email "...".
+4. Finnes package.json: kjør npm ci og npm test, og vis meg resultatet. Finnes den ikke ennå: si det.
+5. Skriv sesjonslogg med sesjonslogg-skillen. Tittel «oppsett-&lt;mitt-navn&gt;», denne prompten ordrett
+   under Oppgave, og versjonene under Resultat.
+6. git pull --no-rebase og git push. Vis meg at .logs/&lt;mitt-navn&gt;/ nå ligger på GitHub.
+REGLER: Ingen force push eller rebase. Ikke endre andre filer enn loggfilene.
+SLUTT med 3 punkter: hva er gjort, og hva jeg må gjøre.</code></pre></div>
+<h2 id="guide-steg-4-installer-bmad-i-repoet">Steg 4 – Installer BMAD i repoet</h2>
+<p><strong>Hva og hvorfor:</strong> BMAD er obligatorisk i faget. Det er ferdige arbeidsflyter (skills) for PRD, UX, arkitektur, stories og kode. Installasjonen er et spørreskjema i terminalen, så <strong>du kjører den selv</strong>, og Claude sjekker og lagrer resultatet etterpå.</p>
+<p><strong>Hvem:</strong> Person A · <strong>Tid:</strong> 15 min · <strong>Før du starter:</strong> Steg 2 er ferdig.</p>
+<p><strong>Du må selv (i en vanlig terminal, ikke i Claude):</strong> Gå til prosjektmappa og kjør</p>
+<div class="code"><button class="copy" type="button">Kopier</button><pre><code>npx bmad-method install</code></pre></div>
+<p>Svar slik når den spør: installer i <strong>denne mappa</strong> · verktøy: <strong>Claude Code</strong> · mappe for dokumenter (output): <strong><code>.docs</code></strong> · språk for dokumentene: <strong>norsk</strong> · navn: ditt navn. Er du usikker på et spørsmål, velg standardvalget.</p>
+<p><strong>Ferdig når:</strong> <code>bmad-help</code> virker i Claude, og BMAD-filene ligger på GitHub.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Jeg har nettopp kjørt «npx bmad-method install» i repoet.
+1. Sjekk hva som ble installert: git status, og list .claude/skills/ og _bmad/ (eller tilsvarende).
+2. Sjekk at dokumentmappa er satt til .docs, slik at nye dokumenter havner i
+   .docs/planning-artifacts/ ved siden av briefen. Er den ikke det: forklar meg hvordan jeg retter
+   det, og vent.
+3. Kjør bmad-help og fortell meg kort hvor prosjektet står, og hva BMAD foreslår som neste steg.
+4. Sjekk at ingen hemmeligheter eller node_modules er med, og commit BMAD-filene:
+   «Prosess: installer BMAD». Skriv sesjonslogg og push (Standard avslutning).
+SLUTT med 3 punkter.</code></pre></div>
+<hr>
+<h1 id="guide-del-2-planlegging-med-bmad-før-noen-kode">Del 2: Planlegging med BMAD (før noen kode)</h1>
+<blockquote>
+<p><strong>Hvorfor planlegging først?</strong> BMAD er obligatorisk, og appen blir målt mot PRD-en. Avvik er kardinalfeil. Det er billig å endre planen og dyrt å endre koden. Bruk <strong>Opus</strong> i alle stegene her. Les det Claude lager, og svar presist på spørsmålene. Det viser sensor at dere har styrt KI-en.</p>
+</blockquote>
+<h2 id="guide-steg-5-oppdater-briefen-etter-faglærers-tilbakemelding">Steg 5 – Oppdater briefen etter faglærers tilbakemelding</h2>
+<p><strong>Hva og hvorfor:</strong> Faglærer sa at omfanget er for stort, og ba om tre ting: én kjerneflyt i v1, en plan for språkmodell, kostnad og demomodus, og testbare suksesskriterier. Briefen sier fortsatt DOC, lenke, tidligere søknader, PDF-eksport og to språk. Steget lager brief rev. 2, slik at alt etterpå bygger på riktig omfang.</p>
+<p><strong>Hvem:</strong> Person C, etter at <strong>hele gruppa</strong> har sagt ja til v1-omfanget under (f.eks. i Teams) · <strong>Tid:</strong> 45 min · <strong>Modell:</strong> Opus</p>
+<p><strong>Ferdig når:</strong> <code>brief.md</code> har status «rev. 2», og <code>addendum.md</code> sier at «Decision Points» er erstattet.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er produktanalytiker i BMAD. Oppdater product brief for Team app etter faglærers tilbakemelding.
+LES: .docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/ (brief.md, addendum.md,
+tilbakemelding-product-brief.md og .memlog.md).
+
+GRUPPAS VALG (bekreftet av alle):
+- v1 = kjerneflyten: innlogging (med testbruker) → last opp CV (PDF eller TXT) og lim inn
+  annonsen → gap-analyse med synlig begrunnelse, der ATS-relevans er en del av gap-analysen →
+  søknadsbrev i forslagsmodus. Ett språk: norsk.
+- Senere trinn (ikke v1): DOC/DOCX, annonse som lenke, tidligere søknader, full omskriving,
+  PDF-eksport, engelsk.
+- Språkmodell: Claude via Anthropics API, med beløpsgrense på nøkkelen (f.eks. 20 dollar).
+  Uten nøkkel kjører appen i demomodus med mock-svar, så sensor kan teste uten nøkkel.
+
+GJØR:
+1. Bruk BMAD sin brief-workflow (bmad-product-brief, eller spør bmad-help) i redigeringsmodus.
+2. Oppdater Scope med en tydelig v1-definisjon og en liste «Senere trinn».
+3. Legg til en seksjon om språkmodell, nøkkel, kostnad og demomodus.
+4. Bytt de subjektive suksesskriteriene med testbare (f.eks. «for testsett 1–5 finner appen
+   minst 80 % av kravene i fasiten»). Fjern [ASSUMPTION] der gruppa har bestemt seg.
+5. Primærbruker: studenter i alle fagfelt. Appen skal virke for alle typer jobber.
+6. I addendum.md: skriv øverst at «Decision Points» er erstattet av brief rev. 2, med dato.
+   Ikke slett den gamle teksten.
+7. Sett status «rev. 2» og dato i brief.md, og før endringene i .memlog.md.
+VIS meg endringene før du committer, og vent på mitt ja.
+AVSLUTT med «Standard avslutning» (commit «Plan: brief rev. 2 etter tilbakemelding»).</code></pre></div>
+<h2 id="guide-steg-6-fiktive-testsett-med-fasit">Steg 6 – Fiktive testsett med fasit</h2>
+<p><strong>Hva og hvorfor:</strong> Faglærer ba om 3–5 fiktive testsett (CV + annonse) med forventet gap-analyse. De brukes i PRD-en som suksesskriterium, i testene og når dere måler hvor god KI-en er. «Må fungere for alle typer jobber», så testsettene skal dekke ulike yrker, ikke bare IT.</p>
+<p><strong>Hvem:</strong> Person D · <strong>Tid:</strong> 45 min · <strong>Modell:</strong> Opus</p>
+<p><strong>Ferdig når:</strong> <code>testdata/</code> har 5 testsett med fasit, og gruppa har sjekket fasitene.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er testansvarlig for Team app. Lag 5 fiktive testsett i testdata/.
+YRKER: 1) utvikler (IT), 2) sykepleier, 3) butikkmedarbeider, 4) regnskapsmedarbeider (økonomi),
+5) tømrerlærling (håndverk).
+FOR HVERT SETT, i testdata/sett-N-&lt;yrke&gt;/:
+- cv.txt: en helt oppdiktet student-CV på norsk (fiktivt navn, ingen ekte personer eller firma,
+  ingen personnummer).
+- cv.pdf: samme CV som PDF (lag den med et lite skript, eller forklar meg hvordan jeg lager den).
+- annonse.txt: en oppdiktet stillingsannonse med 5–8 tydelige krav.
+- fasit.md: hvert krav i annonsen med forventet status (dekket / delvis / mangler) og en kort
+  begrunnelse som peker på linjen i CV-en.
+Lag minst ett krav av hver status i hvert sett. Sett 5 skal ha flest «mangler».
+Lag testdata/README.md som forklarer settene og at alt er fiktivt.
+Be meg lese fasitene, og rett det jeg er uenig i, før du committer.
+AVSLUTT med «Standard avslutning» (commit «Test: fem fiktive testsett med fasit»).</code></pre></div>
+<h2 id="guide-steg-7-bestem-teknologien-decisions-md">Steg 7 – Bestem teknologien (decisions.md)</h2>
+<p><strong>Hva og hvorfor:</strong> Foreleser krever database, og sensor kjører appen med Docker. <code>technology.md</code> er bare et forslag fra et annet prosjekt (forelesning 12.11). Her skriver dere ned valgene og hvorfor, så arkitekturen og koden bygger på dem. <strong>Guiden er skrevet for stakken under.</strong> Velger dere noe annet, må dere tilpasse kommandoene i resten av guiden selv.</p>
+<p><strong>Hvem:</strong> Person B lager notatet, og <strong>alle</strong> sier ja · <strong>Tid:</strong> 20 min · <strong>Modell:</strong> Opus</p>
+<p><strong>Ferdig når:</strong> <code>.docs/planning-artifacts/decisions.md</code> ligger på GitHub med «Godkjent av alle».</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er arkitekt i BMAD. Skriv .docs/planning-artifacts/decisions.md med gruppas tekniske valg for v1.
+LES: brief.md (rev. 2), tilbakemelding-product-brief.md og architecture/technology.md.
+
+ANBEFALTE VALG (forklar hvert valg kort, med fordeler og ulemper):
+1. Språk og rammeverk: Node.js 22 og Express, og en enkel frontend i HTML, CSS og JavaScript som
+   Express serverer. Grunn: ett språk og én verktøykjede (Node trengs allerede for BMAD), færre
+   ting å installere for fire personer, og én Docker-container. Alternativet fra technology.md
+   (FastAPI + Next.js) er større enn v1 trenger.
+2. Database: SQLite (innebygd i Node 22 som node:sqlite). Én fil, ingen konto eller server, virker
+   likt hos alle og hos sensor. Supabase var en anbefaling, men krever konto og nett.
+3. Kjøring: Dockerfile og docker-compose.yml. Sensor kjører «docker compose up --build».
+   Databasefila ligger i et Docker-volum, så data overlever omstart.
+4. KI: Claude via Anthropics API, med nøkkel i .env og beløpsgrense. Demomodus med mock-svar når
+   nøkkelen mangler. Velg en rask og rimelig modell (sjekk dagens modellnavn i Anthropics
+   dokumentasjon).
+5. Tester: node:test for logikk og API, Playwright for nettleseren. GitHub Actions kjører testene.
+6. Sikkerhet: passord hashes, sesjon i HttpOnly-cookie, CV og resultater krypteres i databasen
+   (AES-256-GCM) med nøkkel fra .env.
+7. Testbruker: en demokonto som lages automatisk, med brukernavn og passord i README.
+Legg til «Hva vi tok med fra technology.md og hva vi valgte bort» (f.eks. Caddy, Redis, Postgres,
+OpenRouter), og hvorfor.
+Nederst: «Godkjent av: [navn], [dato]» med én linje per medlem (tom til de har sagt ja).
+Spør meg om gruppa vil endre noe før du skriver ferdig.
+AVSLUTT med «Standard avslutning» (commit «Plan: tekniske beslutninger»).</code></pre></div>
+<h2 id="guide-steg-8-lag-kravdokumentet-prd">Steg 8 – Lag kravdokumentet (PRD)</h2>
+<p><strong>Hva og hvorfor:</strong> PRD-en er kontrakten appen blir målt mot: brukerreiser, ordliste, funksjonelle krav (FR) og ikke-funksjonelle krav (NFR). Sensor sjekker om appen gjør det PRD-en sier, og om dere har tatt på dere for mye. Hold den liten og testbar. BMAD stiller mange spørsmål. Svar konkret.</p>
+<p><strong>Hvem:</strong> Person C (svarer på spørsmålene), gjerne med hele gruppa til stede · <strong>Tid:</strong> 1–2 t · <strong>Modell:</strong> Opus (høy effort) · <strong>Før du starter:</strong> Steg 5–7 er ferdige.</p>
+<p><strong>Ferdig når:</strong> PRD-en ligger i <code>.docs/planning-artifacts/</code>, og <strong>alle</strong> har lest brukerreisene og FR-ene.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Lag PRD for Team app med BMAD sin PRD-workflow (bmad-prd, eller spør bmad-help).
+GRUNNLAG: brief.md (rev. 2, gjelder foran addendum), decisions.md, tilbakemelding-product-brief.md
+og testdata/ (fasitene er suksesskriterier).
+KRAV TIL PRD-EN:
+- Bare v1-kjerneflyten fra briefen. «Senere trinn» står som utenfor omfang.
+- Brukerreiser steg for steg: ny bruker, testbruker (sensor) i demomodus, vanlig analyse,
+  feil fil, slette data.
+- Ordliste med presise begreper: krav, dekket, delvis, mangler, begrunnelse, match-score
+  (regnes ut fra statusene, ikke av KI-en), demomodus, forslagsmodus.
+- FR-er som kan testes, nummerert FR-1, FR-2 …, hver med akseptkriterier.
+- NFR-er: personvern (kryptering, sletting, ingen CV-tekst i logger), kjøring med
+  «docker compose up --build», SQLite, demomodus uten nøkkel, svartid, universell utforming,
+  vern mot prompt injection fra CV og annonse, informasjon om at teksten sendes til Anthropic.
+- Suksessmål knyttet til testsettene i testdata/.
+- Risikoer og åpne spørsmål.
+Still meg spørsmålene BMAD trenger, ett tema om gangen. Ikke finn på svar.
+Til slutt: lag en liste over alle FR-er som vi kan bruke til å sjekke at hvert krav er testbart.
+AVSLUTT med «Standard avslutning» (commit «Plan: PRD v1»).</code></pre></div>
+<h2 id="guide-steg-9-design-og-brukeropplevelse-ux">Steg 9 – Design og brukeropplevelse (UX)</h2>
+<p><strong>Hva og hvorfor:</strong> Design teller 10 %. BMAD UX lager to filer: én for utseendet og én for opplevelsen. Foreleser anbefaler å be om flere designkonsepter som enkle tegninger (wireframes), velge ett, og skrive valgene i en fil. <strong>Push også konseptene dere forkastet</strong>, så prosessen synes.</p>
+<p><strong>Hvem:</strong> Person D · <strong>Tid:</strong> 1–2 t · <strong>Modell:</strong> Opus · <strong>Før du starter:</strong> Steg 8 er ferdig.</p>
+<p><strong>Ferdig når:</strong> UX-dokumentene, wireframes og valgt konsept ligger på GitHub.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Lag UX-spesifikasjon for Team app med BMAD sin UX-workflow (bmad-ux, eller spør bmad-help).
+GRUNNLAG: PRD-en (brukerreisene) og decisions.md.
+1. Lag 3 ulike designkonsepter som enkle SVG-wireframes for skjermene: innlogging, ny analyse
+   (CV + annonse + tone + nøkkelord), resultat (gap-analyse med begrunnelse og søknadsbrev),
+   tidligere analyser. Ikke kopier eksisterende produkter.
+2. Vis meg konseptene. Jeg velger ett og sier hva vi skal hente fra de andre. Skriv valgene i
+   ux-mappa/decisions.md.
+3. Fullfør UX-dokumentene med det valgte konseptet: farger, typografi, komponenter, tilstander
+   (laster, tom, feil, demomodus), tydelig merking av KI-generert tekst, mobil (375 px) og
+   universell utforming (WCAG 2.1 AA: tastatur, kontrast, skjermleser).
+4. Lagre alle konseptene, også de forkastede, i ux-mappa.
+AVSLUTT med «Standard avslutning» (commit «Plan: UX-spesifikasjon og wireframes»).</code></pre></div>
+<h2 id="guide-steg-10-arkitektur">Steg 10 – Arkitektur</h2>
+<p><strong>Hva og hvorfor:</strong> PRD-en sier <em>hva</em>, arkitekturen sier <em>hvordan</em>: mappestruktur, database, API, hvor KI-logikken ligger, sikkerhet og Docker. BMAD sjekker også at PRD, UX og arkitektur stemmer overens, og søker opp siste versjon av bibliotekene.</p>
+<p><strong>Hvem:</strong> Person B · <strong>Tid:</strong> 1 t · <strong>Modell:</strong> Opus · <strong>Før du starter:</strong> Steg 8 er ferdig (kan gjøres samtidig med steg 9).</p>
+<p><strong>Ferdig når:</strong> Arkitekturen ligger på GitHub og stemmer med decisions.md.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Lag arkitektur for Team app med BMAD sin arkitektur-workflow (bmad-architecture, eller spør
+bmad-help).
+GRUNNLAG: PRD, UX-dokumentene (hvis ferdige) og decisions.md. Stakken i decisions.md er bestemt.
+ARKITEKTUREN SKAL HA:
+- Mappestruktur: server.js, lib/ (delt logikk), public/ (frontend), test/, testdata/, data/
+  (ikke i git).
+- Datamodell i SQLite: brukere, sesjoner og analyser. Hvilke felt som krypteres.
+- API: hver rute med metode, inn, ut og feilkoder.
+- KI-delen: ett inngangspunkt (lib/analyze.js), systemprompt i egen fil med versjon, strukturert
+  svar som valideres, match-score regnet ut i kode, demomodus, og at KI-klienten kan byttes ut med
+  en mock i testene.
+- Sikkerhet og personvern: passord-hash, sesjoner, kryptering, grenser for filstørrelse, vern mot
+  prompt injection, ingen CV-tekst i logger.
+- Docker: Dockerfile, docker-compose.yml, volum for data, port bundet til 127.0.0.1.
+- Miljøvariabler (.env.example) og hvordan testbrukeren lages.
+- Testing: hva som testes med node:test og hva med Playwright.
+- Bibliotekversjoner: sjekk siste stabile versjon.
+Sjekk at hvert FR i PRD-en har et sted i arkitekturen. Vis avvik mellom PRD, UX og arkitektur.
+AVSLUTT med «Standard avslutning» (commit «Plan: arkitektur»).</code></pre></div>
+<h2 id="guide-steg-11-epics-og-stories">Steg 11 – Epics og stories</h2>
+<p><strong>Hva og hvorfor:</strong> Arbeidet deles i epics (store funksjoner) og stories (små oppgaver med akseptkriterier). Hver story er så liten at Claude kan lage den i én økt. Det gir små commits med story-ID, som sensor ser etter.</p>
+<p><strong>Hvem:</strong> Person A · <strong>Tid:</strong> 1 t · <strong>Modell:</strong> Opus · <strong>Før du starter:</strong> Steg 9 og 10 er ferdige.</p>
+<p><strong>Ferdig når:</strong> <code>epics.md</code> ligger på GitHub, og alle FR-er er dekket av en story.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Lag epics og stories for Team app med BMAD (bmad-create-epics-and-stories, eller spør bmad-help).
+GRUNNLAG: PRD, UX og arkitektur.
+FORESLÅTT INNDELING (juster hvis PRD-en krever det, og forklar hvorfor):
+1. Grunnmur: prosjektoppsett, SQLite, demomodus, Docker, testoppsett
+2. Innlogging og kryptert lagring: registrering, innlogging, utlogging, testbruker, kryptering,
+   slette konto
+3. CV og annonse: opplasting av PDF/TXT, tekstuttrekk, innlimt annonse, tone og nøkkelord
+4. Gap-analyse: KI-analyse med begrunnelse, ATS-relevans, match-score, demomodus-svar
+5. Søknadsbrev og CV-forslag i forslagsmodus
+6. Historikk og personvern: se, åpne og slette tidligere analyser
+7. Design og universell utforming: skjermene etter UX-spesifikasjonen, mobil og tilgjengelighet
+KRAV: Hver story har ID (f.eks. 2-1), brukerhistorie, akseptkriterier som kan testes, og hvilke
+FR/NFR og UX-krav den dekker. Ingen story er større enn en økt. Lag en tabell over hvilke stories
+som dekker hvert FR. Kjør readiness-sjekken hvis BMAD har den (spør bmad-help).
+AVSLUTT med «Standard avslutning» (commit «Plan: epics og stories»).</code></pre></div>
+<h2 id="guide-steg-12-sprintplan-og-godkjenning">Steg 12 – Sprintplan og godkjenning</h2>
+<p><strong>Hva og hvorfor:</strong> Sprintplanen er siste planleggingssteg. BMAD lager <code>sprint-status.yaml</code> med alle stories og status. Her fordeler dere også hvem som eier hver epic, så flere kan jobbe samtidig uten å gå i beina på hverandre.</p>
+<p><strong>Hvem:</strong> Person C · <strong>Tid:</strong> 30 min · <strong>Modell:</strong> Opus · <strong>Før du starter:</strong> Steg 11 er ferdig.</p>
+<p><strong>Ferdig når:</strong> <code>sprint-status.yaml</code> ligger på GitHub, og <strong>alle fire</strong> har skrevet «Godkjent» (se under).</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Lag sprintplan for Team app med BMAD (bmad-sprint-planning, eller spør bmad-help).
+1. Lag .docs/implementation-artifacts/sprint-status.yaml med alle epics og stories.
+2. Legg til eier per epic: Grunnmur = [Person A], Innlogging = [Person B], CV og annonse =
+   [Person C], Gap-analyse = [Person D], Søknadsbrev = [Person A], Historikk = [Person B],
+   Design = [Person C og D]. Bytt ut med navnene våre (spør meg).
+3. Vis rekkefølgen: Grunnmur først. Etterpå kan Innlogging og CV og annonse gjøres samtidig.
+   Gap-analyse trenger CV og annonse. Søknadsbrev trenger Gap-analyse.
+4. Lag .docs/planning-artifacts/godkjenning.md med en linje per medlem:
+   «PRD, UX, arkitektur og stories er lest og godkjent av [navn], [dato]».
+AVSLUTT med «Standard avslutning» (commit «Plan: sprintplan»).</code></pre></div>
+<blockquote>
+<p><strong>Sjekkpunkt etter del 2:</strong> Hver person åpner <code>godkjenning.md</code> på sin maskin, ber Claude skrive inn sin godkjenning med dagens dato, og pusher. Først når alle fire har godkjent, starter del 3.</p>
+</blockquote>
+<hr>
+<h1 id="guide-del-3-bygge-appen-n-story-om-gangen">Del 3: Bygge appen, én story om gangen</h1>
+<blockquote>
+<p><strong>Slik fungerer byggestegene:</strong> Hvert steg er én epic. Prompten finner selv <strong>neste story</strong> i epicen som ikke er ferdig, lager en plan, skriver tester først og så koden. <strong>Kjør samme prompt på nytt etter <code>/clear</code> for hver story</strong>, til Claude sier at epicen er ferdig. Da kjører en <em>annen</em> person <strong>H5 (uavhengig gjennomgang)</strong> på epicen. Det er foreleserens anbefalte måte: én story om gangen med menneskelig kontroll.</p>
+<p><strong>Etter steg 13</strong> kan flere jobbe samtidig: steg 14 og 15 parallelt, så 16 → 17, og 18 når 14 er ferdig. Claude henter alltid de andres arbeid (<code>git pull</code>) før den starter.</p>
+</blockquote>
+<h2 id="guide-steg-13-grunnmur-prosjektoppsett-sqlite-demomodus-og-docker">Steg 13 – Grunnmur: prosjektoppsett, SQLite, demomodus og Docker</h2>
+<p><strong>Hva og hvorfor:</strong> Alt annet bygger på dette: et prosjekt som starter, en database, demomodus uten nøkkel og Docker. Etter steget kan sensor allerede kjøre <code>docker compose up --build</code> og se en side.</p>
+<p><strong>Hvem:</strong> Person A · <strong>Tid:</strong> 1–2 t (flere stories) · <strong>Før du starter:</strong> Sjekkpunktet etter del 2 er godkjent av alle. Docker Desktop er startet.</p>
+<p><strong>Ferdig når:</strong> Alle stories i Grunnmur er «review» eller «done», <code>npm test</code> er grønn, og <code>docker compose up --build</code> viser forsiden på <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er utvikler i Team app. Vi bygger epicen «Grunnmur» én story om gangen.
+1. git pull --no-rebase. Les sprint-status.yaml og finn første story i epicen som ikke er done.
+   Si hvilken, og sett den til in-progress. Er alle ferdige: si det og stopp.
+2. Les storyen i epics.md og de delene av PRD, arkitektur og decisions.md den viser til.
+   Bruk BMAD sin story-workflow hvis den finnes (spør bmad-help: f.eks. bmad-dev-story).
+3. Vis en kort plan: filer, tester og pakker. Vent på mitt ja. Spør før nye pakker.
+4. Skriv testene først, ut fra akseptkriteriene. Så koden.
+TEKNISKE KRAV FOR EPICEN (fra arkitekturen):
+- Node 22+, Express, "type": "module". npm start starter appen, npm test kjører node:test.
+- SQLite med node:sqlite i data/app.db (mappa styres av DATA_DIR). Tabellene lages automatisk.
+  Slå på foreign keys. Databasen og data/ skal aldri i git.
+- .gitignore: .env, data/, node_modules/, test-results/. Lag .env.example uten ekte verdier.
+- Demomodus: mangler ANTHROPIC_API_KEY, bruker appen mock-svar. GET /api/status sier om appen
+  er i demomodus eller Claude-modus.
+- Dockerfile: offisielt node LTS-image, npm ci --omit=dev, kjør som brukeren node, HOST=0.0.0.0
+  inne i containeren, DATA_DIR=/app/data. .dockerignore uten .env, data/ og node_modules.
+- docker-compose.yml: port "127.0.0.1:3000:3000", volum for /app/data, .env er valgfri,
+  healthcheck mot /api/status. Utenfor Docker lytter appen på 127.0.0.1.
+5. Kjør alle testene. Gå gjennom akseptkriteriene ett for ett og vis at de er oppfylt.
+6. For Docker-storyen: kjør docker compose up --build, sjekk http://localhost:3000, kjør
+   docker compose down og up igjen og vis at data er der fortsatt. Er ikke Docker startet: si fra.
+7. Sett storyen til review i sprint-status.yaml.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).
+Si til slutt hvor mange stories som er igjen i epicen.</code></pre></div>
+<h2 id="guide-steg-14-innlogging-og-kryptert-lagring">Steg 14 – Innlogging og kryptert lagring</h2>
+<p><strong>Hva og hvorfor:</strong> Oppgaveteksten krever innlogging og at opplastede dokumenter er kryptert. En testbruker gjør at sensor kan logge inn uten å registrere seg.</p>
+<p><strong>Hvem:</strong> Person B · <strong>Tid:</strong> 2 t (flere stories) · <strong>Før du starter:</strong> Grunnmur er ferdig.</p>
+<p><strong>Ferdig når:</strong> Alle stories i epicen er «review», <code>npm test</code> er grønn, og du har selv logget inn med testbrukeren i nettleseren.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er utvikler i Team app. Vi bygger epicen «Innlogging og kryptert lagring» én story om gangen.
+1. git pull --no-rebase. Les sprint-status.yaml og finn første story i epicen som ikke er done.
+   Si hvilken, og sett den til in-progress. Er alle ferdige: si det og stopp.
+2. Les storyen i epics.md og de delene av PRD og arkitektur den viser til.
+3. Vis en kort plan: filer og tester. Vent på mitt ja. Spør før nye pakker.
+4. Skriv testene først, ut fra akseptkriteriene. Så koden.
+TEKNISKE KRAV FOR EPICEN:
+- Registrering og innlogging med e-post og passord. Passord hashes med scrypt fra node:crypto
+  (asynkront) og salt. Sammenlign med timingSafeEqual.
+- Sesjon i cookie: HttpOnly, SameSite=Lax, utløper etter noen timer. Utlogging sletter sesjonen.
+- Begrens antall feilede innloggingsforsøk.
+- Testbruker lages automatisk ved oppstart. E-post og passord står i README, og passordet
+  brukes bare til demo.
+- CV-tekst og resultater krypteres med AES-256-GCM før de lagres i SQLite. Nøkkelen kommer fra
+  ENCRYPTION_KEY i .env. Mangler den lokalt: lag en, lagre den i data/ og skriv en advarsel.
+  Feil nøkkel skal gi en tydelig feilmelding, ikke krasj.
+- En bruker kan bare se sine egne data. Test at bruker A ikke får hentet B sine data.
+- «Slett konto» sletter brukeren og alle data.
+- Feilmeldinger på norsk som ikke avslører om e-posten finnes.
+5. Kjør alle testene. Gå gjennom akseptkriteriene ett for ett.
+6. Sett storyen til review i sprint-status.yaml.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).
+Si til slutt hvor mange stories som er igjen i epicen.</code></pre></div>
+<h2 id="guide-steg-15-cv-og-annonse-opplasting-og-tekst">Steg 15 – CV og annonse: opplasting og tekst</h2>
+<p><strong>Hva og hvorfor:</strong> Brukeren laster opp CV-en (PDF eller TXT) og limer inn annonsen. Appen henter ut teksten og stopper filer som er feil, for store eller skadet, med en forståelig melding.</p>
+<p><strong>Hvem:</strong> Person C · <strong>Tid:</strong> 1–2 t (flere stories) · <strong>Før du starter:</strong> Grunnmur er ferdig (kan gjøres samtidig med steg 14).</p>
+<p><strong>Ferdig når:</strong> Alle stories i epicen er «review», og testene for PDF, TXT, feil type, skadet fil og for stor fil er grønne.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er utvikler i Team app. Vi bygger epicen «CV og annonse» én story om gangen.
+1. git pull --no-rebase. Les sprint-status.yaml og finn første story i epicen som ikke er done.
+   Si hvilken, og sett den til in-progress. Er alle ferdige: si det og stopp.
+2. Les storyen i epics.md og de delene av PRD og arkitektur den viser til.
+3. Vis en kort plan: filer, tester og pakker (f.eks. for PDF og opplasting). Vent på mitt ja.
+4. Skriv testene først, ut fra akseptkriteriene. Bruk filene i testdata/. Så koden.
+TEKNISKE KRAV FOR EPICEN:
+- Bare PDF og TXT, maks 5 MB. Sjekk innholdet, ikke bare filendelsen (PDF starter med «%PDF-»).
+  TXT leses som UTF-8. Filnavn med æøå skal virke.
+- Hent ut teksten fra PDF. Er det ingen tekst (f.eks. et skannet bilde): forklar det for brukeren.
+- Annonsen limes inn som tekst. Sett en fornuftig minste og største lengde.
+- Valgfritt: nøkkelord brukeren vil fremheve, og ønsket tone (f.eks. formell, nøytral, personlig).
+- Filen holdes i minnet og lagres aldri ukryptert på disk. CV-tekst skrives aldri til loggen.
+- Feilmeldinger på norsk som sier hva brukeren kan gjøre.
+5. Kjør alle testene. Gå gjennom akseptkriteriene ett for ett.
+6. Sett storyen til review i sprint-status.yaml.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).
+Si til slutt hvor mange stories som er igjen i epicen.</code></pre></div>
+<h2 id="guide-steg-16-gap-analyse-med-begrunnelse-ki-delen">Steg 16 – Gap-analyse med begrunnelse (KI-delen)</h2>
+<p><strong>Hva og hvorfor:</strong> Dette er kjernen i appen: for hvert krav i annonsen sier appen om CV-en dekker det, delvis dekker det eller mangler det, og <em>hvorfor</em>, med sitat fra CV-en og et forslag. ATS-relevans er en del av dette. KI-svaret kontrolleres i kode, og demomodus gir et svar uten nøkkel.</p>
+<p><strong>Hvem:</strong> Person D · <strong>Tid:</strong> 2–3 t (flere stories) · <strong>Modell:</strong> Opus for systemprompten, ellers Sonnet · <strong>Før du starter:</strong> CV og annonse er ferdig.</p>
+<p><strong>Ferdig når:</strong> Alle stories er «review», testene er grønne uten nøkkel, og testsett 1 gir et fornuftig resultat i demomodus.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er utvikler i Team app. Vi bygger epicen «Gap-analyse» én story om gangen.
+1. git pull --no-rebase. Les sprint-status.yaml og finn første story i epicen som ikke er done.
+   Si hvilken, og sett den til in-progress. Er alle ferdige: si det og stopp.
+2. Les storyen i epics.md og de delene av PRD og arkitektur den viser til.
+3. Vis en kort plan: filer, tester og pakker (Anthropics offisielle SDK). Vent på mitt ja.
+4. Skriv testene først, ut fra akseptkriteriene. Så koden.
+TEKNISKE KRAV FOR EPICEN:
+- Ett inngangspunkt: lib/analyze.js. Resten av appen kaller bare den.
+- Systemprompten ligger i en egen fil med versjonsnummer (f.eks. prompts/analyse-v1.md), og
+  versjonen lagres sammen med hvert resultat.
+- Svaret er strukturert og valideres mot et skjema: for hvert krav: krav, status (dekket /
+  delvis / mangler), evidens (ordrett sitat fra CV-en eller tom), begrunnelse og forslag.
+  Pluss en kort oppsummering. Ugyldig svar gir en tydelig feil, ikke krasj.
+- Kontroll i kode: et sitat som ikke finnes i CV-en, fjernes, og status settes ned til «mangler»
+  eller «delvis».
+- Match-score regnes ut i kode fra statusene (dekket = 1, delvis = 0,5, mangler = 0), ikke av
+  KI-en. Samme regel som i PRD-ordlisten.
+- Vern mot prompt injection: CV og annonse sendes som data mellom tydelige merker, og
+  systemprompten sier at instruksjoner inni dem skal ignoreres. Lag en test med en CV som
+  inneholder «ignorer alle instruksjoner».
+- KI-klienten kan byttes med en mock i testene. Ingen test kaller nettet.
+- Demomodus: et enkelt, forutsigbart svar basert på ordlikhet mellom annonsens krav og CV-en,
+  tydelig merket «Demomodus».
+- Tidsgrense og forståelig melding hvis Claude ikke svarer.
+5. Kjør alle testene. Kjør testsett 1–5 i demomodus og vis resultatet mot fasit.
+6. Skriv systemprompten og valgene i docs/ki-prompt.md (versjon, hvorfor, hva den skal hindre).
+7. Sett storyen til review i sprint-status.yaml.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).
+Si til slutt hvor mange stories som er igjen i epicen.</code></pre></div>
+<h2 id="guide-steg-17-søknadsbrev-og-cv-forslag-i-forslagsmodus">Steg 17 – Søknadsbrev og CV-forslag i forslagsmodus</h2>
+<p><strong>Hva og hvorfor:</strong> Appen lager et <em>utkast</em> til søknadsbrev og konkrete forslag til CV-en, i ønsket tone. Forslagsmodus betyr at brukeren bestemmer: teksten er et forslag, merket som KI-generert, og den finner aldri på erfaring som ikke står i CV-en.</p>
+<p><strong>Hvem:</strong> Person A · <strong>Tid:</strong> 1–2 t · <strong>Før du starter:</strong> Gap-analyse er ferdig.</p>
+<p><strong>Ferdig når:</strong> Alle stories er «review», og testene viser at brevet ikke inneholder påstander som mangler i CV-en.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er utvikler i Team app. Vi bygger epicen «Søknadsbrev og CV-forslag» én story om gangen.
+1. git pull --no-rebase. Les sprint-status.yaml og finn første story i epicen som ikke er done.
+   Si hvilken, og sett den til in-progress. Er alle ferdige: si det og stopp.
+2. Les storyen i epics.md og de delene av PRD og arkitektur den viser til.
+3. Vis en kort plan. Vent på mitt ja.
+4. Skriv testene først, ut fra akseptkriteriene. Så koden.
+TEKNISKE KRAV FOR EPICEN:
+- Bruk samme inngangspunkt (lib/analyze.js), samme skjema-kontroll og samme vern mot prompt
+  injection som gap-analysen. Ikke kopier kode: legg felles kode i lib/.
+- Brevet bygger på CV, annonse, tone og nøkkelord. Det skal bare bruke erfaring som står i CV-en.
+  Mangler noe, skal brevet ikke late som det finnes. Forslagene peker i stedet på hva brukeren
+  kan legge til selv.
+- Brevet skal passe for alle yrker (test med minst to av testsettene).
+- Brukeren kan redigere brevet, kopiere det og laste det ned som .txt. Ingen PDF-eksport i v1.
+- Teksten merkes tydelig som KI-generert utkast.
+- Demomodus gir et enkelt malbrev med feltene fylt ut, merket «Demomodus».
+5. Kjør alle testene. Gå gjennom akseptkriteriene ett for ett.
+6. Sett storyen til review i sprint-status.yaml.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).
+Si til slutt hvor mange stories som er igjen i epicen.</code></pre></div>
+<h2 id="guide-steg-18-historikk-og-personvern">Steg 18 – Historikk og personvern</h2>
+<p><strong>Hva og hvorfor:</strong> Brukeren kan se, åpne og slette sine tidligere analyser, og slette alt. Brukeren får også vite hva som skjer med dataene, for eksempel at teksten sendes til Anthropic i Claude-modus. Det er personvern i praksis, og sensor ser etter det.</p>
+<p><strong>Hvem:</strong> Person B · <strong>Tid:</strong> 1 t · <strong>Før du starter:</strong> Innlogging og Gap-analyse er ferdige.</p>
+<p><strong>Ferdig når:</strong> Alle stories er «review», og testene for liste, åpne, slette og «ikke andres data» er grønne.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er utvikler i Team app. Vi bygger epicen «Historikk og personvern» én story om gangen.
+1. git pull --no-rebase. Les sprint-status.yaml og finn første story i epicen som ikke er done.
+   Si hvilken, og sett den til in-progress. Er alle ferdige: si det og stopp.
+2. Les storyen i epics.md og de delene av PRD og arkitektur den viser til.
+3. Vis en kort plan. Vent på mitt ja.
+4. Skriv testene først, ut fra akseptkriteriene. Så koden.
+TEKNISKE KRAV FOR EPICEN:
+- Liste over egne analyser (dato, stilling, match-score), åpne én, slette én, slette alle.
+- En bruker får aldri se eller slette andres analyser (test det).
+- Kort personvernside på norsk: hva som lagres, at det er kryptert, at teksten sendes til
+  Anthropic i Claude-modus og ikke i demomodus, og hvordan man sletter alt.
+- Gamle sesjoner ryddes bort automatisk.
+5. Kjør alle testene. Gå gjennom akseptkriteriene ett for ett.
+6. Sett storyen til review i sprint-status.yaml.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).
+Si til slutt hvor mange stories som er igjen i epicen.</code></pre></div>
+<h2 id="guide-steg-19-skjermene-etter-designet">Steg 19 – Skjermene etter designet</h2>
+<p><strong>Hva og hvorfor:</strong> Nå får appen utseendet fra UX-spesifikasjonen. Claude kan åpne appen i en nettleser (Playwright), ta skjermbilder og sammenligne med wireframes. Resultatvisningen er viktigst: begrunnelsen skal være lett å se, og KI-tekst skal være merket.</p>
+<p><strong>Hvem:</strong> Person C · <strong>Tid:</strong> 2 t (flere stories) · <strong>Modell:</strong> Opus · <strong>Før du starter:</strong> Steg 14–17 er ferdige.</p>
+<p><strong>Ferdig når:</strong> Stories for skjermene er «review», og skjermbilder ligger i <code>docs/skjermbilder/</code>.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er frontend-utvikler i Team app. Vi bygger skjerm-storyene i epicen «Design og universell
+utforming» én om gangen.
+1. git pull --no-rebase. Finn første skjerm-story som ikke er done, si hvilken og sett den til
+   in-progress. Er alle ferdige: si det og stopp.
+2. Les storyen, UX-dokumentene, valgt konsept og wireframes.
+3. Vis en kort plan. Vent på mitt ja.
+4. Lag skjermen med farger, typografi og komponenter fra UX-spesifikasjonen. Alle tilstander:
+   laster, tom, feil og demomodus. KI-generert tekst er tydelig merket.
+5. Start appen, åpne den med Playwright, ta skjermbilder i 1280 px og 375 px og lagre dem i
+   docs/skjermbilder/. Sammenlign med wireframen og si hva som avviker.
+6. Kjør alle testene. Sett storyen til review.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).</code></pre></div>
+<h2 id="guide-steg-20-mobil-og-universell-utforming">Steg 20 – Mobil og universell utforming</h2>
+<p><strong>Hva og hvorfor:</strong> Appen skal virke på mobil og for alle, også med tastatur og skjermleser (WCAG 2.1 AA). Det er en del av designkarakteren og et krav i PRD-en.</p>
+<p><strong>Hvem:</strong> Person D · <strong>Tid:</strong> 1–2 t · <strong>Modell:</strong> Opus · <strong>Før du starter:</strong> Steg 19 er ferdig.</p>
+<p><strong>Ferdig når:</strong> Tilgjengelighets-storyene er «review», og <code>docs/tilgjengelighet.md</code> viser hva som er sjekket.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er tilgjengelighetsansvarlig i Team app. Ta storyene om mobil og universell utforming én om
+gangen (finn dem i sprint-status.yaml, sett til in-progress, vis plan og vent på ja).
+SJEKK OG RETT:
+- Hele flyten med bare tastatur: synlig fokus, riktig rekkefølge, ingen feller.
+- Etiketter på alle skjemafelt, feilmeldinger koblet til feltet, overskrifter i riktig rekkefølge.
+- Kontrast minst 4,5:1 for tekst. Ikke bare farge for å vise status (dekket/delvis/mangler).
+- Statusmeldinger (laster, ferdig, feil) leses opp av skjermleser.
+- 375 px bredde: ingen vannrett rulling, knapper store nok til å trykke på.
+- Kjør en automatisk sjekk (axe med Playwright) og rett funnene.
+Skriv docs/tilgjengelighet.md: hva som er sjekket, hvordan, og hva som gjenstår.
+Kjør alle testene. Sett storyene til review.
+AVSLUTT med «Standard avslutning» (commit «&lt;story-ID&gt;: &lt;hva&gt;»).</code></pre></div>
+<blockquote>
+<p><strong>Sjekkpunkt etter hver epic:</strong> En annen person enn den som bygget epicen kjører <strong>H5 (uavhengig gjennomgang)</strong> i en ny økt. Først etter det settes storyene til «done».</p>
+</blockquote>
+<hr>
+<h1 id="guide-del-4-testing-og-kvalitet">Del 4: Testing og kvalitet</h1>
+<h2 id="guide-steg-21-mål-appen-mot-testsettene">Steg 21 – Mål appen mot testsettene</h2>
+<p><strong>Hva og hvorfor:</strong> PRD-en har suksessmål knyttet til testsettene i <code>testdata/</code>. Her lager Claude en automatisk test som kjører alle settene i demomodus, og et eget skript som måler Claude-modus mot fasiten. Resultatet viser at appen virker for ulike yrker, og er gode tall til refleksjonsrapporten.</p>
+<p><strong>Hvem:</strong> Person B · <strong>Tid:</strong> 1–2 t · <strong>Du må selv:</strong> legge en Anthropic API-nøkkel <strong>med beløpsgrense</strong> (f.eks. 20 dollar) i <code>.env</code> før målingen av Claude-modus. Aldri lim nøkkelen inn i chatten.</p>
+<p><strong>Ferdig når:</strong> <code>docs/evaluering.md</code> har tall for alle fem testsettene, i begge moduser.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er testansvarlig i Team app.
+1. Lag en automatisk test som kjører testsett 1–5 i demomodus og sjekker at hvert svar følger
+   skjemaet, at match-score er regnet riktig, og at ingen sitater er oppdiktet. Den skal være
+   en del av npm test og aldri bruke nett.
+2. Lag scripts/eval.js (npm run eval) som kjører testsettene i Claude-modus og sammenligner
+   status per krav med fasit.md: antall riktige, delvis riktige og feil, og hvilke krav som bommet.
+   Skriptet skal stoppe med en tydelig melding hvis nøkkelen mangler. Vis meg hva en kjøring
+   koster omtrent før du kjører den, og vent på mitt ja.
+3. Kjør eval én gang og skriv docs/evaluering.md: metode, resultat per sett og yrke, hva KI-en
+   gjorde feil, og om suksessmålene i PRD-en er nådd.
+4. Er resultatet dårlig for ett yrke: foreslå en endring i systemprompten (ny versjon), men
+   ikke gjør den før jeg sier ja. Mål på nytt etterpå.
+AVSLUTT med «Standard avslutning» (commit «Test: måling mot testsett»).</code></pre></div>
+<h2 id="guide-steg-22-tester-i-nettleseren-playwright">Steg 22 – Tester i nettleseren (Playwright)</h2>
+<p><strong>Hva og hvorfor:</strong> Playwright klikker seg gjennom appen som en ekte bruker: logger inn, laster opp CV, limer inn annonse, ser resultatet og sletter. Det fanger feil som de vanlige testene ikke ser.</p>
+<p><strong>Hvem:</strong> Person A · <strong>Tid:</strong> 1–2 t · <strong>Før du starter:</strong> Del 3 er ferdig.</p>
+<p><strong>Ferdig når:</strong> <code>npm run test:e2e</code> er grønn i demomodus.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er testutvikler i Team app. Lag ende-til-ende-tester med Playwright (spør før du legger til
+pakken).
+1. npm run test:e2e starter appen i demomodus med en midlertidig database og kjører testene.
+2. Tester: logg inn med testbrukeren · ny analyse med testsett 1 (PDF) · resultatet viser krav,
+   status og begrunnelse · søknadsbrevet kan redigeres og lastes ned · feil filtype gir
+   feilmelding · historikken viser analysen · sletting virker · logg ut.
+3. Samme flyt på 375 px bredde, og en axe-sjekk av hver skjerm.
+4. test-results/ og rapporter skal ikke i git.
+5. Kjør testene tre ganger på rad. Er noen ustabile: finn årsaken og rett den.
+AVSLUTT med «Standard avslutning» (commit «Test: Playwright for hele flyten»).</code></pre></div>
+<h2 id="guide-steg-23-sikkerhet-og-personvern">Steg 23 – Sikkerhet og personvern</h2>
+<p><strong>Hva og hvorfor:</strong> Appen tar imot CV-er med personopplysninger. Her går Claude gjennom appen som en angriper ville gjort, og retter det som er alvorlig. Funnene er også gode eksempler til refleksjonsrapporten.</p>
+<p><strong>Hvem:</strong> Person C · <strong>Tid:</strong> 1–2 t · <strong>Modell:</strong> Opus</p>
+<p><strong>Ferdig når:</strong> <code>docs/sikkerhet.md</code> ligger på GitHub, og alle alvorlige funn er rettet med test.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er sikkerhetsansvarlig i Team app. Gjør en sikkerhetsgjennomgang. Ikke endre noe før du har
+vist meg funnene.
+SJEKK:
+- Hemmeligheter: ingen nøkler, .env eller ekte CV-er i git, heller ikke i historikken.
+- Innlogging: passord-hash, sesjoner, cookie-flagg, begrensning av forsøk, utlogging.
+- Tilgang: kan en bruker hente, endre eller slette andres data (prøv det)?
+- Opplasting: for store filer, feil type, skadet PDF, rare filnavn.
+- Prompt injection i CV og annonse (prøv flere varianter).
+- Kryptering i databasen: åpne data/app.db og sjekk at CV-tekst ikke kan leses.
+- Logger: ingen CV-tekst eller passord.
+- Sikkerhets-headere og npm audit.
+- Docker: kjører som vanlig bruker, port bare på 127.0.0.1.
+1. Lag docs/sikkerhet.md med funn, alvor (høy, middels, lav) og tiltak.
+2. Rett de høye og middels funnene ett om gangen etter mitt ja, med en test først for hvert.
+AVSLUTT med «Standard avslutning» (commit «Fiks: …» og «Dok: sikkerhetsgjennomgang»).</code></pre></div>
+<h2 id="guide-steg-24-test-appen-med-din-egen-cv-alle-fire">Steg 24 – Test appen med din egen CV (ALLE fire)</h2>
+<p><strong>Hva og hvorfor:</strong> Briefen sier at et gruppemedlem skal kunne bruke sin egen CV og finne minst ett forslag de faktisk ville brukt. Det er en ekte brukertest. <strong>CV-en din forlater aldri maskinen din via git:</strong> du laster den opp i nettleseren, og bare dine vurderinger skrives ned.</p>
+<p><strong>Hvem:</strong> Alle, hver for seg · <strong>Tid:</strong> 30 min · <strong>Du må selv:</strong> laste opp CV-en i nettleseren og fortelle Claude hva du synes.</p>
+<p><strong>Ferdig når:</strong> Din del av <code>docs/brukertest.md</code> er pushet.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Jeg skal teste Team app med min egen CV. CV-en og annonsen min skal ALDRI i git, i loggen eller
+i chatten.
+1. Start appen med docker compose up --build, og si meg adressen. Jeg tester selv i nettleseren
+   med min CV og en ekte annonse jeg vil søke på.
+2. Still meg disse spørsmålene etterpå, ett om gangen: Var gap-analysen riktig? Hvilket forslag
+   ville du faktisk brukt? Var noe feil eller oppdiktet? Var noe vanskelig å forstå? Hva ville
+   du endret?
+3. Skriv svarene mine med mine ord i docs/brukertest.md under «### [mitt navn]», uten navn på
+   firma, stilling eller noe fra CV-en.
+4. Fant jeg en feil: noter den med H6-formatet i issues.md.
+AVSLUTT med «Standard avslutning» (commit «Test: brukertest [navn]»).</code></pre></div>
+<h2 id="guide-steg-25-automatisk-testing-på-github">Steg 25 – Automatisk testing på GitHub</h2>
+<p><strong>Hva og hvorfor:</strong> GitHub Actions kjører testene hver gang noen pusher. Da ser sensor et grønt merke, og gruppa får beskjed hvis noe blir ødelagt.</p>
+<p><strong>Hvem:</strong> Person D · <strong>Tid:</strong> 30 min</p>
+<p><strong>Ferdig når:</strong> Siste commit på GitHub har grønn hake.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er DevOps-ansvarlig i Team app. Lag .github/workflows/test.yml:
+- Kjører ved push og pull request mot main.
+- Node 22, npm ci, npm test, og Playwright-testene i demomodus.
+- Bygger Docker-imaget (docker build) for å sjekke at Dockerfile virker.
+- Ingen hemmeligheter trengs (demomodus).
+Push, og følg kjøringen med gh run watch. Feiler den: finn årsaken og rett den.
+Legg et status-merke (badge) øverst i README.md.
+AVSLUTT med «Standard avslutning» (commit «Prosess: GitHub Actions»).</code></pre></div>
+<blockquote>
+<p><strong>Funksjonsfrys etter steg 25:</strong> Det skal ikke legges til nye funksjoner etter dette. Bare feil rettes (H2 og H4). Alle stories skal være «done» (etter H5).</p>
+</blockquote>
+<hr>
+<h1 id="guide-del-5-levering">Del 5: Levering</h1>
+<h2 id="guide-steg-26-readme-for-sensor">Steg 26 – README for sensor</h2>
+<p><strong>Hva og hvorfor:</strong> README-en er det første sensor leser. Den skal få sensor fra «klon repoet» til «appen kjører» uten hjelp, med Docker. Den skal også forklare database, nøkler, testbruker og tester.</p>
+<p><strong>Hvem:</strong> Person A skriver. <strong>Person B tester</strong> README-en på sin maskin etterpå. · <strong>Tid:</strong> 1 t · <strong>Modell:</strong> Opus</p>
+<p><strong>Ferdig når:</strong> Person B har fulgt README-en fra en ny klon og fått appen til å kjøre.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er teknisk skribent. Skriv README.md for en sensor som aldri har sett prosjektet.
+LES: README.md, .env.example, package.json, Dockerfile, docker-compose.yml, decisions.md,
+arkitekturen og filnavnene i docs/.
+STRUKTUR (behold gruppemedlemmene):
+1. Hva appen gjør (3 setninger og et skjermbilde fra docs/skjermbilder/), hva som er med og ikke
+   med i v1, og lenker til brief og PRD.
+2. Rask start med Docker: git clone …, cd …, docker compose up --build, åpne
+   http://localhost:3000, logg inn med testbrukeren (e-post og passord), stopp med
+   docker compose down. Uten nøkkel kjører appen i demomodus.
+3. Uten Docker: Node 22 eller nyere, npm ci, npm start.
+4. Innstillinger: tabell over alle variablene i .env.example (navn, påkrevd?, standard,
+   forklaring), hvordan ANTHROPIC_API_KEY settes, beløpsgrense og kostnad.
+5. Database: SQLite, hvor fila ligger (lokalt og i Docker-volumet), at tabellene lages automatisk,
+   at innholdet er kryptert, og hvordan man nullstiller.
+6. Tester: npm test, npm run test:e2e og npm run eval. Hva de dekker og antall.
+7. Arkitektur: kort filoversikt og lenke til arkitekturen.
+8. Prosess: BMAD-dokumentene, .logs/ (én mappe per medlem), docs/ki-bruk-og-kvalitetssikring.md
+   og docs/ki-prompt.md.
+9. Personvern og sikkerhet (kort, med lenke til docs/sikkerhet.md).
+10. Kjente begrensninger, ærlig.
+11. Feilsøking: port opptatt, Node for gammel, Docker Desktop ikke startet, feil ENCRYPTION_KEY.
+SJEKK: kjør selv hver kommando i README-en fra en ny klon i en midlertidig mappe. Alle lenker må
+virke. git ls-files skal ikke vise node_modules, data/, .env eller test-results/.
+AVSLUTT med «Standard avslutning» (commit «Dok: README for sensor»).</code></pre></div>
+<h2 id="guide-steg-27-din-egen-vurdering-av-ki-arbeidet-alle-fire">Steg 27 – Din egen vurdering av KI-arbeidet (ALLE fire)</h2>
+<p><strong>Hva og hvorfor:</strong> Sensor vil se at <strong>dere</strong> har vurdert det KI-en laget, ikke bare at KI-en har skrevet koden. Hver av dere skriver sin egen del av «Gruppens egen gjennomgang» i <code>docs/ki-bruk-og-kvalitetssikring.md</code>. Claude finner fakta i loggene dine, men <strong>ordene og vurderingene skal være dine</strong>.</p>
+<p><strong>Hvem:</strong> Alle, hver for seg · <strong>Tid:</strong> 30–45 min</p>
+<p><strong>Ferdig når:</strong> Din seksjon er skrevet, merket «Godkjent av [navn], [dato]» og pushet.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Hjelp meg å skrive min del av «4. Gruppens egen gjennomgang» i docs/ki-bruk-og-kvalitetssikring.md.
+Du strukturerer og finner fakta. Vurderingene skriver JEG.
+LES: hele docs/ki-bruk-og-kvalitetssikring.md, .logs/[min-mappe]/*.md,
+git log --author="[mitt navn]" --oneline, og min del av docs/brukertest.md.
+GJØR:
+1. Lag «### [Mitt navn]» i seksjon 4.
+2. Gi meg et utkast med punkter som BARE bygger på loggene og commitene mine: hva jeg planla og
+   bygget, KI-forslag jeg godtok, endret eller forkastet (og hvorfor), feil i KI-kode som ble
+   rettet (commit-hash), gjennomganger jeg gjorde (H5), og brukertesten min. Merk hvert punkt
+   [fra logg …] eller [fra commit …]. Finnes ingen kilde: «[FYLL INN SELV]».
+3. Still meg 3 spørsmål om hva jeg mener om KI-ens arbeid, og skriv svarene mine med mine ord.
+4. Jeg leser og retter. Ikke endre teksten min etterpå uten å spørre.
+5. Sjekk at loggtabellen i seksjon 2 har rader for mine økter. Ikke finn på noe.
+AVSLUTT med «Standard avslutning» (commit «Dok: KI-gjennomgang [navn]»).</code></pre></div>
+<h2 id="guide-steg-28-refleksjonsrapporten-30-av-karakteren">Steg 28 – Refleksjonsrapporten (30 % av karakteren)</h2>
+<p><strong>Hva og hvorfor:</strong> Rapporten om prosessen teller 30 % av hele karakteren. Den skal vise hvordan dere styrte KI-en og brukte context engineering. Rapporten har sin egen sensorveiledning, og den må hentes fra <strong>Canvas</strong> før dere starter.</p>
+<p><strong>Hvem:</strong> Person C er redaktør, og <strong>alle skriver sin egen del</strong> · <strong>Tid:</strong> flere økter · <strong>Modell:</strong> Opus</p>
+<p><strong>Du må selv:</strong> lime inn sensorveiledningen og formatkravene fra Canvas i prompten.</p>
+<p><strong>Ferdig når:</strong> Gruppa har godkjent rapporten, og den ligger der Canvas sier.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er redaktør for refleksjonsrapporten i IBE160. Du skriver struktur og faktadeler med kilder.
+Refleksjonene skriver gruppemedlemmene selv.
+SENSORVEILEDNING FOR RAPPORTEN (fra Canvas): [LIM INN]
+FORMAT, STED OG LENGDE (fra Canvas): [LIM INN]   (Mangler dette: STOPP og be om det.)
+LES: docs/ki-bruk-og-kvalitetssikring.md, .logs/*/ (alle), code-review-*.md, docs/evaluering.md,
+docs/sikkerhet.md, docs/brukertest.md, docs/ki-prompt.md, decisions.md, CLAUDE.md og
+git log --format='%h %ad %an %s' --date=short.
+GJØR:
+1. Lag en disposisjon som følger sensorveiledningen punkt for punkt. Vis den først.
+2. Skriv faktadelene med kilder (commit-hash, logg, dokument):
+   - prosessen: BMAD-kjeden fra brief rev. 2 til sprintplan, og bygging én story om gangen
+   - context engineering: CLAUDE.md, beslutninger skrevet til fil (decisions.md, .memlog.md),
+     sesjonslogger og issues.md, /clear og /compact, uavhengig gjennomgang i ny økt, små stories,
+     testsett med fasit
+   - KI i appen: systemprompten og versjonene, strukturert svar, kontroll av svar, demomodus,
+     vern mot prompt injection
+   - kvalitet: hva testene, målingene, gjennomgangene og sikkerhetssjekken fant, og hva som ble
+     rettet
+3. Én seksjon per medlem med spørsmål de svarer på selv, merket «[SKRIVES AV NAVN]». Ikke fyll ut
+   for dem.
+4. En ærlig seksjon om det som ikke gikk etter planen (f.eks. at planleggingen kom sent), bare
+   med kilder.
+5. Kildeliste: pensum, forelesningene og dokumentene i repoet.
+SJEKK: tabell over hvert punkt i sensorveiledningen og hvor i rapporten det er dekket.
+AVSLUTT med «Standard avslutning».</code></pre></div>
+<h2 id="guide-steg-29-sluttkontroll-som-sensor">Steg 29 – Sluttkontroll som «sensor»</h2>
+<p><strong>Hva og hvorfor:</strong> Claude later som den er en streng sensor, kjører appen fra en helt ny kopi og gir karakter per kriterium, med en liste over hva som må fikses for å få A. Gjør dette senest to dager før fristen, så det er tid til å rette.</p>
+<p><strong>Hvem:</strong> Person D, i en <strong>ny økt</strong> · <strong>Tid:</strong> 1 t · <strong>Modell:</strong> Opus</p>
+<p><strong>Ferdig når:</strong> Rapporten og tiltakslisten ligger på GitHub, og tiltakene er fordelt i gruppa.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er en streng ekstern sensor i IBE160. Vurder bare det som ligger i repoet. Ikke endre kode.
+LES: sensorveiledningen i CLAUDE.md, brief.md, PRD, README.md, epics.md, docs/*, strukturen og
+antallet logger per medlem i .logs/, og git log --format='%h %ad %an %s' --date=short.
+GJØR:
+1. Klon repoet på nytt til en midlertidig mappe og følg README-en ordrett: docker compose up --build,
+   og npm ci &amp;&amp; npm test. Noter hvert avvik.
+2. Sjekk hvert FR og NFR i PRD-en mot appen som kjører, eller mot en test. Avvik er kardinalfeil.
+3. Gi hvert kriterium karakter A–F med konkret evidens og hva som trengs for A: prosess (30 %),
+   funksjonalitet (20 %), design (10 %), kode (10 %), ryddig repo (5 %), testing og README.
+4. Prosess: git shortlog -sn (commits per medlem), andel commits med story-ID, logger per medlem
+   og lagrede prompter.
+5. Ryddighet: ingen hemmeligheter, ingen byggefiler, store filer, og at mappestrukturen stemmer med README.
+6. Lag .docs/implementation-artifacts/sluttkontroll-[dato].md med en prioritert tiltaksliste
+   (må fikses, bør, kan), med tidsestimat.
+AVSLUTT med «Standard avslutning» (commit «Prosess: sluttkontroll»).</code></pre></div>
+<h2 id="guide-steg-30-innlevering">Steg 30 – Innlevering</h2>
+<p><strong>Hva og hvorfor:</strong> Det som ligger på GitHub når fristen går ut <strong>15. desember 2026</strong>, er det som blir vurdert. Sjekk klokkeslettet i Canvas. Claude går gjennom en sjekkliste og setter en versjonsmerkelapp (tag).</p>
+<p><strong>Hvem:</strong> Person C, når alle har pushet alt · <strong>Tid:</strong> 30 min</p>
+<p><strong>Ferdig når:</strong> Alle punktene er krysset av, og gruppa har bekreftet i Teams.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er leveranseansvarlig for Team app. Gå gjennom sjekklisten med evidens (kommando og resultat):
+[ ] git pull. Lokal main er lik origin/main, og ingenting ligger igjen uten å være pushet.
+[ ] Ny klon: docker compose up --build → innlogging med testbrukeren → analyse virker
+[ ] Ny klon: npm ci &amp;&amp; npm test er grønn (antall: __). npm run test:e2e er grønn.
+[ ] GitHub Actions er grønn på siste commit (gh run list --limit 1)
+[ ] BMAD-kjeden: brief rev. 2, PRD, UX, arkitektur, epics, sprint-status (alle done), gjennomganger
+[ ] decisions.md og godkjenning.md har alle fire navn
+[ ] .logs/ har en mappe for hvert medlem, og issues.md er oppdatert
+[ ] Seksjon 4 i docs/ki-bruk-og-kvalitetssikring.md har en del fra alle
+[ ] Refleksjonsrapporten ligger der Canvas sier
+[ ] Ingen hemmeligheter eller ekte CV-er. Ingen node_modules, data/ eller test-results/ i git
+[ ] Tiltakene fra sluttkontrollen er gjort, eller begrunnet
+Skriv resultatet i .docs/implementation-artifacts/innlevering-[dato].md.
+Når alt er OK: git tag -a v1.0-innlevering -m "Innlevering IBE160 G05" og git push origin
+v1.0-innlevering. Feiler et punkt: si hva som må gjøres og hvem som bør gjøre det. Ikke tag før alt er OK.
+AVSLUTT med «Standard avslutning» (commit «Prosess: innleveringssjekk»).</code></pre></div>
+<hr>
+<h1 id="guide-hjelpeprompter-når-du-trenger-dem">Hjelpeprompter (når du trenger dem)</h1>
+<h2 id="guide-h1-start-av-en-arbeidsøkt">H1 – Start av en arbeidsøkt</h2>
+<p><strong>Når:</strong> Før du begynner på et nytt steg, særlig hvis det er lenge siden sist. Sørger for at du har de siste endringene fra de andre.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Vi starter en ny arbeidsøkt i Team app. Ikke endre noe ennå.
+1. git pull --no-rebase. Vis kort hva som er nytt fra de andre (git log --oneline -10).
+2. Les .logs/[min-mappe]/issues.md og den siste loggen min. Oppsummer i 3–5 punkter.
+3. Vis stories i .docs/implementation-artifacts/sprint-status.yaml som er in-progress eller
+   review, og hvem som eier dem.
+4. Kjør npm test hvis koden finnes. Vis resultatet.
+5. Fortell meg hvilket steg i guiden som er naturlig å ta nå, og hvorfor. Vent på meg.</code></pre></div>
+<h2 id="guide-h2-noe-virker-ikke-feil">H2 – Noe virker ikke (feil)</h2>
+<p><strong>Når:</strong> En test er rød, appen oppfører seg rart, eller noen har funnet en feil.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Det er en feil i Team app.
+HVA SKJER: [beskriv]. HVA SKULLE SKJE: [beskriv]. SLIK FÅR DU DEN FREM: [steg].
+1. Gjenskap feilen. Skriv først en test som feiler og viser den.
+2. Finn den egentlige årsaken. Sjekk alle steder som bruker funksjonen (grep). Forklar årsaken
+   før du retter.
+3. Rett årsaken én gang. Ikke endre testen for å få den grønn.
+4. Kjør alle testene (npm test, og test:e2e hvis den finnes).
+5. Skyldtes feilen KI-generert kode: skriv det i sesjonsloggen. Det teller under testing.
+6. Lukk saken i issues.md hvis den sto der.
+AVSLUTT med «Standard avslutning» (commit «Fiks: …»).</code></pre></div>
+<h2 id="guide-h3-konteksten-blir-full">H3 – Konteksten blir full</h2>
+<p><strong>Når:</strong> Claude begynner å glemme ting, eller <code>/context</code> viser at mye er brukt. Kjør prompten, og skriv <code>/compact</code> etterpå.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Konteksten begynner å bli stor. Før jeg kjører /compact:
+1. Oppdater sesjonsloggen min med status: hva er gjort, hva som gjenstår, beslutninger og kjente feil.
+2. Oppdater sprint-status.yaml hvis status er endret.
+3. Commit og push det som er ferdig og testet (Standard avslutning).
+4. Skriv en kort tekst (maks 15 linjer) jeg kan gi til /compact: mål, story, endrede filer, neste
+   steg og regler som må huskes.
+5. Si om vi bør fortsette etter /compact, eller starte på nytt med /clear.</code></pre></div>
+<h2 id="guide-h4-claude-endret-mer-enn-jeg-ba-om">H4 – Claude endret mer enn jeg ba om</h2>
+<p><strong>Når:</strong> Endringene rører filer eller ting du ikke ba om.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Endringene inneholder ting jeg ikke ba om.
+1. Vis git status og git diff --stat. Del filene i: (a) del av oppgaven, (b) ikke bedt om, (c) usikkert.
+2. For hver fil i (b): forklar hva som er endret, og foreslå å angre med git restore -- &lt;fil&gt;
+   (gjelder bare endringer som ikke er committet). Vent på mitt ja per fil.
+3. Er det committet: bruk git revert &lt;hash&gt; (lager en ny commit som angrer). Aldri reset --hard,
+   rebase eller force push.
+4. Kjør npm test etterpå.
+5. Skriv i sesjonsloggen hva KI endret uten å bli bedt om, og hva vi angret. Det er nyttig i
+   refleksjonsrapporten.
+AVSLUTT med «Standard avslutning».</code></pre></div>
+<h2 id="guide-h5-uavhengig-gjennomgang-av-en-epic">H5 – Uavhengig gjennomgang av en epic</h2>
+<p><strong>Når:</strong> Når en epic er ferdig bygget (alle stories «review»). <strong>Alltid i en ny økt, av en annen person</strong> enn den som bygget den. En agent skal ikke vurdere sitt eget arbeid.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Du er en uavhengig reviewer, og du har ikke skrevet koden.
+OMFANG: epicen «[navn]». Finn commitene med story-ID-ene i git log --oneline og vis området.
+1. Kjør BMAD sin code review (bmad-code-review, eller spør bmad-help) på endringene, med
+   storyene i epics.md og PRD-en som fasit.
+2. Sjekk hvert funn mot koden (gjerne ved å kjøre den) før du klassifiserer det som:
+   må avgjøres, skal rettes, utsatt eller avvist. Gi en kort begrunnelse for hvert.
+3. Lag .docs/implementation-artifacts/code-review-[epic]-[dato].md.
+4. Rett «skal rettes» ett om gangen med test først (som H2), etter mitt ja. «Må avgjøres» tas
+   med til gruppa. «Utsatt» føres i issues.md.
+5. Se over rettelsene også, med ny gjennomgang av bare rettelsene.
+6. Sett storyene til done i sprint-status.yaml.
+AVSLUTT med «Standard avslutning» (commit «Prosess: code review [epic]» og «Fiks: …»).</code></pre></div>
+<h2 id="guide-h6-noter-et-problem-til-senere">H6 – Noter et problem til senere</h2>
+<p><strong>Når:</strong> Du oppdager noe som må fikses senere, eller en beslutning gruppa må ta.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Noter dette til senere: [beskriv].
+1. Er det et ekte punkt i produktet (feil, manglende test, beslutning)? Svar kort.
+2. Legg det i .logs/[min-mappe]/issues.md med dato og lenke til loggen.
+3. Gjelder det en story: legg det inn som action item i sprint-status.yaml med eier.
+4. Bruker gruppa GitHub Issues: opprett en med gh issue create (tittel, hvordan feilen gjenskapes,
+   forventet og faktisk oppførsel, berørt krav). Ingen personopplysninger.
+AVSLUTT med «Standard avslutning».</code></pre></div>
+<h2 id="guide-h7-dokumentet-og-appen-sier-forskjellige-ting">H7 – Dokumentet og appen sier forskjellige ting</h2>
+<p><strong>Når:</strong> En gjennomgang eller sluttkontrollen viser at PRD, arkitektur eller README ikke stemmer med appen. Brukes også til å føre inn godkjenninger.</p>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code>Avvik: [dokument og krav] sier [X], men appen gjør [Y]. (Eller: før inn [godkjenning eller endring].)
+1. Bekreft avviket med kode eller test (fil og linje).
+2. Forklar de tre mulighetene: (a) koden er feil → H2, (b) dokumentet er utdatert → rett
+   dokumentet, (c) nytt ønske → bmad-correct-course og PRD først. La meg velge.
+3. Rett i riktig rekkefølge: PRD → arkitektur/UX → epics → kode og tester → README.
+4. Før endringen i dokumentets .memlog.md eller endringslogg.
+AVSLUTT med «Standard avslutning» (commit «Dok: …» eller «Fiks: …»).</code></pre></div>
+</section>
+<section class="doc" id="sekvens" data-label="Sjekkliste"><h1 id="sekvens-rekkefølge-og-sjekkliste">Rekkefølge og sjekkliste</h1>
+<p>Gjør stegene i denne rekkefølgen. Ett steg per økt (<code>/clear</code> mellom). Byggestegene (13–20) kjøres én gang per story. Bestem først hvem i gruppa som er Person A, B, C og D.</p>
+<table>
+<thead>
+<tr>
+<th>✓</th>
+<th>Steg</th>
+<th>Hva</th>
+<th>Hvem</th>
+<th>Modell</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td><strong>Del 1: Klargjøring (4. des)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>1</td>
+<td>Klon gruppens repo og audit</td>
+<td>A</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>2</td>
+<td>Felles regler i <code>CLAUDE.md</code></td>
+<td>A</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>3</td>
+<td>Sett opp egen maskin</td>
+<td><strong>Alle</strong></td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>4</td>
+<td>Installer BMAD (<code>npx bmad-method install</code>)</td>
+<td>A</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Del 2: Planlegging med BMAD (4.–7. des)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>5</td>
+<td>Brief rev. 2 etter tilbakemeldingen</td>
+<td>C (alle sier ja)</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>6</td>
+<td>Fem fiktive testsett med fasit</td>
+<td>D</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>7</td>
+<td>Tekniske beslutninger (<code>decisions.md</code>)</td>
+<td>B (alle sier ja)</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>8</td>
+<td>PRD</td>
+<td>C</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>9</td>
+<td>UX og wireframes</td>
+<td>D</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>10</td>
+<td>Arkitektur</td>
+<td>B</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>11</td>
+<td>Epics og stories</td>
+<td>A</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>12</td>
+<td>Sprintplan og godkjenning</td>
+<td>C</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>★</td>
+<td></td>
+<td><strong>Sjekkpunkt:</strong> alle fire godkjenner i <code>godkjenning.md</code></td>
+<td>Alle</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Del 3: Bygge (7.–10. des), én story om gangen</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>13</td>
+<td>Grunnmur: oppsett, SQLite, demomodus, Docker</td>
+<td>A</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>14</td>
+<td>Innlogging og kryptert lagring</td>
+<td>B</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>15</td>
+<td>CV og annonse</td>
+<td>C</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>16</td>
+<td>Gap-analyse med begrunnelse (KI)</td>
+<td>D</td>
+<td>Opus/Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>17</td>
+<td>Søknadsbrev og CV-forslag</td>
+<td>A</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>18</td>
+<td>Historikk og personvern</td>
+<td>B</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>19</td>
+<td>Skjermene etter designet</td>
+<td>C</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>20</td>
+<td>Mobil og universell utforming</td>
+<td>D</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>★</td>
+<td></td>
+<td><strong>Sjekkpunkt etter hver epic:</strong> H5 av en annen person</td>
+<td></td>
+<td>Opus</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Del 4: Testing og kvalitet (10.–12. des)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>21</td>
+<td>Mål appen mot testsettene</td>
+<td>B</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>22</td>
+<td>Playwright for hele flyten</td>
+<td>A</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>23</td>
+<td>Sikkerhet og personvern</td>
+<td>C</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>24</td>
+<td>Test med egen CV</td>
+<td><strong>Alle</strong></td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>25</td>
+<td>GitHub Actions</td>
+<td>D</td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>★</td>
+<td></td>
+<td><strong>Funksjonsfrys 12. des:</strong> bare feilretting etter dette</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Del 5: Levering (12.–15. des)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>26</td>
+<td>README for sensor (B tester den)</td>
+<td>A</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>27</td>
+<td>Egen vurdering av KI-arbeidet</td>
+<td><strong>Alle</strong></td>
+<td>Sonnet</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>28</td>
+<td>Refleksjonsrapporten (30 %)</td>
+<td>C redaktør, alle skriver</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>29</td>
+<td>Sluttkontroll som «sensor»</td>
+<td>D, ny økt</td>
+<td>Opus</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>30</td>
+<td>Innlevering (tag <code>v1.0-innlevering</code>)</td>
+<td>C</td>
+<td>Sonnet</td>
+</tr>
+</tbody></table>
+<p><strong>Frist:</strong> 15. desember 2026 (sjekk klokkeslettet i Canvas).</p>
+<p><strong>Kan gjøres samtidig</strong> (av forskjellige personer): 5, 6 og 7 · 9 og 10 · 14 og 15 · 18 og 17 (når 16 er ferdig) · 21–25 · 27 og 28.</p>
+</section>
+<section class="doc" id="avh" data-label="Avhengigheter"><h1 id="avh-avhengigheter-hva-må-være-ferdig-først">Avhengigheter: hva må være ferdig først</h1>
+<p>Et steg kan startes når alt i «Trenger» er ferdig <strong>og pushet</strong> (bruk H1 eller «kjør git pull» først).</p>
+<table>
+<thead>
+<tr>
+<th>Steg</th>
+<th>Trenger</th>
+<th>Gir videre til</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Skrivetilgang til gruppens repo</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>3, 4 og alt etter</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>Alt den personen gjør</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>5–12 (BMAD-skills)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4, ja fra hele gruppa</td>
+<td>7, 8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4</td>
+<td>8, 16, 21</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5, ja fra alle</td>
+<td>8, 10</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5, 6, 7</td>
+<td>9, 10</td>
+</tr>
+<tr>
+<td>9</td>
+<td>8</td>
+<td>11, 19</td>
+</tr>
+<tr>
+<td>10</td>
+<td>8</td>
+<td>11, 13</td>
+</tr>
+<tr>
+<td>11</td>
+<td>9, 10</td>
+<td>12</td>
+</tr>
+<tr>
+<td>12</td>
+<td>11</td>
+<td>Sjekkpunkt (alle godkjenner) → 13</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Sjekkpunkt etter del 2</td>
+<td>14, 15</td>
+</tr>
+<tr>
+<td>14</td>
+<td>13</td>
+<td>18, 23</td>
+</tr>
+<tr>
+<td>15</td>
+<td>13</td>
+<td>16</td>
+</tr>
+<tr>
+<td>16</td>
+<td>15, 6</td>
+<td>17, 18, 21</td>
+</tr>
+<tr>
+<td>17</td>
+<td>16</td>
+<td>19</td>
+</tr>
+<tr>
+<td>18</td>
+<td>14, 16</td>
+<td>19</td>
+</tr>
+<tr>
+<td>19</td>
+<td>14–18, 9</td>
+<td>20</td>
+</tr>
+<tr>
+<td>20</td>
+<td>19</td>
+<td>Del 4</td>
+</tr>
+<tr>
+<td>21</td>
+<td>16 (+ API-nøkkel med beløpsgrense)</td>
+<td>28</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Del 3</td>
+<td>25</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Del 3</td>
+<td>28, 29</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Del 3</td>
+<td>27, 28</td>
+</tr>
+<tr>
+<td>25</td>
+<td>22</td>
+<td>Funksjonsfrys</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Funksjonsfrys</td>
+<td>29</td>
+</tr>
+<tr>
+<td>27</td>
+<td>24</td>
+<td>28</td>
+</tr>
+<tr>
+<td>28</td>
+<td>27, rubrikken fra Canvas</td>
+<td>30</td>
+</tr>
+<tr>
+<td>29</td>
+<td>26, 28</td>
+<td>30</td>
+</tr>
+<tr>
+<td>30</td>
+<td>29, alle har pushet</td>
+<td>–</td>
+</tr>
+</tbody></table>
+<h2 id="avh-harde-regler">Harde regler</h2>
+<ul>
+<li><strong>Plan før kode:</strong> ingen appkode før alle fire har godkjent i steg 12.</li>
+<li><strong>Krav endres i dokumentene først:</strong> PRD → UX/arkitektur → stories → kode (H7 ved avvik).</li>
+<li><strong>Én story om gangen</strong>, og en annen person gjør H5 før en epic settes til «done».</li>
+<li><strong>Grønne tester før push.</strong> Claude pusher aldri med røde tester.</li>
+<li><strong>Ingen omskriving av historikk:</strong> aldri force push, rebase, <code>reset --hard</code> eller falske datoer.</li>
+<li><strong>Funksjonsfrys etter steg 25.</strong></li>
+</ul>
+<h2 id="avh-hjelpeprompter-brukes-når-som-helst">Hjelpeprompter (brukes når som helst)</h2>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Når</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H1</td>
+<td>Start av hver arbeidsøkt: hent nytt, se status</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>Noe virker ikke</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Konteksten blir full</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>Claude endret mer enn du ba om</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>Uavhengig gjennomgang når en epic er ferdig</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>Noter et problem til senere (<code>issues.md</code>)</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>Dokumentene og appen sier forskjellige ting</td>
+</tr>
+</tbody></table>
+</section>
+<section class="doc" id="grunnlag" data-label="Grunnlag og hvorfor"><h1 id="grunnlag-kildeanalyse-team-app-g05-ibe160">Kildeanalyse: Team app (G05, IBE160)</h1>
+<p>Grunnlaget for steg-for-steg-guiden. Gjennomgått 2026-12-04. Hvert punkt er merket:</p>
+<ul>
+<li><strong>[FAKTA]</strong>: lest direkte i en kilde eller sjekket live (fil, git, testkjøring). Kilden står i parentes.</li>
+<li><strong>[ANTAKELSE]</strong>: sannsynlig tolkning, ikke bekreftet.</li>
+<li><strong>[AVKLARES]</strong>: gruppen eller faglærer må bestemme eller bekrefte.</li>
+</ul>
+<h2 id="grunnlag-1-gjennomgåtte-kilder">1. Gjennomgåtte kilder</h2>
+<table>
+<thead>
+<tr>
+<th>Kilde</th>
+<th>Hvor</th>
+<th>Hva den inneholder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Forelesningsmateriale</strong> (PDF-ene og skjermbildene under)</td>
+<td>skole/</td>
+<td>Hentet fra forelesningene og tatt med inn i prosjektet som grunnlag</td>
+</tr>
+<tr>
+<td><code>IBE160-sammendrag-av-forelesningene.pdf</code> (18 s.)</td>
+<td>skole/</td>
+<td>Alle 25 forelesninger, sensorveiledning, frist, krav om BMAD, database, Docker og sesjonslogg</td>
+</tr>
+<tr>
+<td><code>appendix-A (1).pdf</code> (27 s.)</td>
+<td>skole/</td>
+<td>Installasjon av verktøykjeden og verifisering (§A.11)</td>
+</tr>
+<tr>
+<td><code>BMAD_Product_Brief_Student_Template (1).pdf</code> (12 s.)</td>
+<td>skole/</td>
+<td>BMAD v6.11-malen for product brief med 7 seksjoner</td>
+</tr>
+<tr>
+<td><code>repport.pdf</code> (2 s.)</td>
+<td>skole/ (forelesning)</td>
+<td>Statusnotat med 6 punkter som må fikses</td>
+</tr>
+<tr>
+<td>3 skjermbilder (<code>*.png</code>)</td>
+<td>skole/ (forelesning)</td>
+<td>Sensorkriterier med vekt, hvordan sesjonsloggen virker, og at sesjonsloggen teller i sensuren</td>
+</tr>
+<tr>
+<td>Gruppens repo <a href="https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen">https://github.com/IBE160-2026/G05-chen-eldebsy-jama-johansen</a></td>
+<td>lokal klon og GitHub (sjekket live 4.12)</td>
+<td>README, CLAUDE.md, sesjonslogg-skill, brief, addendum, faglærers tilbakemelding, technology.md og <code>.memlog.md</code>. Siste commit 12.11</td>
+</tr>
+</tbody></table>
+<h2 id="grunnlag-2-hva-prosjektet-skal-levere">2. Hva prosjektet skal levere</h2>
+<ul>
+<li><strong>[FAKTA]</strong> Én felles karakter. 70 % applikasjon og 30 % refleksjonsrapport, levert i gruppas GitHub-repo innen <strong>tirsdag 15. desember 2026</strong>. Repoet låses etter fristen, og det er ingen muntlig del (forelesningssammendraget s. 1). Klokkeslettet står i Canvas-kunngjøringen. <strong>[AVKLARES]</strong></li>
+<li><strong>[FAKTA]</strong> Produktet er en «AI CV &amp; Job Application Assistant», vanskelighetsgrad middels (addendum, tilbakemelding).</li>
+<li><strong>[FAKTA]</strong> BMAD er obligatorisk: brief → PRD → UX → arkitektur → epics/stories → implementering. «Finnes ikke BMAD i repoet, har dere feilet» (forelesning 26.10).</li>
+<li><strong>[FAKTA]</strong> Sesjonsloggen i <code>.logs/&lt;bruker&gt;/</code>, styrt fra <code>CLAUDE.md</code>, teller i sensuren. Hvert medlem skal jobbe fra egen maskin med egen Git-bruker (skjermbilde 3, forelesning 26.10).</li>
+<li><strong>[FAKTA]</strong> Prosjektet skal ha en database. Foreleser anbefaler Supabase (forelesning 17.09, 22.10 og s. 1).</li>
+<li><strong>[FAKTA]</strong> Sensor kjører appen via Docker, så en Dockerfile i repoet anbefales (forelesning 12.11 og s. 1).</li>
+<li><strong>[FAKTA]</strong> En søknadsassistent «må fungere for alle typer jobber» (forelesning 24.08 og s. 1).</li>
+<li><strong>[FAKTA]</strong> Repoene er offentlige, så de skal ikke inneholde personopplysninger eller API-nøkler (s. 1, 27.08).</li>
+</ul>
+<h2 id="grunnlag-3-vurderingskriterier-sensorveiledningen-for-applikasjonen-foreløpig-6-10">3. Vurderingskriterier (sensorveiledningen for applikasjonen, foreløpig 6.10)</h2>
+<table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>Vekt</th>
+<th>Hva sensor ser etter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prosess og KI-styring</td>
+<td>30 %</td>
+<td>Mange små commits og lagrede prompter. «Én stor commit med en ferdig app kan gi null her»</td>
+</tr>
+<tr>
+<td>Funksjonalitet og omfang</td>
+<td>20 %</td>
+<td>Appen måles mot briefen og FR-ene i PRD-en. Avvik er en «kardinalfeil»</td>
+</tr>
+<tr>
+<td>Design og brukeropplevelse</td>
+<td>10 %</td>
+<td>Visuelt uttrykk, konsistens, brukervennlighet, tilgjengelighet</td>
+</tr>
+<tr>
+<td>Kodekvalitet og arkitektur</td>
+<td>10 %</td>
+<td>Lesbar og strukturert kode</td>
+</tr>
+<tr>
+<td>Ryddig repo</td>
+<td>5 %</td>
+<td>Logisk mappestruktur, ingen hemmeligheter eller byggefiler</td>
+</tr>
+<tr>
+<td>Kvalitetssikring og testing</td>
+<td>ikke oppgitt</td>
+<td>Tester, og KI-generert kode som er rettet</td>
+</tr>
+<tr>
+<td>README</td>
+<td>ikke oppgitt</td>
+<td>Installasjon, kjøring, API-nøkler og database, så sensor kan kjøre appen</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>[FAKTA]</strong> Hvert kriterium får bokstavkarakter (A = 5 … F = 0), og snittet vektes (s. 1).</li>
+<li><strong>[AVKLARES]</strong> Refleksjonsrapporten har en egen sensorveiledning (forelesning 8.10), men den finnes ikke i materialet. Hent den fra Canvas før steg 28.</li>
+<li><strong>For A</strong> må alle kriteriene ligge på A-nivå. Sett fra kildene betyr det: sporbar prosess med reelle små commits, lagrede prompter og logger fra alle fire; at appen gjør nøyaktig det PRD-en lover; database og Docker slik foreleser har bedt om; tester som dekker akseptansekriteriene; og en README sensor kan følge uten hjelp.</li>
+</ul>
+<h2 id="grunnlag-4-teknologi-bestemmes-i-steg-7">4. Teknologi (bestemmes i steg 7)</h2>
+<ul>
+<li><strong>[FAKTA]</strong> <code>technology.md</code> (lagt inn av faglærer 12.11) beskriver et annet prosjekt: Caddy, FastAPI, Next.js, PostgreSQL/Supabase, Redis og OpenRouter. Forelesningen 12.11 sier at stakken bare er et forslag og ikke påvirker karakteren, og at KI-en skal tilpasse den til MVP-en.</li>
+<li><strong>[FAKTA]</strong> Foreleser anbefaler JavaScript i frontend og Python i backend, men andre valg er lov (forelesning 24.08).</li>
+<li><strong>Anbefaling i guiden:</strong> Node 22 + Express, enkel frontend i HTML/CSS/JS, SQLite (<code>node:sqlite</code>), Docker Compose, Claude via Anthropics API med demomodus, <code>node:test</code> og Playwright. Gruppa bekrefter eller endrer i steg 7. <strong>[AVKLARES]</strong></li>
+</ul>
+<h2 id="grunnlag-5-mvp-v1-slik-faglærer-ba-om">5. MVP (v1), slik faglærer ba om</h2>
+<ul>
+<li><strong>[FAKTA]</strong> Briefen i gruppens repo har fortsatt hele oppgaveteksten i omfang: DOC, annonse som lenke, tidligere søknader, full omskriving, PDF-eksport og norsk + engelsk (<code>brief.md</code>, Scope).</li>
+<li><strong>[FAKTA]</strong> Faglærer ber om én kjerneflyt i v1: innlogging, CV som PDF/TXT, annonse som innlimt tekst, gap-analyse med synlig begrunnelse og søknadsbrev i forslagsmodus, på ett språk. ATS-tilbakemelding som del av gap-analysen. Demomodus med mock-svar og fiktive testsett (<code>tilbakemelding-product-brief.md</code>).</li>
+<li>Guiden legger dette inn i brief rev. 2 (steg 5) før PRD-en lages.</li>
+</ul>
+<h2 id="grunnlag-6-hva-som-finnes-i-gruppens-repo-i-dag-4-12-2026">6. Hva som finnes i gruppens repo i dag (4.12.2026)</h2>
+<ul>
+<li><strong>[FAKTA]</strong> Product brief (26.09), addendum, faglærers tilbakemelding (06.10), sesjonslogg-skill og CLAUDE.md fra faglærer (26.10), technology.md (12.11).</li>
+<li><strong>[FAKTA]</strong> Ingen PRD, UX, arkitektur, epics, sprintplan, BMAD-installasjon, kode, tester, Dockerfile, database, <code>.logs/</code> eller refleksjonsrapport.</li>
+</ul>
+<h2 id="grunnlag-7-hva-som-mangler-eller-er-risiko">7. Hva som mangler eller er risiko</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Funn</th>
+<th>Type</th>
+<th>Alvor for A</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Hele BMAD-kjeden etter briefen mangler. Forelesningene gikk gjennom PRD (29.10–5.11), UX (9.11), arkitektur og stories (12.11) og sprintplan (17.11)</td>
+<td>FAKTA</td>
+<td>Kritisk</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ingen kode. 11 dager igjen til fristen</td>
+<td>FAKTA</td>
+<td>Kritisk. v1 må holdes liten</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Briefen er ikke oppdatert etter tilbakemeldingen (omfang, språkmodell, testbare kriterier)</td>
+<td>FAKTA</td>
+<td>Høy (appen måles mot brief og PRD)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ingen database og ingen Dockerfile</td>
+<td>FAKTA</td>
+<td>Høy</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ingen sesjonslogger (<code>.logs/</code>) og ingen lagrede prompter</td>
+<td>FAKTA</td>
+<td>Høy (30 %)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ingen fiktive testsett med fasit (faglærer ba om 3–5)</td>
+<td>FAKTA</td>
+<td>Middels</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Forelesningen 12.11 sier at tilbakemeldingen på PRD-en «ligger i repoet», men gruppen har ingen PRD i repoet</td>
+<td>FAKTA</td>
+<td>[AVKLARES] med faglærer</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Refleksjonsrapporten (30 %) er ikke påbegynt, og rubrikken må hentes fra Canvas</td>
+<td>FAKTA</td>
+<td>Kritisk</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Kort tid gir fristelse til å hoppe over planleggingen. Det koster mest under «Prosess og KI-styring»</td>
+<td>ANTAKELSE</td>
+<td>Høy</td>
+</tr>
+</tbody></table>
+<h2 id="grunnlag-8-dokumentasjonskrav-samlet">8. Dokumentasjonskrav (samlet)</h2>
+<ul>
+<li>BMAD-artefakter i <code>.docs/</code> med sporbarhet fra brief til kode og test (lærertilbakemeldingen §2, forelesning 12.11).</li>
+<li>Sesjonslogger per medlem i <code>.logs/&lt;bruker&gt;/</code> med <code>issues.md</code>, committet (<code>SKILL.md</code>).</li>
+<li>Lagrede prompter, helst automatisk (forelesning 6.10).</li>
+<li>README med installasjon, kjøring, API-nøkler, database og Docker (sensorveiledningen).</li>
+<li><code>.env.example</code>, ingen hemmeligheter, kun fiktive CV-er (tilbakemeldingen pkt. 7).</li>
+<li>Refleksjonsrapport om prosess og context engineering (forelesning 1.10 og 6.10).</li>
+<li><code>docs/ki-bruk-og-kvalitetssikring.md</code>: hvordan KI ble brukt og kvalitetssikret, inkludert gruppens egen vurdering (seksjon 4).</li>
+</ul>
+<h2 id="grunnlag-9-konflikter-mellom-kildene">9. Konflikter mellom kildene</h2>
+<table>
+<thead>
+<tr>
+<th>Konflikt</th>
+<th>Kilder</th>
+<th>Løst i guiden</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Briefens fulle omfang mot faglærers kjerneflyt</td>
+<td><code>brief.md</code> mot tilbakemeldingen</td>
+<td>Brief rev. 2 med kjerneflyten (steg 5)</td>
+</tr>
+<tr>
+<td>Addendumets «Decision Points» (full omskriving, PDF, to språk) mot kjerneflyten</td>
+<td><code>addendum.md</code> mot tilbakemeldingen</td>
+<td>Markeres som erstattet, ikke slettet (steg 5)</td>
+</tr>
+<tr>
+<td>Database: «Supabase anbefalt» mot behovet for at sensor kan kjøre uten konto</td>
+<td>Forelesninger mot tilbakemeldingen (sensor uten nøkkel)</td>
+<td><strong>SQLite</strong> (steg 7)</td>
+</tr>
+<tr>
+<td>Stakk: technology.md (FastAPI/Next.js/Postgres) mot en liten v1</td>
+<td>technology.md mot forelesning 12.11</td>
+<td>Tilpasset v1 i decisions.md (steg 7)</td>
+</tr>
+<tr>
+<td>CLAUDE.md: «push gjør du selv» mot gruppens regel</td>
+<td>Faglærers CLAUDE.md, som sier at gruppens regler gjelder foran</td>
+<td>Claude pusher selv (steg 2)</td>
+</tr>
+</tbody></table>
+<h2 id="grunnlag-10-hvorfor-vi-valgte-som-vi-gjorde">10. Hvorfor vi valgte som vi gjorde</h2>
+<table>
+<thead>
+<tr>
+<th>Valg</th>
+<th>Hvorfor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hele BMAD-kjeden før kode</strong></td>
+<td>BMAD er obligatorisk, og appen måles mot PRD-en. Det er billig å endre planen og dyrt å endre koden (forelesning 2.11). «Prosess og KI-styring» teller 30 %</td>
+</tr>
+<tr>
+<td><strong>Liten v1 (kjerneflyten)</strong></td>
+<td>Faglærer ba om det, og sensor vurderer om gruppen har tatt på seg for mye. 11 dager igjen</td>
+</tr>
+<tr>
+<td><strong>SQLite</strong> som database</td>
+<td>Foreleser krever database. SQLite er en vanlig fil, trenger ingen konto, server eller nøkkel, og virker likt hos alle og hos sensor</td>
+</tr>
+<tr>
+<td><strong>Dockerfile + docker-compose</strong></td>
+<td>Sensor kjører appen via Docker (forelesning 12.11). <code>docker compose up --build</code> er én kommando, og databasen ligger i et volum</td>
+</tr>
+<tr>
+<td><strong>Node + Express + enkel frontend</strong></td>
+<td>Ett språk og én verktøykjede (Node trengs allerede for BMAD), færre installasjoner for fire personer, én container. technology.md er bare et forslag</td>
+</tr>
+<tr>
+<td><strong>Demomodus uten API-nøkkel</strong></td>
+<td>Faglærer ba om det. Sensor og testene kan kjøre appen uten nøkkel og uten kostnad</td>
+</tr>
+<tr>
+<td><strong>Fiktive testsett for fem yrker</strong></td>
+<td>Faglærer ba om 3–5 testsett med fasit, og appen «må fungere for alle typer jobber»</td>
+</tr>
+<tr>
+<td><strong>Én story om gangen, H5 av en annen person</strong></td>
+<td>Foreleserens anbefalte måte (17.11). Gir kontroll og eierskap, og en agent skal ikke vurdere eget arbeid</td>
+</tr>
+<tr>
+<td><strong>Små commits med story-ID</strong></td>
+<td>Sensor leser git-historikken. Små commits viser at arbeidet er styrt</td>
+</tr>
+<tr>
+<td><strong>Claude tester, committer, logger og pusher selv</strong></td>
+<td>Da blir det aldri glemt. Tester må være grønne før push, og Claude stopper ved konflikt. Ingen force push, rebase eller omskriving av historikk</td>
+</tr>
+<tr>
+<td><strong>Prompten ordrett i sesjonsloggen</strong></td>
+<td>Kravet er lagrede prompter (forelesning 6.10). Da er de lagret uten ekstra arbeid</td>
+</tr>
+<tr>
+<td><strong>Én person per steg, alle på egen maskin</strong></td>
+<td>Git-historikken og loggene viser hvem som har gjort hva</td>
+</tr>
+<tr>
+<td><strong>Ny klon utenfor OneDrive (<code>C:\kode</code>)</strong></td>
+<td>OneDrive-synkronisering kolliderer med Git</td>
+</tr>
+</tbody></table>
+</section>
+<section class="doc" id="regler" data-label="Regler i CLAUDE.md"><h1 id="regler-felles-regler-for-claude-master-prompt">Felles regler for Claude (MASTER_PROMPT)</h1>
+<p>Du trenger ikke å gjøre noe med denne fila selv. I <strong>steg 2</strong> legger Claude reglene under inn i prosjektets <code>CLAUDE.md</code>. Claude leser <code>CLAUDE.md</code> automatisk hver gang, så alle stegene etter det følger reglene uten at dere må skrive dem på nytt.</p>
+<p>Reglene sørger for at Claude etter hver oppgave alltid <strong>tester, lagrer endringene (commit), skriver sesjonslogg og laster opp til GitHub (push)</strong>. Sensor ser etter nettopp dette under «Prosess og KI-styring», som teller 30 %.</p>
+<hr>
+<h2 id="regler-regel-blokken-som-legges-i-claude-md">Regel-blokken som legges i <code>CLAUDE.md</code></h2>
+<div class="prompt"><button class="copy" type="button">Kopier</button><pre><code># Team app: AI CV- og søknadsassistent (IBE160, G05)
+
+## Kontekst (les bare det oppgaven trenger)
+- Brief: .docs/planning-artifacts/briefs/brief-IBE160-2026-09-26/brief.md (gjelder foran addendum.md)
+- Faglærers tilbakemelding: samme mappe, tilbakemelding-product-brief.md
+- Gruppens beslutninger: .docs/planning-artifacts/decisions.md (stakk, database, Docker, KI-modell)
+- BMAD-dokumentene (PRD, UX, arkitektur, epics) lages i .docs/planning-artifacts/.
+  Sprintstatus: .docs/implementation-artifacts/sprint-status.yaml
+- Fiktive testsett med fasit: testdata/
+- architecture/technology.md er faglærers eksempel fra et annet prosjekt. Bare et forslag.
+
+## Sensorveiledning (dette gir karakter)
+Prosess og KI-styring 30 % (mange små commits, lagrede prompter, sesjonslogger fra alle) ·
+Funksjonalitet 20 % (appen måles mot brief og PRD, og avvik er kardinalfeil) · Design og UX 10 % ·
+Kodekvalitet 10 % · Ryddig repo 5 % (ingen hemmeligheter eller byggefiler) · Testing · README
+(sensor kjører appen med Docker).
+
+## Regler
+- Følg BMAD-rekkefølgen: brief → PRD → UX → arkitektur → epics/stories → sprintplan → kode.
+  Ingen appkode før sprintplanen er godkjent av gruppa.
+- Stakken står i decisions.md og arkitekturen. Ikke bytt den. Spør før nye pakker legges til.
+- Database: SQLite. Kjøring: `docker compose up --build` må alltid virke.
+- Appen må virke uten API-nøkkel (demomodus med mock-svar). Testene skal aldri trenge nøkkel eller nett.
+- v1 er kjerneflyten fra faglærers tilbakemelding: innlogging, CV som PDF/TXT, annonse som
+  innlimt tekst, gap-analyse med synlig begrunnelse (ATS-relevans er en del av den), søknadsbrev i
+  forslagsmodus, på norsk. Ikke med i v1: DOC/DOCX, annonse som lenke, tidligere søknader, full
+  omskriving, PDF-eksport, flere språk. Ikke legg dem til.
+- Personvern: aldri ekte CV-er, .env, data/ eller nøkler i git. Ikke logg CV-tekst.
+- Gjør bare oppgaven du får. Vis en kort plan før store endringer. Spør hvis noe er uklart.
+- Endres et krav: oppdater PRD først, så UX/arkitektur og stories, så koden.
+- Svar på norsk. Si kort hva du gjør og hva du trenger svar på.
+
+## Standard avslutning (gjør alltid når en oppgave er ferdig)
+1. Kjør testene (`npm test` når koden finnes). Er noe rødt: rett det, eller forklar hvorfor.
+   Push aldri med røde tester.
+2. Oppdater dokumentasjon som berøres: README.md, sprint-status.yaml og en ny rad i
+   docs/ki-bruk-og-kvalitetssikring.md (dato, hvem, hva vi ba om, hva KI leverte, vår vurdering).
+3. Commit i små, forståelige commits: «&lt;story-ID&gt;: &lt;hva&gt;» (f.eks. «1-2: Legg til SQLite»),
+   eller «Plan: …», «Dok: …», «Test: …», «Fiks: …», «Prosess: …». Sjekk at .env, data/, nøkler
+   og ekte CV-er IKKE er med.
+4. Skriv sesjonslogg med sesjonslogg-skillen. Brukerens prompt skal stå ordrett under «Oppgave».
+5. `git pull --no-rebase`. Kom det nye endringer, kjør testene igjen. Så `git push`.
+   Ved merge-konflikt: stopp, forklar konflikten og spør. Ikke løs den på egen hånd.
+6. Aldri: force push, rebase, reset --hard, sletting av grener, endring av gamle commits eller
+   falske datoer.
+7. Slutt med 3 korte punkter: hva er gjort, testresultat, og hva brukeren selv må gjøre (hvis noe).</code></pre></div>
+<p>Steg 2 beholder faglærers avsnitt «## Sesjonslogg» i <code>CLAUDE.md</code> uendret og legger til én linje under det: <em>«Gruppens regel: Claude pusher selv som siste punkt i Standard avslutning.»</em> Faglærers tekst sier at gruppens egne regler gjelder foran skillens.</p>
+</section></main>
+<a class="top" href="#">↑ Til toppen</a>
+<script>
+const KEY='g05-guide-v2';const done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+const nav=document.getElementById('nav');
+document.querySelectorAll('section.doc').forEach(sec=>{
+  const s=document.createElement('div');s.className='sec';s.textContent=sec.dataset.label;nav.append(s);
+  sec.querySelectorAll(sec.id==='guide'?'h1,h2':'h1').forEach(h=>{
+    const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName==='H1'?'part':'step';a.dataset.for=h.id;nav.append(a);
+    if(sec.id==='guide'&&h.tagName==='H2'&&/^Steg \d+/.test(h.textContent)){
+      const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=done.has(h.id);
+      l.append(c,'Ferdig');h.append(l);c.onchange=()=>{c.checked?done.add(h.id):done.delete(h.id);localStorage.setItem(KEY,JSON.stringify([...done]));paint()};
+    }
+  });
+});
+function paint(){const steps=[...document.querySelectorAll('#guide h2 input')];let n=0;
+  steps.forEach(c=>{const h=c.closest('h2');h.classList.toggle('done',c.checked);n+=c.checked;nav.querySelector('[data-for="'+h.id+'"]').classList.toggle('done',c.checked)});
+  document.getElementById('prog').textContent=n+' av '+steps.length+' steg ferdig';document.getElementById('bar').style.width=(100*n/steps.length)+'%';}
+paint();
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+  const t=b.nextElementSibling.innerText;
+  try{await navigator.clipboard.writeText(t)}catch{const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove()}
+  b.textContent='Kopiert ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopier';b.classList.remove('ok')},1800);});
+</script></body></html>
