@@ -83,4 +83,4 @@ Verify: Registrer en ny bruker, se «Ny analyse», logg ut, trykk «tilbake» og
 
 ## Notes
 
-- Decision: 2026-12-10 — Krav fra faglærers guide, steg 14 og 18: innloggingssperre (PRD 1.10, FR-8), `timingSafeEqual`, test av cookie-flaggene og automatisk rydding av utløpte sesjoner (arkitektur 1.2, AD-7).
+- Decision: 2026-12-10 — Krav fra vår steg-for-steg-guide, steg 14 og 18: innloggingssperre (PRD 1.10, FR-8), `timingSafeEqual`, test av cookie-flaggene og automatisk rydding av utløpte sesjoner (arkitektur 1.2, AD-7).

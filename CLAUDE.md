@@ -8,7 +8,7 @@
   (PRD, UX, arkitektur, epics) får sin egen undermappe under .docs/planning-artifacts/,
   f.eks. .docs/planning-artifacts/prd-<navn>/prd-<navn>.md.
 - Sprintstatus: BMAD v7 sin ticket-struktur (epics/stories med tickets.toml under
-  .docs/planning-artifacts/), ikke sprint-status.yaml. Der faglærers guide eller denne fila sier
+  .docs/planning-artifacts/), ikke sprint-status.yaml. Der vår steg-for-steg-guide (docs/team-app-guide.html) eller denne fila sier
   sprint-status.yaml, betyr det ticket-strukturen. Status: `uv run _bmad/method/scripts/tickets.py status`
 - Fiktive testsett med fasit: testdata/
 - .docs/planning-artifacts/architecture/technology.md er faglærers eksempel fra et annet prosjekt. Bare et forslag.

@@ -65,4 +65,4 @@ Verify: Kjør sett 1 i demomodus og se 6 brevforslag med kravnumre, og et neste 
 ## Notes
 
 - Decision: 2026-12-10 — Trenger 4-1 (resultatsiden og etterbehandlingen i `analyze()`), ikke 4-2. Forslagene bygges mot mock-svarene. NFR-11-regelen i prompten er flyttet til 4-2, som eier prompten. NFR-11 binder fortsatt denne storyen (parallell sprintplan).
-- Decision: 2026-12-10 — Krav fra faglærers guide, steg 17: brevet testes med minst to testsett (sett 1 og sett 3).
+- Decision: 2026-12-10 — Krav fra vår steg-for-steg-guide, steg 17: brevet testes med minst to testsett (sett 1 og sett 3).

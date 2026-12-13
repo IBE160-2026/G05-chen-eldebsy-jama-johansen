@@ -68,5 +68,5 @@ Verify: Kjør `npm run test:e2e`: axe-testene og 360 px-testene er grønne for a
 ## Notes
 
 - Decision: 2026-12-10 — Alle storyene som lager eller endrer en skjerm, står nå direkte i `after`, fordi kjeden ikke lenger er én rekke (parallell sprintplan).
-- Decision: 2026-12-10 — Krav fra faglærers guide, steg 19 og 20: skjermbilder, overskrifter, etiketter, feil koblet til feltet, statusmeldinger og trykkflater.
+- Decision: 2026-12-10 — Krav fra vår steg-for-steg-guide, steg 19 og 20: skjermbilder, overskrifter, etiketter, feil koblet til feltet, statusmeldinger og trykkflater.
 - Decision: 2026-12-11 — Skjermbildene lagres også i 375 px, som er guidens bredde (steg 19). Rulling og trykkflater testes fortsatt på 360 px (NFR-22). Avgjort av David.

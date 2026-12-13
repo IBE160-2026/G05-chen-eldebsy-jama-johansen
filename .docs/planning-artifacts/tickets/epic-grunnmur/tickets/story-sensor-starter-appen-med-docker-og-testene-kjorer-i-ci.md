@@ -58,4 +58,4 @@ Verify: Kjør `docker compose up --build` i en ny klon uten `.env`, åpne http:/
 
 ## Notes
 
-- Decision: 2026-12-10 — Krav fra faglærers guide, steg 13: healthcheck lagt til etter at storyen var ferdig, i commiten «Fiks: Healthcheck i docker-compose mot /api/meta». Prøvd med `docker inspect`: `healthy`.
+- Decision: 2026-12-10 — Krav fra vår steg-for-steg-guide, steg 13: healthcheck lagt til etter at storyen var ferdig, i commiten «Fiks: Healthcheck i docker-compose mot /api/meta». Prøvd med `docker inspect`: `healthy`.

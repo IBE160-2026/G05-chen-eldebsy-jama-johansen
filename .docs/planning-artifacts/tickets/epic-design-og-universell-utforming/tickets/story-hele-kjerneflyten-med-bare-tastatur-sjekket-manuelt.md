@@ -55,5 +55,5 @@ Verify: Kjør tastaturtesten i Playwright, og les `docs/tilgjengelighet.md` med 
 ## Notes
 
 - Decision: 2026-12-10 — `hitl = true`, fordi skjermleser og Lighthouse sjekkes manuelt.
-- Decision: 2026-12-10 — Krav fra faglærers guide, steg 19: skjermbildene sammenlignes med mockup og wireframe her, fordi det er en manuell sjekk.
+- Decision: 2026-12-10 — Krav fra vår steg-for-steg-guide, steg 19: skjermbildene sammenlignes med mockup og wireframe her, fordi det er en manuell sjekk.
 - Decision: 2026-12-11 — Mahad gjør den manuelle sjekken på Windows med Windows Skjermleser (Narrator) og Lighthouse i Chrome. Kravet er en skjermleser (PRD NFR-21). VoiceOver er ikke et krav i seg selv. EXPERIENCE.md er oppdatert med Windows Skjermleser.

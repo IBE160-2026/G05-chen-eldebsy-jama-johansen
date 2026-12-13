@@ -74,4 +74,4 @@ Verify: Kjør `npm test`: `cv.pdf` og `cv.txt` fra sett 1–5 gir samme tegnavtr
 ## Notes
 
 - Decision: 2026-12-10 — Trenger bare 1-3. Uttrekket og filkontrollene trenger ikke innlogging eller lagring. Ruten `POST /api/analyser` er flyttet til 3-2, som trenger 2-2 (parallell sprintplan).
-- Decision: 2026-12-10 — Krav fra faglærers guide, steg 15: skadet PDF (PRD 1.10, samme melding som FR-16) og UTF-8 med æøå. Filnavn med æøå ligger i 3-2, fordi multer leser navnet.
+- Decision: 2026-12-10 — Krav fra vår steg-for-steg-guide, steg 15: skadet PDF (PRD 1.10, samme melding som FR-16) og UTF-8 med æøå. Filnavn med æøå ligger i 3-2, fordi multer leser navnet.

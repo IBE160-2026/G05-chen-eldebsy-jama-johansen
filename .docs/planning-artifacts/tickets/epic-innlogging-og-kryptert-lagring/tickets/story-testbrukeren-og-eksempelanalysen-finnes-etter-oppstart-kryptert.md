@@ -64,4 +64,4 @@ Verify: Start appen med tom `DATA_DIR`, logg inn med testbrukeren fra README og 
 ## Notes
 
 - Decision: 2026-12-10 — Trenger 1-2 fordi Playwright settes opp der. Alle stories etter 2-2 får dermed Playwright (parallell sprintplan).
-- Decision: 2026-12-10 — Krav fra faglærers guide, steg 14: feil krypteringsnøkkel gir en tydelig feil, ikke krasj (arkitektur 1.2, AD-6).
+- Decision: 2026-12-10 — Krav fra vår steg-for-steg-guide, steg 14: feil krypteringsnøkkel gir en tydelig feil, ikke krasj (arkitektur 1.2, AD-6).
