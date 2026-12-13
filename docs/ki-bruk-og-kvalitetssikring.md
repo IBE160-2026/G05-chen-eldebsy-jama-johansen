@@ -162,3 +162,61 @@ Da jeg sammenlignet appen med mockupen, manglet fet tittel i feilboksen. Under t
 Ikke undervurder tiden det tar å bygge en app. Selv om vi begge jobber fulltid, ønsker jeg at vi hadde kommet tidligere i gang med planleggingen. Det er viktig å oppdatere PRD-en først, og det må vi huske på neste gang, fordi den legger grunnlaget for alt arbeid fremover.
 
 Godkjent av Mahad H Jama, 13.12.2026
+
+### David Chen
+
+#### Hva jeg planla og bygget (med Claude Code)
+
+- Brief rev. 2 etter faglærers tilbakemelding, og fem fiktive testsett med fasit. [fra logg brief-rev-2, fiktive-cver, fem-testsett]
+- Arkitekturen og epics og stories med BMAD. [fra logg arkitektur, epics-og-stories]
+- Storyene 3-2, 3-3, 5-1, 5-2, 6-1, 4-3, 7-1 og 7-2. 5-1, 5-2 og 6-1 ble bygget i sky-økter etter en plan jeg hadde godkjent på forhånd. [fra logg story-3-2-og-3-3, story-5-1-og-5-2, story-6-1-historikk, story-4-3-evaluering, story-7-1-axe-og-360-px, story-7-2-tastatur]
+- Evalueringen med egen API-nøkkel (prompt v1 og v2), sikkerhetsgjennomgangen (steg 23) og Playwright for hele flyten (steg 22). [fra logg evaluering-claude, sikkerhetsgjennomgang, steg-22-playwright]
+
+#### KI-forslag jeg godtok, endret eller forkastet
+
+- Rettet fire statuser i fasiten som KI hadde satt. [fra logg fem-testsett]
+- Byttet de tre ekte annonsene fra finn.no med fiktive annonser. [fra commit 8225887]
+- Fulgte PRD-en med «Kopier» for brevutkastet, ikke guidens «rediger og last ned». [fra logg story-5-1-og-5-2]
+- Valgte å måle OKR-2 slik PRD-en sier, da reviewen viste at planen sa noe annet. [fra logg story-4-3-evaluering]
+- Spurte om demomodus skulle gi svar uten nøkkel, og ba om demotall i evalueringsrapporten. [fra logg evaluering-demomodus]
+- Godkjente prompt v2 og valgte å beholde den, med NFR-10 som åpent avvik. [fra logg evaluering-claude, fra commit d0d80c2]
+- Rettet S1, S2 og S6 fra sikkerhetsgjennomgangen og godtok eller utsatte resten med grunn. [fra logg sikkerhetsgjennomgang, fra commit c3bd9be, fa10a24, 11aa6ea]
+- Rettet Claude da den skrev at annonsene fortsatt var ekte. [fra logg egen-vurdering-ki-logg]
+
+#### Feil i KI-laget kode som ble rettet
+
+- Steg 22 manglet test på 360 px, og en eldre test var ustabil. Mahads review fant det. [fra commit 4d85f9b]
+- Demorapporten i 4-3 skrev over tallene fra den betalte evalueringen. Mahads review fant det. [fra commit 4e35cdc]
+- S1 (PDF med mange sider) var bare delvis rettet: en komprimert PDF kan fortsatt holde serveren opptatt. [fra logg code-review-4-3 (Mahad)]
+
+#### Gjennomganger jeg gjorde
+
+Claude kjørte gjennomgangene. Jeg bestemte hva som skulle rettes.
+
+- E01 og E02: en `.env` fra `.env.example` gjorde appen utilgjengelig i Docker, sperren mot innlogging kunne omgås, clickjacking-vern manglet, og et brevforslag påsto ting som ikke sto i CV-en. [fra logg code-review-e01-e02, fra commit 16f5ace, dee8435, c048e8b, 1f2c57d]
+- E04: valgte A1 og R1–R3, og utsatte A2 og R4–R8. [fra logg code-review-e04, fra commit 0b3990a, 84655ca]
+- 6-2: sa ja til alle fire rettelsene. [fra logg code-review-e06-6-2, fra commit 8c1ceb6, e61cd2b]
+- 7-2: godkjent uten rettelser, og to småting ble utsatt. [fra logg code-review-7-2]
+- Steg 25 og README-en fra en ny klon (steg 26): godkjent, og fem småting gikk til Mahad. [fra logg review-steg-25, readme-test-ny-klon]
+
+#### Brukertesten min
+
+- Egen CV og en ekte annonse i Claude-modus. Jeg fant et formuleringsforslag jeg ville brukt, og ingenting var oppdiktet. Jeg ønsket meg at utkastet kunne bli en hel søknad, men det er utenfor v1. [fra logg brukertest-david]
+
+#### Mine vurderinger
+
+**Hvor gjorde KI mest nytte?**
+
+I reviewene. KI fant feil som jeg ikke hadde sett selv, og det er raskere enn å lese all koden.
+
+**Hva måtte rettes eller passes på?**
+
+Selv etter at vi forbedret prompten til v2, klarte vi ikke å fjerne hele avviket i NFR-10. Mahads review av steg 22 avdekket også at vi manglet testing på 360 px og hadde en ustabil test. I tillegg måtte jeg være ekstra forsiktig med API-nøkkelen, siden det var min personlige nøkkel. Dette viste meg hvor viktig det er å kvalitetssikre arbeidet til KI-en, selv når den mener at oppgaven er ferdig.
+
+**Hva vil jeg gjøre annerledes neste gang?**
+
+Jeg ville brukt mer tid på å gjøre grundigere undersøkelser dersom vi hadde hatt bedre tid og kapasitet. Både Mahad og jeg jobber fulltid ved siden av studiene, samtidig som to av gruppemedlemmene falt fra midtveis i prosjektet uten å gi beskjed.
+
+Jeg synes vi brukte tiden godt på planlegging, blant annet gjennom steg-for-steg-guiden. I ettertid ser jeg at vi kunne koordinert arbeidet bedre, men på grunn av tidspresset måtte vi ofte jobbe parallelt. Jeg synes fortsatt at Claude i skyen er en god løsning, men kanskje ikke den mest hensiktsmessige for akkurat dette prosjektet.
+
+Godkjent av David Chen, 13.12.2026
