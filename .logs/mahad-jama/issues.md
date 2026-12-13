@@ -99,3 +99,7 @@
 - [x] 2026-12-13 [ki-gjennomgang-mahad](970-2026-12-13-10-08-00-ki-gjennomgang-mahad.md) — Mahad leser gjennom «Vår vurdering» i egne rader i loggtabellen der loggene ikke viser at teksten er Mahads egen (bl.a. storyene og code reviewene) (løst 2026-12-13: forklart med en setning under overskriften i seksjon 2)
 - [x] 2026-12-13 [ki-gjennomgang-mahad](970-2026-12-13-10-08-00-ki-gjennomgang-mahad.md) — «Vår vurdering» for OKR-2 har «men» to ganger (løst 2026-12-13)
 - [ ] 2026-12-13 [ki-gjennomgang-mahad](970-2026-12-13-10-08-00-ki-gjennomgang-mahad.md) — Gi David beskjed om setningen under overskriften i seksjon 2 i KI-loggen, som sier «vi» og «oss»
+- [ ] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — Mahad fyller inn «Vår vurdering» i raden for sluttkontrollen i docs/ki-bruk-og-kvalitetssikring.md
+- [ ] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — M1: rydd issues.md for begge medlemmer, kryss av løste punkter med commit som bevis (ca. 45–60 min)
+- [ ] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — M2: før inn i PRD-en, E04 og 4-3 at NFR-10 ikke er oppfylt i v1 (ca. 20–30 min)
+- [ ] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — M3: avklar linjene til Hatem og Emelie i godkjenning.md (ca. 10 min)
