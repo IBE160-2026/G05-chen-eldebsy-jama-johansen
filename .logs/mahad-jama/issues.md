@@ -103,3 +103,5 @@
 - [x] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — M1: rydd issues.md for begge medlemmer, kryss av løste punkter med commit som bevis (ca. 45–60 min) (løst 2026-12-13, i commiten «Dok: lukk løste punkter i issues.md (M1)»)
 - [x] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — M2: før inn i PRD-en, E04 og 4-3 at NFR-10 ikke er oppfylt i v1 (ca. 20–30 min) (løst 2026-12-13, `9032b38`)
 - [x] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — M3: avklar linjene til Hatem og Emelie i godkjenning.md (ca. 10 min) (løst 2026-12-13, `a7aef0a`)
+- [ ] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — E04 (`epic-gap-analyse.md`) har ikke merknaden om at NFR-10 ikke er oppfylt (står i PRD-en, 4-2, 4-3 og README)
+- [ ] 2026-12-13 [sluttkontroll](969-2026-12-13-10-47-11-sluttkontroll.md) — David rydder sin egen issues.md (den andre halvdelen av M1)
