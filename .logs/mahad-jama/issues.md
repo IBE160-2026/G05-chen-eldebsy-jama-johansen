@@ -97,4 +97,5 @@
 - [x] 2026-12-12 [kjente-avvik-fra-brukertest](971-2026-12-12-14-36-00-kjente-avvik-fra-brukertest.md) — Mahad bestemmer om det kuttede sitatet skal rettes med prompt v3 (ny rad i docs/ki-prompt.md og ny evaluering med nøkkel) eller føres som kjent avvik i README (løst 2026-12-12: Mahad valgte kjent avvik)
 - [x] 2026-12-12 [kjente-avvik-fra-brukertest](971-2026-12-12-14-36-00-kjente-avvik-fra-brukertest.md) — Mahad fyller inn «Vår vurdering» i raden for kjente avvik fra brukertesten i docs/ki-bruk-og-kvalitetssikring.md (løst 2026-12-12)
 - [x] 2026-12-13 [ki-gjennomgang-mahad](970-2026-12-13-10-08-00-ki-gjennomgang-mahad.md) — Mahad leser gjennom «Vår vurdering» i egne rader i loggtabellen der loggene ikke viser at teksten er Mahads egen (bl.a. storyene og code reviewene) (løst 2026-12-13: forklart med en setning under overskriften i seksjon 2)
-- [ ] 2026-12-13 [ki-gjennomgang-mahad](970-2026-12-13-10-08-00-ki-gjennomgang-mahad.md) — «Vår vurdering» for OKR-2 har «men» to ganger. Venter på Mahads svar
+- [x] 2026-12-13 [ki-gjennomgang-mahad](970-2026-12-13-10-08-00-ki-gjennomgang-mahad.md) — «Vår vurdering» for OKR-2 har «men» to ganger (løst 2026-12-13)
+- [ ] 2026-12-13 [ki-gjennomgang-mahad](970-2026-12-13-10-08-00-ki-gjennomgang-mahad.md) — Gi David beskjed om setningen under overskriften i seksjon 2 i KI-loggen, som sier «vi» og «oss»

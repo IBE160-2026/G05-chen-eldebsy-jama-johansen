@@ -124,3 +124,17 @@ Ikke endre de andre radene. Commit «Dok: rett KI-logg» og push.
 
 ### Åpne punkter
 - Setningen i raden for OKR-2 har nå «men» to ganger etter rettelsen. Forslag til ny tekst venter på Mahads svar.
+
+## 2026-12-13 kl. 10:20 — Mahad Jama
+
+### Oppgave
+Brukerens melding, ordrett: «ja» (til forslaget om å rette den doble «men»-setningen i raden for OKR-2, committe og pushe).
+
+### Plan
+- Bytte setningen, kjøre testene, committe og pushe.
+
+### Resultat
+- Raden sier nå: «Jeg ba Claude forklare OKR-2 med modell og effort, men det var ikke testet. Claude holdt seg til det dataene viser og skrev nettopp det.» Resten av raden er uendret.
+
+### Åpne punkter
+- David bør få beskjed om den nye setningen under overskriften i seksjon 2, siden den sier «vi» og «oss».
